@@ -17,12 +17,12 @@ const initialSrc = hasLectures ? lectures[0].url : (src ?? '');
 const initialFrameSrc = `${initialSrc}#view=FitH&toolbar=1`;
 const initialFullSrc = `${initialSrc}#view=FitH`;
 ---
-<div class="notes-pdf-box">
+<div class="notes-pdf-box notes-pdf-lazy">
     <div class="notes-toolbar" style={hasLectures ? "display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;" : undefined}>
         {hasLectures ? (
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span style="font-weight: bold;">📄 Select Lecture:</span>
-                <select id="mmp-lecture-select" onchange="changeMmpLecture(this.value)" style="padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border-color, #ccc); background: var(--bg-color, #fff); font-size: 0.9em; max-width: 330px;">
+                <select id="mmp-lecture-select" class="notes-lecture-select" onchange="changeMmpLecture(this.value, this)" style="padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border-color, #ccc); background: var(--bg-color, #fff); color: var(--text-color, #222); font-size: 0.9em; max-width: 330px;">
                     {lectures.map((lec) => (
                         <option value={lec.url}>{lec.label}</option>
                     ))}
@@ -31,30 +31,150 @@ const initialFullSrc = `${initialSrc}#view=FitH`;
         ) : (
             <span style="font-weight: bold; margin-right: 15px;">📄 {title}</span>
         )}
-        <div>
-            <a id={hasLectures ? "mmp-download-btn" : undefined} href={initialSrc} download class="btn-download" style="padding: 6px 14px; font-size: 0.9em;">📥 Download PDF</a>
-            <a id={hasLectures ? "mmp-fullscreen-btn" : undefined} href={initialFullSrc} target="_blank" class="btn-download" style="padding: 6px 14px; font-size: 0.9em; background: #555;">⛶ Open Full Window</a>
+        <div class="notes-pdf-actions">
+            <button
+                type="button"
+                class="notes-pdf-toggle-btn"
+                onclick="toggleNotesPdf(this)"
+                aria-expanded="false"
+                data-show-label="📖 View PDF"
+                data-hide-label="✕ Hide PDF"
+            >
+                📖 View PDF
+            </button>
+            <a id={hasLectures ? "mmp-download-btn" : undefined} href={initialSrc} download class="btn-download notes-pdf-link" style="padding: 6px 14px; font-size: 0.9em;">📥 Download PDF</a>
+            <a id={hasLectures ? "mmp-fullscreen-btn" : undefined} href={initialFullSrc} target="_blank" class="btn-download notes-pdf-link" style="padding: 6px 14px; font-size: 0.9em; background: #555;">⛶ Open Full Window</a>
         </div>
     </div>
-    <div class="notes-iframe-wrapper">
-        <iframe id={hasLectures ? "mmp-iframe" : undefined} src={initialFrameSrc} title={viewerTitle ?? title}>
+    <p class="notes-pdf-hint">Click <strong>📖 View PDF</strong> above to load and view the handwritten notes inline, or download directly.</p>
+    <div class="notes-iframe-wrapper" style="display: none;">
+        <iframe
+            id={hasLectures ? "mmp-iframe" : undefined}
+            class="notes-pdf-frame"
+            data-pdf-src={initialFrameSrc}
+            title={viewerTitle ?? title}
+        >
             <p>Your browser does not support inline PDF viewing. <a href={initialSrc} target="_blank">Click here to view or download the PDF.</a></p>
         </iframe>
     </div>
 </div>
 
-{hasLectures && (
+<style is:global>
+.notes-pdf-box.notes-pdf-lazy {
+    padding: 14px 18px;
+    margin: 14px 0 18px 0;
+}
+
+.notes-pdf-box.notes-pdf-lazy:not(.is-pdf-open) .notes-toolbar {
+    margin-bottom: 6px;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.notes-pdf-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.notes-pdf-toggle-btn {
+    background: var(--accent-color, #007bff);
+    color: #ffffff;
+    border: 1px solid var(--accent-color, #007bff);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.notes-pdf-toggle-btn:hover {
+    filter: brightness(1.08);
+}
+
+.notes-pdf-box.is-pdf-open .notes-pdf-toggle-btn {
+    background: transparent;
+    color: var(--accent-color, #007bff);
+}
+
+body.dark-mode .notes-pdf-box.is-pdf-open .notes-pdf-toggle-btn {
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+body.dark-mode .notes-lecture-select {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+.notes-pdf-hint {
+    margin: 4px 0 0 0;
+    font-size: 0.84em;
+    color: var(--text-color, #64748b);
+    opacity: 0.85;
+}
+
+.notes-pdf-box.is-pdf-open .notes-pdf-hint {
+    display: none;
+}
+</style>
+
 <script is:inline>
+if (!window.toggleNotesPdf) {
+    window.toggleNotesPdf = function(btn) {
+        var box = btn.closest('.notes-pdf-box');
+        if (!box) return;
+        var wrapper = box.querySelector('.notes-iframe-wrapper');
+        var frame = box.querySelector('.notes-pdf-frame');
+        if (!wrapper || !frame) return;
+
+        var isHidden = wrapper.style.display === 'none' || wrapper.style.display === '';
+        if (isHidden) {
+            var desiredSrc = frame.getAttribute('data-pdf-src');
+            if (desiredSrc && frame.getAttribute('src') !== desiredSrc) {
+                frame.setAttribute('src', desiredSrc);
+            }
+            wrapper.style.display = 'block';
+            box.classList.add('is-pdf-open');
+            btn.setAttribute('aria-expanded', 'true');
+            btn.textContent = btn.getAttribute('data-hide-label') || '✕ Hide PDF';
+        } else {
+            wrapper.style.display = 'none';
+            box.classList.remove('is-pdf-open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = btn.getAttribute('data-show-label') || '📖 View PDF';
+        }
+    };
+}
+
 if (!window.changeMmpLecture) {
-    window.changeMmpLecture = function(pdfUrl) {
-        var frame = document.getElementById('mmp-iframe');
-        var downloadBtn = document.getElementById('mmp-download-btn');
-        var fullBtn = document.getElementById('mmp-fullscreen-btn');
-        var fullUrl = pdfUrl.includes('#') ? pdfUrl : pdfUrl + '#view=FitH&toolbar=1';
-        if (frame) frame.src = fullUrl;
+    window.changeMmpLecture = function(pdfUrl, selectEl) {
+        var box = selectEl ? selectEl.closest('.notes-pdf-box') : document.getElementById('mmp-iframe')?.closest('.notes-pdf-box');
+        var frame = box ? box.querySelector('.notes-pdf-frame') : document.getElementById('mmp-iframe');
+        var downloadBtn = box ? box.querySelector('[download]') : document.getElementById('mmp-download-btn');
+        var fullBtn = box ? box.querySelector('a[target="_blank"]') : document.getElementById('mmp-fullscreen-btn');
+        var fullUrl = pdfUrl.indexOf('#') !== -1 ? pdfUrl : pdfUrl + '#view=FitH&toolbar=1';
+        var rawUrl = pdfUrl.indexOf('#') !== -1 ? pdfUrl : pdfUrl + '#view=FitH';
+
         if (downloadBtn) downloadBtn.href = pdfUrl;
-        if (fullBtn) fullBtn.href = pdfUrl.includes('#') ? pdfUrl : pdfUrl + '#view=FitH';
+        if (fullBtn) fullBtn.href = rawUrl;
+        if (frame) {
+            frame.setAttribute('data-pdf-src', fullUrl);
+            var wrapper = box ? box.querySelector('.notes-iframe-wrapper') : null;
+            var toggleBtn = box ? box.querySelector('.notes-pdf-toggle-btn') : null;
+            if (wrapper && wrapper.style.display === 'none') {
+                wrapper.style.display = 'block';
+                box.classList.add('is-pdf-open');
+                if (toggleBtn) {
+                    toggleBtn.setAttribute('aria-expanded', 'true');
+                    toggleBtn.textContent = toggleBtn.getAttribute('data-hide-label') || '✕ Hide PDF';
+                }
+            }
+            frame.setAttribute('src', fullUrl);
+        }
     };
 }
 </script>
-)}

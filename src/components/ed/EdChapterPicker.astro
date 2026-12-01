@@ -618,7 +618,8 @@ body.dark-mode .ed-drawer-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     padding: 10px 14px;
     background: var(--container-bg, #ffffff);
     border: 1px solid var(--border-color, #e2e8f0);
@@ -634,6 +635,15 @@ body.dark-mode .ed-bottom-pager {
     font-size: 0.84em;
     font-weight: 600;
     color: var(--text-color, #64748b);
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .ed-bottom-status {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
 }
 
 /* Collapse side palette into toggleable top drawer on compact widths */
@@ -768,7 +778,7 @@ if (!window.changeEdChapter) {
                 var tocBtn = tocMap[secId] || null;
                 var shortLabel = tocBtn
                     ? tocBtn.textContent.replace(/\s*\([^)]*\)\s*$/, '').trim()
-                    : fullHeading;
+                    : fullHeading.replace(/\$[^$]*\$/g, '').replace(/\s+/g, ' ').trim();
 
                 var children = Array.prototype.slice.call(secEl.children);
                 var theoryNodes = [];
@@ -811,10 +821,10 @@ if (!window.changeEdChapter) {
                     secItem.hasOwnTheory = true;
                     secItem.theoryContainer = createEl('div', 'ed-sec-theory-item');
                     secItem.theoryContainer.setAttribute('data-sec-id', secId);
-                    var secTheoryHeading = createEl('div', 'ed-sec-theory-subhead');
-                    secTheoryHeading.style.cssText = 'font-weight:700;font-size:0.95em;margin-bottom:10px;opacity:0.9;';
-                    secTheoryHeading.textContent = fullHeading;
-                    secItem.theoryContainer.appendChild(secTheoryHeading);
+                    if (h3) {
+                        h3.style.cssText = 'margin:0 0 10px 0;font-size:1.05em;';
+                        secItem.theoryContainer.appendChild(h3);
+                    }
                     for (var tn = 0; tn < theoryNodes.length; tn++) {
                         secItem.theoryContainer.appendChild(theoryNodes[tn]);
                     }
@@ -1062,8 +1072,8 @@ if (!window.changeEdChapter) {
                 }
                 if (activeSec.hasOwnTheory) {
                     theoryBtn.textContent = '📖 Section Theory';
-                    theoryBtn.title = 'Show/hide theory and concept diagrams for ' + activeSec.heading;
-                    theoryDrawerTitle.textContent = '📖 Theory — ' + activeSec.heading;
+                    theoryBtn.title = 'Show/hide theory and concept diagrams for ' + activeSec.shortLabel;
+                    theoryDrawerTitle.textContent = '📖 Theory — ' + activeSec.shortLabel;
                     theoryDrawer.style.display = isTheoryOpen ? 'block' : 'none';
                     theoryBtn.classList.toggle('is-open', isTheoryOpen);
                     theoryBtn.setAttribute('aria-expanded', isTheoryOpen ? 'true' : 'false');
@@ -1114,7 +1124,7 @@ if (!window.changeEdChapter) {
                 var activeProb = problems[newIdx];
                 var activeSec = sections[activeProb.secIndex];
 
-                secPill.textContent = activeSec.heading;
+                secPill.textContent = activeSec.shortLabel;
                 qCounter.textContent = 'Problem ' + activeProb.num + ' (' + (newIdx + 1) + ' / ' + problems.length + ')';
                 bottomStatus.textContent = 'Problem ' + activeProb.num + ' · ' + (newIdx + 1) + ' of ' + problems.length;
 
@@ -1209,6 +1219,9 @@ if (!window.changeEdChapter) {
 
             mobilePalBtn.addEventListener('click', function() {
                 workbench.classList.toggle('is-mobile-pal-open');
+                if (workbench.classList.contains('is-mobile-pal-open') && palette.scrollIntoView) {
+                    palette.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
             });
 
             panel.__edGoPrev = goPrev;
