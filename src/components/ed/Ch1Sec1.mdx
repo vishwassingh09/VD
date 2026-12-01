@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec1" class="ed-sec-block">
 
@@ -43,6 +44,12 @@ $$
 \vec{\mathscr{r}} \equiv \vec{r} - \vec{r}', \qquad \mathscr{r} = |\vec{r} - \vec{r}'|, \qquad \hat{\mathscr{r}} = \frac{\vec{r} - \vec{r}'}{|\vec{r} - \vec{r}'|}
 $$
 
+<EdDiagram
+  name="ch1-concept-vector-products"
+  size="wide"
+  caption="Coordinate-free dot and cross product geometry alongside the source-to-field separation vector 𝐫⃗."
+/>
+
 - **Rotations, Tensors, and Parity:** Under a rotation of axes by $\phi$ about the $x$-axis (or general 3D rotation $R$), components transform as:
 
 $$
@@ -65,6 +72,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-01"
+      size="wide"
+      caption="Geometric proofs of distributivity: coplanar triangle projections and rigid 90° rotation perpendicular to A."
+    />
+
     1. **Coplanar case:** Place $\vec{A}$ along a reference axis, and draw $\vec{B}$ and $\vec{C}$ head-to-tail in the plane with $\vec{A}$ so that their sum is $\vec{B}+\vec{C}$. Let $\theta_1, \theta_2, \theta_3$ be the angles that $\vec{B}$, $\vec{C}$, and $\vec{B}+\vec{C}$ make with $\vec{A}$, respectively.
        - *Dot product:* Projecting the triangle formed by $\vec{B}$, $\vec{C}$, and $\vec{B}+\vec{C}$ onto the line of $\vec{A}$, the signed projection of the resultant equals the sum of the signed projections:
 
@@ -114,6 +127,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-02"
+      size="wide"
+      caption="Counterexample demonstrating non-associativity of the vector cross product: (x̂ × x̂) × ŷ = 0 whereas x̂ × (x̂ × ŷ) = −ŷ."
+    />
+
     The triple cross product is **not** associative in general. Let $\vec{A} = \vec{B}$ (nonzero) and choose $\vec{C}$ perpendicular to $\vec{A}$, for instance $\vec{A} = \vec{B} = \hat{x}$ and $\vec{C} = \hat{y}$ (or $\vec{A} = \vec{B}$ to the right and $\vec{C}$ upward in the page):
 
     - On the left-hand side, since $\vec{A}$ and $\vec{B}$ are parallel, $\vec{A}\times\vec{B} = \mathbf{0}$, so:
@@ -140,6 +159,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-03"
+      size="compact"
+      caption="Body diagonals A = (1,1,−1) and B = (1,1,1) of a unit cube meeting at θ = cos⁻¹(1/3) ≈ 70.53°."
+    />
+
     Place a unit cube in the first octant with one corner at the origin $(0,0,0)$. Choose two body diagonals sharing the center, e.g., $\vec{A}$ from $(0,0,1)$ to $(1,1,0)$ and $\vec{B}$ from $(0,0,0)$ to $(1,1,1)$:
 
     $$
@@ -163,6 +188,11 @@ $$
 <ProblemCard num="1.4" title="Unit Normal to an Inclined Plane via Cross Product" tag="Griffiths 1.4 · Cross Product">
   <div slot="problem">
     Use the cross product to find the components of the unit vector $\hat{n}$ perpendicular to the shaded plane in Fig. 1.11, which intersects the coordinate axes at $(1,0,0)$, $(0,2,0)$, and $(0,0,3)$.
+
+<EdDiagram
+  name="ch1-p1-04"
+  caption="Inclined triangular plane with edge vectors A and B used to construct the outward unit normal n̂."
+/>
   </div>
 
   <div slot="answer">
@@ -202,6 +232,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-05"
+      caption="Geometric BAC–CAB structure: B × C is normal to the (B, C) plane, so A × (B × C) lies in span(B, C)."
+    />
+
     Compute the $x$-component of the left-hand side:
 
     $$
@@ -246,6 +281,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-06"
+      size="wide"
+      caption="Jacobi identity and the exact geometric conditions for associativity of the vector triple product."
+    />
+
     Apply the BAC-CAB rule (Eq. 1.17) to each term:
 
     $$
@@ -278,6 +319,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-07"
+      caption="Separation vector r⃗ = r − r' = (2, −2, 1) from source point (2, 8, 7) to field point (4, 6, 8)."
+    />
+
     With $\vec{r} = 4\hat{x} + 6\hat{y} + 8\hat{z}$ and $\vec{r}' = 2\hat{x} + 8\hat{y} + 7\hat{z}$:
 
     $$
@@ -310,6 +356,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-08"
+      size="compact"
+      caption="2D rotation of axes by angle φ preserving vector length and dot products via RᵀR = I."
+    />
+
     1. Using the 2D transformation $\bar{A}_y = \cos\phi\,A_y + \sin\phi\,A_z$ and $\bar{A}_z = -\sin\phi\,A_y + \cos\phi\,A_z$ (and similarly for $\vec{B}$):
 
     $$
@@ -351,6 +403,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-09"
+      size="compact"
+      caption="View down the (1, 1, 1) axis showing 120° clockwise rotation cycling x → z → y → x."
+    />
+
     Looking from $(1,1,1)$ back toward the origin in a right-handed Cartesian system, the $z$-axis points upward (12 o'clock), the $y$-axis points down-right (4 o'clock), and the $x$-axis points down-left (8 o'clock).
 
     Rotating the coordinate axes clockwise by $120^\circ$ when looking toward the origin carries:
@@ -388,6 +446,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-10"
+      size="wide"
+      caption="Transformation signs of polar vectors, pseudovectors, and pseudoscalars under spatial inversion (x, y, z) → (−x, −y, −z)."
+    />
+
     1. **Translation:** Displacement vectors depend only on coordinate *differences* $\Delta x = x_2 - x_1$, $\Delta y = y_2 - y_1$, $\Delta z = z_2 - z_1$. Since $\Delta\bar{y} = (y_2-a)-(y_1-a) = \Delta y$, the components of any vector are completely unchanged:
 
     $$

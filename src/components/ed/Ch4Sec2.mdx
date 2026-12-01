@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch4-sec2" class="ed-sec-block">
 
@@ -60,6 +61,12 @@ $$
 Combining both contributions reproduces the exact potential and macroscopic field obtained from the continuum bound-charge densities $\sigma_b$ and $\rho_b$.
 
 </div>
+
+<EdDiagram
+  name="ch4-concept-bound-charges"
+  size="wide"
+  caption="Physical origin of bound charges: oblique end slice yields σ_b = P · n̂ (left), while nonuniform P leaves net volume charge ρ_b = −∇ · P (right)."
+/>
 
 <ProblemCard num="4.10" title="Radially Polarized Sphere" tag="Griffiths 4.10 · Bound Charges & Gauss's Law">
 <div slot="problem">
@@ -132,6 +139,12 @@ $$
 
 As a consistency check, at $r = R$ the radial field jumps by $E_{\text{out}} - E_{\text{in}} = 0 - (-kR/\varepsilon_0) = kR/\varepsilon_0 = \sigma_b/\varepsilon_0$.
 
+<EdDiagram
+  name="ch4-p4-10"
+  size="compact"
+  caption="Radially polarized sphere P = k r: uniform negative volume charge ρ_b = −3k and positive surface charge σ_b = +kR cancel outside (E = 0 for r > R)."
+/>
+
 </div>
 </ProblemCard>
 
@@ -181,6 +194,12 @@ Outside the disk, the field is weak except for localized fringing field lines lo
 
 - **(iii) Intermediate cylinder ($L \approx a$):** The field interpolates smoothly between the two limits: field lines leave the $+P$ face, bulge outward both inside and outside the cylinder, and curve back into the $-P$ face, with the internal depolarizing field pointing generally opposite to $\vec{P}$ and comparable in magnitude to the external fringing field.
 
+<EdDiagram
+  name="ch4-p4-11"
+  size="wide"
+  caption="Electric field geometry of a uniformly polarized bar electret (end-cap charges ±P) in three aspect-ratio limits: (i) long rod, (ii) thin wafer, and (iii) L ≈ a."
+/>
+
 </div>
 </ProblemCard>
 
@@ -222,6 +241,12 @@ V(r,\theta) = \begin{cases} \dfrac{\vec{P}\cdot\vec{r}}{3\varepsilon_0} = \dfrac
 $$
 
 in exact agreement with Example 4.2.
+
+<EdDiagram
+  name="ch4-p4-12"
+  size="compact"
+  caption="Direct integration over a uniformly polarized sphere: factoring constant P reduces Eq. 4.9 to P dotted with the uniform-sphere electric field integral."
+/>
 
 </div>
 </ProblemCard>
@@ -303,6 +328,12 @@ $$
 
 At $s = a$, the tangential component is continuous ($E_{\text{out},\phi} = E_{\text{in},\phi} = -P_\phi/(2\varepsilon_0)$) while the radial component jumps by $E_{\text{out},s} - E_{\text{in},s} = \frac{P_s}{2\varepsilon_0} - \left(-\frac{P_s}{2\varepsilon_0}\right) = \frac{\vec{P}\cdot\hat{s}}{\varepsilon_0} = \frac{\sigma_b}{\varepsilon_0}$, as required.
 
+<EdDiagram
+  name="ch4-p4-13"
+  size="compact"
+  caption="Transversely polarized long cylinder modeled as two superimposed ±ρ cylinders displaced by d: uniform E_in = −P/(2ε₀) inside."
+/>
+
 </div>
 </ProblemCard>
 
@@ -310,6 +341,12 @@ At $s = a$, the tangential component is continuous ($E_{\text{out},\phi} = E_{\t
 <div slot="problem">
 
 When you polarize a neutral dielectric, the charge moves a bit, but the total remains zero. This fact should be reflected in the bound charges $\sigma_b$ and $\rho_b$. Prove from Eqs. 4.11 and 4.12 ($\sigma_b = \vec{P}\cdot\hat{n}$ and $\rho_b = -\nabla\cdot\vec{P}$) that the total bound charge vanishes.
+
+<EdDiagram
+  name="ch4-p4-14"
+  size="compact"
+  caption="Neutral polarized dielectric V bounded by S: surface bound charge σ_b = P · n̂ and volume bound charge ρ_b = −∇ · P cancel identically."
+/>
 
 </div>
 <div slot="answer">

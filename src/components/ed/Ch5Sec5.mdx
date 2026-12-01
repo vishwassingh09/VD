@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch5-sec5" class="ed-sec-block">
 
@@ -44,6 +45,11 @@ A particle of mass $m$ and charge $q$ moves in the magnetic field produced by a 
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-39"
+  caption="Helical motion of a charge q at constant cylindrical radius s around an infinite straight current I."
+/>
+
 **(a)** Because the magnetic force $\mathbf{F} = q(\mathbf{v}\times\mathbf{B})$ is always orthogonal to the velocity $\mathbf{v}$, the instantaneous power delivered to the particle is $\mathbf{F}\cdot\mathbf{v} = 0$. Therefore, the kinetic energy $\frac{1}{2}mv^2$ is conserved.
 
 **(b)** The magnetic field of the wire in cylindrical coordinates is $\mathbf{B} = \frac{\mu_0 I}{2\pi s}\,\hat{\boldsymbol{\phi}}$, and the particle velocity is $\mathbf{v} = \dot{s}\,\hat{\mathbf{s}} + s\dot{\phi}\,\hat{\boldsymbol{\phi}} + \dot{z}\,\hat{\mathbf{z}}$. Taking the cross product:
@@ -87,6 +93,12 @@ As mobile negative charges pull inward toward the axis, they produce a radial el
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-40"
+  size="wide"
+  caption="Self-pinch wire cross section showing compressed negative core (ρ₋ = −ρ₊γ²) and radial force balance E = −(v × B)."
+/>
 
 When mobile negative charges contract slightly toward the axis, the resulting excess negative charge density sets up a radially inward electric field $\mathbf{E}$, which exerts a radially outward electric force on the negative charges. Equilibrium occurs when the net Lorentz force on a mobile charge vanishes:
 
@@ -146,6 +158,12 @@ A steady current $I$ flows to the right along a rectangular conducting bar of ve
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-41"
+  size="wide"
+  caption="The Hall effect: (a) positive charge carriers and (b) negative carriers both deflect downward, reversing the sign of the Hall voltage."
+/>
+
 **(a)** With positive carriers moving to the right ($\mathbf{v}$ along $+\hat{\mathbf{x}}$) and $\mathbf{B}$ out of the page ($+\hat{\mathbf{z}}$), the magnetic force $\mathbf{F}_{\text{mag}} = q(\mathbf{v}\times\mathbf{B})$ points downward ($-\hat{\mathbf{y}}$). Positive charge therefore builds up on the bottom surface while leaving an equal negative charge on the top surface. This separation produces a vertically upward electric field $\mathbf{E}$, and steady state is reached when the upward electric force $qE$ exactly balances the downward magnetic force $qvB$.
 
 **(b)** From force balance:
@@ -171,6 +189,11 @@ Because the electric field points upward (from bottom to top), the **bottom** su
 <div slot="problem">
 
 An irregularly shaped planar wire loop carries steady current $I$, with part of the loop lying inside a region of uniform magnetic field $\mathbf{B}$ directed perpendicular to the plane of the loop. Show that the net magnetic force on the loop has magnitude $F = IBw$, where $w$ is the length of the chord connecting the points where the wire enters and exits the field region, and find its direction. How does this generalize when the boundary of the uniform field region is irregular so that the wire enters and leaves multiple times?
+
+<EdDiagram
+  name="ch5-p5-42"
+  caption="Planar current loop partly inside a uniform magnetic field B showing the entry-to-exit chord displacement 𝐰."
+/>
 
 </div>
 <div slot="answer">
@@ -218,6 +241,12 @@ The total angular momentum acquired by the particle upon reaching $r = R$ is $\m
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-43"
+  size="compact"
+  caption="Zero total magnetic flux Φ = 0 ensures a charge launched from the center emerges with L = 0 along a purely radial ray at r = R."
+/>
+
 Take the magnetic field perpendicular to the plane of motion as $\mathbf{B} = B(r)\hat{\mathbf{z}}$. Starting from the center with $\mathbf{r}(0) = \mathbf{0}$ (so $\mathbf{L}(0) = \mathbf{0}$), the angular momentum acquired as the particle travels out to radius $R$ is:
 
 $$
@@ -249,6 +278,12 @@ $F = \frac{\pi}{4}\mu_0\sigma^2\omega^2 R^4$ (pulling the northern hemisphere in
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-44"
+  size="compact"
+  caption="Magnetic force of attraction between northern and southern hemispheres of a spinning charged spherical shell."
+/>
 
 The force on a surface current $\mathbf{K}$ is $\mathbf{F} = \int (\mathbf{K}\times\mathbf{B}_{\text{ave}})\,da$, where $\mathbf{B}_{\text{ave}} = \frac{1}{2}(\mathbf{B}_{\text{in}} + \mathbf{B}_{\text{out}})$ and $\mathbf{K} = \sigma\mathbf{v} = \sigma\omega R\sin\theta\,\hat{\boldsymbol{\phi}}$. From Example 5.11, the interior field is uniform:
 
@@ -325,6 +360,12 @@ A particle of mass $m$ and electric charge $q_e$ moves in the radial magnetic fi
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-45"
+  size="compact"
+  caption="Poincaré cone: a charge in the field of a magnetic monopole qₘ moves along a cone of constant θ around conserved vector Q."
+/>
 
 **(a)** From the Lorentz force law $\mathbf{F} = m\mathbf{a} = q_e(\mathbf{v}\times\mathbf{B})$:
 
@@ -418,6 +459,11 @@ $\mathbf{B} = \mu_0 n I\,\hat{\mathbf{z}}$ inside ($s \lt R$), and $\mathbf{B} =
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-46"
+  caption="Cross-sectional geometry for integrating the surface current Biot-Savart law inside (s < R) and outside (s > R) an infinite solenoid."
+/>
+
 Model the solenoid as a cylindrical surface current $\mathbf{K} = K\hat{\boldsymbol{\phi}}$ with $K = nI$ along the $z$-axis. By cylindrical symmetry, place the field point on the $x$-axis at $\mathbf{r} = (s, 0, 0)$. A surface element at $\mathbf{r}' = (R\cos\phi', R\sin\phi', z')$ has $da' = R\,d\phi'\,dz'$ and $\mathbf{K} = K(-\sin\phi'\,\hat{\mathbf{x}} + \cos\phi'\,\hat{\mathbf{y}})$. The separation vector is:
 
 $$
@@ -472,6 +518,12 @@ Two coaxial circular loops of radius $R$, each carrying steady current $I$ in th
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-47"
+  size="wide"
+  caption="Helmholtz coils spaced at d = R cancel both ∂B/∂z and ∂²B/∂z² at z = 0, yielding a flat central magnetic field plateau."
+/>
+
 **(a)** Superposing the on-axis fields of the two loops at $z = -d/2$ and $z = +d/2$:
 
 $$
@@ -511,6 +563,11 @@ $$
 <div slot="problem">
 
 Use the on-axis field of a circular current loop to calculate the exact magnetic field on the $z$-axis ($z \gt 0$) of a flat disk of radius $R$ carrying uniform surface charge $\sigma$ and spinning about its symmetry axis at angular velocity $\omega$. Show that for $z \gg R$ this reduces to the dipole field using the disk's dipole moment $m = \frac{\pi}{4}\sigma\omega R^4$.
+
+<EdDiagram
+  name="ch5-p5-48"
+  caption="Rotating uniformly charged disk partitioned into concentric rings of radius r' to evaluate the on-axis field at P(0,0,z)."
+/>
 
 </div>
 <div slot="answer">
@@ -559,6 +616,11 @@ On the $+z$-axis ($\theta = 0$), the pure dipole field is $\mathbf{B}_{\text{dip
 <div slot="problem">
 
 Consider a circular loop of radius $R$ in the $xy$-plane centered at the origin, carrying steady current $I$ counterclockwise when viewed from above. Set up the Biot–Savart integrals for $B_x$, $B_y$, and $B_z$ at an arbitrary off-axis point $\mathbf{r} = (0, y, z)$ in the $yz$-plane, and evaluate $B_x$ explicitly.
+
+<EdDiagram
+  name="ch5-p5-49"
+  caption="Circular current loop in the xy-plane and off-axis field point P(0, y, z) in the yz-plane."
+/>
 
 </div>
 <div slot="answer">
@@ -620,6 +682,11 @@ Expanding $d\mathbf{l}_2\times(d\mathbf{l}_1\times\hat{\boldsymbol{\mathscr{r}}}
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-50"
+  caption="Manifestly antisymmetric Neumann interaction between two current loops confirming Newton's third law F₂ = −F₁."
+/>
+
 The magnetic field created by loop 1 at a point $\mathbf{r}_2$ on loop 2 is $\mathbf{B}_1(\mathbf{r}_2) = \frac{\mu_0 I_1}{4\pi}\oint_1 \frac{d\mathbf{l}_1\times\hat{\boldsymbol{\mathscr{r}}}}{\mathscr{r}^2}$, where $\boldsymbol{\mathscr{r}} = \mathbf{r}_2 - \mathbf{r}_1$. The total magnetic force on loop 2 is therefore:
 
 $$
@@ -676,6 +743,12 @@ A planar wire loop described in polar coordinates by $r(\theta)$ carries steady 
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-51"
+  size="wide"
+  caption="Polar Biot-Savart geometry at the origin for (c) a closed lituus spiral and (d) an elliptical loop with focus at the origin."
+/>
+
 **(a)** With the field point at the origin ($\mathbf{r} = \mathbf{0}$) and source element at $\mathbf{r}' = r\hat{\mathbf{r}}$, we have $\boldsymbol{\mathscr{r}} = -\mathbf{r}' = -r\hat{\mathbf{r}}$, so $\mathscr{r} = r$ and $\hat{\boldsymbol{\mathscr{r}}} = -\hat{\mathbf{r}}$. Using $d\mathbf{l} = dr\,\hat{\mathbf{r}} + r\,d\theta\,\hat{\boldsymbol{\theta}}$ (so $d\mathbf{l}\times\hat{\boldsymbol{\mathscr{r}}} = r\,d\theta\,(\hat{\boldsymbol{\theta}}\times(-\hat{\mathbf{r}})) = r\,d\theta\,\hat{\mathbf{z}}$ for counterclockwise current), the Biot–Savart law yields:
 
 $$
@@ -721,6 +794,12 @@ $$
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-52"
+  size="wide"
+  caption="Vector calculus dualities giving Biot-Savart-like integral inversions for A in terms of B and V in terms of E."
+/>
 
 **(a)** In magnetostatics, the system $\nabla\cdot\mathbf{B} = 0$ and $\nabla\times\mathbf{B} = \mu_0\mathbf{J}$ (with fields vanishing at infinity) has the unique solution given by the Biot–Savart law:
 
@@ -773,6 +852,12 @@ An improved radial prescription is $\mathbf{A}(\mathbf{r}) = -\mathbf{r}\times\i
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-53"
+  size="wide"
+  caption="(b) Rectangular loop proving path-dependence of ∫(B × dl) near a wire; (c–d) radial scaling prescription along λr."
+/>
 
 **(a)** For constant $\mathbf{B}$, $\int_O^{\mathbf{r}}(\mathbf{B}\times d\mathbf{l}) = \mathbf{B}\times\int_O^{\mathbf{r}} d\mathbf{l} = \mathbf{B}\times\mathbf{r}$. Since $\nabla\times(\mathbf{B}\times\mathbf{r}) = 2\mathbf{B}$, this is off by a factor of $2$ from $\mathbf{A} = \frac{1}{2}(\mathbf{B}\times\mathbf{r})$.
 
@@ -833,6 +918,11 @@ In current-free regions ($\nabla\times\mathbf{B} = \mathbf{0}$), one can define 
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-54"
+  caption="Magnetic scalar potential U(r, θ) inside and outside a spinning charged spherical shell showing its jump across r = R."
+/>
 
 **(a)** Comparing the electrostatic dipole field $\mathbf{E} = \frac{1}{4\pi\varepsilon_0 r^3}[3(\mathbf{p}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} - \mathbf{p}] = -\nabla V$ with $V = \frac{1}{4\pi\varepsilon_0}\frac{\mathbf{p}\cdot\hat{\mathbf{r}}}{r^2}$ to the magnetic dipole field $\mathbf{B} = \frac{\mu_0}{4\pi r^3}[3(\mathbf{m}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} - \mathbf{m}] = -\nabla U$, substituting $\mathbf{p}/\varepsilon_0 \to \mu_0\mathbf{m}$ gives:
 
@@ -904,6 +994,12 @@ Because $\nabla\cdot\mathbf{A} = 0$ in the Coulomb gauge, we can introduce a hig
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-55"
+  size="wide"
+  caption="Higher-order potential hierarchy (W → A → B) and radial profile W_z(s) inside and outside an infinite solenoid."
+/>
+
 **(a)** In magnetostatics, $\nabla\cdot\mathbf{A} = 0$ and $\nabla\times\mathbf{A} = \mathbf{B}$ (with $\nabla^2\mathbf{A} = -\mu_0\mathbf{J}$) lead to $\mathbf{A}(\mathbf{r}) = \frac{\mu_0}{4\pi}\int \frac{\mathbf{J}(\mathbf{r}')}{\mathscr{r}}\,d\tau'$. Here $\nabla\cdot\mathbf{W} = 0$ and $\nabla\times\mathbf{W} = \mathbf{A}$ imply $\nabla^2\mathbf{W} = -\nabla\times(\nabla\times\mathbf{W}) = -\nabla\times\mathbf{A} = -\mathbf{B}$, so replacing $\mu_0\mathbf{J} \to \mathbf{B}$ gives:
 
 $$
@@ -958,6 +1054,11 @@ Applying the vector identity to the difference fields $\mathbf{A}_3 = \mathbf{A}
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-56"
+  caption="Magnetostatic uniqueness domain: specifying J throughout V and A or B on ∂V fixes B uniquely."
+/>
+
 Using the product rule $\nabla\cdot(\mathbf{U}\times\mathbf{W}) = \mathbf{W}\cdot(\nabla\times\mathbf{U}) - \mathbf{U}\cdot(\nabla\times\mathbf{W})$ with $\mathbf{W} = \nabla\times\mathbf{V}$, and applying the divergence theorem over $\mathcal{V}$:
 
 $$
@@ -999,6 +1100,11 @@ $R = \left(\frac{\mu_0 m_0}{2\pi B_0}\right)^{1/3}$. On $r = R$, $B_r = 0$ for a
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-57"
+  caption="Magnetic field lines of an opposed dipole 𝐦 = −m₀ ẑ in a uniform field B₀ ẑ, showing the flux-free sphere r = R."
+/>
 
 Superposing the uniform field and the dipole field (with $\mathbf{m} = -m_0\hat{\mathbf{z}}$):
 
@@ -1046,6 +1152,12 @@ A thin uniform ring of charge $Q$, mass $M$, and radius $R$ rotates about its sy
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-58"
+  size="wide"
+  caption="Gyromagnetic ratio g = m/L = Q/(2M) for a spinning ring and a spinning sphere decomposed into coaxial rings."
+/>
+
 **(a)** The rotating ring carries current $I = \frac{Q}{2\pi/\omega} = \frac{Q\omega}{2\pi}$ enclosing area $\pi R^2$, so its magnetic dipole moment is:
 
 $$
@@ -1089,6 +1201,12 @@ Both theorems follow from $\mathbf{B}_{\text{ave}} = -\frac{3\mu_0}{(4\pi)^2 R^3
 
 </div>
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-59"
+  size="wide"
+  caption="Average magnetic field over a sphere due to (a) purely internal steady currents and (b) purely external steady currents."
+/>
 
 **(a)** Using $\mathbf{B} = \nabla\times\mathbf{A}$ and the identity $\int_\mathcal{V}(\nabla\times\mathbf{A})\,d\tau = -\oint_\mathcal{S}\mathbf{A}\times d\mathbf{a}$, the average magnetic field over the sphere is:
 
@@ -1170,6 +1288,12 @@ A solid sphere of radius $R$ carries uniform total charge $Q$ and rotates about 
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-60"
+  size="compact"
+  caption="Exterior pure dipole field and interior average field B_ave = (μ₀Qω/10πR) ẑ of a spinning uniformly charged solid sphere."
+/>
+
 **(a)** Decompose the sphere into concentric shells of radius $r'$ and thickness $dr'$, with surface charge $\sigma \to \rho\,dr'$ where $\rho = \frac{3Q}{4\pi R^3}$. Since a shell has $d\mathbf{m} = \frac{4\pi}{3}\omega\sigma r'^4\,\hat{\mathbf{z}}$:
 
 $$
@@ -1238,6 +1362,11 @@ Performing the angular integrals first gives $\mathbf{B}_{\text{ave}} = \mathbf{
 </div>
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-61"
+  caption="Physical current loop carrying forward flux through the origin, accounting for the delta-function contact term (2μ₀/3)𝐦 δ³(r)."
+/>
+
 With $\mathbf{m} = m\hat{\mathbf{z}}$, only $B_z$ survives azimuthal integration:
 
 $$
@@ -1271,6 +1400,11 @@ $$
 <div slot="problem">
 
 A thin rod of radius $R$ and length $L$ centered on the $z$-axis ($-L/2 \le z \le L/2$) carries uniform surface charge $\sigma$ and spins about its axis at angular velocity $\omega$. Treating the rod as a stack of magnetic dipoles, find the magnetic field in the $xy$-plane at distance $s \gg R$ from the axis.
+
+<EdDiagram
+  name="ch5-p5-62"
+  caption="Spinning charged cylinder sliced into magnetic dipole disks of thickness dz' observed at (s, 0, 0) for s ≫ R."
+/>
 
 </div>
 <div slot="answer">

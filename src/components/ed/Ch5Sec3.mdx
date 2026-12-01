@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch5-sec3" class="ed-sec-block">
 
@@ -54,6 +55,12 @@ with orientation fixed by the right-hand rule (curling the right-hand fingers al
 3. **Infinite closely wound solenoid** ($n$ turns/unit length): $\vec{B} = \mu_0 n I \hat{z}$ inside, $\mathbf{0}$ outside.
 4. **Uniform toroid** ($N$ total turns): $\vec{B} = \frac{\mu_0 N I}{2\pi s}\hat{\phi}$ inside the coil, $\mathbf{0}$ outside.
 
+<EdDiagram
+  name="ch5-concept-ampere"
+  size="wide"
+  caption="Ampère's law: enclosed current piercing a surface bounded by an Amperian loop C, and rectangular loop across a solenoid wall."
+/>
+
 #### 5.3.4 Comparison of Magnetostatics and Electrostatics
 
 Maxwell's equations for static fields, together with asymptotic decay ($\vec{E}, \vec{B} \to \mathbf{0}$ far from localized sources) and the Lorentz force law $\vec{F} = Q(\vec{E} + \vec{v}\times\vec{B})$, form a complete description of electrostatics and magnetostatics:
@@ -74,6 +81,11 @@ Electrostatic field lines originate on positive charges and terminate on negativ
 <div slot="problem">
 
 Find the magnetic field at point $P$ on the axis of a tightly wound solenoid (helical coil) consisting of $n$ turns per unit length wrapped around a cylindrical tube of radius $a$ and carrying current $I$ (Fig. 5.25). Express your answer in terms of $\theta_1$ and $\theta_2$ (it's easiest that way). Consider the turns to be essentially circular, and use the result of Ex. 5.6. What is the field on the axis of an infinite solenoid (infinite in both directions)?
+
+<EdDiagram
+  name="ch5-p5-11"
+  caption="Cross-sectional geometry of a finite solenoid of radius a showing slice dz and angles θ₁, θ₂ from the +z-axis at P."
+/>
 
 </div>
 
@@ -165,6 +177,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-12"
+  size="compact"
+  caption="Decomposing a spinning spherical shell into azimuthal circular current rings at polar angle θ."
+/>
+
 Align the $+\hat{z}$ axis with the angular velocity vector $\vec{\omega} = \omega\,\hat{z}$. The uniform surface charge density on the sphere is
 
 $$
@@ -210,6 +228,11 @@ $$
 <div slot="problem">
 
 Suppose you have two infinite straight line charges $\lambda$, a distance $d$ apart, moving along at a constant speed $v$ (Fig. 5.26). How great would $v$ have to be in order for the magnetic attraction to balance the electrical repulsion? Work out the actual number. Is this a reasonable sort of speed?
+
+<EdDiagram
+  name="ch5-p5-13"
+  caption="Competing repulsive electric force fₑ and attractive magnetic force fₘ per unit length between two parallel moving line charges."
+/>
 
 </div>
 
@@ -301,6 +324,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-14"
+  size="wide"
+  caption="Radial magnetic field profile B(s) inside and outside a cylindrical wire for (a) surface current and (b) J ∝ s."
+/>
+
 Align the wire along the $z$-axis with current flowing in the $+\hat{z}$ direction. By cylindrical and translational symmetry (just as in Example 5.7), the magnetic field is purely azimuthal and depends only on the radial distance $s$: $\vec{B} = B(s)\hat{\phi}$. Applying Ampère's law to a circular Amperian loop of radius $s$ centered on the wire axis gives
 
 $$
@@ -365,6 +394,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-15"
+  size="wide"
+  caption="Thick current slab (−a ≤ z ≤ a) with rectangular Amperian loop and resulting field profile Bᵧ(z)."
+/>
+
 View the slab as a stack of thin horizontal current sheets of surface current density $d\vec{K} = J\,dz'\,\hat{x}$ at heights $z' \in [-a, a]$. By Example 5.8, each sheet produces a magnetic field in the $\mp\hat{y}$ direction above/below $z'$, so the total field $\vec{B}(z)$ depends only on $z$ and points strictly along $\pm\hat{y}$.
 
 Moreover, on the midplane $z = 0$, every sheet at $+z'$ is paired with an identical sheet at $-z'$ whose fields at $z = 0$ are equal and opposite, so $\vec{B}(0) = \mathbf{0}$ (equivalently, $\vec{B}(-z) = -\vec{B}(z)$ by reflection symmetry across $z = 0$). By the right-hand rule for $\vec{J} = J\hat{x}$, $\vec{B}$ points in the $-\hat{y}$ direction for $z > 0$ and in the $+\hat{y}$ direction for $z < 0$.
@@ -416,6 +451,12 @@ Choosing $+\hat{z}$ along the axis in the direction of the outer solenoid's inte
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-16"
+  size="wide"
+  caption="Coaxial solenoids carrying opposite currents and the piecewise-constant axial magnetic field B_z(s)."
+/>
 
 From Example 5.9 (Eq. 5.59), an infinite solenoid with $n$ turns per unit length carrying current $I$ produces a uniform magnetic field $\mu_0 n I$ inside (along the axis via the right-hand rule) and $\mathbf{0}$ outside.
 
@@ -478,6 +519,11 @@ Orient the axes with $+\hat{x}$ in the direction of motion (to the right), $+\ha
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-17"
+  caption="Fields and magnetic vs. electrostatic force balance on the upper plate of a moving parallel-plate capacitor."
+/>
 
 Choose Cartesian coordinates with $+\hat{x}$ along the velocity $\vec{v}$ (to the right), $+\hat{z}$ upward normal to the plates, and $+\hat{y}$ into the page (forming a right-handed triad $\hat{x}\times\hat{y} = \hat{z}$).
 
@@ -547,6 +593,12 @@ regardless of cross-sectional shape. For a large toroid ($N$ turns, radius $s$ m
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-18"
+  size="wide"
+  caption="Transverse field cancellation from symmetric ±z' slices in an arbitrary cross-section solenoid and the large-toroid limit."
+/>
+
 **1. Proof that $\vec{B}$ is strictly parallel to the axis:**
 
 Choose the $z$-axis parallel to the solenoid's axis. By translational invariance along $z$, we may shift the origin so that an arbitrary field point lies in the $z = 0$ plane: $\vec{r} = (x, y, 0)$. Consider a source element on a horizontal turn at height $z'$, located at $\vec{r}_1' = (x', y', z')$ with line element $d\vec{l}' = (dx', dy', 0)$ (since the winding is tightly wound, each turn lies in a plane of constant $z'$).
@@ -615,6 +667,11 @@ It does not matter which surface $S$ is chosen, provided it spans the Amperian l
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-19"
+  caption="Two distinct surfaces S₁ and S₂ bounded by the same Amperian loop C receive equal steady current flux."
+/>
+
 **Any** smooth surface $S$ bounded by the Amperian loop $\mathcal{C}$ (oriented consistently with the traversal of $\mathcal{C}$ via the right-hand rule) gives the exact same value for $I_{\text{enc}}$.
 
 To prove this (Theorem 2 of Section 1.6.2), let $S_1$ and $S_2$ be any two surfaces sharing the closed boundary loop $\mathcal{C}$, both oriented by the same right-hand rule relative to $\mathcal{C}$. Reversing the orientation of $S_2$ creates a closed surface $\partial V = S_1 \cup (-S_2)$ enclosing a volume $V$. Applying the divergence theorem to $\vec{J}$ on $V$:
@@ -654,6 +711,11 @@ $$
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-20"
+  caption="Slow microscopic electron drift velocity compared with electromagnetic signal propagation at nearly the speed of light."
+/>
 
 **(a) Mobile charge density in copper:**
 

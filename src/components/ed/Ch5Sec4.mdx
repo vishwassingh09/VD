@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch5-sec4" class="ed-sec-block">
 
@@ -62,6 +63,12 @@ $$
 \vec{B}_{\text{dip}}(\vec{r}) = \frac{\mu_0 m}{4\pi r^3}\left(2\cos\theta\,\hat{r} + \sin\theta\,\hat{\theta}\right) = \frac{\mu_0}{4\pi r^3}\left[3(\vec{m}\cdot\hat{r})\hat{r} - \vec{m}\right].
 $$
 
+<EdDiagram
+  name="ch5-concept-vector-potential"
+  size="wide"
+  caption="Magnetostatic boundary conditions across a surface current sheet K and pure magnetic dipole field lines."
+/>
+
 </div>
 
 <ProblemCard num="5.21" title="Consistency of Maxwell's Equations &amp; Ampère's Law" tag="Griffiths 5.21 · Consistency">
@@ -81,6 +88,12 @@ Is Ampère's law consistent with the general rule that divergence-of-curl is alw
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-21"
+  size="wide"
+  caption="Steady-current consistency: ∇·(∇×B) ≡ 0 enforces μ₀∇·J = −μ₀∂ρ/∂t = 0 in magnetostatics."
+/>
 
 1. **Divergence of Ampère's law:** Taking the divergence of $\nabla\times\vec{B} = \mu_0\vec{J}$ and invoking the continuity equation $\nabla\cdot\vec{J} = -\partial\rho/\partial t$ gives
 
@@ -126,6 +139,12 @@ where $c^2 = 1/(\epsilon_0\mu_0)$. Experimentally, $\alpha_0$ is determined by d
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-22"
+  size="wide"
+  caption="Radial magnetic field of a monopole qₘ and transverse deflection −(qₘ/c²)(v × E) of a moving monopole in an electric field."
+/>
+
 1. **Modification of Maxwell's equations:** By duality with electric charge density $\rho_e$ and electric current density $\vec{J}_e$, introducing magnetic charge density $\rho_m$ and magnetic current density $\vec{J}_m$ modifies the two homogeneous equations:
 
 $$
@@ -161,6 +180,11 @@ $$
 <div slot="problem">
 
 Find the magnetic vector potential of a finite segment of straight wire carrying a current $I$. (Put the wire on the $z$ axis, from $z_1$ to $z_2$, and use the line-current formula for $\vec{A}$.) Check that your answer is consistent with the Biot-Savart result for a finite straight wire.
+
+<EdDiagram
+  name="ch5-p5-23"
+  caption="Finite straight wire along the z-axis from z₁ to z₂ and cylindrical field point (s, φ, z)."
+/>
 
 </div>
 
@@ -234,6 +258,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-24"
+  size="wide"
+  caption="Constant azimuthal vector potential A = k φ̂ produces B_z = k/s and azimuthal volume current J_φ = k/(μ₀s²)."
+/>
+
 1. **Compute the magnetic field:** In cylindrical coordinates, $\vec{A} = A_\phi(s)\hat{\phi}$ with $A_\phi = k$ (and $\nabla\cdot\vec{A} = \frac{1}{s}\frac{\partial k}{\partial\phi} = 0$). Taking the curl:
 
 $$
@@ -267,6 +297,12 @@ Both $\nabla\cdot\vec{A} = 0$ and $\nabla\times\vec{A} = \vec{B}$ hold for const
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-25"
+  size="wide"
+  caption="Three Coulomb-gauge vector potentials for uniform B = B₀ ẑ: symmetric gauge and two Landau gauges."
+/>
 
 1. **Verify the divergence:** Using the product rule $\nabla\cdot(\vec{r}\times\vec{B}) = \vec{B}\cdot(\nabla\times\vec{r}) - \vec{r}\cdot(\nabla\times\vec{B})$:
 
@@ -316,6 +352,11 @@ $$
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-26"
+  caption="Continuous radial profile of A_z(s) inside and outside a straight wire of radius R carrying uniform current."
+/>
 
 **Part (a):** By translational and azimuthal symmetry, $\vec{A}$ points parallel (or antiparallel) to the current $\vec{I} = I\hat{z}$ and depends only on the cylindrical radius $s$: $\vec{A} = A_z(s)\hat{z}$. Its curl must equal the field of an infinite wire, $\vec{B} = \frac{\mu_0 I}{2\pi s}\hat{\phi}$:
 
@@ -381,6 +422,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-27"
+  size="wide"
+  caption="Discontinuous magnetic field Bᵧ(z) and continuous cusp-shaped vector potential Aₓ(z) = −(μ₀K/2)|z| across an infinite current sheet."
+/>
+
 From Example 5.8, the magnetic field of an infinite sheet $\vec{K} = K\hat{x}$ in the $z=0$ plane is
 
 $$
@@ -426,6 +473,12 @@ All three identities follow by differentiating $\frac{1}{|\vec{r}-\vec{r}'|}$ wi
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-28"
+  size="wide"
+  caption="Vector calculus checks connecting the Coulomb-gauge integral formula for A(r) to ∇·A = 0, ∇×A = B, and ∇²A = −μ₀J."
+/>
 
 Let $\vec{\mathcal{R}} = \vec{r} - \vec{r}'$ and $\mathcal{R} = |\vec{r} - \vec{r}'|$. Derivatives $\nabla$ act on $\vec{r}$, whereas $\vec{J}(\vec{r}')$ depends only on $\vec{r}'$.
 
@@ -481,6 +534,12 @@ which jumps by $-\mu_0 I$ whenever $\phi \to \phi + 2\pi$ unless restricted to a
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-29"
+  size="wide"
+  caption="Closed loop circling current I with branch cut illustrating multivalued scalar potential U(φ) = −(μ₀I/2π)φ."
+/>
+
 1. **General proof of multivaluedness:** Suppose $\vec{B} = -\nabla U$ in the current-free region outside a wire carrying current $I$. Consider a path $\mathcal{C}$ starting at $a$, encircling the wire once in the right-handed sense relative to $I$, and ending at $b$ (coincident with $a$). By Ampère's law and the fundamental theorem for gradients:
 
 $$
@@ -524,6 +583,12 @@ $$
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-30"
+  size="compact"
+  caption="Shell superposition inside a spinning solid sphere: shells r̄ < r use the exterior potential and shells r̄ > r use the interior potential."
+/>
 
 1. **Build $\vec{A}$ by superposing concentric spherical shells:** From Example 5.11, a spherical shell of radius $\bar{r}$ and surface charge $\sigma$ spinning with $\vec{\omega} = \omega\hat{z}$ produces
 
@@ -590,6 +655,11 @@ $$
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-31"
+  caption="Poincaré's lemma integration path from (0,0,z) to (0,y,z) to (x,y,z) yielding an explicit vector potential with Aₓ = 0."
+/>
 
 **Part (a):** Setting $A_x = 0$, equations (ii) and (iii) become $\partial A_z/\partial x = -F_y$ and $\partial A_y/\partial x = F_z$. Integrating from $0$ to $x$:
 
@@ -664,6 +734,12 @@ $$
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-32"
+  size="wide"
+  caption="Boundary condition checks: (a) step jump in solenoid B_z and (b) continuous A_φ with slope discontinuity at r = R on the spinning spherical shell."
+/>
+
 **Part (a):** For the infinite solenoid of radius $R$, $n$ turns per unit length, and current $I$, the surface current is $\vec{K} = nI\hat{\phi}$ and the outward unit normal is $\hat{n} = \hat{s}$. From Example 5.9, $\vec{B}_{\text{above}} = \vec{0}$ ($s \gt R$) and $\vec{B}_{\text{below}} = \mu_0 nI\hat{z}$ ($s \lt R$). Thus:
 
 $$
@@ -711,6 +787,11 @@ Because tangential derivatives $\partial\vec{A}/\partial x$ and $\partial\vec{A}
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-33"
+  caption="Local surface coordinate patch with n̂ = ẑ and surface current K = K x̂ used to prove Δ(∂A/∂n) = −μ₀K."
+/>
 
 Choose local Cartesian coordinates at a point on the boundary ($z = 0$) such that $\hat{n} = \hat{z}$ and $\vec{K} = K\hat{x}$.
 
@@ -772,6 +853,12 @@ Expanding $\vec{m} = m\hat{z} = m\cos\theta\,\hat{r} - m\sin\theta\,\hat{\theta}
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-34"
+  size="compact"
+  caption="Spherical decomposition of 𝐦 = m ẑ into r̂ and θ̂ components yielding the pure dipole field B_dip."
+/>
+
 Align the $z$ axis with $\vec{m} = m\hat{z}$. In spherical coordinates $(r,\theta,\phi)$, the unit vector $\hat{z}$ decomposes as $\hat{z} = \cos\theta\,\hat{r} - \sin\theta\,\hat{\theta}$, so
 
 $$
@@ -801,6 +888,11 @@ A circular loop of wire, with radius $R$, lies in the $xy$ plane (centered at th
 (b) What is the (approximate) magnetic field at points far from the origin?
 
 (c) Show that, for points on the $z$ axis, your answer is consistent with the exact field (Griffiths Ex. 5.6), when $|z| \gg R$.
+
+<EdDiagram
+  name="ch5-p5-35"
+  caption="Circular loop of radius R and counterclockwise current I in the xy-plane observed at far-field point P(r, θ)."
+/>
 
 </div>
 
@@ -851,6 +943,11 @@ confirming complete agreement.
 <div slot="problem">
 
 Find the exact magnetic field a distance $z$ above the center of a square loop of side $w$, carrying a current $I$. Verify that it reduces to the field of a dipole, with the appropriate dipole moment, when $z \gg w$.
+
+<EdDiagram
+  name="ch5-p5-36"
+  caption="Square current loop of side w in the xy-plane with field point P(0,0,z) at perpendicular distance s from each side."
+/>
 
 </div>
 
@@ -907,6 +1004,12 @@ Since the dipole moment of the square loop is $\vec{m} = I w^2\hat{z}$, the pure
 (a) A phonograph record of radius $R$, carrying a uniform surface charge $\sigma$, is rotating at constant angular velocity $\omega$. Find its magnetic dipole moment.
 
 (b) Find the magnetic dipole moment of the spinning spherical shell in Griffiths Ex. 5.11. Show that for points $r \gt R$ the potential is that of a perfect dipole.
+
+<EdDiagram
+  name="ch5-p5-37"
+  size="wide"
+  caption="Ring decomposition for finding magnetic dipole moments of (a) a rotating charged disk and (b) a spinning spherical shell."
+/>
 
 </div>
 
@@ -985,6 +1088,11 @@ $$
 </div>
 
 <div slot="solution">
+
+<EdDiagram
+  name="ch5-p5-38"
+  caption="Localized steady volume current distribution J(r') viewed from far-field point P(r), where the monopole integral vanishes."
+/>
 
 **(a)** Replacing $I\,d\vec{l}' \to \vec{J}(\vec{r}')\,d\tau'$ in the line-current multipole expansion gives
 

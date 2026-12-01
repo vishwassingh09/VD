@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec5" class="ed-sec-block">
 
@@ -45,6 +46,12 @@ $$
 $$
 
 - **Distributional derivative and Heaviside step function**: Integrating by parts against a smooth test function yields $\int_{-\infty}^\infty f(x)\,\delta'(x)\,dx = -f'(0)$, so $x\,\delta'(x) = -\delta(x)$. For the step function $\theta(x)$ ($\theta(x) = 1$ for $x > 0$ and $0$ for $x \le 0$), $d\theta/dx = \delta(x)$.
+
+<EdDiagram
+  name="ch1-concept-dirac-delta"
+  size="wide"
+  caption="Dirac delta δ(x) as the narrow-width limit of unit-area functions and as the derivative of the Heaviside step function θ(x)."
+/>
 
 #### 1.5.3 The Three-Dimensional Dirac Delta Function and $\nabla^2(1/r)$
 
@@ -95,6 +102,12 @@ Evaluate the following integrals:
   </div>
   <div slot="solution">
 
+<EdDiagram
+  name="ch1-p1-44"
+  size="wide"
+  caption="Locations of delta spikes at x₀ = 3, π, −1, and −2 relative to the integration intervals in (a)–(d)."
+/>
+
 We use the sifting property $\int_a^b f(x)\,\delta(x - x_0)\,dx = f(x_0)$ if $x_0 \in (a, b)$, and $0$ if $x_0 \notin [a, b]$.
 
 **(a)** The spike is at $x_0 = 3$, which lies inside $(2, 6)$:
@@ -144,6 +157,12 @@ Evaluate the following integrals:
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-45"
+  size="wide"
+  caption="Scaling identity δ(k(x − x₀)) = (1/|k|)δ(x − x₀) applied to the integrands in (a)–(c)."
+/>
 
 We apply the scaling identity $\delta(k(x - x_0)) = \frac{1}{|k|}\delta(x - x_0)$ from Eq. (1.94).
 
@@ -196,6 +215,12 @@ Both distributional identities are established by integrating against an arbitra
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-46"
+  size="wide"
+  caption="Regularized derivative doublet x δ'(x) = −δ(x) and Heaviside step function derivative dθ/dx = δ(x)."
+/>
 
 By the distributional equality criterion (Eq. 1.93), two delta-function expressions are equal if they yield the same result when multiplied by an arbitrary smooth test function $f(x)$ and integrated over an interval enclosing the origin (say $[-1, 1]$).
 
@@ -267,6 +292,12 @@ Because this holds for all test functions $f(x)$, we conclude that $\dfrac{d\the
   </div>
   <div slot="solution">
 
+<EdDiagram
+  name="ch1-p1-47"
+  size="wide"
+  caption="Delta-function volume charge densities for (a) a point charge, (b) an electric dipole, and (c) a uniformly charged spherical shell."
+/>
+
 **(a)** A point charge $q$ located at $\mathbf{r}'$ has zero charge density everywhere except at $\mathbf{r} = \mathbf{r}'$:
 
 $$
@@ -320,6 +351,12 @@ Evaluate the following integrals:
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-48"
+  size="wide"
+  caption="Spatial containment check for 3D delta spikes: c lies outside the radius-6 sphere in (c), whereas e lies inside the ball in (d)."
+/>
 
 **(a)** Because the integration is over all space, $\mathbf{r} = \mathbf{a}$ lies inside the domain, and $r^2 = |\mathbf{a}|^2 = a^2$:
 
@@ -380,6 +417,12 @@ $J = 4\pi$
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-49"
+  size="wide"
+  caption="Comparing direct delta evaluation against integration by parts (splitting volume and surface terms) to obtain J = 4π."
+/>
 
 **Method 1 (Using the Dirac delta function):**
 

@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec7" class="ed-sec-block">
 
@@ -32,6 +33,11 @@ import ProblemCard from '../../components/ProblemCard.astro';
     $$
 
     using as your volume one octant of the sphere of radius $R$ ($0 \le r \le R$, $0 \le \theta \le \pi/2$, $0 \le \phi \le \pi/2$; Fig. 1.48). Make sure you include the entire surface.
+
+<EdDiagram
+  name="ch1-p1-54"
+  caption="First-octant spherical volume (0 ≤ r ≤ R, 0 ≤ θ, φ ≤ π/2) bounded by four surfaces."
+/>
   </div>
 
   <div slot="answer">
@@ -97,6 +103,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
 <ProblemCard num="1.55" title="Checking Stokes' Theorem on a Circle" tag="Griffiths 1.55 · Stokes' Theorem">
   <div slot="problem">
     Check Stokes' theorem using the function $\mathbf{v} = ay\,\hat{\mathbf{x}} + bx\,\hat{\mathbf{y}}$ ($a$ and $b$ are constants) and the circular path of radius $R$, centered at the origin in the $xy$-plane.
+
+<EdDiagram
+  name="ch1-p1-55"
+  size="compact"
+  caption="Circular path of radius R in the xy-plane traversed counterclockwise with disk normal +ẑ."
+/>
   </div>
 
   <div slot="answer">
@@ -161,6 +173,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
     $$
 
     along the triangular path in the $yz$-plane from $(0,0,0) \to (0,1,0) \to (0,0,2) \to (0,0,0)$ (Fig. 1.49). Check your answer using Stokes' theorem.
+
+<EdDiagram
+  name="ch1-p1-56"
+  size="compact"
+  caption="Triangular perimeter in the yz-plane traversed counterclockwise with outward normal +x̂."
+/>
   </div>
 
   <div slot="answer">
@@ -225,6 +243,11 @@ import ProblemCard from '../../components/ProblemCard.astro';
     $$
 
     around the closed path in Fig. 1.50: $(0,0,0) \to (1,0,0) \to (0,1,0)$ (along the unit circle in the $xy$-plane) $\to (0,1,2) \to (0,0,0)$. Check your answer using Stokes' theorem.
+
+<EdDiagram
+  name="ch1-p1-57"
+  caption="Four-segment closed 3D contour spanning a quarter-disk in the xy-plane and a right triangle in the yz-plane."
+/>
   </div>
 
   <div slot="answer">
@@ -294,6 +317,11 @@ import ProblemCard from '../../components/ProblemCard.astro';
 <ProblemCard num="1.58" title="Stokes' Theorem on an Inclined Triangular Surface" tag="Griffiths 1.58 · Stokes' Theorem">
   <div slot="problem">
     Check Stokes' theorem for the function $\mathbf{v} = y\,\hat{\mathbf{z}}$, using the triangular surface with vertices $(a,0,0)$, $(0,2a,0)$, and $(0,0,a)$ shown in Fig. 1.51.
+
+<EdDiagram
+  name="ch1-p1-58"
+  caption="Inclined triangular surface intersecting the axes at (a,0,0), (0,2a,0), and (0,0,a), alongside its yz-plane projection of area a²."
+/>
   </div>
 
   <div slot="answer">
@@ -344,6 +372,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
     $$
 
     using the volume of the "ice-cream cone" shown in Fig. 1.52 (a cone of half-angle $30^\circ = \pi/6$ capped by a spherical surface of radius $R$ centered at the origin).
+
+<EdDiagram
+  name="ch1-p1-59"
+  size="compact"
+  caption="Ice-cream cone volume (half-angle 30°, cap radius R) with outward normals on the spherical cap and conical wall."
+/>
   </div>
 
   <div slot="answer">
@@ -419,6 +453,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-60"
+      size="wide"
+      caption="Deriving the zero-curl-of-gradient and zero-divergence-of-curl identities from integral theorem corollaries."
+    />
+
     **(a)** Corollary 2 to the gradient theorem states that the closed line integral of any gradient vanishes: $\oint (\nabla T)\cdot d\mathbf{l} = 0$. Applying Stokes' theorem to $\mathbf{v} = \nabla T$ over any surface $\mathcal{S}$ bounded by that closed loop gives
 
     $$
@@ -469,6 +509,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-61"
+      size="wide"
+      caption="Vector integral corollaries and Green's identities obtained by inserting constant-vector test fields into Gauss's and Stokes' theorems."
+    />
+
     **(a)** Let $\mathbf{v} = \mathbf{c}T$, where $\mathbf{c}$ is an arbitrary constant vector, in the divergence theorem $\int_{\mathcal{V}} (\nabla\cdot\mathbf{v})\,d\tau = \oint_{\mathcal{S}} \mathbf{v}\cdot d\mathbf{a}$. By product rule $\nabla\cdot(\mathbf{c}T) = T(\nabla\cdot\mathbf{c}) + \mathbf{c}\cdot(\nabla T) = \mathbf{c}\cdot(\nabla T)$ (since $\mathbf{c}$ is constant), we get
 
     $$
@@ -544,6 +590,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-62"
+      size="wide"
+      caption="Vector area a = ∫ d𝐚 for a hemispherical bowl and conical triangular wedge decomposition a = ½ ∮ (𝐫 × d𝐥)."
+    />
+
     **(a)** Place the bowl as the northern hemisphere of radius $R$ with outward normal $\hat{\mathbf{r}}$ and $d\mathbf{a} = R^2\sin\theta\,d\theta\,d\phi\,\hat{\mathbf{r}}$. By symmetry in $\phi$, the $x$- and $y$-components integrate to zero, while $\hat{\mathbf{r}}\cdot\hat{\mathbf{z}} = \cos\theta$:
 
     $$
@@ -592,6 +644,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-63"
+      size="wide"
+      caption="Divergence and curl behavior across power-law radial fields rⁿ r̂, highlighting the critical inverse-square exponent n = −2."
+    />
+
     **(a)** Using the spherical divergence formula for $\mathbf{v} = \hat{\mathbf{r}}/r$:
 
     $$
@@ -661,6 +719,11 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-64"
+      caption="Regularized 3D delta approximation D(r, ε) = 3ε²/[4π(r² + ε²)^(5/2)] sharpening at the origin as ε → 0 while keeping unit volume integral."
+    />
+
     **(a)** Since $(r^2 + \epsilon^2)^{-1/2}$ depends only on $r$, the spherical Laplacian reduces to $\nabla^2 f(r) = \frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{df}{dr}\right)$:
 
     $$

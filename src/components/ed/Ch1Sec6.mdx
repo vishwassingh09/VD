@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec6" class="ed-sec-block">
 
@@ -23,6 +24,12 @@ Specifying $D$ and $\mathbf{C}$ alone does not determine $\mathbf{F}$ uniquely, 
 $$
 \mathbf{F} = -\nabla V + \nabla \times \mathbf{A}.
 $$
+
+<EdDiagram
+  name="ch1-concept-helmholtz"
+  size="wide"
+  caption="Helmholtz decomposition into an irrotational scalar-potential component (−∇V) and a solenoidal vector-potential component (∇ × A)."
+/>
 
 #### 1.6.2 Scalar and Vector Potentials
 
@@ -58,6 +65,12 @@ Two fundamental equivalence theorems follow (on simply connected domains in $\ma
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-50"
+  size="wide"
+  caption="Classifying vector fields F₁, F₂, and F₃ into solenoidal, irrotational, or both based on ∇·F and ∇×F."
+/>
 
 **(a)** Compute the divergence and curl of $\mathbf{F}_1 = x^2\hat{z}$:
 
@@ -163,6 +176,12 @@ Each implication follows from the identity $\nabla \times (\nabla V) = \mathbf{0
   </div>
   <div slot="solution">
 
+<EdDiagram
+  name="ch1-p1-51"
+  size="wide"
+  caption="Equivalence chain for irrotational vector fields (Theorem 1) using two distinct paths I and II between a and b."
+/>
+
 - **(d) $\Rightarrow$ (a):** If $\mathbf{F} = -\nabla V$, then
 
 $$
@@ -218,6 +237,12 @@ Each implication follows from the identity $\nabla \cdot (\nabla \times \mathbf{
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-52"
+  size="wide"
+  caption="Equivalence chain for solenoidal vector fields (Theorem 2) by gluing two caps I and II along a shared boundary loop P."
+/>
 
 - **(d) $\Rightarrow$ (a):** If $\mathbf{F} = \nabla \times \mathbf{A}$, then
 
@@ -278,6 +303,12 @@ Because this holds for an arbitrary small volume around any point, $\nabla \cdot
 
   </div>
   <div slot="solution">
+
+<EdDiagram
+  name="ch1-p1-53"
+  size="wide"
+  caption="Scalar potential t for irrotational field v_c and vector potential W for solenoidal field v_a."
+/>
 
 From Problem 1.15 and Problem 1.18, among the three vector fields $\mathbf{v}_a, \mathbf{v}_b, \mathbf{v}_c$:
 - $\nabla \cdot \mathbf{v}_a = 0$, while $\nabla \times \mathbf{v}_a \neq \mathbf{0}$;

@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch4-sec3" class="ed-sec-block">
 
@@ -65,6 +66,12 @@ E^\perp_{\text{above}} - E^\perp_{\text{below}} = \frac{\sigma}{\epsilon_0} = \f
 $$
 
 </div>
+
+<EdDiagram
+  name="ch4-concept-displacement-bc"
+  size="wide"
+  caption="Left: Gauss's law for D encloses only free charge Q_f,enc. Right: Interface boundary conditions from a Gaussian pillbox and Amperian loop."
+/>
 
 <ProblemCard num="4.15" title="Thick Spherical Shell with Frozen-In Radial Polarization" tag="Griffiths 4.15 · Bound Charge vs. Electric Displacement">
 <div slot="problem">
@@ -155,6 +162,12 @@ $$
 
 which gives $\vec{E} = \vec{0}$ for $r < a$ and $r > b$ (where $\vec{P} = \vec{0}$), and $\vec{E} = -\frac{k}{\epsilon_0 r}\hat{r}$ for $a < r < b$, matching Method (a) in two lines without explicitly computing bound charges.
 
+<EdDiagram
+  name="ch4-p4-15"
+  size="compact"
+  caption="Thick spherical shell (a < r < b) with frozen-in radial polarization P = (k/r)r̂: D = 0 everywhere and E = −P/ε₀ inside the shell."
+/>
+
 </div>
 </ProblemCard>
 
@@ -229,6 +242,12 @@ $$
 
 *(Boundary-condition check: Across the broad faces of the wafer, $\sigma_f = 0$ implies $D^\perp$ is continuous, while $\vec{P}^\parallel = \vec{0}$ and continuity of $\vec{E}^\parallel$ imply $\vec{D}^\parallel_{\text{cav}} = \epsilon_0 \vec{E}^\parallel = \epsilon_0 \vec{E}_0^\parallel = \vec{D}_0^\parallel$. Thus $\vec{D} = \vec{D}_0$ everywhere inside the wafer, giving the operational definition of $\vec{D}/\epsilon_0$ as the field measured in a transverse wafer cavity.)*
 
+<EdDiagram
+  name="ch4-p4-16"
+  size="wide"
+  caption="Fields inside cavities excavated in a uniformly polarized dielectric: (a) spherical, (b) longitudinal needle (measures E₀), and (c) transverse wafer (measures D₀)."
+/>
+
 </div>
 </ProblemCard>
 
@@ -280,6 +299,12 @@ Because there is no free charge anywhere, $\nabla \cdot \vec{D} = \rho_f = 0$ an
 - **Exterior:** Since $\vec{P} = \vec{0}$ outside, $\vec{D} = \epsilon_0 \vec{E}$, so the external $\vec{D}$ lines trace the exact same downward-arching paths from the top face to the bottom face as the external $\vec{E}$ lines.
 - **Interior:** Inside the cylinder, $\vec{D} = \epsilon_0 \vec{E} + \vec{P}$. Because the upward polarization $\vec{P}$ outweighs the downward depolarizing field $\epsilon_0 \vec{E}$ (for example, at the center $D_z(0) = \epsilon_0 E_z(0) + P = P/\sqrt{2} \approx +0.707\,P$), $\vec{D}$ points **upward** throughout the interior, bowing slightly inward toward the ends.
 - **Boundary behavior & curl:** Across the top and bottom disks ($z = \pm L/2$), $\sigma_f = 0$ ensures $D^\perp_{\text{above}} = D^\perp_{\text{below}}$ and $\vec{P}^\parallel = \vec{0}$ ensures $\vec{D}^\parallel$ is continuous, so $\vec{D}$ lines pass **smoothly and continuously** through both end caps to close their loops. Across the lateral wall ($s = a$), however, $\vec{D}^\parallel_{\text{in}} - \vec{D}^\parallel_{\text{out}} = \vec{P}^\parallel_{\text{in}} = P\,\hat{z}$: the tangential component of $\vec{D}$ reverses abruptly across $s = a$ (upward just inside, downward just outside). A closed rectangular loop straddling the side wall gives $\oint \vec{D} \cdot d\vec{l} = \oint \vec{P} \cdot d\vec{l} \neq 0$, demonstrating explicitly how $\nabla \times \vec{D} = \nabla \times \vec{P} \neq \vec{0}$ on the boundary sustains the closed $\vec{D}$ loops even when $\rho_f = 0$.
+
+<EdDiagram
+  name="ch4-p4-17"
+  size="wide"
+  caption="Field-line structure of P (confined inside), E (originating on +P and ending on −P), and D (closed sourceless loops) for a bar electret with L ≈ 2a."
+/>
 
 </div>
 </ProblemCard>

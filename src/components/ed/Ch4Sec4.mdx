@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch4-sec4" class="ed-sec-block">
 
@@ -70,6 +71,12 @@ $$
 
 </div>
 
+<EdDiagram
+  name="ch4-concept-linear-dielectric"
+  size="wide"
+  caption="Left: Linear dielectric screening reduces E = E_vac/ε_r between charged plates. Right: Fringing field pulls a dielectric slab into a capacitor with force F_x = ½ V² (dC/dx)."
+/>
+
 <ProblemCard num="4.18" title="Two Dielectric Slabs in a Parallel-Plate Capacitor" tag="Griffiths 4.18 · Displacement, Bound Charge & Consistency Check">
 <div slot="problem">
 
@@ -86,6 +93,12 @@ The space between the plates of a parallel-plate capacitor is filled with two sl
 (e) Find the location and amount of all bound charge.
 
 (f) Now that you know all the charge (free and bound), recalculate the field in each slab, and confirm your answer to (b).
+
+<EdDiagram
+  name="ch4-p4-18"
+  size="compact"
+  caption="Two linear dielectric slabs (ε_r1 = 2, ε_r2 = 1.5, each thickness a) stacked between capacitor plates carrying free charge ±σ."
+/>
 
 </div>
 <div slot="answer">
@@ -170,6 +183,12 @@ Suppose you have enough linear dielectric material, of dielectric constant $\eps
 (b) By what fraction is the capacitance increased when the dielectric fills the left half of the area $A/2$ across the full gap $d$ (configuration b)?
 
 For a given potential difference $V$ between the plates, find $\vec{E}$, $\vec{D}$, and $\vec{P}$ in each region, and the free and bound charge densities on all surfaces, for both cases.
+
+<EdDiagram
+  name="ch4-p4-19"
+  size="wide"
+  caption="Two ways to half-fill a parallel-plate capacitor with dielectric ε_r: (a) series gap split (d/2) and (b) parallel area split (A/2)."
+/>
 
 </div>
 <div slot="answer">
@@ -289,6 +308,12 @@ $$
 
 A sphere of linear dielectric material has embedded in it a uniform free charge density $\rho$. Find the potential at the center of the sphere (relative to infinity), if its radius is $R$ and the dielectric constant is $\epsilon_r$.
 
+<EdDiagram
+  name="ch4-p4-20"
+  size="compact"
+  caption="Linear dielectric sphere (radius R, constant ε_r) carrying uniform embedded free charge density ρ."
+/>
+
 </div>
 <div slot="answer">
 
@@ -331,6 +356,12 @@ $$
 
 A certain coaxial cable consists of a copper wire of radius $a$, surrounded by a concentric copper tube of inner radius $c$. The space between is partially filled (from radius $b$ out to $c$, with $a < b < c$) with linear dielectric material of dielectric constant $\epsilon_r$. Find the capacitance per unit length of this cable.
 
+<EdDiagram
+  name="ch4-p4-21"
+  size="compact"
+  caption="Coaxial cable cross-section: inner conductor of radius a, vacuum gap (a < s < b), dielectric jacket ε_r (b < s < c), and outer tube at c."
+/>
+
 </div>
 <div slot="answer">
 
@@ -372,6 +403,12 @@ $$
 <div slot="problem">
 
 A very long cylinder of linear dielectric material is placed in an otherwise uniform electric field $\vec{E}_0$. Find the resulting field within the cylinder. (The radius is $a$, the susceptibility is $\chi_e$, and the axis is perpendicular to $\vec{E}_0$.)
+
+<EdDiagram
+  name="ch4-p4-22"
+  size="compact"
+  caption="Long linear dielectric cylinder (radius a, susceptibility χ_e) perpendicular to uniform external electric field E₀ = E₀ x̂."
+/>
 
 </div>
 <div slot="answer">
@@ -497,6 +534,12 @@ $$
 
 in exact agreement with Eq. 4.49.
 
+<EdDiagram
+  name="ch4-p4-23"
+  size="compact"
+  caption="Iterative polarization feedback inside a dielectric sphere: summing geometric self-corrections (−χ_e/3)ⁿ E₀ yields 3 E₀/(ε_r + 2)."
+/>
+
 </div>
 </ProblemCard>
 
@@ -504,6 +547,12 @@ in exact agreement with Eq. 4.49.
 <div slot="problem">
 
 An uncharged conducting sphere of radius $a$ is coated with a thick insulating shell (dielectric constant $\epsilon_r$) out to radius $b$. This object is now placed in an otherwise uniform electric field $\vec{E}_0$. Find the electric field in the insulator.
+
+<EdDiagram
+  name="ch4-p4-24"
+  size="compact"
+  caption="Uncharged conducting sphere (radius a) coated with a concentric linear dielectric shell (ε_r, outer radius b) in uniform field E₀ = E₀ ẑ."
+/>
 
 </div>
 <div slot="answer">
@@ -662,6 +711,12 @@ $$
 
 Direct differentiation confirms that $V$ is continuous at $z = 0$, satisfies $\epsilon_r' \left.\frac{\partial V}{\partial z}\right|_{0^+} = \epsilon_r \left.\frac{\partial V}{\partial z}\right|_{0^-}$, and solves Poisson's equation in both half-spaces, so by uniqueness it is the exact potential everywhere.
 
+<EdDiagram
+  name="ch4-p4-25"
+  size="compact"
+  caption="Two-dielectric planar interface (z = 0): free charge q at (0, 0, d) is screened to q_t = q/ε_r' and induces interface bound charge q_surf represented by an image at (0, 0, −d)."
+/>
+
 </div>
 </ProblemCard>
 
@@ -669,6 +724,12 @@ Direct differentiation confirms that $V$ is continuous at $z = 0$, satisfies $\e
 <div slot="problem">
 
 A spherical conductor of radius $a$ carries a free charge $Q$. It is surrounded by linear dielectric material of susceptibility $\chi_e$, out to radius $b$. Find the energy of this configuration using $W = \frac{1}{2}\int \vec{D}\cdot\vec{E}\,d\tau$ (Eq. 4.58).
+
+<EdDiagram
+  name="ch4-p4-26"
+  size="compact"
+  caption="Charged conducting sphere (Q, radius a) surrounded by a concentric linear dielectric shell (susceptibility χ_e, outer radius b)."
+/>
 
 </div>
 <div slot="answer">
@@ -774,6 +835,12 @@ $$
 
 **Physical interpretation:** Eq. 4.58 calculates the work done on *free* charges when assembling a *linear* dielectric ($\vec{D} = \epsilon\vec{E}$). Here, $\rho_f = 0$ everywhere and a permanently polarized electret is not a linear medium, so Eq. 4.58 yields $0$ and cannot represent the assembly work. Conversely, Eq. 4.55 gives the true macroscopic *electrostatic* energy of the bound charge configuration, though it excludes whatever non-electrostatic / mechanical work was required to stretch and freeze the molecular dipoles (which depends on how the electret was manufactured).
 
+<EdDiagram
+  name="ch4-p4-27"
+  size="wide"
+  caption="Comparison of Eq. 4.55 (ε₀E²/2 > 0 everywhere) vs. Eq. 4.58 (D·E/2 < 0 inside, canceling exterior to W' = 0) for a permanently polarized sphere."
+/>
+
 </div>
 </ProblemCard>
 
@@ -781,6 +848,12 @@ $$
 <div slot="problem">
 
 Two long coaxial cylindrical metal tubes (inner radius $a$, outer radius $b$) stand vertically in a tank of dielectric oil (susceptibility $\chi_e$, mass density $\rho$). The inner tube is maintained at potential $V$, and the outer tube is grounded. To what height $h$ does the oil rise in the space between the tubes?
+
+<EdDiagram
+  name="ch4-p4-28"
+  size="compact"
+  caption="Vertical coaxial capacitor (inner tube a at V, outer tube b grounded) drawing dielectric oil (χ_e, ρ) upward to equilibrium height h."
+/>
 
 </div>
 <div slot="answer">

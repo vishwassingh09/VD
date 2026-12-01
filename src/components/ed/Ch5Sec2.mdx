@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch5-sec2" class="ed-sec-block">
 
@@ -28,6 +29,12 @@ $$
 
 where $d\vec{l}'$ is an infinitesimal displacement along the wire in the direction of the current at source point $\vec{r}'$, and $\mu_0 = 4\pi \times 10^{-7}\text{ N/A}^2$ is the permeability of free space. The SI unit of $\vec{B}$ is the tesla ($1\text{ T} = 1\text{ N/(A}\cdot\text{m)} = 10^4\text{ gauss}$). For steady surface currents $\vec{K}(\vec{r}')$ and volume currents $\vec{J}(\vec{r}')$, the Biot-Savart law generalizes to
 
+<EdDiagram
+  name="ch5-concept-biot-savart"
+  size="wide"
+  caption="Biot-Savart source-to-field geometry and the straight wire segment parameterized by endpoint angles θ₁ and θ₂."
+/>
+
 $$
 \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi} \int_S \frac{\vec{K}(\vec{r}') \times (\vec{r} - \vec{r}')}{|\vec{r} - \vec{r}'|^3}\,da', \qquad \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi} \int_V \frac{\vec{J}(\vec{r}') \times (\vec{r} - \vec{r}')}{|\vec{r} - \vec{r}'|^3}\,d\tau'.
 $$
@@ -56,6 +63,12 @@ $$
 (a) A phonograph record carries a uniform density of "static electricity" $\sigma$. If it rotates at angular velocity $\omega$, what is the surface current density $\vec{K}$ at a distance $r$ from the center?
 
 (b) A uniformly charged solid sphere, of radius $R$ and total charge $Q$, is centered at the origin and spinning at a constant angular velocity $\omega$ about the $z$ axis. Find the volume current density $\vec{J}$ at any point $(r, \theta, \phi)$ within the sphere.
+
+<EdDiagram
+  name="ch5-p5-06"
+  size="wide"
+  caption="(a) Rotating uniformly charged disk and (b) spinning solid sphere rotating about the z-axis."
+/>
 
 </div>
 
@@ -127,6 +140,11 @@ Using $\dfrac{\partial\rho}{\partial t} = -\nabla\cdot\vec{J}$ together with the
 
 <div slot="solution">
 
+<EdDiagram
+  name="ch5-p5-07"
+  caption="Confined current distribution J inside volume V bounded by S, relating total integrated current to d𝐩/dt."
+/>
+
 The total electric dipole moment of the charge distribution inside the fixed volume $V$ is $\vec{p} = \int_V \rho(\vec{r}, t)\vec{r}\,d\tau$. Differentiating with respect to time and applying the continuity equation $\partial\rho/\partial t = -\nabla\cdot\vec{J}$ gives
 
 $$
@@ -178,6 +196,12 @@ $$
 (b) Find the field at the center of a regular $n$-sided polygon, carrying a steady current $I$. Again, let $R$ be the distance from the center to any side.
 
 (c) Check that your formula reduces to the field at the center of a circular loop in the limit $n \to \infty$.
+
+<EdDiagram
+  name="ch5-p5-08"
+  size="wide"
+  caption="Symmetry geometry for (a) a square current loop and (b) a regular n-sided polygon of apothem R."
+/>
 
 </div>
 
@@ -247,6 +271,12 @@ Find the magnetic field at point $P$ for each of the steady current configuratio
 
 (b) A hairpin-shaped wire formed by two parallel semi-infinite straight segments separated by distance $2R$, joined smoothly by a semicircular arc of radius $R$ centered at $P$ (with current flowing toward the semicircle along the upper line, clockwise around the semicircle, and away from it along the lower line).
 
+<EdDiagram
+  name="ch5-p5-09"
+  size="wide"
+  caption="Piecewise current loops for Problem 5.9: (a) concentric quarter-circular arcs and (b) semi-infinite hairpin wire."
+/>
+
 </div>
 
 <div slot="answer">
@@ -310,6 +340,12 @@ $$
 (a) Find the force on a square loop of side $a$ placed with its nearest edge at distance $s$ from an infinite straight wire. Both the loop and the wire carry a steady current $I$ (with current flowing to the right in the wire and clockwise around the loop).
 
 (b) Find the force on an equilateral triangular loop of side $a$ whose base is parallel to the infinite straight wire at distance $s$, and whose apex points away from the wire at distance $s + \frac{\sqrt{3}}{2}a$ (again with current $I$ to the right in the wire and clockwise around the loop).
+
+<EdDiagram
+  name="ch5-p5-10"
+  size="wide"
+  caption="(a) Square loop and (b) equilateral triangular loop carrying clockwise current I near an infinite straight wire."
+/>
 
 </div>
 

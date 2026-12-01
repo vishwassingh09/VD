@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec2" class="ed-sec-block">
 
@@ -51,6 +52,12 @@ $$
 
   Geometrically, $\nabla\times\vec{v}$ measures how much $\vec{v}$ **swirls** (circulates) around a point—a small floating paddlewheel placed at a point of nonzero curl rotates, with axis and sense given by the right-hand rule.
 
+<EdDiagram
+  name="ch1-concept-del-operators"
+  size="wide"
+  caption="Geometric interpretation of gradient (steepest ascent normal to level contours), divergence (outward flux), and curl (right-hand-rule circulation)."
+/>
+
 - **Linearity, Product Rules, and Quotient Rules:** Gradient, divergence, and curl are all linear operators. Because products of scalar and vector fields yield two scalars ($fg$, $\vec{A}\cdot\vec{B}$) and two vectors ($f\vec{A}$, $\vec{A}\times\vec{B}$), there are **six product rules**:
 
 $$
@@ -100,6 +107,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-11"
+      caption="Level contours and orthogonal gradient field vectors for f(x, y, 0) = x² + y³."
+    />
+
     Using the Cartesian gradient definition $\nabla f = \dfrac{\partial f}{\partial x}\hat{x} + \dfrac{\partial f}{\partial y}\hat{y} + \dfrac{\partial f}{\partial z}\hat{z}$:
 
     1. Differentiating $f(x,y,z) = x^2 + y^3 + z^4$ with respect to each coordinate while holding the other two fixed:
@@ -143,6 +155,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-12"
+      caption="Contour map of h(x, y) showing the 720 ft summit at (−2, 3) and steepest-ascent gradient vector pointing northwest at (1, 1)."
+    />
+
     1. **Summit location:** First compute the gradient of $h(x,y)$:
 
     $$
@@ -203,6 +220,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-13"
+      size="compact"
+      caption="Concentric spheres of constant separation distance 𝐫 around (x', y', z'), along whose radial outward normal points ∇(𝐫ⁿ) = n 𝐫ⁿ⁻¹ 𝐫̂."
+    />
+
     With the fixed point $(x',y',z')$, the separation vector and its length are:
 
     $$
@@ -249,6 +272,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-14"
+      size="wide"
+      caption="Chain-rule transformation of partial derivatives confirming that ∇f rotates identically to a 2D vector."
+    />
+
     Start from the rotation equations (Griffiths Eq. 1.29):
 
     $$
@@ -296,6 +325,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-15"
+      size="wide"
+      caption="2D slices comparing solenoidal field vₐ (z = 0) with diverging field v_c whose divergence grows linearly as 2(x + y)."
+    />
+
     Using $\nabla\cdot\vec{v} = \dfrac{\partial v_x}{\partial x} + \dfrac{\partial v_y}{\partial y} + \dfrac{\partial v_z}{\partial z}$:
 
     1. For $\vec{v}_a = x^2\hat{x} + 3xz^2\hat{y} - 2xz\hat{z}$:
@@ -334,6 +369,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-16"
+      size="compact"
+      caption="Inverse-square radial field r̂/r² whose 1/r² decay matches the r² area growth of concentric spheres, localizing all divergence 4πδ³(r) at the origin."
+    />
+
     **Sketch:** $\vec{v} = \hat{r}/r^2$ points radially outward in all directions from the origin, with arrow lengths shrinking rapidly as $1/r^2$ as distance $r$ increases.
 
     **Divergence for $r \neq 0$:** Write $\vec{v}$ in Cartesian coordinates using $\hat{r} = \vec{r}/r$ and $r = (x^2 + y^2 + z^2)^{1/2}$:
@@ -370,6 +411,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-17"
+      size="wide"
+      caption="Rotational invariance of the divergence: orthogonal cross terms cancel, leaving ∂ᵥ̄ᵧ/∂ȳ + ∂ᵥ̄_z/∂z̄ = ∂vᵧ/∂y + ∂v_z/∂z."
+    />
+
     By Eq. 1.29, the vector components in the rotated frame are:
 
     $$
@@ -423,6 +470,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-18"
+      size="wide"
+      caption="2D slices contrasting rotational flow v_b (z = 1, ∇×v_b ≠ 0) against curl-free gradient flow v_c (∇×v_c = 0)."
+    />
+
     Using the determinant formula $\nabla\times\vec{v} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \partial/\partial x & \partial/\partial y & \partial/\partial z \\ v_x & v_y & v_z \end{vmatrix}$:
 
     1. For $\vec{v}_a = x^2\hat{x} + 3xz^2\hat{y} - 2xz\hat{z}$:
@@ -455,6 +508,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-19"
+      size="compact"
+      caption="Clockwise tangential circle field with ∂vₓ/∂y > 0 and ∂vᵧ/∂x < 0, yielding a curl pointing into the page (−ẑ)."
+    />
+
     Consider a circle centered at the origin in the $xy$-plane with $\vec{v}$ tangent and pointing clockwise (for example, $\vec{v} = \omega(y\hat{x} - x\hat{y})$ with $\omega &gt; 0$):
 
     - At **9 o'clock** $(-R, 0)$, $\vec{v}$ points straight up ($+y$): $v_x = 0$, $v_y &gt; 0$.
@@ -483,6 +542,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-20"
+      caption="Harmonic saddle flow v = y x̂ + x ŷ = ∇(xy), satisfying both ∇·v = 0 and ∇×v = 0 everywhere."
+    />
+
     Since $\nabla\times(\nabla f) = \mathbf{0}$ automatically for any smooth scalar $f$, choosing $\vec{v} = \nabla f$ guarantees zero curl; requiring $\nabla\cdot\vec{v} = \nabla^2 f = 0$ (Laplace's equation) then guarantees zero divergence everywhere.
 
     For instance, take $f(x,y,z) = xy$:
@@ -518,6 +582,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-21"
+      size="wide"
+      caption="Differential product rules (i) ∇(fg), (iv) ∇·(A × B), and (v) ∇×(fA)."
+    />
+
     1. **Rule (i) — $\nabla(fg)$:** Expanding in Cartesian components and applying the ordinary product rule to each partial derivative:
 
     $$
@@ -587,6 +657,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-22"
+      size="compact"
+      caption="Radial invariance (r̂ · ∇)r̂ = 0: the radial unit vector r̂ remains constant along any radial ray from the origin."
+    />
+
     1. **Meaning of $(\vec{A}\cdot\nabla)\vec{B}$:** First form the scalar differential operator $\vec{A}\cdot\nabla = A_x\dfrac{\partial}{\partial x} + A_y\dfrac{\partial}{\partial y} + A_z\dfrac{\partial}{\partial z}$, and let it act componentwise on $\vec{B} = B_x\hat{x} + B_y\hat{y} + B_z\hat{z}$:
 
     $$
@@ -636,6 +712,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-23"
+      size="wide"
+      caption="Component expansion identities for product rules (ii) ∇(A · B) and (vi) ∇×(A × B)."
+    />
+
     By cyclic symmetry of $(x,y,z)$, it suffices to prove equality for the $x$-component of each identity.
 
     1. **Rule (ii) — $x$-component of $\nabla(\vec{A}\cdot\vec{B})$:** On the LHS:
@@ -697,6 +779,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-24"
+      size="wide"
+      caption="The three vector quotient rules for ∇(f/g), ∇·(A/g), and ∇×(A/g) (noting the plus sign in the curl rule)."
+    />
+
     1. **Gradient quotient rule:**
 
     $$
@@ -747,6 +835,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-25"
+      size="wide"
+      caption="Direct Cartesian evaluation confirming LHS = RHS for product rules (iv), (ii), and (vi)."
+    />
+
     First compute the shared cross product and curls/divergences:
 
     $$
@@ -829,6 +923,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-26"
+      caption="1D curvature slices contrasting constant Laplacian Tₐ, oscillatory eigenmode T_b, and harmonic saddle T_c (∇²T_c = 0)."
+    />
+
     Using the Cartesian Laplacian $\nabla^2 T = \dfrac{\partial^2 T}{\partial x^2} + \dfrac{\partial^2 T}{\partial y^2} + \dfrac{\partial^2 T}{\partial z^2}$:
 
     1. For $T_a = x^2 + 2xy + 3z + 4$:
@@ -872,6 +971,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-27"
+      size="wide"
+      caption="Clairaut's mixed-derivative symmetry ∂ᵢ∂ⱼ = ∂ⱼ∂ᵢ cancels all cross terms in ∇·(∇×v) = 0."
+    />
+
     **General proof:** Expand $\nabla\cdot(\nabla\times\vec{v})$ in Cartesian coordinates for any $C^2$ vector field $\vec{v}$:
 
     $$
@@ -901,6 +1006,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-28"
+      size="wide"
+      caption="Mixed-partial equality forces all three Cartesian components of ∇×(∇T) to vanish identically."
+    />
+
     **General proof:** For any $C^2$ scalar function $T(x,y,z)$, compute the curl of $\nabla T$:
 
     $$

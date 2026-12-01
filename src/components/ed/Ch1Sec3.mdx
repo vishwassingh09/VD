@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec3" class="ed-sec-block">
 
@@ -64,6 +65,12 @@ $$
 
 *Corollaries:* (1) The flux of $\nabla \times \mathbf{v}$ depends only on the boundary $\mathcal{P}$, not on the choice of spanning surface $\mathcal{S}$; (2) For any closed surface ($\partial\mathcal{S} = \emptyset$), $\oint_{\mathcal{S}} (\nabla \times \mathbf{v}) \cdot d\mathbf{a} = 0$.
 
+<EdDiagram
+  name="ch1-concept-integral-theorems"
+  size="wide"
+  caption="Fundamental theorems of vector calculus: gradient path independence, divergence volume-flux equality, and Stokes' curl-circulation relation."
+/>
+
 **1.3.6 Integration by Parts in Vector Calculus**
 
 Combining product rules with the fundamental theorems transfers differential operators between factors at the cost of a sign and a boundary integral. From $\nabla \cdot (f\mathbf{A}) = f(\nabla \cdot \mathbf{A}) + \mathbf{A} \cdot (\nabla f)$ and the divergence theorem:
@@ -83,6 +90,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
     (b) $(0,0,0) \to (0,0,1) \to (0,1,1) \to (1,1,1)$.
     (c) The direct straight line.
     (d) What is the line integral around the closed loop that goes out along path (a) and back along path (b)?
+
+<EdDiagram
+  name="ch1-p1-29"
+  caption="Three integration paths from (0,0,0) to (1,1,1): (a) x→y→z edges, (b) z→y→x edges, and (c) straight diagonal."
+/>
   </div>
   <div slot="answer">
     (a) $\dfrac{4}{3}$ &nbsp;|&nbsp; (b) $\dfrac{4}{3}$ &nbsp;|&nbsp; (c) $\dfrac{4}{3}$ &nbsp;|&nbsp; (d) $0$
@@ -137,6 +149,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
 <ProblemCard num="1.30" title="Surface Integral and Closed-Box Flux" tag="Griffiths 1.30 · Surface Integral">
   <div slot="problem">
     Calculate the surface integral of the function in Ex. 1.7, $\mathbf{v} = 2xz\,\hat{\mathbf{x}} + (x + 2)\,\hat{\mathbf{y}} + y(z^2 - 3)\,\hat{\mathbf{z}}$, over the bottom of the cubical box of side $2$ ($0 \le x, y, z \le 2$). For consistency, let "upward" be the positive direction. Does the surface integral depend only on the boundary line for this function? What is the total flux over the closed surface of the box (including the bottom)? *[Note: For the closed surface, the positive direction is "outward," and hence "down," for the bottom face.]*
+
+<EdDiagram
+  name="ch1-p1-30"
+  caption="Cubical box [0,2]³ showing the bottom face z = 0 with upward normal (open surface) vs. outward downward normal (closed box)."
+/>
   </div>
   <div slot="answer">
     Bottom flux (upward normal): $-12$ &nbsp;|&nbsp; Boundary-only? No &nbsp;|&nbsp; Total closed-surface outward flux: $32$
@@ -167,6 +184,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
 <ProblemCard num="1.31" title="Volume Integral Over a Tetrahedron" tag="Griffiths 1.31 · Volume Integral">
   <div slot="problem">
     Calculate the volume integral of the function $T = z^2$ over the tetrahedron with corners at $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, and $(0,0,1)$.
+
+<EdDiagram
+  name="ch1-p1-31"
+  caption="First-octant tetrahedron bounded by x, y, z ≥ 0 and the slanted plane x + y + z = 1."
+/>
   </div>
   <div slot="answer">
     $\dfrac{1}{60}$
@@ -203,6 +225,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
     (a) $(0,0,0) \to (1,0,0) \to (1,1,0) \to (1,1,1)$;
     (b) $(0,0,0) \to (0,0,1) \to (0,1,1) \to (1,1,1)$;
     (c) the parabolic path $z = x^2$; $y = x$.
+
+<EdDiagram
+  name="ch1-p1-32"
+  caption="Three test paths from a = (0,0,0) to b = (1,1,1), including the parabolic curve y = x, z = x²."
+/>
   </div>
   <div slot="answer">
     $T(\mathbf{b}) - T(\mathbf{a}) = 7$, matching $\int_{\mathbf{a}}^{\mathbf{b}} (\nabla T) \cdot d\mathbf{l} = 7$ along all three paths.
@@ -253,6 +280,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
 <ProblemCard num="1.33" title="Testing the Divergence Theorem on a Cube" tag="Griffiths 1.33 · Divergence Theorem">
   <div slot="problem">
     Test the divergence theorem for the function $\mathbf{v} = (xy)\,\hat{\mathbf{x}} + (2yz)\,\hat{\mathbf{y}} + (3zx)\,\hat{\mathbf{z}}$. Take as your volume the cube in the first octant with one corner at the origin and sides of length $2$ ($0 \le x, y, z \le 2$).
+
+<EdDiagram
+  name="ch1-p1-33"
+  caption="Cubical Gaussian volume [0,2]³ with outward unit normals on the six faces."
+/>
   </div>
   <div slot="answer">
     Both sides equal $48$: $\int_{\mathcal{V}} (\nabla \cdot \mathbf{v})\,d\tau = \oint_{\mathcal{S}} \mathbf{v} \cdot d\mathbf{a} = 48$.
@@ -294,6 +326,12 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
 <ProblemCard num="1.34" title="Testing Stokes' Theorem on a Triangle" tag="Griffiths 1.34 · Stokes' Theorem">
   <div slot="problem">
     Test Stokes' theorem for the function $\mathbf{v} = (xy)\,\hat{\mathbf{x}} + (2yz)\,\hat{\mathbf{y}} + (3zx)\,\hat{\mathbf{z}}$, using the triangular area in the $yz$-plane ($x = 0$) with vertices at $(0,0,0)$, $(0,2,0)$, and $(0,0,2)$.
+
+<EdDiagram
+  name="ch1-p1-34"
+  size="compact"
+  caption="Triangular surface in the yz-plane traversed counterclockwise with right-hand normal d𝐚 = dy dz x̂."
+/>
   </div>
   <div slot="answer">
     Both sides equal $-\dfrac{8}{3}$ (for $d\mathbf{a} = dy\,dz\,\hat{\mathbf{x}}$ and a counterclockwise boundary loop).
@@ -336,6 +374,11 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
 <ProblemCard num="1.35" title="Surface Independence of Curl Flux (Stokes' Corollary 1)" tag="Griffiths 1.35 · Stokes' Theorem">
   <div slot="problem">
     Check Corollary 1 of Stokes' theorem by using the same function $\mathbf{v} = (2xz + 3y^2)\,\hat{\mathbf{y}} + (4yz^2)\,\hat{\mathbf{z}}$ and boundary line as in Ex. 1.11 (the unit square in the $yz$-plane, $x = 0$, $0 \le y, z \le 1$, oriented counterclockwise), but integrating over the five other faces of the unit cube ($0 \le x, y, z \le 1$). The back of the cube ($x = 0$) is open.
+
+<EdDiagram
+  name="ch1-p1-35"
+  caption="Five faces of the unit cube sharing the open x = 0 square perimeter loop P."
+/>
   </div>
   <div slot="answer">
     $\int_{\mathcal{S}} (\nabla \times \mathbf{v}) \cdot d\mathbf{a} = \dfrac{4}{3}$, matching Ex. 1.11.
@@ -387,6 +430,12 @@ Analogous identities hold for $\nabla \times (f\mathbf{A})$ via Stokes' theorem 
     Follows directly from the product rules for $\nabla \times (f\mathbf{A})$ with Stokes' theorem in (a), and $\nabla \cdot (\mathbf{A} \times \mathbf{B})$ with the divergence theorem in (b).
   </div>
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-36"
+      size="wide"
+      caption="Vector integration by parts identities derived from Stokes' theorem and the divergence theorem."
+    />
+
     **(a)** Start from the product rule for the curl of a scalar times a vector:
 
     $$

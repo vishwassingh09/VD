@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch1-sec4" class="ed-sec-block">
 
@@ -90,6 +91,12 @@ $$
 \nabla^2 T = \frac{1}{s}\frac{\partial}{\partial s}\left(s\frac{\partial T}{\partial s}\right) + \frac{1}{s^2}\frac{\partial^2 T}{\partial \phi^2} + \frac{\partial^2 T}{\partial z^2}.
 $$
 
+<EdDiagram
+  name="ch1-concept-curvilinear"
+  size="wide"
+  caption="Spherical (r, θ, φ) and cylindrical (s, φ, z) coordinates with their local right-handed orthonormal basis vectors."
+/>
+
 </div>
 
 <ProblemCard num="1.37" title="Inverse Spherical Transformation" tag="Griffiths 1.37 · Spherical Coordinates">
@@ -104,6 +111,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-37"
+      size="wide"
+      caption="Meridional (s, z) and equatorial (x, y) right triangles yielding r, θ, and φ from Cartesian coordinates."
+    />
+
     Starting from the forward transformation equations
 
     $$
@@ -166,6 +179,11 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-38"
+      caption="Spherical orthonormal triad (r̂, θ̂, φ̂) pointing along infinitesimal displacements in r, θ, and φ."
+    />
+
     Write the position vector in spherical coordinates:
 
     $$
@@ -253,6 +271,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-39"
+      size="wide"
+      caption="Divergence theorem comparison: (a) smooth field v₁ = r² r̂ vs. (b) singular inverse-square field v₂ = r̂/r² with 4πδ³(r)."
+    />
+
     **(a)** Using the spherical divergence formula with only a radial component $v_{1r} = r^2$,
 
     $$
@@ -298,6 +322,11 @@ $$
     $$
 
     Check the divergence theorem for this function, using as your volume the inverted hemispherical bowl of radius $R$, resting on the $xy$ plane and centered at the origin (Fig. 1.40: $0 \le r \le R$, $0 \le \theta \le \pi/2$, $0 \le \phi \lt 2\pi$).
+
+<EdDiagram
+  name="ch1-p1-40"
+  caption="Inverted hemispherical bowl of radius R showing outward surface normals on the dome (r̂) and flat base (−ẑ = +θ̂)."
+/>
   </div>
 
   <div slot="answer">
@@ -354,6 +383,11 @@ $$
 <ProblemCard num="1.41" title="Gradient, Laplacian, and Gradient Theorem in Spherical Coordinates" tag="Griffiths 1.41 · Gradient &amp; Laplacian">
   <div slot="problem">
     Compute the gradient and Laplacian of the function $T = r(\cos\theta + \sin\theta\cos\phi)$. Check the Laplacian by converting $T$ to Cartesian coordinates and using Eq. 1.42. Test the gradient theorem for this function, using the path shown in Fig. 1.41, from $(0, 0, 0)$ to $(0, 0, 2)$: first along the $x$ axis to $(2, 0, 0)$, then along a circular arc in the $xy$ plane to $(0, 2, 0)$, and finally along a circular arc in the $yz$ plane to $(0, 0, 2)$.
+
+<EdDiagram
+  name="ch1-p1-41"
+  caption="Three-segment spherical path from (0,0,0) to (2,0,0) to (0,2,0) to (0,0,2) for testing the gradient theorem."
+/>
   </div>
 
   <div slot="answer">
@@ -424,6 +458,12 @@ $$
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch1-p1-42"
+      size="compact"
+      caption="Planar projection of cylindrical unit vectors ŝ and φ̂ rotated by azimuthal angle φ relative to x̂ and ŷ."
+    />
+
     Writing the position vector in cylindrical coordinates, $\mathbf{r} = s\cos\phi\,\hat{\mathbf{x}} + s\sin\phi\,\hat{\mathbf{y}} + z\,\hat{\mathbf{z}}$, and normalizing the coordinate tangents $\partial\mathbf{r}/\partial s$, $\partial\mathbf{r}/\partial\phi$, and $\partial\mathbf{r}/\partial z$ (or projecting directly from Fig. 1.42):
 
     $$
@@ -461,6 +501,11 @@ $$
     (b) Test the divergence theorem for this function, using the quarter-cylinder (radius $2$, height $5$, $0 \le s \le 2$, $0 \le \phi \le \pi/2$, $0 \le z \le 5$) shown in Fig. 1.43.
 
     (c) Find the curl of $\mathbf{v}$.
+
+<EdDiagram
+  name="ch1-p1-43"
+  caption="Quarter-cylinder volume (0 ≤ s ≤ 2, 0 ≤ φ ≤ π/2, 0 ≤ z ≤ 5) bounded by five surfaces."
+/>
   </div>
 
   <div slot="answer">

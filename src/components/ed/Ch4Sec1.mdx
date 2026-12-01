@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch4-sec1" class="ed-sec-block">
 
@@ -64,9 +65,21 @@ $$
 
 </div>
 
+<EdDiagram
+  name="ch4-concept-polarization"
+  size="wide"
+  caption="Microscopic origins of macroscopic polarization P: induced electron-cloud stretching (p = αE) and field alignment of permanent dipoles."
+/>
+
 <ProblemCard num="4.1" title="Atomic Displacement and Ionization of Hydrogen" tag="Griffiths 4.1 · Induced Dipoles">
   <div slot="problem">
     A hydrogen atom (with the Bohr radius of half an angstrom, $R = 0.5 \times 10^{-10}\,\text{m}$) is situated between two metal plates $1\,\text{mm}$ apart, which are connected to opposite terminals of a $500\,\text{V}$ battery. What fraction of the atomic radius does the separation distance $d$ amount to, roughly? Estimate the voltage you would need with this apparatus to ionize the atom. (Use Table 4.1: $\alpha/4\pi\epsilon_0 = 0.667 \times 10^{-30}\,\text{m}^3$ for $\text{H}$.)
+
+    <EdDiagram
+      name="ch4-p4-01"
+      size="compact"
+      caption="Hydrogen atom (Bohr radius R = 0.5 Å) polarized between parallel plates separated by 1 mm at 500 V."
+    />
   </div>
 
   <div slot="answer">
@@ -173,6 +186,12 @@ $$
     $$
 
     (Note: This rigid-shift model gives $\alpha/4\pi\epsilon_0 = \frac{3}{4}a^3 \approx 0.09 \times 10^{-30}\,\text{m}^3$, compared with the experimental $0.667 \times 10^{-30}\,\text{m}^3$; the true second-order quantum perturbation also distorts the orbital shape, giving $\alpha = \frac{9}{2}(4\pi\epsilon_0 a^3)$.)
+
+    <EdDiagram
+      name="ch4-p4-02"
+      size="compact"
+      caption="Rigid-shift model of the ground-state hydrogen cloud ρ(r) = (q/πa³) e^(−2r/a): proton equilibrium at r = d ≪ a gives α = 3πε₀a³."
+    />
   </div>
 </ProblemCard>
 
@@ -209,6 +228,12 @@ $$
     $$
     \rho(0) \neq 0 \quad \text{and} \quad \rho(0) \neq \infty
     $$
+
+    <EdDiagram
+      name="ch4-p4-03"
+      size="wide"
+      caption="Electron cloud with ρ(r) = Ar vanishes at the origin, giving E_e(d) ∝ d² and nonlinear weak-field scaling p ∝ E^(1/2)."
+    />
   </div>
 </ProblemCard>
 
@@ -249,12 +274,24 @@ $$
     $$
 
     which has magnitude $2\alpha\left(\dfrac{q}{4\pi\epsilon_0}\right)^2\dfrac{1}{r^5}$ and is always **attractive** regardless of the sign of $q$.
+
+    <EdDiagram
+      name="ch4-p4-04"
+      size="compact"
+      caption="Point charge q polarizes a neutral atom (p = αE_q), producing an attractive 1/r⁵ force back on q."
+    />
   </div>
 </ProblemCard>
 
 <ProblemCard num="4.5" title="Torques Between Two Perpendicular Dipoles" tag="Griffiths 4.5 · Torque on Dipoles">
   <div slot="problem">
     Two perfect dipoles $\vec{p}_1$ and $\vec{p}_2$ are separated by a distance $r$ (Fig. 4.6), where $\vec{p}_1$ points upward ($+\hat{z}$), and $\vec{p}_2$ sits a distance $r$ to the right of $\vec{p}_1$ (along $+\hat{y}$) and points to the right ($+\hat{y}$). What is the torque on $\vec{p}_1$ due to $\vec{p}_2$? What is the torque on $\vec{p}_2$ due to $\vec{p}_1$? (In each case, find the torque on the dipole about its own center. If it bothers you that the answers are not equal and opposite, see Prob. 4.29.)
+
+    <EdDiagram
+      name="ch4-p4-05"
+      size="compact"
+      caption="Two perpendicular dipoles p₁ = p₁ ẑ at the origin and p₂ = p₂ ŷ at distance r along +ŷ."
+    />
   </div>
 
   <div slot="answer">
@@ -333,6 +370,12 @@ $$
     $$
 
     For $0 < \theta < \pi/2$, $\vec{N}$ rotates $\vec{p}$ counterclockwise toward $\theta = 0$; for $\pi/2 < \theta < \pi$, $\sin 2\theta < 0$, so $\vec{N}$ rotates $\vec{p}$ clockwise toward $\theta = \pi$. Thus the stable equilibrium orientations are **perpendicular** to the conducting plane: either straight up ($\uparrow$) or straight down ($\downarrow$).
+
+    <EdDiagram
+      name="ch4-p4-06"
+      size="compact"
+      caption="Dipole p at height z above a grounded plane z = 0 paired with its image dipole p_i at −z; torque vanishes at θ = 0 or π."
+    />
   </div>
 </ProblemCard>
 
@@ -363,6 +406,12 @@ $$
     $$
 
     (If infinity cannot be chosen as the reference point, bringing both charges from the same reference point $\vec{r}_0$ or equipotential surface gives $U = q[V(\vec{r}+\vec{d})-V(\vec{r}_0)] - q[V(\vec{r})-V(\vec{r}_0)] = q[V(\vec{r}+\vec{d})-V(\vec{r})]$, yielding the exact same result.)
+
+    <EdDiagram
+      name="ch4-p4-07"
+      size="compact"
+      caption="Physical dipole (−q at r, +q at r + d) in field E: potential difference across d gives U = −p · E."
+    />
   </div>
 </ProblemCard>
 
@@ -375,6 +424,12 @@ $$
     $$
 
     (Hint: Use Prob. 4.7 and Eq. 3.104.)
+
+    <EdDiagram
+      name="ch4-p4-08"
+      size="compact"
+      caption="Two ideal dipoles p₁ and p₂ separated by displacement vector r."
+    />
   </div>
 
   <div slot="answer">
@@ -401,6 +456,12 @@ $$
     A dipole $\vec{p}$ is a distance $r$ from a point charge $q$, and oriented so that $\vec{p}$ makes an angle $\theta$ with the vector $\vec{r}$ from $q$ to $\vec{p}$.
     1. What is the force on $\vec{p}$?
     2. What is the force on $q$?
+
+    <EdDiagram
+      name="ch4-p4-09"
+      size="compact"
+      caption="Ideal dipole p at distance r from point charge q, oriented at angle θ relative to r."
+    />
   </div>
 
   <div slot="answer">

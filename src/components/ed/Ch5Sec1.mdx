@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch5-sec1" class="ed-sec-block">
 
@@ -14,6 +15,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
    $$
    \vec{F} = Q\left[\vec{E} + (\vec{v} \times \vec{B})\right], \qquad \vec{F}_{\text{mag}} = Q(\vec{v} \times \vec{B})
    $$
+
+<EdDiagram
+  name="ch5-concept-lorentz-helical"
+  size="wide"
+  caption="Charged particle trajectories in magnetic fields: helical orbit around a uniform B field and E × B cycloid drift."
+/>
 
    - **Magnetic forces do no work:** For an infinitesimal displacement $d\vec{l} = \vec{v}\,dt$,
 
@@ -69,6 +76,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
 
    - **Translation dictionary:** $\sum_{i=1}^n (\;)q_i\vec{v}_i \sim \int_{\text{line}} (\;)\vec{I}\,dl \sim \int_{\text{surface}} (\;)\vec{K}\,da \sim \int_{\text{volume}} (\;)\vec{J}\,d\tau$.
 
+<EdDiagram
+  name="ch5-concept-currents"
+  size="wide"
+  caption="Line current I, surface current density K = dI/dl⊥, and volume current density J = dI/da⊥."
+/>
+
 5. **The Continuity Equation (Local Conservation of Charge):**
    The total current crossing an oriented surface $S$ is $I = \int_S \vec{J}\cdot d\vec{a}$. By the divergence theorem, the net outward current from a closed volume $V$ bounded by $S$ equals the rate of decrease of total charge inside $V$:
 
@@ -92,6 +105,11 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch5-p5-01"
+      caption="Circular arc geometry of radius R centered at C = (0, R) relating deflection d and horizontal travel a."
+    />
+
     1. **Sign of the charge:** Initially the particle moves to the right ($\vec{v} \parallel +\hat{x}$), and $\vec{B}$ points into the page ($-\hat{z}$). Then $\vec{v}\times\vec{B}$ points upward ($+\hat{y}$). Since the magnetic force $\vec{F} = q(\vec{v}\times\vec{B})$ deflects the particle upward, $q$ must be **positive**.
 
     2. **Geometry of the circular arc:** Inside the uniform field, the particle follows a circle of radius $R$ tangent to the incoming horizontal line at the point of entry (so the center of curvature lies a distance $R$ directly above the entry point). After moving horizontally by $a$ and vertically by $d$, the point on the circle is at horizontal distance $a$ and vertical distance $R - d$ from the center. By the Pythagorean theorem:
@@ -124,6 +142,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
   </div>
 
   <div slot="solution">
+    <EdDiagram
+      name="ch5-p5-02"
+      size="wide"
+      caption="Crossed-field trajectories in the yz-plane for cases (1), (2), and (3)."
+    />
+
     From Eq. 5.6, the general solution for motion starting at $(0, 0, 0)$ is:
 
     $$
@@ -179,6 +203,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
 
     1. First he passed the beam through uniform crossed electric and magnetic fields $\vec{E}$ and $\vec{B}$ (mutually perpendicular, and both of them perpendicular to the beam), and adjusted the electric field until he got zero deflection. What, then, was the speed of the particles (in terms of $E$ and $B$)?
     2. Then he turned off the electric field, and measured the radius of curvature, $R$, of the beam, as deflected by the magnetic field alone. In terms of $E$, $B$, and $R$, what is the charge-to-mass ratio ($q/m$) of the particles?
+
+<EdDiagram
+  name="ch5-p5-03"
+  size="wide"
+  caption="Thomson's e/m apparatus: (1) straight beam through crossed E and B velocity selector, (2) circular deflection of radius R in B alone."
+/>
   </div>
 
   <div slot="answer">
@@ -210,6 +240,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
     $$
 
     (where $k$ is a constant). Find the force on a square loop (side $a$), lying in the $yz$-plane and centered at the origin, if it carries a current $I$, flowing counterclockwise when you look down the $x$-axis.
+
+<EdDiagram
+  name="ch5-p5-04"
+  size="compact"
+  caption="Square loop in the yz-plane centered at the origin in the linearly varying magnetic field B = kz x̂."
+/>
   </div>
 
   <div slot="answer">
@@ -256,6 +292,12 @@ import ProblemCard from '../../components/ProblemCard.astro';
 
     1. If it is uniformly distributed over the surface, what is the surface current density $K$?
     2. If it is distributed in such a way that the volume current density is inversely proportional to the distance from the axis, what is $J(s)$?
+
+<EdDiagram
+  name="ch5-p5-05"
+  size="wide"
+  caption="Wire cross sections of radius a carrying current I via (a) uniform surface current K and (b) volume current J(s) ∝ 1/s."
+/>
   </div>
 
   <div slot="answer">
