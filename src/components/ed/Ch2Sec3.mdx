@@ -30,6 +30,11 @@ $$
 </div>
 
 <EdDiagram
+  name="ch2-concept-potential-path"
+  caption="Path-independent potential V(r) = −∫ E · dl across equipotential surfaces (with E = −∇V perpendicular to equipotentials)."
+/>
+
+<EdDiagram
   name="ch2-electrostatics-triangle"
   caption="Griffiths Electrostatics Triangle relating source ρ, field E, and potential V (cf. Fig. 2.35)."
 />
@@ -62,6 +67,12 @@ $$
       V(r) = -\int_\infty^R \frac{q}{4\pi\epsilon_0 \bar{r}^2}\,d\bar{r} - \int_R^r \frac{q\bar{r}}{4\pi\epsilon_0 R^3}\,d\bar{r} = \frac{q}{4\pi\epsilon_0}\left[\frac{1}{R} - \frac{1}{R^3}\left(\frac{r^2 - R^2}{2}\right)\right] = \frac{q}{4\pi\epsilon_0}\frac{1}{2R}\left(3 - \frac{r^2}{R^2}\right)
       $$
       Check: $-\vec{\nabla}V = -\dfrac{q}{4\pi\epsilon_0}\dfrac{1}{2R}\left(-\dfrac{2r}{R^2}\right)\hat{r} = \dfrac{1}{4\pi\epsilon_0}\dfrac{q}{R^3}r\hat{r}$. ✓
+
+    <EdDiagram
+      name="ch2-p2-21"
+      size="wide"
+      caption="Two-stage radial integration from ∞ to R to r < R, and smooth V(r) profile across r = R."
+    />
   </div>
 </ProblemCard>
 
@@ -85,6 +96,12 @@ $$
     $$
 
     Checking the gradient: $-\vec{\nabla}V = \dfrac{\lambda}{2\pi\epsilon_0}\dfrac{\partial}{\partial s}\ln\!\left(\dfrac{s}{a}\right)\hat{s} = \dfrac{\lambda}{2\pi\epsilon_0 s}\hat{s} = \vec{E}$. ✓
+
+    <EdDiagram
+      name="ch2-p2-22"
+      size="wide"
+      caption="Finite reference radius s = a (V(a) = 0) and logarithmic potential V(s) = −(λ/2πε₀) ln(s/a) for an infinite wire."
+    />
   </div>
 </ProblemCard>
 
@@ -109,6 +126,12 @@ $$
     $$
     V(0) = \frac{k}{\epsilon_0}\frac{b - a}{b} - \frac{k}{\epsilon_0}\left[\ln\left(\frac{a}{b}\right) + a\left(\frac{1}{a} - \frac{1}{b}\right)\right] = \frac{k}{\epsilon_0}\left\{1 - \frac{a}{b} - \ln\left(\frac{a}{b}\right) - 1 + \frac{a}{b}\right\} = \frac{k}{\epsilon_0}\ln\!\left(\frac{b}{a}\right)
     $$
+
+    <EdDiagram
+      name="ch2-p2-23"
+      size="wide"
+      caption="Integrating ∞ → b → a → 0 across the thick spherical shell (ρ = k/r²), showing constant potential V(0) inside r ≤ a."
+    />
   </div>
 </ProblemCard>
 
@@ -129,6 +152,12 @@ $$
     $$
     V(b) - V(0) = -\int_0^b \vec{E}\cdot d\vec{l} = -\frac{\rho}{2\epsilon_0}\int_0^a s\,ds - \frac{\rho a^2}{2\epsilon_0}\int_a^b \frac{1}{s}\,ds = -\frac{\rho a^2}{4\epsilon_0} - \frac{\rho a^2}{2\epsilon_0}\ln\!\left(\frac{b}{a}\right) = -\frac{\rho a^2}{4\epsilon_0}\left(1 + 2\ln\left(\frac{b}{a}\right)\right)
     $$
+
+    <EdDiagram
+      name="ch2-p2-24"
+      size="wide"
+      caption="Radial path s: 0 → a → b in the coaxial cable and resulting potential drop V(s) − V(0)."
+    />
   </div>
 </ProblemCard>
 
@@ -139,6 +168,12 @@ $$
     2. A uniform line charge $\lambda$ of length $2L$.
     3. A uniform disk of radius $R$ and surface charge $\sigma$.
     Compute $\vec{E} = -\vec{\nabla}V$ in each case. What happens in (1) if the right-hand charge is changed to $-q$? Explain carefully.
+
+    <EdDiagram
+      name="ch2-p2-25"
+      size="wide"
+      caption="Three symmetric configurations evaluated at (0, 0, z): (1) two point charges, (2) line segment 2L, and (3) circular disk R."
+    />
   </div>
 
   <div slot="answer">
@@ -166,6 +201,12 @@ $$
 <ProblemCard num="2.26" title="Potential Difference of a Uniformly Charged Conical Surface" tag="Griffiths 2.26 · Surface Potential">
   <div slot="problem">
     A conical surface (an empty ice-cream cone) carries a uniform surface charge $\sigma$. The height of the cone is $h$, as is the radius of the top. Find the potential difference $V(a) - V(b)$ between points $a$ (the vertex) and $b$ (the center of the top).
+
+    <EdDiagram
+      name="ch2-p2-26"
+      size="compact"
+      caption="45° conical surface (height h, top radius h): ring element at slant distance r from vertex a and distance r̄ to top center b."
+    />
   </div>
 
   <div slot="answer">
@@ -191,6 +232,12 @@ $$
 <ProblemCard num="2.27" title="Potential and Field on the Axis of a Charged Solid Cylinder" tag="Griffiths 2.27 · Volume Potential">
   <div slot="problem">
     Find the potential on the axis of a uniformly charged solid cylinder, a distance $z$ from the center. The length of the cylinder is $L$, its radius is $R$, and the charge density is $\rho$. Use your result to calculate the electric field at this point (assume $z > L/2$).
+
+    <EdDiagram
+      name="ch2-p2-27"
+      size="compact"
+      caption="Solid cylinder (length L, radius R) sliced into thin disks of thickness dx at distance x from axial field point P(z)."
+    />
   </div>
 
   <div slot="answer">
@@ -242,6 +289,12 @@ $$
     $$
 
     Substituting $\rho = \dfrac{q}{\frac{4}{3}\pi R^3}$ gives $V(r) = \dfrac{q}{8\pi\epsilon_0 R}\left(3 - \dfrac{r^2}{R^2}\right)$, matching Prob. 2.21. ✓
+
+    <EdDiagram
+      name="ch2-p2-28"
+      size="compact"
+      caption="Direct interior potential integration at P(z): source element at (r', θ') with separation r and radial split at r' = z."
+    />
   </div>
 </ProblemCard>
 
@@ -260,6 +313,12 @@ $$
     $$
     \nabla^2 V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \rho(\vec{r}')\left[\nabla^2\left(\frac{1}{\mathscr{r}}\right)\right]d\tau' = \frac{1}{4\pi\epsilon_0}\int \rho(\vec{r}')\left[-4\pi\delta^3(\vec{r} - \vec{r}')\right]d\tau' = -\frac{1}{\epsilon_0}\rho(\vec{r}) \quad\checkmark
     $$
+
+    <EdDiagram
+      name="ch2-p2-29"
+      size="compact"
+      caption="Laplacian ∇²(1/r) = −4πδ³(r − r') sifts out the local charge density ρ(r) at r' = r."
+    />
   </div>
 </ProblemCard>
 
@@ -278,6 +337,12 @@ $$
     1. **Infinite plane:** $\vec{E}_{\text{above}} = \frac{\sigma}{2\epsilon_0}\hat{n}$, $\vec{E}_{\text{below}} = -\frac{\sigma}{2\epsilon_0}\hat{n} \implies \Delta\vec{E} = \frac{\sigma}{\epsilon_0}\hat{n}$. **Parallel plates:** $E = 0$ on one side, $\sigma/\epsilon_0$ on the other $\implies \Delta E = \sigma/\epsilon_0$. **Spherical shell:** $\vec{E}_{\text{out}}(R) = \frac{\sigma}{\epsilon_0}\hat{r}$, $\vec{E}_{\text{in}} = 0 \implies \Delta\vec{E} = \frac{\sigma}{\epsilon_0}\hat{r}$. ✓
     2. **Hollow cylinder:** Outside ($s > R$), $E(2\pi s l) = \frac{\sigma(2\pi R l)}{\epsilon_0} \implies \vec{E}_{\text{out}} = \frac{\sigma R}{\epsilon_0 s}\hat{s} = \frac{\sigma}{\epsilon_0}\hat{s}$ at $s = R$. Inside ($s < R$), $Q_{\text{enc}} = 0 \implies \vec{E}_{\text{in}} = \mathbf{0}$. Jump: $\Delta\vec{E} = \frac{\sigma}{\epsilon_0}\hat{s}$. ✓
     3. **Spherical shell potential:** At $r = R$, $V_{\text{out}}(R) = \frac{R\sigma}{\epsilon_0} = V_{\text{in}}$. Meanwhile $\left.\frac{\partial V_{\text{out}}}{\partial r}\right|_R = -\frac{\sigma}{\epsilon_0}$ and $\frac{\partial V_{\text{in}}}{\partial r} = 0$, so $\frac{\partial V_{\text{out}}}{\partial r} - \frac{\partial V_{\text{in}}}{\partial r} = -\frac{\sigma}{\epsilon_0}$. ✓
+
+    <EdDiagram
+      name="ch2-p2-30"
+      size="wide"
+      caption="Boundary condition checks: (1) infinite plane ΔE = σ/ε₀, (2) hollow tube radial jump, and (3) spherical shell potential kink at r = R."
+    />
   </div>
 </ProblemCard>
 

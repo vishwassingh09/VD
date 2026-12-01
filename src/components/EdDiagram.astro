@@ -1,24 +1,16 @@
 ---
 interface Props {
-  name:
-    | 'coulomb-vectors'
-    | 'gaussian-pillbox'
-    | 'uniqueness-conductors'
-    | 'method-of-images'
-    | 'separation-slot'
-    | 'multipole-geometry'
-    | 'ch2-gauss-surfaces'
-    | 'ch2-electrostatics-triangle'
-    | 'ch2-conductors-cavities'
-    | 'ch2-two-wires';
+  name: string;
   caption?: string;
   alt?: string;
+  size?: 'compact' | 'normal' | 'wide';
 }
 
-const { name, caption, alt } = Astro.props;
+const { name, caption, alt, size = 'normal' } = Astro.props;
 const label = alt ?? caption ?? name;
+const sizeClass = size === 'compact' ? 'is-compact' : size === 'wide' ? 'is-wide' : '';
 ---
-<figure class="physics-diagram-figure">
+<figure class={`physics-diagram-figure ${sizeClass}`}>
     <img
         src={`/diagrams/ed/${name}.svg`}
         alt={label}
@@ -30,9 +22,9 @@ const label = alt ?? caption ?? name;
 
 <style is:global>
 .physics-diagram-figure {
-    margin: 20px auto;
-    padding: 16px;
-    max-width: 520px;
+    margin: 18px auto;
+    padding: 14px 16px;
+    max-width: 540px;
     background: var(--container-bg, #ffffff);
     border: 1px solid var(--border-color, #e2e8f0);
     border-radius: 10px;
@@ -40,9 +32,18 @@ const label = alt ?? caption ?? name;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
+.physics-diagram-figure.is-compact {
+    max-width: 480px;
+    margin: 14px auto;
+    padding: 12px 14px;
+}
+
+.physics-diagram-figure.is-wide {
+    max-width: 700px;
+}
+
 .physics-diagram-img {
     width: 100%;
-    max-width: 480px;
     height: auto;
     display: block;
     margin: 0 auto;

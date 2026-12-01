@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch2-sec4" class="ed-sec-block">
 
@@ -20,11 +21,23 @@ $$
 
 </div>
 
+<EdDiagram
+  name="ch2-concept-energy"
+  size="wide"
+  caption="Left: Step-by-step assembly of discrete point charges. Right: Electrostatic energy stored in the electric field across all space."
+/>
+
 <ProblemCard num="2.31" title="Work to Assemble Four Alternating Charges on a Square" tag="Griffiths 2.31 · Point Charge Energy">
   <div slot="problem">
     Three charges ($-q, +q, -q$) are situated at three corners of a square of side $a$ (with $+q$ diagonally opposite the fourth corner).
     1. How much work does it take to bring in another charge, $+q$, from far away and place it in the fourth corner?
     2. How much work does it take to assemble the whole configuration of four charges?
+
+    <EdDiagram
+      name="ch2-p2-31"
+      size="compact"
+      caption="Square of side a with three alternating charges (−q, +q, −q) and the fourth charge +q brought in from ∞."
+    />
   </div>
 
   <div slot="answer">
@@ -48,6 +61,12 @@ $$
 <ProblemCard num="2.32" title="Two Repelling Charges Released from Rest" tag="Griffiths 2.32 · Energy Conservation">
   <div slot="problem">
     Two positive point charges, $q_A$ and $q_B$ (masses $m_A$ and $m_B$), are at rest, held together by a massless string of length $a$. Now the string is cut, and the particles fly off in opposite directions. How fast is each one going when they are far apart?
+
+    <EdDiagram
+      name="ch2-p2-32"
+      size="compact"
+      caption="Before and after cutting the string: electrostatic potential energy converts into kinetic energy with zero net momentum."
+    />
   </div>
 
   <div slot="answer">
@@ -76,6 +95,12 @@ $$
 <ProblemCard num="2.33" title="1D Madelung Constant of an Infinite Alternating Chain" tag="Griffiths 2.33 · Point Charge Energy">
   <div slot="problem">
     Consider an infinite chain of point charges, $\pm q$ (with alternating signs), strung out along the $x$-axis, each a distance $a$ from its nearest neighbors. Find the work per particle required to assemble this system (determine $\alpha$ in $W = -\alpha\dfrac{q^2}{4\pi\epsilon_0 a}$).
+
+    <EdDiagram
+      name="ch2-p2-33"
+      size="wide"
+      caption="Infinite 1D alternating chain ±q with spacing a: symmetric neighbor pairs at distances a, 2a, 3a, … from the reference +q."
+    />
   </div>
 
   <div slot="answer">
@@ -121,12 +146,24 @@ $$
        W = \frac{1}{4\pi\epsilon_0}\frac{q^2}{2}\left(\frac{1}{a} + \frac{1}{5R} - \frac{1}{a} + \frac{1}{R}\right) = \frac{1}{4\pi\epsilon_0}\left(\frac{3}{5}\frac{q^2}{R}\right)
        $$
        As $a \to \infty$, the surface term $\dfrac{1}{4\pi\epsilon_0}\dfrac{q^2}{2a} \to 0$.
+
+       <EdDiagram
+         name="ch2-p2-34"
+         size="wide"
+         caption="Three equivalent domains for computing the energy of a solid sphere: (1) ½∫ ρV dτ, (2) all-space field energy, and (3) finite sphere a > R + surface flux."
+       />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.35" title="Energy of a Solid Sphere by Layer-by-Layer Assembly" tag="Griffiths 2.35 · Snowball Method">
   <div slot="problem">
     Compute the energy of a uniformly charged solid sphere (radius $R$, charge $q$) by assembling it like a snowball, layer by layer: find $dW$ to add charge $dq$ of thickness $dr$ onto a sphere of radius $r$, and integrate $r: 0 \to R$.
+
+    <EdDiagram
+      name="ch2-p2-35"
+      size="compact"
+      caption="Snowball method: adding a thin charged shell dq̄ of thickness dr onto an existing sphere of radius r and charge q̄."
+    />
   </div>
 
   <div slot="answer">
@@ -172,12 +209,24 @@ $$
        $$
        W_{\text{tot}} = \frac{q^2}{8\pi\epsilon_0}\left(\frac{1}{a} + \frac{1}{b} - \frac{2}{b}\right) = \frac{q^2}{8\pi\epsilon_0}\left(\frac{1}{a} - \frac{1}{b}\right) \quad\checkmark
        $$
+
+       <EdDiagram
+         name="ch2-p2-36"
+         size="wide"
+         caption="(1) Net field E exists only in the gap a < r < b; (2) Individual fields E₁, E₂ overlap destructively for r > b."
+       />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.37" title="Interaction Energy of Two Point Charges via Field Integral" tag="Griffiths 2.37 · Interaction Energy">
   <div slot="problem">
     Find the interaction energy $W_i = \epsilon_0 \int \vec{E}_1\cdot\vec{E}_2\,d\tau$ for two point charges, $q_1$ and $q_2$, a distance $a$ apart. (Put $q_1$ at the origin and $q_2$ at $(0, 0, a)$, use spherical coordinates, and do the $r$ integral first.)
+
+    <EdDiagram
+      name="ch2-p2-37"
+      size="compact"
+      caption="Two-charge interaction geometry: q₁ at origin, q₂ at (0, 0, a), separation r, and angle β between E₁ and E₂ at P(r, θ, φ)."
+    />
   </div>
 
   <div slot="answer">

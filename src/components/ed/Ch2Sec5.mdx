@@ -30,8 +30,14 @@ $$
 </div>
 
 <EdDiagram
-  name="ch2-conductors-cavities"
-  caption="Left: Concentric metal sphere & shell (Prob. 2.38). Right: Conducting sphere with two cavities holding qₐ, q_b (Prob. 2.39)."
+  name="ch2-concept-conductor-pressure"
+  size="wide"
+  caption="Left: Five fundamental properties of an electrostatic conductor. Right: Origin of electrostatic surface pressure P = σ²/(2ε₀) = (ε₀/2)E²."
+/>
+
+<EdDiagram
+  name="ch2-concept-capacitor"
+  caption="General two-conductor capacitor (+Q at V₊, −Q at V₋) with potential difference V = −∫ E · dl and capacitance C = Q/V."
 />
 
 <ProblemCard num="2.38" title="Metal Sphere Surrounded by a Concentric Metal Shell" tag="Griffiths 2.38 · Conductors">
@@ -58,6 +64,12 @@ $$
        V(0) = -\int_\infty^b \frac{q}{4\pi\epsilon_0 r^2}\,dr - \int_a^R \frac{q}{4\pi\epsilon_0 r^2}\,dr = \frac{1}{4\pi\epsilon_0}\left(\frac{q}{b} + \frac{q}{R} - \frac{q}{a}\right)
        $$
     3. Grounding drains $+q$ off the outer surface ($\sigma_b \to 0$), leaving $\vec{E} = \mathbf{0}$ for $r > a$. Thus $V(0) = -\int_a^R \dfrac{q}{4\pi\epsilon_0 r^2}\,dr = \dfrac{1}{4\pi\epsilon_0}\left(\dfrac{q}{R} - \dfrac{q}{a}\right)$.
+
+    <EdDiagram
+      name="ch2-p2-38"
+      size="wide"
+      caption="Left: Isolated metal sphere & concentric shell (induced −q at a, +q at b). Right: Grounding b drains σ_b → 0."
+    />
   </div>
 </ProblemCard>
 
@@ -88,6 +100,12 @@ $$
     3. Inside each spherical cavity, the uniform wall charge exerts zero field inside, leaving only the centered point charge's field: $\vec{E}_a = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_a}{r_a^2}\hat{r}_a$ and $\vec{E}_b = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_b}{r_b^2}\hat{r}_b$.
     4. By symmetry around each centered charge, the net force on $q_a$ and $q_b$ is **zero**.
     5. Bringing $q_c$ outside redistributes $\sigma_R$ and alters $\vec{E}_{\text{out}}$, **but $\sigma_a, \sigma_b, \vec{E}_a, \vec{E}_b$ and the zero forces remain unchanged** because the conductor is an equipotential shield.
+
+    <EdDiagram
+      name="ch2-p2-39"
+      size="compact"
+      caption="Conducting sphere with two spherical cavities (qₐ, q_b) completely shielded from an external charge q_c."
+    />
   </div>
 </ProblemCard>
 
@@ -105,6 +123,12 @@ $$
   <div slot="solution">
     1. **No.** Only the exterior field is shielded; if $q$ is placed off-center close to one side of the cavity wall, it induces a concentrated opposite charge on the nearby wall and feels an attractive force toward it.
     2. **No.** Usually an external charge $q$ induces opposite charge on the near face and like charge on the far face, creating net attraction; however, as noted in Griffiths footnote 12 (Levin & Johnson), certain sharp/bowl-like geometries can produce a repulsive force at special locations.
+
+    <EdDiagram
+      name="ch2-p2-40"
+      size="wide"
+      caption="(1) Off-center charge inside a cavity attracts toward the wall; (2) External charge usually attracts an uncharged conductor, though special non-convex shapes can repel."
+    />
   </div>
 </ProblemCard>
 
@@ -125,12 +149,24 @@ $$
     $$
     P = \frac{\epsilon_0}{2}E^2 = \frac{\epsilon_0}{2}\frac{Q^2}{\epsilon_0^2 A^2} = \frac{Q^2}{2\epsilon_0 A^2}
     $$
+
+    <EdDiagram
+      name="ch2-p2-41"
+      size="compact"
+      caption="Symmetric +Q plates: charge resides purely on the outer faces (E = 0 inside), creating outward pressure P = Q²/(2ε₀A²)."
+    />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.42" title="Repulsion Between the Northern and Southern Hemispheres of a Metal Sphere" tag="Griffiths 2.42 · Electrostatic Pressure">
   <div slot="problem">
     A metal sphere of radius $R$ carries a total charge $Q$. What is the force of repulsion between the "northern" hemisphere and the "southern" hemisphere?
+
+    <EdDiagram
+      name="ch2-p2-42"
+      size="compact"
+      caption="Outward electrostatic pressure f da at colatitude θ on the northern hemisphere, with vertical component f_z = f cos θ."
+    />
   </div>
 
   <div slot="answer">
@@ -157,6 +193,12 @@ $$
 <ProblemCard num="2.43" title="Capacitance per Unit Length of Coaxial Cylinders" tag="Griffiths 2.43 · Capacitors">
   <div slot="problem">
     Find the capacitance per unit length of two coaxial metal cylindrical tubes of radii $a$ and $b$ ($b > a$).
+
+    <EdDiagram
+      name="ch2-p2-43"
+      size="wide"
+      caption="Coaxial cylindrical capacitor of inner radius a (+Q), outer radius b (−Q), and length L."
+    />
   </div>
 
   <div slot="answer">
@@ -181,6 +223,12 @@ $$
     Suppose the plates of a parallel-plate capacitor move closer together by an infinitesimal distance $\epsilon$, as a result of their mutual attraction.
     1. Use the electrostatic pressure $P = \frac{\epsilon_0}{2}E^2$ to express the work done by electrostatic forces, in terms of $E$ and plate area $A$.
     2. Use $W = \frac{\epsilon_0}{2}\int E^2\,d\tau$ to express the energy lost by the field in this process.
+
+    <EdDiagram
+      name="ch2-p2-44"
+      size="compact"
+      caption="Moving the top plate inward by ε sweeps out volume ΔV = Aε where field energy (ε₀/2)E²Aε is converted to mechanical work."
+    />
   </div>
 
   <div slot="answer">

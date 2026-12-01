@@ -8,6 +8,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
 <ProblemCard num="2.45" title="Electric Field Above the Center of a Uniformly Charged Square Sheet" tag="Griffiths 2.45 · Surface Charge">
   <div slot="problem">
     Find the electric field at a height $z$ above the center of a square sheet (side $a$) carrying a uniform surface charge $\sigma$. Check your result for the limiting cases $a \to \infty$ and $z \gg a$.
+
+    <EdDiagram
+      name="ch2-p2-45"
+      size="compact"
+      caption="Square sheet of side a decomposed into concentric square ribbon frames of side ã and strip width dã/2."
+    />
   </div>
 
   <div slot="answer">
@@ -65,12 +71,24 @@ import EdDiagram from '../../components/EdDiagram.astro';
     $$
     \rho = \frac{3k\epsilon_0}{r^2}\left[1 + \sin\phi(2\cos^2\theta - 1)\right] = \frac{3k\epsilon_0}{r^2}(1 + \cos 2\theta\sin\phi)
     $$
+
+    <EdDiagram
+      name="ch2-p2-46"
+      size="compact"
+      caption="Spherical coordinate basis (r̂, θ̂, φ̂) at (r, θ, φ) used to evaluate ρ = ε₀(∇ · E)."
+    />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.47" title="Net Force Between Hemispheres of a Uniformly Charged Solid Sphere" tag="Griffiths 2.47 · Volume Force">
   <div slot="problem">
     Find the net force that the southern hemisphere of a uniformly charged solid sphere exerts on the northern hemisphere. Express your answer in terms of the radius $R$ and the total charge $Q$.
+
+    <EdDiagram
+      name="ch2-p2-47"
+      size="compact"
+      caption="Volume element dτ inside the northern hemisphere experiencing outward force density f = ρE with z-component f_z = f cos θ."
+    />
   </div>
 
   <div slot="answer">
@@ -91,6 +109,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
 <ProblemCard num="2.48" title="Potential Difference on an Inverted Hemispherical Bowl" tag="Griffiths 2.48 · Potential Integral">
   <div slot="problem">
     An inverted hemispherical bowl of radius $R$ carries a uniform surface charge density $\sigma$. Find the potential difference between the "north pole" and the center.
+
+    <EdDiagram
+      name="ch2-p2-48"
+      size="compact"
+      caption="Inverted hemispherical bowl of radius R: ring at colatitude θ has distance R to center C and chord distance r = R√(2(1 − cos θ)) to the north pole."
+    />
   </div>
 
   <div slot="answer">
@@ -137,6 +161,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
       $$
       W = \frac{1}{2}\int_0^R (kr)\left[\frac{k}{3\epsilon_0}\left(R^3 - \frac{r^3}{4}\right)\right]4\pi r^2\,dr = \frac{2\pi k^2}{3\epsilon_0}\left(\frac{R^7}{4} - \frac{R^7}{28}\right) = \frac{\pi k^2 R^7}{7\epsilon_0} \quad\checkmark
       $$
+
+      <EdDiagram
+        name="ch2-p2-49"
+        size="wide"
+        caption="Sphere with ρ(r) = kr and its interior/exterior E(r) and V(r) profiles used in the two energy calculations."
+      />
   </div>
 </ProblemCard>
 
@@ -159,6 +189,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
        $$
        Q = \int \rho\,d\tau = \epsilon_0 A\left(4\pi - 4\pi\lambda^2\int_0^\infty r e^{-\lambda r}\,dr\right) = 4\pi\epsilon_0 A\left(1 - \lambda^2\frac{1}{\lambda^2}\right) = 0
        $$
+
+       <EdDiagram
+         name="ch2-p2-50"
+         size="wide"
+         caption="Screened (Yukawa) potential V(r) = A e^(−λr)/r: positive point charge at origin surrounded by an equal and opposite screening cloud."
+       />
   </div>
 </ProblemCard>
 
@@ -187,13 +223,14 @@ import EdDiagram from '../../components/EdDiagram.astro';
     $$
 
     (Equivalently, integrating in polar coordinates centered *on the rim* $(r, \theta)$ with $r \in [0, 2R\cos\theta]$ and $\theta \in [-\pi/2, \pi/2]$ gives $V = \frac{\sigma}{4\pi\epsilon_0}\int_{-\pi/2}^{\pi/2} 2R\cos\theta\,d\theta = \frac{\sigma R}{\pi\epsilon_0}$, confirming the double integral equals $2$!)
+
+    <EdDiagram
+      name="ch2-p2-51"
+      size="wide"
+      caption="Left: Disk-centered coordinates (s, φ). Right: Rim-centered polar coordinates (r, θ) with chord boundary r_max = 2R cos θ."
+    />
   </div>
 </ProblemCard>
-
-<EdDiagram
-  name="ch2-two-wires"
-  caption="Two parallel infinite line charges ±λ at y = ±a and circular cylindrical equipotentials (Prob. 2.52)."
-/>
 
 <ProblemCard num="2.52" title="Equipotential Cylinders of Two Opposite Infinite Line Charges" tag="Griffiths 2.52 · Line Charge Potentials">
   <div slot="problem">
@@ -217,6 +254,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
        y^2 + z^2 + a^2 - 2ay\left(\frac{k+1}{k-1}\right) = 0 \implies (y - y_0)^2 + z^2 = R^2
        $$
        which is a circular cylinder with center $y_0 = a\dfrac{k+1}{k-1} = a\coth\!\left(\dfrac{2\pi\epsilon_0 V_0}{\lambda}\right)$ and radius $R = \sqrt{y_0^2 - a^2} = \dfrac{a}{\left|\sinh(2\pi\epsilon_0 V_0/\lambda)\right|}$.
+
+       <EdDiagram
+         name="ch2-two-wires"
+         size="compact"
+         caption="Two parallel infinite line charges ±λ at y = ±a with distances s₊, s₋ and circular cylindrical equipotentials centered at (y₀, 0)."
+       />
   </div>
 </ProblemCard>
 
@@ -245,6 +288,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
        V(x) = V_0\left(\frac{x}{d}\right)^{4/3}, \qquad \rho(x) = -\epsilon_0 V'' = -\frac{4\epsilon_0 V_0}{9(d^2 x)^{2/3}}, \qquad v(x) = \sqrt{\frac{2qV_0}{m}}\left(\frac{x}{d}\right)^{2/3}
        $$
     4. Evaluating $|I|$ from $V_0 = \left(\frac{81 I^2 m}{32\epsilon_0^2 A^2 q}\right)^{1/3} d^{4/3}$ yields $I = K V_0^{3/2}$ with $K = \dfrac{4\epsilon_0 A}{9d^2}\sqrt{\dfrac{2q}{m}}$.
+
+    <EdDiagram
+      name="ch2-p2-53"
+      size="wide"
+      caption="Parallel-plate vacuum diode and Child-Langmuir spatial profiles V(x), v(x), and |ρ(x)|."
+    />
   </div>
 </ProblemCard>
 
@@ -269,6 +318,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
        $$
     3. For a centered sphere of radius $R$: $\oint_S \vec{E}\cdot d\vec{a} = \frac{q}{\epsilon_0}\left(1 + \frac{R}{\lambda}\right)e^{-R/\lambda}$ and $\frac{1}{\lambda^2}\int_V V\,d\tau = \frac{q}{\epsilon_0}\left[1 - \left(1 + \frac{R}{\lambda}\right)e^{-R/\lambda}\right]$, summing to $q/\epsilon_0$. Deforming a small patch from $R$ to $S$ changes both terms by equal and opposite amounts, extending the identity to any closed surface and arbitrary charge distribution ($Q_{\text{enc}}/\epsilon_0$).
     4. Divergence theorem yields $\vec{\nabla}\cdot\vec{E} + \dfrac{1}{\lambda^2}V = \dfrac{\rho}{\epsilon_0}$ and $\left(\nabla^2 - \dfrac{1}{\lambda^2}\right)V = -\dfrac{\rho}{\epsilon_0}$. Inside a conductor, $\vec{E} = \mathbf{0} \implies V = V_0 = \text{const} \implies \rho = \dfrac{\epsilon_0 V_0}{\lambda^2}$ is uniform throughout the volume, with any remaining charge on the surface.
+
+    <EdDiagram
+      name="ch2-p2-54"
+      size="wide"
+      caption="Left: Deforming a closed surface S around q preserves the Yukawa Gauss identity. Right: A Yukawa conductor holds uniform bulk charge ρ = ε₀V₀/λ²."
+    />
   </div>
 </ProblemCard>
 
@@ -285,6 +340,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
     $\rho = \epsilon_0\vec{\nabla}\cdot\vec{E} = \epsilon_0\dfrac{\partial(ax)}{\partial x} = \epsilon_0 a$.
 
     Yet $\vec{E} = ay\,\hat{y}$ or $\vec{E} = \frac{a}{3}\vec{r}$ also satisfy $\vec{\nabla}\cdot\vec{E} = a$ and $\vec{\nabla}\times\vec{E} = \mathbf{0}$! Differential equations require **boundary conditions** to yield a unique solution. Because $\rho$ fills all space, neither "$\vec{E} \to 0$ at $\infty$" nor spherical symmetry around a single origin exists—so "the field of uniform charge filling all space" is ill-posed (Coulomb's integral doesn't converge either).
+
+    <EdDiagram
+      name="ch2-p2-55"
+      size="wide"
+      caption="Three distinct curl-free fields with identical uniform charge density ρ = ε₀a, illustrating why boundary conditions are essential."
+    />
   </div>
 </ProblemCard>
 
@@ -311,6 +372,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
     $$
 
     Lifetime at luminosity $P = 3.86\times 10^{26}\text{ W}$: $t = \dfrac{|W_{\text{grav}}|}{P} = \dfrac{2.28\times 10^{41}}{3.86\times 10^{26}} = 5.90\times 10^{14}\text{ s} \approx 1.87\times 10^7\text{ years}$ (too short for Earth's geological age—the Kelvin-Helmholtz argument before nuclear fusion was discovered).
+
+    <EdDiagram
+      name="ch2-p2-56"
+      size="wide"
+      caption="Electrostatic vs. gravitational self-energy of a uniform sphere, and the Sun's Kelvin-Helmholtz gravitational lifetime."
+    />
   </div>
 </ProblemCard>
 
@@ -342,6 +409,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
        $$
        \lambda(x) = \frac{dq}{dx} = 2\pi r\frac{Q}{4\pi a c^2\sqrt{x^2/a^4 + r^2/c^4}}\frac{c^2}{r}\sqrt{\frac{x^2}{a^4} + \frac{r^2}{c^4}} = \frac{Q}{2a} \quad\text{(constant!)}.
        $$
+
+       <EdDiagram
+         name="ch2-p2-57"
+         size="wide"
+         caption="Three degenerate limits of a conducting ellipsoid: (1) disk (c → 0), (2) infinite ribbon (c → 0, b → ∞), and (3) needle (b = c → 0, uniform λ)."
+       />
   </div>
 </ProblemCard>
 
@@ -365,6 +438,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
     2. By the same symmetry along side-bisecting spokes:
        - **$n = 4$:** $4 - 8v + v^2 + 2v^3 = 0$ ($v = 2r^2/a^2$) yields $r = 0.546936\,a$.
        - **$n = 5$:** Solving $E_x = 0$ numerically yields $r = 0.688917\,a$. As $n \to \infty$, the zero-field points fill out a circle approaching the ring itself ($r \to a$).
+
+       <EdDiagram
+         name="ch2-p2-58"
+         size="wide"
+         caption="Zero-field equilibrium points (green dots) for n = 3, 4, 5 equal charges on a circle of radius a: center plus n off-center saddle points."
+       />
   </div>
 </ProblemCard>
 
@@ -380,12 +459,24 @@ import EdDiagram from '../../components/EdDiagram.astro';
   <div slot="solution">
     - **General case — False:** Take a neutral ($Q = 0$) conducting sphere in the external field of a nearby point charge $+q$. Induced opposite charge on the near side makes the force **attractive** toward $q$. Reversing $\vec{E}_e \to -\vec{E}_e$ (changing $+q$ to $-q$) also reverses all induced charges, so the force remains **attractive** (same direction, NOT reversed!).
     - **Uniform external field — True:** In a uniform field $\vec{E}_e$, the force on the induced dipole/multipole charges sums to zero, leaving $\vec{F} = Q\vec{E}_e$, which strictly reverses when $\vec{E}_e \to -\vec{E}_e$.
+
+    <EdDiagram
+      name="ch2-p2-59"
+      size="wide"
+      caption="Left: Counterexample in a non-uniform field (both +q and −q attract a neutral sphere to the left). Right: Uniform E_e strictly reverses F = QE_e."
+    />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.60" title="Work to Extract a Central Charge from a Conducting Shell" tag="Griffiths 2.60 · Electrostatic Energy">
   <div slot="problem">
     A point charge $q$ is at the center of an uncharged spherical conducting shell, of inner radius $a$ and outer radius $b$. How much work does it take to move the charge out to infinity (through a tiny hole drilled in the shell)?
+
+    <EdDiagram
+      name="ch2-p2-60"
+      size="wide"
+      caption="Extracting central charge +q through a tiny hole in an uncharged conducting shell (inner radius a, outer radius b) to infinity."
+    />
   </div>
 
   <div slot="answer">
@@ -428,6 +519,12 @@ import EdDiagram from '../../components/EdDiagram.astro';
     If $(n-1)$ charges sit on the rim and $1$ sits at the center (distance $R$ from each rim charge), the dimensionless energy is $\Omega_{n-1} + (n - 1)$:
     - **$N = 11$:** $\Omega_{10} + 10 = 48.6245 > \Omega_{11} = 48.5757$ $\implies$ **all 11 on the rim** wins.
     - **$N = 12$:** $\Omega_{11} + 11 = 59.5757 < \Omega_{12} = 59.8074$ $\implies$ **11 on the rim + 1 at the center** wins! (Unlike 3D conductors, 2D charges obeying $1/r$ Coulomb repulsion do *not* all sit on the boundary!)
+
+    <EdDiagram
+      name="ch2-p2-61"
+      size="wide"
+      caption="Minimum-energy configurations on a disk of radius R: for N = 11 all charges sit on the rim, whereas for N = 12 one charge moves to the center."
+    />
   </div>
 </ProblemCard>
 

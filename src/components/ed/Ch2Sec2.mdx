@@ -26,7 +26,14 @@ $$
 </div>
 
 <EdDiagram
+  name="ch2-concept-flux-curl"
+  size="wide"
+  caption="Gauss's law (enclosed vs. external charges through closed surface S) and path independence of conservative electrostatic fields (∇ × E = 0)."
+/>
+
+<EdDiagram
   name="ch2-gauss-surfaces"
+  size="wide"
   caption="Three symmetry geometries for Gauss's law & superposition: spherical, coaxial cylindrical, and overlapping ±ρ spheres."
 />
 
@@ -55,6 +62,12 @@ $$
        $$
        Q_{\text{enc}} = \int \rho\,d\tau = \int_0^R (5\epsilon_0 k r^2)(4\pi r^2\,dr) = 20\pi\epsilon_0 k \int_0^R r^4\,dr = 4\pi\epsilon_0 k R^5 \quad\checkmark
        $$
+
+       <EdDiagram
+         name="ch2-p2-09"
+         size="wide"
+         caption="Radial field E = kr³ r̂ through Gaussian sphere R, with corresponding charge density ρ = 5ε₀kr²."
+       />
   </div>
 </ProblemCard>
 
@@ -75,6 +88,12 @@ $$
     $$
     \int_{\text{one face}} \vec{E}\cdot d\vec{a} = \frac{1}{24}\oint_{\text{large cube}} \vec{E}\cdot d\vec{a} = \frac{q}{24\epsilon_0}
     $$
+
+    <EdDiagram
+      name="ch2-p2-10"
+      size="wide"
+      caption="Left: Charge q at back corner of single cube. Right: 2×2×2 assembly of 8 cubes placing q at the center of 24 identical outer faces."
+    />
   </div>
 </ProblemCard>
 
@@ -95,6 +114,12 @@ $$
       E(4\pi r^2) = \frac{\sigma(4\pi R^2)}{\epsilon_0} \implies \vec{E} = \frac{\sigma R^2}{\epsilon_0 r^2}\,\hat{r} = \frac{1}{4\pi\epsilon_0}\frac{q}{r^2}\,\hat{r}
       $$
     Identical to Prob. 2.7, with far less algebra.
+
+    <EdDiagram
+      name="ch2-p2-11"
+      size="wide"
+      caption="Spherical Gaussian surfaces inside (r < R) and outside (r > R) a uniformly charged shell, showing the σ/ε₀ jump at r = R."
+    />
   </div>
 </ProblemCard>
 
@@ -117,6 +142,12 @@ $$
     $$
 
     Since $q = \frac{4}{3}\pi R^3\rho$, this equals $\dfrac{1}{4\pi\epsilon_0}\dfrac{q}{R^3}\vec{r}$, matching Prob. 2.8.
+
+    <EdDiagram
+      name="ch2-p2-12"
+      size="wide"
+      caption="Inner Gaussian sphere (r < R) inside a uniformly charged solid sphere, yielding linear field E(r) = ρr/(3ε₀)."
+    />
   </div>
 </ProblemCard>
 
@@ -137,6 +168,12 @@ $$
     $$
     \oint \vec{E}\cdot d\vec{a} = E(2\pi s l) = \frac{Q_{\text{enc}}}{\epsilon_0} = \frac{\lambda l}{\epsilon_0} \implies \vec{E} = \frac{\lambda}{2\pi\epsilon_0 s}\,\hat{s}
     $$
+
+    <EdDiagram
+      name="ch2-p2-13"
+      size="compact"
+      caption="Coaxial cylindrical Gaussian surface (radius s, length l): end caps have zero flux (da_cap ⊥ E) while curved wall has E ∥ da."
+    />
   </div>
 </ProblemCard>
 
@@ -163,6 +200,12 @@ $$
     $$
     \vec{E} = \frac{k}{4\epsilon_0}r^2\,\hat{r}
     $$
+
+    <EdDiagram
+      name="ch2-p2-14"
+      size="wide"
+      caption="Sphere with radially growing density ρ = kr and resulting quadratic interior electric field E ∝ r²."
+    />
   </div>
 </ProblemCard>
 
@@ -186,6 +229,12 @@ $$
       $$
       Q_{\text{enc}} = \int_a^b \frac{k}{\bar{r}^2}(4\pi \bar{r}^2\,d\bar{r}) = 4\pi k(b - a) \implies \vec{E} = \frac{k}{\epsilon_0}\left(\frac{b - a}{r^2}\right)\hat{r}
       $$
+
+      <EdDiagram
+        name="ch2-p2-15"
+        size="wide"
+        caption="Thick spherical shell (a ≤ r ≤ b, ρ = k/r²) with Gaussian surfaces and E(r) profile across the three regions."
+      />
   </div>
 </ProblemCard>
 
@@ -203,6 +252,12 @@ $$
     - **(i) $s < a$:** $Q_{\text{enc}} = \rho\pi s^2 l \implies \vec{E} = \dfrac{\rho s}{2\epsilon_0}\hat{s}$.
     - **(ii) $a < s < b$:** $Q_{\text{enc}} = \rho\pi a^2 l \implies \vec{E} = \dfrac{\rho a^2}{2\epsilon_0 s}\hat{s}$.
     - **(iii) $s > b$:** Total enclosed charge is zero by neutrality, so $Q_{\text{enc}} = 0 \implies \vec{E} = \mathbf{0}$.
+
+    <EdDiagram
+      name="ch2-p2-16"
+      size="wide"
+      caption="Coaxial cable cross-section (inner +ρ, outer −σ) and radial field E(s) dropping to zero for s > b."
+    />
   </div>
 </ProblemCard>
 
@@ -221,6 +276,12 @@ $$
     By symmetry, on the $xz$ midplane ($y = 0$), $\vec{E} = \mathbf{0}$. Draw a Gaussian pillbox with one face of area $A$ on the $y = 0$ plane (flux $= 0$) and the other at $y > 0$ (flux $= EA$):
     - **Inside ($0 < y < d$):** $Q_{\text{enc}} = A y\rho \implies E A = \dfrac{Ay\rho}{\epsilon_0} \implies \vec{E} = \dfrac{\rho}{\epsilon_0}y\,\hat{y}$ (which also gives the negative sign for $-d < y < 0$).
     - **Outside ($y > d$):** $Q_{\text{enc}} = A d\rho \implies \vec{E} = \dfrac{\rho}{\epsilon_0}d\,\hat{y}$ (and $-\dfrac{\rho}{\epsilon_0}d\,\hat{y}$ for $y < -d$).
+
+    <EdDiagram
+      name="ch2-p2-17"
+      size="wide"
+      caption="Gaussian pillbox anchored at the y = 0 midplane (where E = 0 by symmetry) and resulting E_y(y) profile."
+    />
   </div>
 </ProblemCard>
 
@@ -247,6 +308,12 @@ $$
     $$
     \vec{E} = \frac{\rho}{3\epsilon_0}\vec{d} \quad\text{(strictly constant!)}.
     $$
+
+    <EdDiagram
+      name="ch2-p2-18"
+      size="compact"
+      caption="Vector triangle r₊ − r₋ = d inside the overlap of two spheres (+ρ, −ρ), proving E is strictly constant."
+    />
   </div>
 </ProblemCard>
 
@@ -267,6 +334,12 @@ $$
     $$
 
     Because $\dfrac{\hat{\mathscr{r}}}{\mathscr{r}^2} = -\vec{\nabla}\left(\dfrac{1}{\mathscr{r}}\right)$ and the curl of any gradient is identically zero (even at $\mathscr{r} = 0$, by Prob. 1.63), $\vec{\nabla}\times\left(\dfrac{\hat{\mathscr{r}}}{\mathscr{r}^2}\right) = \mathbf{0}$, so $\vec{\nabla}\times\vec{E} = \mathbf{0}$.
+
+    <EdDiagram
+      name="ch2-p2-19"
+      size="compact"
+      caption="Each source element ρ dτ' produces a purely radial (curl-free) Coulomb contribution ∇ × (r̂ / r²) = 0."
+    />
   </div>
 </ProblemCard>
 
@@ -294,6 +367,12 @@ $$
     - Step III ($x = x_0, y = y_0, z: 0 \to z_0$): $\int_0^{z_0} 2ky_0 z\,dz = ky_0 z_0^2$.
 
     Hence $V(x, y, z) = -\int_0^{(x,y,z)}\vec{E}_2\cdot d\vec{l} = -k(xy^2 + yz^2)$. Checking $-\vec{\nabla}V = k\left[y^2\hat{x} + (2xy + z^2)\hat{y} + 2yz\hat{z}\right] = \vec{E}_2$. ✓
+
+    <EdDiagram
+      name="ch2-p2-20"
+      size="wide"
+      caption="Left: 3-segment integration path from (0,0,0) to (x₀, y₀, z₀) for E₂. Right: Non-zero curl in E₁ (z = 0 slice), confirming E₁ is impossible."
+    />
   </div>
 </ProblemCard>
 

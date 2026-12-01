@@ -32,6 +32,18 @@ $$
   caption="Source vector r'ᵢ, field point r, and separation vector r − r'ᵢ (from handwritten notes p. 1)."
 />
 
+<EdDiagram
+  name="ch2-concept-distributions"
+  size="wide"
+  caption="Continuous charge elements dq = λ dl' (line), σ da' (surface), and ρ dτ' (volume) with separation vector r − r'."
+/>
+
+<EdDiagram
+  name="ch2-concept-wire-building-blocks"
+  size="wide"
+  caption="Standard 1D building blocks: symmetric horizontal cancellation on a finite segment [−L, +L] and infinite-wire radial field."
+/>
+
 <ProblemCard num="2.1" title="Regular Polygon of Point Charges" tag="Griffiths 2.1 · Coulomb & Superposition">
   <div slot="problem">
     1. Twelve equal charges, $q$, are situated at the corners of a regular 12-sided polygon (for instance, one on each numeral of a clock face). What is the net force on a test charge $Q$ at the center?
@@ -51,7 +63,13 @@ $$
     1. **Zero.** Every charge has an equal charge directly opposite it (12 vs 6, 1 vs 7, etc.), or by rotational symmetry the vector sum vanishes.
     2. Removing the charge at 6 o'clock is equivalent by superposition to keeping all 12 charges (net force $0$) and adding a charge $-q$ at 6 o'clock. Hence the net force equals that of $-q$ alone at 6 o'clock: magnitude $\dfrac{1}{4\pi\epsilon_0}\dfrac{qQ}{r^2}$, pointing toward 6 o'clock.
     3. **Zero.** Any regular $n$-gon is symmetric under rotation by $2\pi/13$, so the net force vector at the center must vanish (since rotating a nonzero vector by $2\pi/13$ changes it).
-    4. $\dfrac{1}{4\pi\epsilon_0}\dfrac{qQ}{r^2}$ pointing toward the missing $q$. By the same superposition trick, removing one $+q$ is equivalent to adding $-q$ at that corner. (Notice the opposite-pair argument from (b) would fail for $n=13$, whereas superposition works for all $n$.)
+    4. $\dfrac{1}{4\pi\epsilon_0}\dfrac{qQ}{r^2}$ pointing toward the missing $q$. By the same superposition trick, removing one $+q$ is equivalent to adding $-q$ at that corner. (Notice the opposite-pair argument from (2) would fail for $n=13$, whereas superposition works for all $n$.)
+
+    <EdDiagram
+      name="ch2-p2-01"
+      size="wide"
+      caption="Superposition trick for 12-gon and 13-gon with one charge removed: equivalent to full symmetric ring plus −q at the empty vertex."
+    />
   </div>
 </ProblemCard>
 
@@ -80,12 +98,24 @@ $$
     $$
 
     For $z \gg d$, $E \approx \dfrac{1}{4\pi\epsilon_0}\dfrac{qd}{z^3}\hat{x}$ (electric dipole decay $\sim 1/z^3$).
+
+    <EdDiagram
+      name="ch2-p2-02"
+      size="compact"
+      caption="Superposition of E₊ and E₋ at P(0, z): vertical components cancel while horizontal components add along +x̂."
+    />
   </div>
 </ProblemCard>
 
 <ProblemCard num="2.3" title="Field Above One End of a Finite Line Charge" tag="Griffiths 2.3 · Line Charge">
   <div slot="problem">
     Find the electric field a distance $z$ above one end of a straight line segment of length $L$ (along $x \in [0, L]$) that carries a uniform line charge $\lambda$. Check that your formula is consistent with what you would expect for the case $z \gg L$.
+
+    <EdDiagram
+      name="ch2-p2-03"
+      size="compact"
+      caption="Geometry for field above one end (x = 0) of a uniform line charge λ along [0, L]."
+    />
   </div>
 
   <div slot="answer">
@@ -112,6 +142,12 @@ $$
 <ProblemCard num="2.4" title="Field Above the Center of a Square Loop" tag="Griffiths 2.4 · Line Charge">
   <div slot="problem">
     Find the electric field a distance $z$ above the center of a square loop (side $a$) carrying uniform line charge $\lambda$.
+
+    <EdDiagram
+      name="ch2-p2-04"
+      size="compact"
+      caption="Square loop of side a: perpendicular distance r⊥ = √(z² + a²/4) from one edge midpoint to P(0, 0, z)."
+    />
   </div>
 
   <div slot="answer">
@@ -138,6 +174,12 @@ $$
 <ProblemCard num="2.5" title="Field Above the Center of a Circular Loop" tag="Griffiths 2.5 · Line Charge">
   <div slot="problem">
     Find the electric field a distance $z$ above the center of a circular loop of radius $r$ that carries a uniform line charge $\lambda$.
+
+    <EdDiagram
+      name="ch2-p2-05"
+      size="compact"
+      caption="Circular loop of radius r: opposite elements dq cancel horizontally, leaving net field along ẑ."
+    />
   </div>
 
   <div slot="answer">
@@ -164,6 +206,12 @@ $$
 <ProblemCard num="2.6" title="Field Above a Uniformly Charged Circular Disk" tag="Griffiths 2.6 · Surface Charge">
   <div slot="problem">
     Find the electric field a distance $z$ above the center of a flat circular disk of radius $R$ that carries a uniform surface charge $\sigma$. What does your formula give in the limit $R \to \infty$? Also check the case $z \gg R$.
+
+    <EdDiagram
+      name="ch2-p2-06"
+      size="compact"
+      caption="Concentric ring element of radius r, width dr, and charge dq = σ(2πr dr) on a disk of radius R."
+    />
   </div>
 
   <div slot="answer">
@@ -194,6 +242,12 @@ $$
 <ProblemCard num="2.7" title="Field Inside and Outside a Spherical Shell (Direct Integration)" tag="Griffiths 2.7 · Surface Charge">
   <div slot="problem">
     Find the electric field a distance $z$ from the center of a spherical surface of radius $R$ that carries a uniform charge density $\sigma$. Treat the case $z < R$ (inside) as well as $z > R$ (outside). Express your answers in terms of the total charge $q$ on the sphere.
+
+    <EdDiagram
+      name="ch2-p2-07"
+      size="compact"
+      caption="Spherical shell cross-section: ring element at colatitude θ, width R dθ, separation r from P(z), and projection angle ψ."
+    />
   </div>
 
   <div slot="answer">
@@ -236,6 +290,12 @@ $$
     By Prob. 2.7, shells *exterior* to $r$ exert zero field, while all shells *interior* to $r$ act as if their charge were concentrated at the center: $\vec{E}(r) = \dfrac{1}{4\pi\epsilon_0}\dfrac{Q_{\text{int}}}{r^2}\hat{r}$.
     - **Outside ($r > R$):** $Q_{\text{int}} = q \implies \vec{E} = \dfrac{1}{4\pi\epsilon_0}\dfrac{q}{r^2}\hat{r}$.
     - **Inside ($r < R$):** $Q_{\text{int}} = \dfrac{\frac{4}{3}\pi r^3}{\frac{4}{3}\pi R^3}q = \dfrac{r^3}{R^3}q \implies \vec{E} = \dfrac{1}{4\pi\epsilon_0}\dfrac{r^3 q}{R^3 r^2}\hat{r} = \dfrac{1}{4\pi\epsilon_0}\dfrac{q}{R^3}\vec{r}$.
+
+    <EdDiagram
+      name="ch2-p2-08"
+      size="wide"
+      caption="Solid sphere via spherical shells: only inner charge Q_int (r' < r) contributes, yielding linear E ∝ r inside and 1/r² outside."
+    />
   </div>
 </ProblemCard>
 
