@@ -24,75 +24,649 @@ const { chapters } = Astro.props;
 <style is:global>
 .ed-chapter-picker {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
     background: var(--container-bg, #ffffff);
     border: 1px solid var(--border-color, #e2e8f0);
     border-left: 4px solid var(--accent-color, #007bff);
+    padding: 12px 18px;
     border-radius: 8px;
-    padding: 14px 18px;
-    margin: 22px 0;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .ed-chapter-label {
     font-weight: 700;
-    color: var(--text-color, #222);
+    color: var(--text-color, #1e293b);
+    font-size: 0.98em;
 }
 
 .ed-chapter-select {
-    padding: 8px 14px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 540px;
+    padding: 9px 12px;
     border-radius: 6px;
     border: 1px solid var(--border-color, #cbd5e1);
-    background: var(--bg-color, #fff);
-    color: var(--text-color, #222);
-    font-size: 0.96em;
+    background: var(--bg-color, #f8fafc);
+    color: var(--text-color, #1e293b);
+    font-size: 0.95em;
     font-weight: 600;
-    max-width: 100%;
     cursor: pointer;
+}
+
+body.dark-mode .ed-chapter-picker {
+    background: var(--sidebar-bg, #1e293b);
+    border-color: var(--border-color, #334155);
+}
+
+body.dark-mode .ed-chapter-select {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.ed-chapter-header h2 {
+    margin: 0 0 6px 0;
+}
+
+.ed-chapter-header p {
+    margin: 0 0 12px 0;
+    color: var(--text-color, #475569);
+    opacity: 0.9;
 }
 
 .ed-chapter-toc {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin: 14px 0 24px 0;
-    padding: 12px 16px;
+    gap: 7px;
+    margin: 10px 0 16px 0;
+    padding: 10px 14px;
     background: rgba(0, 123, 255, 0.04);
     border: 1px solid var(--border-color, #e2e8f0);
     border-radius: 8px;
 }
 
+body.dark-mode .ed-chapter-toc {
+    background: rgba(56, 189, 248, 0.06);
+    border-color: #334155;
+}
+
 .ed-toc-label {
     font-weight: 700;
-    font-size: 0.9em;
+    font-size: 0.85em;
+    color: var(--text-color, #475569);
     margin-right: 4px;
 }
 
-.ed-chapter-toc a,
 .ed-chapter-toc button {
-    font-size: 0.86em;
-    font-weight: 600;
-    color: var(--accent-color, #007bff);
-    text-decoration: none;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 123, 255, 0.25);
     background: var(--container-bg, #ffffff);
+    border: 1px solid var(--border-color, #cbd5e1);
+    color: var(--text-color, #334155);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.81em;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.18s ease;
 }
 
-.ed-chapter-toc a:hover,
 .ed-chapter-toc button:hover {
+    border-color: var(--accent-color, #007bff);
+    color: var(--accent-color, #007bff);
+}
+
+.ed-chapter-toc button.is-active-sec {
     background: var(--accent-color, #007bff);
+    border-color: var(--accent-color, #007bff);
     color: #ffffff;
 }
 
-.ed-sec-divider {
-    margin: 40px 0;
-    border: 0;
-    border-top: 2px solid var(--border-color, #e2e8f0);
+body.dark-mode .ed-chapter-toc button {
+    background: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.dark-mode .ed-chapter-toc button:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+body.dark-mode .ed-chapter-toc button.is-active-sec {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+.ed-workbench-ready .ed-sec-block,
+.ed-workbench-ready .ed-sec-divider {
+    display: none !important;
+}
+
+/* Entrance-exam 2-column workbench */
+.ed-workbench {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+}
+
+.ed-exam-palette {
+    width: 248px;
+    flex: 0 0 248px;
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    display: flex;
+    flex-direction: column;
+    background: var(--container-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .ed-exam-palette {
+    background: #1a2232;
+    border-color: #334155;
+}
+
+.ed-pal-header {
+    padding: 12px 13px 10px 13px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    background: rgba(0, 123, 255, 0.04);
+}
+
+body.dark-mode .ed-pal-header {
+    border-bottom-color: #334155;
+    background: rgba(56, 189, 248, 0.07);
+}
+
+.ed-pal-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ed-pal-heading {
+    font-size: 0.88em;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: var(--text-color, #1e293b);
+}
+
+.ed-pal-progress {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: #15803d;
+    background: rgba(34, 197, 94, 0.14);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.dark-mode .ed-pal-progress {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.2);
+}
+
+.ed-pal-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.72em;
+    color: var(--text-color, #64748b);
+}
+
+.ed-pal-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ed-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid #cbd5e1;
+    background: transparent;
+}
+
+.ed-dot.is-current {
+    background: #007bff;
+    border-color: #007bff;
+}
+
+.ed-dot.is-visited {
+    background: rgba(0, 123, 255, 0.18);
+    border-color: #60a5fa;
+}
+
+.ed-dot.is-solved {
+    background: #22c55e;
+    border-color: #16a34a;
+}
+
+.ed-pal-groups {
+    overflow-y: auto;
+    padding: 10px 11px 14px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ed-pal-group {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ed-pal-group.is-active-group {
+    background: rgba(0, 123, 255, 0.04);
+    border-color: rgba(0, 123, 255, 0.22);
+}
+
+body.dark-mode .ed-pal-group.is-active-group {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.28);
+}
+
+.ed-pal-sec-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    padding: 2px 2px 7px 2px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-color, #334155);
+    font-size: 0.77em;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ed-pal-sec-btn:hover {
+    color: var(--accent-color, #007bff);
+}
+
+.ed-pal-sec-count {
+    font-size: 0.85em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.14);
+    color: var(--text-color, #475569);
+    flex-shrink: 0;
+}
+
+.ed-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.ed-q-btn {
+    padding: 6px 2px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: var(--bg-color, #f8fafc);
+    color: var(--text-color, #334155);
+    font-size: 0.76em;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ed-q-btn:hover {
+    border-color: var(--accent-color, #007bff);
+    color: var(--accent-color, #007bff);
+    transform: translateY(-1px);
+}
+
+body.dark-mode .ed-q-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+.ed-q-btn.is-visited {
+    background: rgba(0, 123, 255, 0.12);
+    border-color: #60a5fa;
+    color: #1d4ed8;
+}
+
+body.dark-mode .ed-q-btn.is-visited {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #bae6fd;
+}
+
+.ed-q-btn.is-solved {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: #22c55e;
+    color: #15803d;
+}
+
+body.dark-mode .ed-q-btn.is-solved {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: #4ade80;
+    color: #86efac;
+}
+
+.ed-q-btn.is-current {
+    background: var(--accent-color, #007bff) !important;
+    border-color: var(--accent-color, #007bff) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.35);
+}
+
+/* Main Stage */
+.ed-exam-stage {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ed-stage-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--container-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-mode .ed-stage-bar {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.ed-stage-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ed-stage-sec-pill {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--text-color, #1e293b);
+}
+
+.ed-stage-q-counter {
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 123, 255, 0.12);
+    color: #1d4ed8;
+}
+
+body.dark-mode .ed-stage-q-counter {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+}
+
+.ed-stage-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ed-tool-btn {
+    background: var(--bg-color, #f8fafc);
+    color: var(--text-color, #334155);
+    border: 1px solid var(--border-color, #cbd5e1);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+}
+
+.ed-tool-btn:hover {
+    border-color: var(--accent-color, #007bff);
+    color: var(--accent-color, #007bff);
+}
+
+body.dark-mode .ed-tool-btn {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+.ed-btn-theory.is-open {
+    background: #007bff;
+    border-color: #007bff;
+    color: #ffffff;
+}
+
+.ed-btn-formulas {
+    border-color: #7c3aed;
+    color: #6d28d9;
+    background: rgba(124, 58, 237, 0.06);
+}
+
+.ed-btn-formulas:hover,
+.ed-btn-formulas.is-open {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+}
+
+body.dark-mode .ed-btn-formulas {
+    border-color: #a78bfa;
+    color: #ddd6fe;
+    background: rgba(139, 92, 246, 0.16);
+}
+
+body.dark-mode .ed-btn-formulas:hover,
+body.dark-mode .ed-btn-formulas.is-open {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+}
+
+.ed-btn-solved.is-active {
+    background: #22c55e;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+.ed-nav-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ed-tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ed-btn-mobile-pal {
+    display: none;
+    background: var(--accent-color, #007bff);
+    color: #ffffff;
+    border: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.82em;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Drawers (Theory & Chapter Formulas) */
+.ed-drawer {
+    background: var(--container-bg, #ffffff);
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-mode .ed-drawer {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.ed-formula-drawer {
+    border-left: 4px solid #7c3aed;
+}
+
+.ed-theory-drawer {
+    border-left: 4px solid #007bff;
+}
+
+.ed-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(15, 23, 42, 0.03);
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    font-weight: 700;
+    font-size: 0.92em;
+}
+
+body.dark-mode .ed-drawer-head {
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom-color: #334155;
+}
+
+.ed-drawer-close {
+    background: transparent;
+    border: 1px solid var(--border-color, #cbd5e1);
+    color: var(--text-color, #475569);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ed-drawer-close:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.ed-drawer-body {
+    padding: 14px 18px;
+    overflow-x: auto;
+}
+
+.ed-drawer-body .ed-theory-box {
+    margin: 0 0 14px 0;
+}
+
+.ed-drawer-body .ed-theory-box:last-child {
+    margin-bottom: 0;
+}
+
+/* Problem Host: single visible card at a time */
+.ed-stage-card-host .problem-card {
+    display: none;
+    margin: 0 !important;
+}
+
+.ed-stage-card-host .problem-card.is-active-problem {
+    display: block;
+}
+
+.ed-stage-card-host .problem-card,
+.ed-stage-card-host .problem-statement,
+.ed-stage-card-host .problem-reveal-body {
+    overflow-x: auto;
+}
+
+.ed-bottom-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--container-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+}
+
+body.dark-mode .ed-bottom-pager {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.ed-bottom-status {
+    font-size: 0.84em;
+    font-weight: 600;
+    color: var(--text-color, #64748b);
+}
+
+/* Collapse side palette into toggleable top drawer on compact widths */
+@media (max-width: 1100px) {
+    .ed-workbench {
+        flex-direction: column;
+    }
+
+    .ed-btn-mobile-pal {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .ed-exam-palette {
+        width: 100%;
+        flex: none;
+        position: static;
+        max-height: 360px;
+        display: none;
+    }
+
+    .ed-workbench.is-mobile-pal-open .ed-exam-palette {
+        display: flex;
+    }
+
+    .ed-exam-stage {
+        width: 100%;
+    }
+
+    .ed-pal-grid {
+        grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    }
 }
 </style>
 
@@ -108,7 +682,560 @@ if (!window.changeEdChapter) {
         if (target) {
             target.style.display = 'block';
             target.classList.add('active-ed-chapter');
+            if (typeof target.__edOnActivate === 'function') {
+                target.__edOnActivate();
+            }
+            var topEl = document.querySelector('.ed-chapter-picker');
+            if (topEl && topEl.getBoundingClientRect().top < 0) {
+                topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
     };
 }
+
+(function initEdWorkbenches() {
+    if (window.__vdEdWorkbenchInitialized) return;
+    window.__vdEdWorkbenchInitialized = true;
+
+    var STORAGE_KEY = 'vd_ed_workbench_v1';
+
+    function loadState() {
+        try {
+            var raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+            return raw ? JSON.parse(raw) : { chapters: {} };
+        } catch (e) {
+            return { chapters: {} };
+        }
+    }
+
+    function saveState(state) {
+        try {
+            if (window.localStorage) {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            }
+        } catch (e) {
+            /* ignore storage quota or private mode */
+        }
+    }
+
+    function extractSecIdFromOnclick(btn) {
+        var attr = btn.getAttribute('onclick') || '';
+        var match = attr.match(/getElementById\(['"]([^'"]+)['"]\)/);
+        return match ? match[1] : null;
+    }
+
+    function createEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = text;
+        return el;
+    }
+
+    var state = loadState();
+    var panels = document.querySelectorAll('.ed-chapter-panel');
+
+    for (var p = 0; p < panels.length; p++) {
+        (function setupChapterPanel(panel) {
+            var chapterId = panel.id || ('ed-ch-' + (p + 1));
+            var secEls = panel.querySelectorAll('section.ed-sec-block');
+            if (!secEls.length) return;
+
+            var tocBtns = panel.querySelectorAll('.ed-chapter-toc button');
+            var tocMap = {};
+            for (var t = 0; t < tocBtns.length; t++) {
+                var tid = extractSecIdFromOnclick(tocBtns[t]);
+                if (tid) {
+                    tocBtns[t].removeAttribute('onclick');
+                    tocBtns[t].setAttribute('data-sec-id', tid);
+                    tocMap[tid] = tocBtns[t];
+                }
+            }
+
+            if (!state.chapters[chapterId]) {
+                state.chapters[chapterId] = { idx: 0, solved: [], visited: [] };
+            }
+            var chState = state.chapters[chapterId];
+
+            var sections = [];
+            var problems = [];
+            var formulaNodes = [];
+
+            for (var s = 0; s < secEls.length; s++) {
+                var secEl = secEls[s];
+                var secId = secEl.id || (chapterId + '-sec' + (s + 1));
+                var h3 = secEl.querySelector('h3');
+                var fullHeading = h3 ? h3.textContent.trim() : ('Section ' + (s + 1));
+                var tocBtn = tocMap[secId] || null;
+                var shortLabel = tocBtn
+                    ? tocBtn.textContent.replace(/\s*\([^)]*\)\s*$/, '').trim()
+                    : fullHeading;
+
+                var children = Array.prototype.slice.call(secEl.children);
+                var theoryNodes = [];
+                var cardEls = [];
+                var isFormulaChecklistSec = false;
+
+                for (var c = 0; c < children.length; c++) {
+                    var child = children[c];
+                    if (child === h3) continue;
+                    if (child.classList && child.classList.contains('problem-card')) {
+                        cardEls.push(child);
+                    } else {
+                        if (child.classList && child.classList.contains('ed-theory-box')) {
+                            if (/formula\s*(?:&|and)?\s*problem-solving\s*checklist|formula\s*sheet/i.test(child.textContent || '')) {
+                                isFormulaChecklistSec = true;
+                            }
+                        }
+                        theoryNodes.push(child);
+                    }
+                }
+
+                var secItem = {
+                    id: secId,
+                    heading: fullHeading,
+                    shortLabel: shortLabel,
+                    tocBtn: tocBtn,
+                    firstProbIdx: problems.length,
+                    count: cardEls.length,
+                    hasOwnTheory: false,
+                    theoryContainer: null,
+                    palGroup: null,
+                    qButtons: []
+                };
+
+                if (isFormulaChecklistSec) {
+                    for (var fn = 0; fn < theoryNodes.length; fn++) {
+                        formulaNodes.push(theoryNodes[fn]);
+                    }
+                } else if (theoryNodes.length > 0) {
+                    secItem.hasOwnTheory = true;
+                    secItem.theoryContainer = createEl('div', 'ed-sec-theory-item');
+                    secItem.theoryContainer.setAttribute('data-sec-id', secId);
+                    var secTheoryHeading = createEl('div', 'ed-sec-theory-subhead');
+                    secTheoryHeading.style.cssText = 'font-weight:700;font-size:0.95em;margin-bottom:10px;opacity:0.9;';
+                    secTheoryHeading.textContent = fullHeading;
+                    secItem.theoryContainer.appendChild(secTheoryHeading);
+                    for (var tn = 0; tn < theoryNodes.length; tn++) {
+                        secItem.theoryContainer.appendChild(theoryNodes[tn]);
+                    }
+                }
+
+                for (var k = 0; k < cardEls.length; k++) {
+                    var card = cardEls[k];
+                    var badgeEl = card.querySelector('.problem-badge');
+                    var titleEl = card.querySelector('.problem-title');
+                    var rawBadge = badgeEl ? badgeEl.textContent.trim() : '';
+                    var numLabel = rawBadge.replace(/^Problem\s*/i, '').trim() || String(problems.length + 1);
+                    var titleText = titleEl ? titleEl.textContent.trim() : '';
+
+                    problems.push({
+                        idx: problems.length,
+                        num: numLabel,
+                        title: titleText,
+                        secIndex: sections.length,
+                        card: card,
+                        qBtn: null
+                    });
+                }
+
+                sections.push(secItem);
+            }
+
+            if (problems.length === 0) return;
+
+            /* Fallback if no separate checklist box existed in the last section */
+            if (formulaNodes.length === 0 && sections.length > 0) {
+                var lastSec = sections[sections.length - 1];
+                if (lastSec.theoryContainer) {
+                    formulaNodes.push(lastSec.theoryContainer);
+                    lastSec.theoryContainer = null;
+                    lastSec.hasOwnTheory = false;
+                }
+            }
+
+            /* Build workbench DOM */
+            var workbench = createEl('div', 'ed-workbench');
+            workbench.setAttribute('data-chapter-id', chapterId);
+
+            /* Left Question Palette */
+            var palette = createEl('aside', 'ed-exam-palette');
+            palette.setAttribute('aria-label', 'Question Palette');
+
+            var palHeader = createEl('div', 'ed-pal-header');
+            var palTitleRow = createEl('div', 'ed-pal-title-row');
+            palTitleRow.appendChild(createEl('span', 'ed-pal-heading', 'Question Palette'));
+            var palProgress = createEl('span', 'ed-pal-progress', '0 / ' + problems.length + ' Solved');
+            palTitleRow.appendChild(palProgress);
+            palHeader.appendChild(palTitleRow);
+
+            var palLegend = createEl('div', 'ed-pal-legend');
+            palLegend.innerHTML =
+                '<span><i class="ed-dot is-current"></i>Active</span>' +
+                '<span><i class="ed-dot is-visited"></i>Viewed</span>' +
+                '<span><i class="ed-dot is-solved"></i>Solved</span>';
+            palHeader.appendChild(palLegend);
+            palette.appendChild(palHeader);
+
+            var palGroups = createEl('div', 'ed-pal-groups');
+
+            for (var si = 0; si < sections.length; si++) {
+                (function(secObj) {
+                    if (secObj.count === 0) return;
+                    var group = createEl('div', 'ed-pal-group');
+                    group.setAttribute('data-sec-id', secObj.id);
+                    secObj.palGroup = group;
+
+                    var secBtn = createEl('button', 'ed-pal-sec-btn');
+                    secBtn.type = 'button';
+                    secBtn.title = 'Jump to ' + secObj.heading;
+                    secBtn.appendChild(createEl('span', 'ed-pal-sec-name', secObj.shortLabel));
+                    secBtn.appendChild(createEl('span', 'ed-pal-sec-count', String(secObj.count)));
+                    secBtn.addEventListener('click', function() {
+                        selectProblem(secObj.firstProbIdx, true);
+                    });
+                    group.appendChild(secBtn);
+
+                    var grid = createEl('div', 'ed-pal-grid');
+                    var endIdx = secObj.firstProbIdx + secObj.count;
+                    for (var pi = secObj.firstProbIdx; pi < endIdx; pi++) {
+                        (function(prob) {
+                            var qBtn = createEl('button', 'ed-q-btn', prob.num);
+                            qBtn.type = 'button';
+                            qBtn.title = prob.num + (prob.title ? (': ' + prob.title) : '');
+                            qBtn.addEventListener('click', function() {
+                                selectProblem(prob.idx, true);
+                            });
+                            prob.qBtn = qBtn;
+                            grid.appendChild(qBtn);
+                        })(problems[pi]);
+                    }
+                    group.appendChild(grid);
+                    palGroups.appendChild(group);
+                })(sections[si]);
+            }
+
+            palette.appendChild(palGroups);
+            workbench.appendChild(palette);
+
+            /* Right Active Stage */
+            var stage = createEl('div', 'ed-exam-stage');
+
+            var stageBar = createEl('div', 'ed-stage-bar');
+            var stageMeta = createEl('div', 'ed-stage-meta');
+
+            var mobilePalBtn = createEl('button', 'ed-btn-mobile-pal', '☰ Questions (' + problems.length + ')');
+            mobilePalBtn.type = 'button';
+            stageMeta.appendChild(mobilePalBtn);
+
+            var secPill = createEl('span', 'ed-stage-sec-pill', '');
+            var qCounter = createEl('span', 'ed-stage-q-counter', '');
+            stageMeta.appendChild(secPill);
+            stageMeta.appendChild(qCounter);
+            stageBar.appendChild(stageMeta);
+
+            var stageTools = createEl('div', 'ed-stage-tools');
+            var theoryBtn = createEl('button', 'ed-tool-btn ed-btn-theory', '📖 Section Theory');
+            theoryBtn.type = 'button';
+            theoryBtn.setAttribute('aria-expanded', 'false');
+
+            var formulaBtn = createEl('button', 'ed-tool-btn ed-btn-formulas', '📐 Chapter Formulas');
+            formulaBtn.type = 'button';
+            formulaBtn.setAttribute('aria-expanded', 'false');
+
+            var solvedBtn = createEl('button', 'ed-tool-btn ed-btn-solved', '✓ Solved');
+            solvedBtn.type = 'button';
+            solvedBtn.setAttribute('aria-pressed', 'false');
+
+            var navPair = createEl('div', 'ed-nav-pair');
+            var prevBtn = createEl('button', 'ed-tool-btn ed-btn-prev', '← Prev');
+            prevBtn.type = 'button';
+            var nextBtn = createEl('button', 'ed-tool-btn ed-btn-next', 'Next →');
+            nextBtn.type = 'button';
+            navPair.appendChild(prevBtn);
+            navPair.appendChild(nextBtn);
+
+            stageTools.appendChild(theoryBtn);
+            stageTools.appendChild(formulaBtn);
+            stageTools.appendChild(solvedBtn);
+            stageTools.appendChild(navPair);
+            stageBar.appendChild(stageTools);
+            stage.appendChild(stageBar);
+
+            /* Chapter Formula Drawer */
+            var formulaDrawer = createEl('div', 'ed-drawer ed-formula-drawer');
+            formulaDrawer.style.display = 'none';
+            var formulaHead = createEl('div', 'ed-drawer-head');
+            formulaHead.appendChild(createEl('span', null, '📐 Chapter Formula & Problem-Solving Sheet'));
+            var formulaClose = createEl('button', 'ed-drawer-close', '✕ Close');
+            formulaClose.type = 'button';
+            formulaHead.appendChild(formulaClose);
+            formulaDrawer.appendChild(formulaHead);
+
+            var formulaBody = createEl('div', 'ed-drawer-body');
+            for (var fi = 0; fi < formulaNodes.length; fi++) {
+                formulaBody.appendChild(formulaNodes[fi]);
+            }
+            formulaDrawer.appendChild(formulaBody);
+            stage.appendChild(formulaDrawer);
+
+            /* Section Theory Drawer */
+            var theoryDrawer = createEl('div', 'ed-drawer ed-theory-drawer');
+            theoryDrawer.style.display = 'none';
+            var theoryHead = createEl('div', 'ed-drawer-head');
+            var theoryDrawerTitle = createEl('span', 'ed-theory-drawer-title', '📖 Section Theory & Concept Diagrams');
+            theoryHead.appendChild(theoryDrawerTitle);
+            var theoryClose = createEl('button', 'ed-drawer-close', '✕ Close');
+            theoryClose.type = 'button';
+            theoryHead.appendChild(theoryClose);
+            theoryDrawer.appendChild(theoryHead);
+
+            var theoryBody = createEl('div', 'ed-drawer-body');
+            for (var ti = 0; ti < sections.length; ti++) {
+                if (sections[ti].theoryContainer) {
+                    sections[ti].theoryContainer.style.display = 'none';
+                    theoryBody.appendChild(sections[ti].theoryContainer);
+                }
+            }
+            theoryDrawer.appendChild(theoryBody);
+            stage.appendChild(theoryDrawer);
+
+            /* Card Host */
+            var cardHost = createEl('div', 'ed-stage-card-host');
+            for (var ci = 0; ci < problems.length; ci++) {
+                cardHost.appendChild(problems[ci].card);
+            }
+            stage.appendChild(cardHost);
+
+            /* Bottom Pager */
+            var bottomPager = createEl('div', 'ed-bottom-pager');
+            var prevBtnBottom = createEl('button', 'ed-tool-btn ed-btn-prev-bottom', '← Previous Problem');
+            prevBtnBottom.type = 'button';
+            var bottomStatus = createEl('span', 'ed-bottom-status', '');
+            var nextBtnBottom = createEl('button', 'ed-tool-btn ed-btn-next-bottom', 'Next Problem →');
+            nextBtnBottom.type = 'button';
+            bottomPager.appendChild(prevBtnBottom);
+            bottomPager.appendChild(bottomStatus);
+            bottomPager.appendChild(nextBtnBottom);
+            stage.appendChild(bottomPager);
+
+            workbench.appendChild(stage);
+
+            var tocEl = panel.querySelector('.ed-chapter-toc');
+            if (tocEl && tocEl.nextSibling) {
+                panel.insertBefore(workbench, tocEl.nextSibling);
+            } else {
+                panel.appendChild(workbench);
+            }
+            panel.classList.add('ed-workbench-ready');
+
+            /* Interactive state & handlers */
+            var currentIdx = typeof chState.idx === 'number' && chState.idx >= 0 && chState.idx < problems.length
+                ? chState.idx
+                : 0;
+            var isFormulaOpen = false;
+            var isTheoryOpen = false;
+
+            function hasInList(arr, val) {
+                return Array.isArray(arr) && arr.indexOf(val) !== -1;
+            }
+
+            function addToList(arr, val) {
+                if (!hasInList(arr, val)) arr.push(val);
+            }
+
+            function removeFromList(arr, val) {
+                var idx = arr.indexOf(val);
+                if (idx !== -1) arr.splice(idx, 1);
+            }
+
+            function setFormulaOpen(open) {
+                isFormulaOpen = !!open && formulaNodes.length > 0;
+                formulaDrawer.style.display = isFormulaOpen ? 'block' : 'none';
+                formulaBtn.classList.toggle('is-open', isFormulaOpen);
+                formulaBtn.setAttribute('aria-expanded', isFormulaOpen ? 'true' : 'false');
+            }
+
+            function syncTheoryView(activeSec) {
+                var items = theoryBody.querySelectorAll('.ed-sec-theory-item');
+                for (var i = 0; i < items.length; i++) {
+                    items[i].style.display = (activeSec.hasOwnTheory && items[i] === activeSec.theoryContainer) ? 'block' : 'none';
+                }
+                if (activeSec.hasOwnTheory) {
+                    theoryBtn.textContent = '📖 Section Theory';
+                    theoryBtn.title = 'Show/hide theory and concept diagrams for ' + activeSec.heading;
+                    theoryDrawerTitle.textContent = '📖 Theory — ' + activeSec.heading;
+                    theoryDrawer.style.display = isTheoryOpen ? 'block' : 'none';
+                    theoryBtn.classList.toggle('is-open', isTheoryOpen);
+                    theoryBtn.setAttribute('aria-expanded', isTheoryOpen ? 'true' : 'false');
+                } else {
+                    theoryBtn.textContent = '📖 Review Checklist';
+                    theoryBtn.title = 'Review problems — click to view Chapter Formula & Problem-Solving Checklist';
+                    theoryDrawer.style.display = 'none';
+                    theoryBtn.classList.toggle('is-open', isFormulaOpen);
+                    theoryBtn.setAttribute('aria-expanded', isFormulaOpen ? 'true' : 'false');
+                }
+            }
+
+            function refreshBadges() {
+                var solvedCount = 0;
+                for (var i = 0; i < problems.length; i++) {
+                    var pr = problems[i];
+                    var isCur = (i === currentIdx);
+                    var isSol = hasInList(chState.solved, pr.num);
+                    var isVis = hasInList(chState.visited, pr.num);
+                    if (isSol) solvedCount++;
+                    if (pr.qBtn) {
+                        pr.qBtn.classList.toggle('is-current', isCur);
+                        pr.qBtn.classList.toggle('is-solved', isSol);
+                        pr.qBtn.classList.toggle('is-visited', isVis && !isSol);
+                    }
+                }
+                palProgress.textContent = solvedCount + ' / ' + problems.length + ' Solved';
+                var curProb = problems[currentIdx];
+                var curSolved = hasInList(chState.solved, curProb.num);
+                solvedBtn.classList.toggle('is-active', curSolved);
+                solvedBtn.setAttribute('aria-pressed', curSolved ? 'true' : 'false');
+                solvedBtn.textContent = curSolved ? '✓ Solved' : '○ Mark Solved';
+            }
+
+            function selectProblem(newIdx, shouldScrollIntoView, markVisited) {
+                if (newIdx < 0 || newIdx >= problems.length) return;
+                currentIdx = newIdx;
+                chState.idx = newIdx;
+                if (markVisited !== false) {
+                    addToList(chState.visited, problems[newIdx].num);
+                    saveState(state);
+                }
+
+                for (var i = 0; i < problems.length; i++) {
+                    problems[i].card.classList.toggle('is-active-problem', i === newIdx);
+                }
+
+                var activeProb = problems[newIdx];
+                var activeSec = sections[activeProb.secIndex];
+
+                secPill.textContent = activeSec.heading;
+                qCounter.textContent = 'Problem ' + activeProb.num + ' (' + (newIdx + 1) + ' / ' + problems.length + ')';
+                bottomStatus.textContent = 'Problem ' + activeProb.num + ' · ' + (newIdx + 1) + ' of ' + problems.length;
+
+                prevBtn.disabled = newIdx === 0;
+                prevBtnBottom.disabled = newIdx === 0;
+                nextBtn.disabled = newIdx === problems.length - 1;
+                nextBtnBottom.disabled = newIdx === problems.length - 1;
+
+                for (var si = 0; si < sections.length; si++) {
+                    var secObj = sections[si];
+                    var isSecActive = (si === activeProb.secIndex);
+                    if (secObj.palGroup) {
+                        secObj.palGroup.classList.toggle('is-active-group', isSecActive);
+                    }
+                    if (secObj.tocBtn) {
+                        secObj.tocBtn.classList.toggle('is-active-sec', isSecActive);
+                    }
+                }
+
+                syncTheoryView(activeSec);
+                refreshBadges();
+
+                if (shouldScrollIntoView) {
+                    if (activeProb.qBtn && activeProb.qBtn.scrollIntoView) {
+                        activeProb.qBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }
+                    if (window.innerWidth <= 1100) {
+                        workbench.classList.remove('is-mobile-pal-open');
+                    }
+                    var rect = stageBar.getBoundingClientRect();
+                    if (rect.top < 0 || rect.top > window.innerHeight * 0.65) {
+                        stageBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }
+
+            /* Hook up section pills in .ed-chapter-toc */
+            for (var sj = 0; sj < sections.length; sj++) {
+                (function(secObj) {
+                    if (secObj.tocBtn && secObj.count > 0) {
+                        secObj.tocBtn.addEventListener('click', function() {
+                            selectProblem(secObj.firstProbIdx, true);
+                        });
+                    }
+                })(sections[sj]);
+            }
+
+            theoryBtn.addEventListener('click', function() {
+                var activeSec = sections[problems[currentIdx].secIndex];
+                if (!activeSec.hasOwnTheory) {
+                    setFormulaOpen(!isFormulaOpen);
+                    syncTheoryView(activeSec);
+                    return;
+                }
+                isTheoryOpen = !isTheoryOpen;
+                syncTheoryView(activeSec);
+            });
+
+            theoryClose.addEventListener('click', function() {
+                isTheoryOpen = false;
+                syncTheoryView(sections[problems[currentIdx].secIndex]);
+            });
+
+            formulaBtn.addEventListener('click', function() {
+                setFormulaOpen(!isFormulaOpen);
+                syncTheoryView(sections[problems[currentIdx].secIndex]);
+            });
+
+            formulaClose.addEventListener('click', function() {
+                setFormulaOpen(false);
+                syncTheoryView(sections[problems[currentIdx].secIndex]);
+            });
+
+            solvedBtn.addEventListener('click', function() {
+                var num = problems[currentIdx].num;
+                if (hasInList(chState.solved, num)) {
+                    removeFromList(chState.solved, num);
+                } else {
+                    addToList(chState.solved, num);
+                }
+                saveState(state);
+                refreshBadges();
+            });
+
+            function goPrev() { selectProblem(currentIdx - 1, true); }
+            function goNext() { selectProblem(currentIdx + 1, true); }
+
+            prevBtn.addEventListener('click', goPrev);
+            prevBtnBottom.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
+            nextBtnBottom.addEventListener('click', goNext);
+
+            mobilePalBtn.addEventListener('click', function() {
+                workbench.classList.toggle('is-mobile-pal-open');
+            });
+
+            panel.__edGoPrev = goPrev;
+            panel.__edGoNext = goNext;
+            panel.__edOnActivate = function() {
+                addToList(chState.visited, problems[currentIdx].num);
+                saveState(state);
+                refreshBadges();
+            };
+
+            selectProblem(currentIdx, false, panel.classList.contains('active-ed-chapter'));
+        })(panels[p]);
+    }
+
+    document.addEventListener('keydown', function(evt) {
+        if (evt.altKey || evt.ctrlKey || evt.metaKey || evt.shiftKey) return;
+        var tag = evt.target && evt.target.tagName ? evt.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (evt.target && evt.target.isContentEditable)) {
+            return;
+        }
+        var activePanel = document.querySelector('.ed-chapter-panel.active-ed-chapter');
+        if (!activePanel || activePanel.offsetParent === null) return;
+        if (evt.key === 'ArrowLeft' && typeof activePanel.__edGoPrev === 'function') {
+            activePanel.__edGoPrev();
+        } else if (evt.key === 'ArrowRight' && typeof activePanel.__edGoNext === 'function') {
+            activePanel.__edGoNext();
+        }
+    });
+})();
 </script>

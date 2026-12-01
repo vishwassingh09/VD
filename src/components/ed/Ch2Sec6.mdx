@@ -5,6 +5,24 @@ import EdDiagram from '../../components/EdDiagram.astro';
 
 ### Chapter 2 Review Problems (2.45 – 2.61)
 
+<div class="ed-theory-box">
+
+**Chapter 2 Formula & Problem-Solving Checklist**
+
+1. **Coulomb's Law & Continuous Fields:**
+   - $\vec{E}(\vec{r}) = \dfrac{1}{4\pi\epsilon_0}\displaystyle\int \frac{\hat{\mathscr{r}}}{\mathscr{r}^2}\,dq$, with $dq = \lambda\,dl',\; \sigma\,da',\; \rho\,d\tau'$ and $\vec{\mathscr{r}} = \vec{r} - \vec{r}'$.
+2. **Gauss's Law, Curl & Potential ($V$):**
+   - $\displaystyle\oint_S \vec{E}\cdot d\vec{a} = \frac{Q_{\text{enc}}}{\epsilon_0}$, $\vec{\nabla}\cdot\vec{E} = \dfrac{\rho}{\epsilon_0}$, $\vec{\nabla}\times\vec{E} = \mathbf{0}$, and $\vec{E} = -\vec{\nabla}V$, $\nabla^2 V = -\dfrac{\rho}{\epsilon_0}$.
+   - Path-independent potential: $V(\vec{r}) = -\displaystyle\int_{\mathcal{O}}^{\vec{r}} \vec{E}\cdot d\vec{l} = \frac{1}{4\pi\epsilon_0}\int \frac{dq}{\mathscr{r}}$ (when $V(\infty)=0$).
+3. **Electrostatic Boundary Conditions (across $\sigma$):**
+   - $E_{\text{above}}^\perp - E_{\text{below}}^\perp = \dfrac{\sigma}{\epsilon_0}$, $\vec{E}_{\text{above}}^\parallel = \vec{E}_{\text{below}}^\parallel$, $V_{\text{above}} = V_{\text{below}}$, and $\dfrac{\partial V_{\text{above}}}{\partial n} - \dfrac{\partial V_{\text{below}}}{\partial n} = -\dfrac{\sigma}{\epsilon_0}$.
+4. **Work, Energy, Conductors & Capacitors:**
+   - Assembly & field energy: $W = \dfrac{1}{2}\displaystyle\sum_i q_i V(\vec{r}_i) = \frac{1}{2}\int \rho V\,d\tau = \frac{\epsilon_0}{2}\int_{\text{all space}} E^2\,d\tau$.
+   - Conductors: $\vec{E}=\mathbf{0}$, $\rho=0$ inside; $V=\text{const}$; $\vec{E}_{\text{above}} = \dfrac{\sigma}{\epsilon_0}\hat{n}$; electrostatic pressure $P = \dfrac{\sigma^2}{2\epsilon_0} = \dfrac{\epsilon_0}{2}E^2$.
+   - Capacitors: $C \equiv \dfrac{Q}{V}$, $W = \dfrac{1}{2}CV^2 = \dfrac{Q^2}{2C}$.
+
+</div>
+
 <ProblemCard num="2.45" title="Electric Field Above the Center of a Uniformly Charged Square Sheet" tag="Griffiths 2.45 · Surface Charge">
   <div slot="problem">
     Find the electric field at a height $z$ above the center of a square sheet (side $a$) carrying a uniform surface charge $\sigma$. Check your result for the limiting cases $a \to \infty$ and $z \gg a$.
