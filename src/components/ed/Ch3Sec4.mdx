@@ -74,6 +74,12 @@ $$
   caption="Multipole geometry: source point r', field point r, separation |r − r'|, and angle α (from notes p. 14)."
 />
 
+<EdDiagram
+  name="ch3-concept-multipole-hierarchy"
+  size="wide"
+  caption="Electrostatic multipole hierarchy: monopole (1/r), dipole (cos θ / r²), and quadrupole (P₂ / r³) with corresponding field falloff."
+/>
+
 <ProblemCard num="3.27" title="Far-Field Potential on the z-Axis of a Charged Sphere" tag="Griffiths 3.27 · Multipole Expansion on Axis">
   <div slot="problem">
     A sphere of radius $R$, centered at the origin, carries volume charge density
@@ -83,6 +89,12 @@ $$
     $$
 
     where $k$ is a constant and $r, \theta$ are the standard spherical coordinates. Find the approximate electrostatic potential at points on the $z$-axis far from the sphere ($z \gg R$).
+
+    <EdDiagram
+      name="ch3-p3-27"
+      size="compact"
+      caption="Charged sphere of radius R with ρ(r, θ) ∝ (R − 2r) sin θ / r² (positive for r < R/2, negative for R/2 < r < R) observed at P(0, 0, z)."
+    />
   </div>
 
   <div slot="answer">
@@ -161,6 +173,12 @@ $$
 <ProblemCard num="3.28" title="Multipole Expansion of a Uniformly Charged Ring" tag="Griffiths 3.28 · Ring Multipoles">
   <div slot="problem">
     A circular ring of radius $R$ lies in the $xy$-plane, centered at the origin, and carries a uniform linear charge density $\lambda$. Determine the first three terms ($n = 0, 1, 2$) in the multipole expansion for the potential $V(r,\theta)$.
+
+    <EdDiagram
+      name="ch3-p3-28"
+      size="compact"
+      caption="Uniformly charged ring (R, λ) in the xy-plane with source vector r', field vector r, and angle α between them."
+    />
   </div>
 
   <div slot="answer">
@@ -227,6 +245,12 @@ $$
 <ProblemCard num="3.29" title="Far-Field Potential of Four Point Charges on the y- and z-Axes" tag="Griffiths 3.29 · Discrete Dipole Moment">
   <div slot="problem">
     Four point charges are positioned at distance $a$ from the origin along the coordinate axes (Griffiths Fig. 3.31): $+3q$ at $(0, 0, a)$, $+q$ at $(0, 0, -a)$, $-2q$ at $(0, a, 0)$, and $-2q$ at $(0, -a, 0)$. Find a simple approximate formula for the potential at points far from the origin ($r \gg a$), expressed in spherical coordinates.
+
+    <EdDiagram
+      name="ch3-p3-29"
+      size="compact"
+      caption="Four point charges in the yz-plane: +3q at (0, 0, a), +q at (0, 0, −a), and −2q at (0, ±a, 0)."
+    />
   </div>
 
   <div slot="answer">
@@ -294,12 +318,24 @@ $$
        $$
 
        Comparing with Eq. (3.87), this expression matches the **exact** potential for all $r \ge R$. Because the multipole expansion converges uniquely for $r > R$ and only the $n = 1$ ($1/r^2$) term is present, **every multipole moment except the dipole ($n = 0$ and all $n \ge 2$) is identically zero**—a $\cos\theta$ surface charge on a sphere creates a pure dipole field outside the sphere.
+
+       <EdDiagram
+         name="ch3-p3-30"
+         size="compact"
+         caption="A spherical shell carrying σ(θ) = k cos θ has dipole moment p = (4πR³k/3) ẑ and produces an exact pure dipole field for all r > R."
+       />
   </div>
 </ProblemCard>
 
 <ProblemCard num="3.31" title="Quadrupole and Octopole Terms of a Physical Dipole" tag="Griffiths 3.31 · Physical Dipole Expansion">
   <div slot="problem">
     For the physical dipole of Ex. 3.10—charges $+q$ at $(0, 0, d/2)$ and $-q$ at $(0, 0, -d/2)$—expand $1/\mathscr{r}_+$ and $1/\mathscr{r}_-$ to order $(d/r)^3$, and determine the quadrupole and octopole terms in the potential $V(r,\theta)$.
+
+    <EdDiagram
+      name="ch3-p3-31"
+      size="compact"
+      caption="Physical dipole (±q at z = ±d/2) with distances r₊ and r₋ to field point P(r, θ)."
+    />
   </div>
 
   <div slot="answer">
@@ -350,6 +386,12 @@ $$
     1. the monopole moment $Q$,
     2. the dipole moment $\vec{p}$, and
     3. the approximate potential $V(r,\theta,\phi)$ at large $r$ (in spherical coordinates), including both monopole and dipole terms.
+
+    <EdDiagram
+      name="ch3-p3-32"
+      size="wide"
+      caption="Three origin choices (a), (b), (c) for two unequal charges 3q and −q separated by a."
+    />
   </div>
 
   <div slot="answer">
@@ -432,12 +474,24 @@ $$
        $$
        W = q\Big[V_{\text{dip}}(0,0,a) - V_{\text{dip}}(a,0,0)\Big] = \frac{qp}{4\pi\epsilon_0 a^2}\left[\cos(0) - \cos\!\left(\frac{\pi}{2}\right)\right] = \frac{pq}{4\pi\epsilon_0 a^2}
        $$
+
+       <EdDiagram
+         name="ch3-p3-33"
+         size="compact"
+         caption="Force on test charge q near ideal dipole p = p ẑ at (a, 0, 0) and (0, 0, a), and work W to move between them."
+       />
   </div>
 </ProblemCard>
 
 <ProblemCard num="3.34" title="Two-Term Far-Field Electric Field of Three Point Charges" tag="Griffiths 3.34 · Monopole + Dipole Field">
   <div slot="problem">
     Three point charges are placed at distance $a$ from the origin (Griffiths Fig. 3.38): $+q$ at $(0, 0, a)$, $-q$ at $(0, a, 0)$, and $-q$ at $(0, -a, 0)$. Find the approximate electric field $\vec{E}(r,\theta)$ at points far from the origin ($r \gg a$), expressed in spherical coordinates and keeping the two lowest-order terms in the multipole expansion.
+
+    <EdDiagram
+      name="ch3-p3-34"
+      size="compact"
+      caption="Three point charges in the yz-plane: +q at (0, 0, a) and −q at (0, ±a, 0)."
+    />
   </div>
 
   <div slot="answer">
@@ -482,6 +536,12 @@ $$
 <ProblemCard num="3.35" title="Far-Field Electric Field of a Solid Sphere with Opposite Hemispherical Charges" tag="Griffiths 3.35 · Hemispherical Dipole">
   <div slot="problem">
     A solid sphere of radius $R$ is centered at the origin. The northern hemisphere ($0 \le \theta < \pi/2$) carries a uniform volume charge density $+\rho_0$, and the southern hemisphere ($\pi/2 < \theta \le \pi$) carries a uniform volume charge density $-\rho_0$. Find the approximate electric field $\vec{E}(r,\theta)$ at points far from the sphere ($r \gg R$).
+
+    <EdDiagram
+      name="ch3-p3-35"
+      size="compact"
+      caption="Solid sphere of radius R with uniform volume charge +ρ₀ in the northern hemisphere and −ρ₀ in the southern hemisphere."
+    />
   </div>
 
   <div slot="answer">
@@ -552,6 +612,12 @@ $$
     $$
     \vec{E}_{\text{dip}}(\vec{r}) = -\frac{1}{4\pi\epsilon_0}\left[\frac{\nabla(\vec{p}\cdot\vec{r})}{r^3} + (\vec{p}\cdot\vec{r})\nabla(r^{-3})\right] = -\frac{1}{4\pi\epsilon_0}\left[\frac{\vec{p}}{r^3} - \frac{3(\vec{p}\cdot\hat{r})\hat{r}}{r^3}\right] = \frac{1}{4\pi\epsilon_0 r^3}\left[3(\vec{p}\cdot\hat{r})\hat{r} - \vec{p}\right]
     $$
+
+    <EdDiagram
+      name="ch3-p3-36"
+      size="compact"
+      caption="Decomposing p = p ẑ into spherical unit vectors r̂ and θ̂ at (r, θ): p = p cos θ r̂ − p sin θ θ̂."
+    />
   </div>
 </ProblemCard>
 

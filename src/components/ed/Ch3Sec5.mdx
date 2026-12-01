@@ -1,4 +1,5 @@
 import ProblemCard from '../../components/ProblemCard.astro';
+import EdDiagram from '../../components/EdDiagram.astro';
 
 <section id="ch3-sec5" class="ed-sec-block">
 
@@ -33,6 +34,12 @@ $$
 
 </div>
 
+<EdDiagram
+  name="ch3-concept-reciprocity-dipole"
+  size="wide"
+  caption="Left: Green's reciprocity theorem linking two independent charge/potential states. Right: Complete ideal dipole field including the −(p/3ε₀)δ³(r) contact term."
+/>
+
 <ProblemCard num="3.37" title="Mean Value Theorem via Laplace's Equation" tag="Griffiths 3.37 · Laplace's Equation">
 <div slot="problem">
     In Section 3.1.4 it was proved using Coulomb's law that the electrostatic potential at any point $P$ in a charge-free region equals its average value over any spherical surface of radius $R$ centered at $P$. Give an alternative proof relying only on Laplace's equation. Set the origin at $P$ and let $V_{\text{ave}}(R)$ be the average. First show that
@@ -66,6 +73,12 @@ $$
 $$
 
 since $\nabla^2 V = 0$ throughout the charge-free region. Hence $V_{\text{ave}}(R)$ is independent of $R$. Taking the limit $R \to 0$ yields $V_{\text{ave}}(R) = V_{\text{ave}}(0) = V(P)$ for all $R$.
+
+<EdDiagram
+  name="ch3-p3-37"
+  size="compact"
+  caption="Proof of the mean-value theorem from ∇²V = 0: dV_ave/dR vanishes by the divergence theorem over the enclosed sphere V(R)."
+/>
 </div>
 </ProblemCard>
 
@@ -94,6 +107,12 @@ Inside the conductor ($z = 0^-$), the total electric field must vanish, so $E_{q
 $$
 -\frac{qd}{4\pi\epsilon_0(x^2 + y^2 + d^2)^{3/2}} - \frac{\sigma(x,y)}{2\epsilon_0} = 0 \implies \sigma(x,y) = -\frac{qd}{2\pi(x^2 + y^2 + d^2)^{3/2}}.
 $$
+
+<EdDiagram
+  name="ch3-p3-38"
+  size="compact"
+  caption="Cancellation of E_q,z and local surface-charge field E_σ,z = −σ/(2ε₀) at (x, y, 0⁻) just inside the grounded conductor."
+/>
 </div>
 </ProblemCard>
 
@@ -119,6 +138,12 @@ $$
 **Special cases:**
 - When $a \to \infty$ ($x \ll a$), only the $n=0$ term $-1/x^2$ survives, yielding $F = -\dfrac{q^2}{4\pi\epsilon_0(2x)^2}$, which reproduces the single-plane image force (Eq. 3.12).
 - When $x = a/2$, $(n+1)a - x = na + x = \left(n + \frac{1}{2}\right)a$, so the positive and negative series cancel term by term and $F = 0$ by symmetry.
+
+<EdDiagram
+  name="ch3-p3-39"
+  size="wide"
+  caption="Repeated reflections across two parallel grounded planes at 0 and a generate an infinite lattice of alternating ±q image charges."
+/>
 
 </div>
 </ProblemCard>
@@ -154,6 +179,12 @@ V(s,\phi) = \frac{\lambda}{2\pi\epsilon_0}\ln\left(\frac{s_3 s_2}{s_1 s_4}\right
 $$
 
 On the cylinder $s = R$, $(sa/R)^2 + R^2 \mp 2sa\cos\phi = a^2 + R^2 \mp 2Ra\cos\phi$, so the numerator and denominator coincide and $V(R,\phi) = 0$ as required.
+
+<EdDiagram
+  name="ch3-p3-40"
+  size="compact"
+  caption="Opposite exterior line charges ±λ at distance a from a neutral conducting cylinder (R) induce opposite images ∓λ at b = R²/a inside."
+/>
 </div>
 </ProblemCard>
 
@@ -200,6 +231,12 @@ Since $x_0^2 - 1 = x_0$ and $x_0^3 = 2x_0^2 - 1$, the bracket simplifies to $\df
 $$
 W = \frac{e^2}{8\pi\epsilon_0 R} = \frac{(1.602 \times 10^{-19}\,\text{C})^2}{8\pi(8.854 \times 10^{-12}\,\text{F/m})(3.5 \times 10^{-10}\,\text{m})} = 3.30 \times 10^{-19}\,\text{J} \approx 2.06\,\text{eV}.
 $$
+
+<EdDiagram
+  name="ch3-p3-41"
+  size="compact"
+  caption="Image model for an electron approaching C₆₀⁻ (R = 3.5 Å): net force vanishes at the golden-ratio radius r₀ = [(1 + √5)/2]R ≈ 5.66 Å."
+/>
 </div>
 </ProblemCard>
 
@@ -229,12 +266,24 @@ $$
 $$
 V(x,y) = \frac{4}{\pi}\sum_{n=1,3,5,\dots}\frac{1}{n}\left[V_0\frac{\cosh(n\pi x/a)}{\cosh(n\pi b/a)}\sin\!\left(\frac{n\pi y}{a}\right) + V_1\frac{\sinh(n\pi y/2b)}{\sinh(n\pi a/2b)}\sin\!\left(\frac{n\pi(x+b)}{2b}\right)\right].
 $$
+
+<EdDiagram
+  name="ch3-p3-42"
+  size="wide"
+  caption="Superposing V⁽¹⁾ (Ex. 3.4, side walls at V₀) and V⁽²⁾ (Prob. 3.15 rotated, top wall at V₁) solves the multi-potential rectangular pipe."
+/>
 </div>
 </ProblemCard>
 
 <ProblemCard num="3.43" title="Conducting Sphere Inside a Charged Shell" tag="Griffiths 3.43 · Spherical Harmonics">
 <div slot="problem">
     A conducting sphere of radius $a$ at potential $V_0$ is surrounded by a thin concentric spherical shell of radius $b$ carrying glued surface charge $\sigma(\theta) = k\cos\theta$. (a) Find the potential in the regions $r > b$ and $a < r < b$. (b) Find the induced surface charge $\sigma_i(\theta)$ on the conductor. (c) Find the total charge of the system and check that it agrees with the large-$r$ behavior of $V$.
+
+<EdDiagram
+  name="ch3-p3-43"
+  size="compact"
+  caption="Conducting sphere (radius a, potential V₀) enclosed inside a concentric shell (radius b) carrying glued surface charge σ(θ) = k cos θ."
+/>
 </div>
 <div slot="answer">
     (a) $V(r,\theta) = \dfrac{aV_0}{r} + \dfrac{(b^3 - a^3)k\cos\theta}{3\epsilon_0 r^2}$ ($r \ge b$); $V(r,\theta) = \dfrac{aV_0}{r} + \dfrac{(r^3 - a^3)k\cos\theta}{3\epsilon_0 r^2}$ ($a \le r \le b$). (b) $\sigma_i(\theta) = \dfrac{\epsilon_0 V_0}{a} - k\cos\theta$. (c) $Q_{\text{tot}} = 4\pi\epsilon_0 a V_0$, matching $V \sim \dfrac{Q_{\text{tot}}}{4\pi\epsilon_0 r}$.
@@ -290,6 +339,12 @@ At large $r$, $V(r,\theta) \approx \dfrac{aV_0}{r} = \dfrac{Q_{\text{tot}}}{4\pi
 $$
 V(r,\theta) = \frac{Q}{4\pi\epsilon_0 r}\left[1 + \frac{1}{3}\left(\frac{a}{r}\right)^2 P_2(\cos\theta) + \frac{1}{5}\left(\frac{a}{r}\right)^4 P_4(\cos\theta) + \dots\right].
 $$
+
+<EdDiagram
+  name="ch3-p3-44"
+  size="compact"
+  caption="Uniformly charged rod along z ∈ [−a, +a]: symmetric elements at ±z' cause all odd multipoles to cancel and even multipoles to double."
+/>
 </div>
 <div slot="answer">
     $V(r,\theta) = \dfrac{Q}{4\pi\epsilon_0 r}\displaystyle\sum_{n=0,2,4,\dots}\dfrac{1}{n+1}\left(\dfrac{a}{r}\right)^n P_n(\cos\theta)$.
@@ -312,6 +367,12 @@ $$
 <ProblemCard num="3.45" title="Cylindrical Shell with Opposite Half-Surface Charges" tag="Griffiths 3.45 · Cylindrical Coordinates">
 <div slot="problem">
     A long cylindrical shell of radius $R$ carries uniform surface charge $+\sigma_0$ on the upper half ($0 < \phi < \pi$) and $-\sigma_0$ on the lower half ($\pi < \phi < 2\pi$). Find the electric potential inside and outside the cylinder.
+
+<EdDiagram
+  name="ch3-p3-45"
+  size="compact"
+  caption="Long cylindrical shell of radius R carrying uniform +σ₀ on the upper half (0 < φ < π) and −σ₀ on the lower half (π < φ < 2π)."
+/>
 </div>
 <div slot="answer">
     $V(s,\phi) = \dfrac{2\sigma_0 R}{\pi\epsilon_0}\displaystyle\sum_{k=1,3,5,\dots}\dfrac{\sin(k\phi)}{k^2}\begin{cases}(s/R)^k, & s \le R, \\ (R/s)^k, & s \ge R.\end{cases}$
@@ -346,6 +407,12 @@ $$
 <ProblemCard num="3.46" title="Leading Multipole Terms for Charged Rods" tag="Griffiths 3.46 · Multipole Expansion">
 <div slot="problem">
     A thin insulating rod running along the $z$-axis from $z = -a$ to $z = +a$ carries line charge: (a) $\lambda(z) = k\cos(\pi z/2a)$, (b) $\lambda(z) = k\sin(\pi z/a)$, (c) $\lambda(z) = k\cos(\pi z/a)$, where $k$ is a constant. Find the leading term in the multipole expansion of $V(r,\theta)$ in each case.
+
+<EdDiagram
+  name="ch3-p3-46"
+  size="wide"
+  caption="Line charge density profiles λ(z) on [−a, a] for (a) monopole, (b) dipole, and (c) quadrupole leading far-field behavior."
+/>
 </div>
 <div slot="answer">
     (a) $\dfrac{ak}{\pi^2\epsilon_0 r}$ (monopole); (b) $\dfrac{a^2 k\cos\theta}{2\pi^2\epsilon_0 r^2}$ (dipole); (c) $-\dfrac{a^3 k}{2\pi^3\epsilon_0 r^3}(3\cos^2\theta - 1)$ (quadrupole).
@@ -420,6 +487,12 @@ $$
 $$
 
 which is precisely the field produced by $q$ at the center of the sphere. By superposition, the volume-averaged field due to any exterior charge distribution equals the field it produces at the center.
+
+<EdDiagram
+  name="ch3-p3-47"
+  size="wide"
+  caption="Swapping source and integration point maps the volume average E_ave of q over a sphere onto the field E_ρ(r) of a uniformly charged sphere."
+/>
 </div>
 </ProblemCard>
 
@@ -456,6 +529,12 @@ Adding this contact term to Eq. 3.104 yields the exact dipole field:
 $$
 \mathbf{E}_{\text{dip}}(\mathbf{r}) = \frac{1}{4\pi\epsilon_0 r^3}\left[3(\mathbf{p}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} - \mathbf{p}\right] - \frac{\mathbf{p}}{3\epsilon_0}\delta^3(\mathbf{r}).
 $$
+
+<EdDiagram
+  name="ch3-p3-48"
+  size="compact"
+  caption="Excising a tiny ε-sphere around the dipole leaves zero volume average in ε ≤ r ≤ R, isolating the −(p/3ε₀)δ³(r) contact term at r = 0."
+/>
 </div>
 </ProblemCard>
 
@@ -486,6 +565,12 @@ $$
 $$
 
 Thus in the point-dipole limit $R \to 0$, $\mathbf{E}_{\text{in}} \to -\dfrac{\mathbf{p}}{3\epsilon_0}\delta^3(\mathbf{r})$, reproducing the contact term in Eq. 3.106.
+
+<EdDiagram
+  name="ch3-p3-49"
+  size="compact"
+  caption="Uniform interior field E_in = −p/(4πε₀R³) inside a cos θ polarized shell integrates to −p/(3ε₀) independent of R as R → 0."
+/>
 </div>
 </ProblemCard>
 
@@ -498,6 +583,12 @@ $$
 $$
 
 (b) For two separated conductors $a$ and $b$, charging $a$ with $Q$ (leaving $b$ uncharged) raises $b$ to potential $V_{ab}$, while charging $b$ with $Q$ (leaving $a$ uncharged) raises $a$ to potential $V_{ba}$. Show that $V_{ab} = V_{ba}$.
+
+<EdDiagram
+  name="ch3-p3-50"
+  size="wide"
+  caption="Two separated conductors a and b in reciprocal charging states (Situation 1: Q_a = Q, Q_b = 0; Situation 2: Q_a = 0, Q_b = Q)."
+/>
 </div>
 <div slot="answer">
     (a) Equating two integrations by parts of $\int \mathbf{E}_1\cdot\mathbf{E}_2\, d\tau$ proves $\int \rho_1 V_2\, d\tau = \int \rho_2 V_1\, d\tau$. (b) $Q V_{ab} = Q V_{ba} \implies V_{ab} = V_{ba}$.
@@ -528,6 +619,12 @@ By Green's reciprocity theorem, $Q V_{ba} = Q V_{ab}$, and hence $V_{ab} = V_{ba
 <ProblemCard num="3.51" title="Induced Charges via Green's Reciprocity" tag="Griffiths 3.51 · Reciprocity Theorem">
 <div slot="problem">
     Use Green's reciprocity theorem (Prob. 3.50) to find the induced charges on each grounded conductor in the following configurations: (a) a point charge $q$ placed between two grounded parallel plates separated by $d$, at distance $x$ from plate 1; (b) a point charge $q$ placed at radius $r$ between two grounded concentric spherical conducting shells of radii $a$ and $b$ ($a < r < b$).
+
+<EdDiagram
+  name="ch3-p3-51"
+  size="wide"
+  caption="Induced charge via Green's reciprocity: (a) point charge q between grounded parallel plates, and (b) q between grounded concentric spherical shells."
+/>
 </div>
 <div slot="answer">
     (a) $Q_1 = q\left(\dfrac{x}{d} - 1\right)$, $Q_2 = -q\dfrac{x}{d}$. (b) $Q_a = -\dfrac{qa}{b-a}\left(\dfrac{b}{r} - 1\right)$, $Q_b = -\dfrac{qb}{b-a}\left(1 - \dfrac{a}{r}\right)$.
@@ -568,6 +665,12 @@ $$
 <ProblemCard num="3.52" title="Quadrupole and Octopole Moment Tensors" tag="Griffiths 3.52 · Multipole Expansion">
 <div slot="problem">
     (a) Show that the quadrupole term in the multipole expansion can be written $V_{\text{quad}}(\mathbf{r}) = \dfrac{1}{4\pi\epsilon_0 r^3}\displaystyle\sum_{i,j=1}^3 \hat{r}_i \hat{r}_j Q_{ij}$, where $Q_{ij} \equiv \dfrac{1}{2}\displaystyle\int [3r_i' r_j' - (r')^2\delta_{ij}]\rho(\mathbf{r}')\, d\tau'$. (b) Find all nine components of $Q_{ij}$ for the square quadrupole of side $a$ in the $xy$-plane (Fig. 3.30), with $+q$ at $(\pm a/2, \pm a/2)$ and $-q$ at $(\pm a/2, \mp a/2)$. (c) Show that $Q_{ij}$ is independent of origin if the monopole and dipole moments vanish. (d) Define the octopole moment tensor $Q_{ijk}$ and express $V_{\text{oct}}$ in terms of it.
+
+<EdDiagram
+  name="ch3-p3-52"
+  size="compact"
+  caption="Square quadrupole of side a in the xy-plane with alternating ±q charges at (±a/2, ±a/2)."
+/>
 </div>
 <div slot="answer">
     (b) $Q_{xy} = Q_{yx} = \frac{3}{2}q a^2$, all other components zero. (d) $V_{\text{oct}} = \dfrac{1}{4\pi\epsilon_0 r^4}\displaystyle\sum_{i,j,k}\hat{r}_i \hat{r}_j \hat{r}_k Q_{ijk}$, with $Q_{ijk} = \dfrac{1}{2}\displaystyle\int\left[5r_i' r_j' r_k' - (r')^2(r_i'\delta_{jk} + r_j'\delta_{ik} + r_k'\delta_{ij})\right]\rho(\mathbf{r}')\, d\tau'$.
@@ -640,6 +743,12 @@ V(r,\theta) = -E_0\left(r - \frac{R^3}{r^2}\right)\cos\theta,
 $$
 
 in exact agreement with Eq. 3.76.
+
+<EdDiagram
+  name="ch3-p3-53"
+  size="wide"
+  caption="Generating a uniform field E₀ near a conducting sphere by taking distant charges ±q at z = ±a with a → ∞ and ±q' = ∓(R/a)q inside."
+/>
 </div>
 </ProblemCard>
 
@@ -680,12 +789,24 @@ since $\sin[(2n-1)\pi/2] = (-1)^{n-1} = -(-1)^n$. Thus
 $$
 V(x,y) = -\frac{2V_0}{b}\sum_{n=1}^\infty \frac{(-1)^n\sinh(\alpha_n y)}{\alpha_n\sinh(\alpha_n a)}\cos(\alpha_n x).
 $$
+
+<EdDiagram
+  name="ch3-p3-54"
+  size="wide"
+  caption="Method 1 decomposition of the rectangular pipe: k = 0 linear ramp V₀ y/a plus homogeneous-y remainder V̄(x, y)."
+/>
 </div>
 </ProblemCard>
 
 <ProblemCard num="3.55" title="Induced Charge on Square and Circular Pipes" tag="Griffiths 3.55 · Separation of Variables">
 <div slot="problem">
     (a) A long metal pipe of square cross-section (side $a$) is grounded on three sides while the fourth side is at constant potential $V_0$. Find the net charge per unit length $\lambda$ on the side opposite to $V_0$. (b) A long metal pipe of circular cross-section (radius $R$) is split lengthwise into four equal sections, three grounded and the fourth at constant potential $V_0$. Find the net charge per unit length $\lambda$ on the section opposite to $V_0$.
+
+<EdDiagram
+  name="ch3-p3-55"
+  size="wide"
+  caption="(a) Square pipe and (b) 4-quadrant circular pipe with one wall/sector at V₀ and three grounded: induced λ on the opposite face is identical."
+/>
 </div>
 <div slot="answer">
     For both (a) and (b), $\lambda = -\dfrac{\epsilon_0 V_0}{\pi}\ln 2$.
@@ -760,6 +881,12 @@ $$
 $$
 
 On the circle $r = l$, $\mathbf{F}_e$ is identical in form to $\mathbf{F}_{\text{pend}}$ under the correspondence $mg \leftrightarrow \dfrac{qp}{4\pi\epsilon_0 l^3}$. Because both systems start from rest at the same initial position $(l, \pi/2)$ and obey identical equations of motion along $r = l$, the charge $q$ executes the exact same semicircular pendulum motion in the plane containing $\hat{\mathbf{z}}$ and the release point.
+
+<EdDiagram
+  name="ch3-p3-56"
+  size="compact"
+  caption="A charge +q released from rest in the xy-plane swings along a semicircular arc r = l around the origin like a simple pendulum."
+/>
 </div>
 </ProblemCard>
 
@@ -806,6 +933,12 @@ Finally, the total mechanical energy is
 $$
 W = \frac{1}{2}mv^2 + qV = \frac{qp}{6\sqrt{3}\pi\epsilon_0 s^2} + \frac{qp\cos\theta}{4\pi\epsilon_0 r^2} = \frac{qp}{6\sqrt{3}\pi\epsilon_0 s^2} + \frac{qp(-1/\sqrt{3})}{4\pi\epsilon_0 (3/2) s^2} = 0.
 $$
+
+<EdDiagram
+  name="ch3-p3-57"
+  size="compact"
+  caption="Circular orbit of radius s in the horizontal plane z = −s/√2 (cos θ = −1/√3), where E_z = 0 and E_s provides centripetal acceleration."
+/>
 </div>
 </ProblemCard>
 
@@ -846,6 +979,12 @@ Combining $\sum_{l=0}^\infty (2l+1)(a/R)^l P_l(\cos\theta) = R f(a) + 2aR\,\dfra
 $$
 \sigma(\theta) = \frac{q}{4\pi R^2}\left[\frac{R}{(R^2 + a^2 - 2aR\cos\theta)^{1/2}} - \frac{2aR(a - R\cos\theta)}{(R^2 + a^2 - 2aR\cos\theta)^{3/2}}\right] = \frac{q}{4\pi R}\frac{R^2 - a^2}{(R^2 + a^2 - 2Ra\cos\theta)^{3/2}}.
 $$
+
+<EdDiagram
+  name="ch3-p3-58"
+  size="wide"
+  caption="Surface charge σ(θ) on a spherical shell of radius R producing the exact same exterior field (r > R) as an interior point charge q at z = a."
+/>
 </div>
 </ProblemCard>
 

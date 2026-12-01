@@ -46,6 +46,12 @@ $$
 </div>
 
 <EdDiagram
+  name="ch3-concept-mean-value-extremum"
+  size="wide"
+  caption="Left: Mean-value theorem over a sphere centered at P in a charge-free region. Right: Extrema of harmonic functions must lie on the boundary S (First Uniqueness Theorem)."
+/>
+
+<EdDiagram
   name="uniqueness-conductors"
   caption="Second Uniqueness Theorem: Volume V containing charge density ρ(r⃗) and conductors Qₐ, Q_b, Q_c, Q_d (from notes p. 7)."
 />
@@ -59,6 +65,12 @@ $$
     $$
 
     where $V_{\text{center}}$ is the potential at the center due to all the external charges, and $Q_{\text{enc}}$ is the total enclosed charge.
+
+    <EdDiagram
+      name="ch3-p3-01"
+      size="compact"
+      caption="Interior point charge q on the z-axis (z < R) inside a spherical surface of radius R and surface element da."
+    />
   </div>
 
   <div slot="answer">
@@ -104,6 +116,12 @@ $$
   <div slot="solution">
     1. **Justification of Earnshaw's Theorem:** A stable equilibrium is a point of local minimum in potential energy $U = qV$, which is impossible because Laplace's equation ($\nabla^2 V = 0$) allows no local minima (or maxima) for $V$ in a charge-free region.
     2. **Where the bottle leaks:** What looks like a potential minimum at the center of the cube is in fact a **saddle point**. Along the directions toward the corners the potential increases, but along the axes passing through the **center of each of the six faces** the potential decreases away from the center—so the electrostatic bottle "leaks" through the center of each face.
+
+    <EdDiagram
+      name="ch3-p3-02"
+      size="compact"
+      caption="Eight equal corner charges +q form a saddle point at the cube center: the electrostatic bottle leaks outward through the centers of all six faces."
+    />
   </div>
 </ProblemCard>
 
@@ -140,6 +158,12 @@ $$
        $$
 
        *(Example: potential of a long straight charged wire.)*
+
+       <EdDiagram
+         name="ch3-p3-03"
+         size="wide"
+         caption="Radial solutions to Laplace's equation: V(r) = −c/r + k (spherical) and V(s) = c ln s + k (cylindrical)."
+       />
   </div>
 </ProblemCard>
 
@@ -204,12 +228,24 @@ $$
        $$
 
        Hence $\vec{E}_{\text{ave}} = \mathbf{0}$, and by superposition this holds for any collection of charges inside the sphere.
+
+       <EdDiagram
+         name="ch3-p3-04"
+         size="compact"
+         caption="Geometry for averaging the field of an exterior charge q at (0, 0, z) over a sphere of radius R (law-of-cosines triangle z, R, r)."
+       />
   </div>
 </ProblemCard>
 
 <ProblemCard num="3.5" title="Uniqueness with Mixed Dirichlet & Neumann Boundary Conditions" tag="Griffiths 3.5 · Uniqueness">
   <div slot="problem">
     Prove that the field is uniquely determined when the charge density $\rho$ is given and either $V$ or the normal derivative $\partial V/\partial n$ is specified on each boundary surface. Do not assume the boundaries are conductors, or that $V$ is constant over any given surface.
+
+    <EdDiagram
+      name="ch3-p3-05"
+      size="compact"
+      caption="Volume V with charge density ρ(r⃗) and boundary S partitioned into Dirichlet (V fixed) and Neumann (∂V/∂n fixed) patches."
+    />
   </div>
 
   <div slot="answer">
@@ -278,6 +314,12 @@ $$
     $$
     \int_{\mathcal{V}} E_3^2\,d\tau = -\sum_i V_{3,i}\oint_i \vec{E}_3\cdot d\vec{a} = 0 \implies \vec{E}_3 = \mathbf{0} \implies \vec{E}_1 = \vec{E}_2
     $$
+
+    <EdDiagram
+      name="ch3-p3-06"
+      size="compact"
+      caption="Green's identity proof with T = U = V₃: constant V₃,ᵢ factors out of each conductor integral, where Gauss's law gives ∮ E₃ · da = 0."
+    />
   </div>
 </ProblemCard>
 

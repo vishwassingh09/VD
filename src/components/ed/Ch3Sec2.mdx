@@ -55,6 +55,11 @@ $$
   caption="Method of Images: +q above grounded z = 0 plane (left) vs equivalent image system +q, −q (right) (from notes p. 8)."
 />
 
+<EdDiagram
+  name="ch3-concept-image-sphere"
+  caption="Method of images for a grounded sphere of radius R: real charge q at a > R pairs with image q' = −(R/a)q at b = R²/a (plus center image q'' if V₀ ≠ 0)."
+/>
+
 <ProblemCard num="3.7" title="Force on +q Above a Grounded Plane with Multiple Charges" tag="Griffiths 3.7 · Plane Images">
   <div slot="problem">
     Two point charges are located on the $z$-axis above an infinite grounded conducting $xy$-plane ($V = 0$ at $z = 0$): a charge $-2q$ at $z = d$, and a charge $+q$ at $z = 3d$. Find the force on the charge $+q$.
@@ -82,6 +87,12 @@ $$
     $$
     -\frac{1}{2} + \frac{1}{8} - \frac{1}{36} = \frac{-36 + 9 - 2}{72} = -\frac{29}{72} \implies \vec{F} = -\frac{1}{4\pi\epsilon_0}\left(\frac{29 q^2}{72 d^2}\right)\hat{z}
     $$
+
+    <EdDiagram
+      name="ch3-p3-07"
+      size="compact"
+      caption="Real charges −2q (z = d) and +q (z = 3d) above the grounded plane z = 0, together with image charges +2q (z = −d) and −q (z = −3d)."
+    />
   </div>
 </ProblemCard>
 
@@ -150,6 +161,12 @@ $$
        $$
        W = \int_\infty^a \vec{F}_{\text{ext}}\cdot d\vec{l} = \frac{q^2 R}{4\pi\epsilon_0}\int_\infty^a \frac{r'\,dr'}{(r'^2 - R^2)^2} = \frac{q^2 R}{4\pi\epsilon_0}\left[-\frac{1}{2(r'^2 - R^2)}\right]_\infty^a = -\frac{1}{4\pi\epsilon_0}\frac{q^2 R}{2(a^2 - R^2)}
        $$
+
+       <EdDiagram
+         name="ch3-p3-08"
+         size="compact"
+         caption="Law-of-cosines geometry for point charge q at a > R and image q' = −(R/a)q at b = R²/a outside a grounded conducting sphere."
+       />
   </div>
 </ProblemCard>
 
@@ -192,6 +209,12 @@ $$
        $$
 
        Dropping the minus sign (which indicates attraction toward the sphere), the magnitude of the attractive force is $\dfrac{1}{4\pi\epsilon_0}\dfrac{q^2 R^3(2a^2 - R^2)}{a^3(a^2 - R^2)^2}$.
+
+       <EdDiagram
+         name="ch3-p3-09"
+         size="compact"
+         caption="Two-image setup for a sphere at fixed V₀ or net charge zero: off-center image q' at b plus central image q''."
+       />
   </div>
 </ProblemCard>
 
@@ -233,6 +256,12 @@ $$
        $$
        q_{\text{ind}} = l\int_{-\infty}^{\infty} \sigma(y)\,dy = -\frac{l\lambda d}{\pi}\left[\frac{1}{d}\tan^{-1}\!\left(\frac{y}{d}\right)\right]_{-\infty}^{\infty} = -\frac{l\lambda}{\pi}\left(\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right) = -\lambda l \implies \lambda_{\text{ind}} = -\lambda \;\checkmark
        $$
+
+       <EdDiagram
+         name="ch3-p3-10"
+         size="compact"
+         caption="Infinite line charge +λ at z = +d above a grounded plane z = 0, paired with image line −λ at z = −d."
+       />
   </div>
 </ProblemCard>
 
@@ -279,6 +308,12 @@ $$
        *(One gets the exact same result by integrating $-\vec{F}\cdot d\vec{l}$ along a straight radial path $(ta, tb, 0)$ from $t = \infty$ to $t = 1$.)*
 
     4. **Other Angles:** For an opening angle $\theta$, the method of images works **if and only if $\theta$ is an integer divisor of $180^\circ$** ($\theta = 180^\circ/n$: $180^\circ, 90^\circ, 60^\circ, 45^\circ, \dots$), requiring $2n - 1$ image charges distributed symmetrically on a circle around the vertex. For any other angle, successive reflections across the two planes eventually land an image charge **inside** the physical wedge region, which is forbidden because it alters $\rho$ inside the region of interest.
+
+       <EdDiagram
+         name="ch3-p3-11"
+         size="compact"
+         caption="Three image charges (−q, −q, +q) enforcing V = 0 on two perpendicular grounded half-planes (method generalizes to wedge angles 180°/n)."
+       />
   </div>
 </ProblemCard>
 
@@ -329,6 +364,12 @@ $$
     $$
 
     *(Inside the conducting pipes, the potential is simply constant: $V = +V_0$ for $(x - d)^2 + y^2 \le R^2$, and $V = -V_0$ for $(x + d)^2 + y^2 \le R^2$.)*
+
+    <EdDiagram
+      name="ch3-p3-12"
+      size="compact"
+      caption="Opposite-potential conducting pipes (±V₀) of radius R at x = ±d represented by image line charges ±λ at x = ±√(d² − R²)."
+    />
   </div>
 </ProblemCard>
 
