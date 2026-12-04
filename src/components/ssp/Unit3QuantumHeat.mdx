@@ -1,0 +1,99 @@
+### Unit 3: Quantum Theory of Harmonic Crystal &amp; Specific Heat <span class="ssp-page-ref">pp. 33–41</span>
+
+#### 3.1 Phonon Operators &amp; Normal-Mode Diagonalization <span class="ssp-page-ref">pp. 33–35</span>
+
+Experimentally, below room temperature $C_v$ vanishes as $T^3$ in insulators and as $AT + BT^3$ in metals, contradicting classical Dulong–Petit. Quantum mechanically, we quantize the harmonic crystal Hamiltonian:
+
+$$
+H^{\text{harm}} = \sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M} + \frac{1}{2}\sum_{\vec{R}\vec{R}'} u_\mu(\vec{R})\,D_{\mu\nu}(\vec{R}-\vec{R}')\,u_\nu(\vec{R}')
+$$
+
+Recalling the 1D harmonic oscillator ($\hat{H} = \hbar\omega(a^\dagger a + \frac{1}{2})$ with $[a, a^\dagger] = 1$), we define **phonon annihilation and creation operators** for normal mode $(\vec{k}, s)$ with frequency $\omega_s(\vec{k})$ and polarization $\vec{\epsilon}_s(\vec{k})$:
+
+$$
+a_{\vec{k}s} = \frac{1}{\sqrt{N}}\sum_{\vec{R}} e^{-i\vec{k}\cdot\vec{R}}\,\vec{\epsilon}_s(\vec{k})\cdot\left[\sqrt{\frac{M\omega_s(\vec{k})}{2\hbar}}\,\vec{u}(\vec{R}) + \frac{i}{\sqrt{2\hbar M\omega_s(\vec{k})}}\,\vec{P}(\vec{R})\right]
+$$
+
+$$
+a_{\vec{k}s}^\dagger = \frac{1}{\sqrt{N}}\sum_{\vec{R}} e^{i\vec{k}\cdot\vec{R}}\,\vec{\epsilon}_s(\vec{k})\cdot\left[\sqrt{\frac{M\omega_s(\vec{k})}{2\hbar}}\,\vec{u}(\vec{R}) - \frac{i}{\sqrt{2\hbar M\omega_s(\vec{k})}}\,\vec{P}(\vec{R})\right]
+$$
+
+Using $[u_\mu(\vec{R}), P_\nu(\vec{R}')] = i\hbar\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}$, $\omega_s(\vec{k}) = \omega_s(-\vec{k})$, and polarization completeness $\sum_{s=1}^3 [\epsilon_s(\vec{k})]_\mu [\epsilon_s(\vec{k})]_\nu = \delta_{\mu\nu}$, they obey bosonic commutators:
+
+$$
+[a_{\vec{k}s}, a_{\vec{k}'s'}^\dagger] = \delta_{\vec{k}\vec{k}'}\delta_{ss'}, \qquad [a_{\vec{k}s}, a_{\vec{k}'s'}] = [a_{\vec{k}s}^\dagger, a_{\vec{k}'s'}^\dagger] = 0
+$$
+
+Inverting to express $\vec{u}(\vec{R})$ and $\vec{P}(\vec{R})$ in terms of $a_{\vec{k}s}, a_{-\vec{k}s}^\dagger$ diagonalizes $H^{\text{harm}}$ into $3N$ independent harmonic oscillators:
+
+<div class="ssp-box is-key">
+
+$$
+H^{\text{harm}} = \sum_{\vec{k}s}\hbar\omega_s(\vec{k})\left(a_{\vec{k}s}^\dagger a_{\vec{k}s} + \frac{1}{2}\right) \implies \boxed{E = \sum_{\vec{k}s}\left(n_{\vec{k}s} + \frac{1}{2}\right)\hbar\omega_s(\vec{k})}
+$$
+
+</div>
+
+---
+
+#### 3.2 Thermal Energy Density &amp; Quantum Specific Heat <span class="ssp-page-ref">p. 36</span>
+
+Defining $f = \frac{1}{V}\ln\sum_i e^{-\beta E_i}$ so that $u = -\frac{\partial f}{\partial\beta}$, summing the geometric series $\sum_{n=0}^\infty e^{-\beta\hbar\omega(n+1/2)} = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}$ for each mode yields:
+
+$$
+u = u^{\text{eq}} + \frac{1}{V}\sum_{\vec{k}s}\frac{1}{2}\hbar\omega_s(\vec{k}) + \frac{1}{V}\sum_{\vec{k}s}\frac{\hbar\omega_s(\vec{k})}{e^{\beta\hbar\omega_s(\vec{k})} - 1}, \qquad n_s(\vec{k}) = \frac{1}{e^{\beta\hbar\omega_s(\vec{k})} - 1}
+$$
+
+where $n_s(\vec{k})$ is the mean thermal phonon occupation number. Differentiating with respect to $T$ (note the zero-point term is $T$-independent):
+
+$$
+\boxed{C_v = \frac{1}{V}\sum_{\vec{k}s}\frac{\partial}{\partial T}\frac{\hbar\omega_s(\vec{k})}{e^{\beta\hbar\omega_s(\vec{k})} - 1}}
+$$
+
+---
+
+#### 3.3 High-T, Low-T ($T^3$ Law) &amp; Debye Interpolation Scheme <span class="ssp-page-ref">pp. 37–41</span>
+
+- **High Temperature ($x = \frac{\hbar\omega}{k_B T} \ll 1$):** Expanding $\frac{1}{e^x - 1} = \frac{1}{x}\left[1 - \frac{x}{2} + \frac{x^2}{12} + O(x^3)\right]$ recovers the classical Dulong–Petit value $C_v^0 = \frac{3N}{V}k_B$ plus the leading quantum correction:
+
+$$
+\frac{\Delta C_v}{C_v^0} = -\frac{\hbar^2}{12(k_B T)^2}\frac{1}{3N}\sum_{\vec{k}s}\omega_s(\vec{k})^2
+$$
+
+- **Low Temperature ($T^3$ Derivation, pp. 37–38):** Replacing $\frac{1}{V}\sum_{\vec{k}} \to \int_{\text{1st BZ}}\frac{d\vec{k}}{(2\pi)^3}$:
+  1. Optical modes ($\hbar\omega \gg k_B T$) are exponentially frozen out and can be ignored.
+  2. Long-wavelength acoustic modes follow $\omega_s(\vec{k}) = c_s(\hat{k})k$.
+  3. The integral over the 1st BZ can be extended to all $k$-space since only small $k$ ($\hbar c_s k \sim k_B T$) contributes.
+
+Substituting $x = \beta\hbar c_s(\hat{k})k$ and using $\int_0^\infty \frac{x^3\,dx}{e^x - 1} = 6\sum_{n=1}^\infty \frac{1}{n^4} = \frac{\pi^4}{15}$:
+
+$$
+C_v = \frac{\partial}{\partial T}\left[\frac{(k_B T)^4}{(\hbar c)^3}\frac{3}{2\pi^2}\cdot\frac{\pi^4}{15}\right] \implies \boxed{C_v = \frac{2\pi^2}{5}k_B\left(\frac{k_B T}{\hbar c}\right)^3}, \qquad \frac{1}{c^3} = \frac{1}{3}\sum_s \int\frac{d\Omega}{4\pi}\frac{1}{c_s(\hat{k})^3}
+$$
+
+- **Debye Interpolation Scheme (pp. 39–40):** Replaces all vibrational branches with $3$ linear acoustic branches $\omega = ck$ and replaces the 1st BZ by a sphere of radius $k_D$ containing $N$ allowed wave vectors:
+
+$$
+\frac{(2\pi)^3}{V}N = \frac{4\pi k_D^3}{3} \implies \boxed{n = \frac{k_D^3}{6\pi^2}}, \qquad \boxed{k_B\Theta_D = \hbar\omega_D = \hbar c k_D}
+$$
+
+With $x = \frac{\hbar ck}{k_B T}$, the Debye specific heat for all temperatures is:
+
+<div class="ssp-box is-key">
+
+$$
+C_v = 9 n k_B\left(\frac{T}{\Theta_D}\right)^3 \int_0^{\Theta_D/T} \frac{x^4 e^x\,dx}{(e^x - 1)^2}
+$$
+
+- **Low $T$ ($T \ll \Theta_D$):** Upper limit $\to \infty$ gives:
+
+$$
+\boxed{C_v = \frac{12\pi^4}{5} n k_B \left(\frac{T}{\Theta_D}\right)^3 \approx 234 \left(\frac{T}{\Theta_D}\right)^3 n k_B}
+$$
+
+- **High $T$ ($T \gg \Theta_D$):** Small-$x$ expansion recovers Dulong–Petit $3nk_B$.
+- **Comparison with Fermi Temperature:** $\Theta_D \sim 10^2\text{ K}$ acts for phonons like $T_F$ acts for electrons (separating quantum and classical regimes), except room temperature sits well below $T_F$ for electrons while spanning both sides of $\Theta_D$ for phonons.
+
+</div>
+
+*(Note: Page 41 begins the heading **The Einstein Model** alongside a placeholder sheet labeled **Plasma Frequency**.)*

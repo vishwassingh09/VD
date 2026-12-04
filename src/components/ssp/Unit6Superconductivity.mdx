@@ -1,0 +1,53 @@
+import SspDiagram from '../SspDiagram.astro';
+
+### Unit 6: Superconductivity <span class="ssp-page-ref">pp. 57–62</span>
+
+#### 6.1 Occurrence &amp; Metallization Under Pressure <span class="ssp-page-ref">pp. 57–58</span>
+
+> *"Extreme pressure forces electron orbitals to overlap, close band gaps and turn almost the entire periodic table into metals and frequently superconductors."*
+
+- **At Normal Pressure:** $33$ pure elements become superconducting below a critical temperature $T_c$ (highest elemental $T_c \approx 9.3\text{ K}$ for Niobium $\text{Nb}$; early examples include $\text{Pb}, \text{Hg}, \text{Al}, \text{Sn}, \text{In}, \text{Ta}, \text{V}$).
+- **Noble Metals ($\text{Au}, \text{Ag}, \text{Cu}$):** Although they are the best normal conductors, they **do not** become superconductors at ambient pressure because their electron–phonon interaction is too weak to form Cooper pairs.
+- **Semiconductors &amp; Metallization:** Semiconductors ($\text{Si}, \text{Ge}, \text{Te}, \text{Se}$) and even good insulators can be squeezed under extreme high pressure to overlap orbitals, metallize, and exhibit superconductivity.
+
+---
+
+#### 6.2 Core Features, Limitations &amp; Thermodynamics <span class="ssp-page-ref">pp. 58–60</span>
+
+<div class="ssp-box is-key">
+
+**Three Defining Features of a Superconductor (SC):**
+
+1. **Zero DC Electrical Resistivity:** No measurable DC resistance (persistent current experiments observed for years without decay; no phonon scattering).
+2. **Perfect Diamagnetism (Meissner Effect):** Surface screening currents generate a magnetic field that perfectly cancels the applied magnetic field inside the bulk — even when cooled across $T_c$ *inside* a pre-existing magnetic field (distinct from a mere "perfect conductor," which by Faraday's law would trap pre-existing flux).
+3. **Superconducting Energy Gap $2\Delta$:** An energy gap of width $2\Delta$ opens symmetrically around the Fermi level $E_F$, increasing as $T \to 0$ toward $\Delta(0)$ (except in magnetic-impurity *gapless* superconductors).
+
+</div>
+
+<SspDiagram
+  name="sc-gap-and-phase"
+  size="wide"
+  caption="Left: Superconducting energy gap 2Δ centered at E_F vs. normal metal. Right: H–T phase diagram comparing Type I (H_c) and Type II (H_c1, H_c2 Abrikosov vortex state)."
+/>
+
+- **Limitations Destroying Superconductivity (p. 59):**
+  1. Applied magnetic field exceeding the critical field.
+  2. **Silsbee Effect:** Electric current exceeding a critical current $I_c$ (whose self-field exceeds the critical field).
+  3. High-frequency AC electric field with $\hbar\omega \sim \Delta$ (breaking Cooper pairs across the gap).
+- **Thermoelectric Property:** Superconductors are poor thermal conductors and exhibit **no Peltier effect**, showing that the superconducting current carries **zero entropy**.
+
+---
+
+#### 6.3 Critical Field: Type I vs. Type II Superconductors <span class="ssp-page-ref">pp. 60–62</span>
+
+Expelling an external magnetic field costs condensation energy to sustain surface screening currents. Once the applied field becomes too strong, it is energetically favorable for flux to enter and break the superconducting state.
+
+- **Type I Superconductors ($\text{Pb}, \text{Hg}, \text{Al}$):**
+  - Exhibit a **single critical field** $H_c(T)$ separating the Meissner (SC) phase from the Normal phase ("all-or-nothing" flux expulsion).
+  - Because $H_c(T)$ values are very small, Type I materials cannot be used in high-field electromagnets (e.g., MRI), as their own field destroys superconductivity.
+
+- **Type II Superconductors (Complex Alloys, $\text{Nb–Ti}$, $\text{YBCO}$ cuprates):**
+  - Exhibit **two critical magnetic fields**, $H_{c1}$ and $H_{c2}$:
+    - **$H < H_{c1}$ (Meissner State):** Complete magnetic flux expulsion, identical to Type I.
+    - **$H_{c1} < H < H_{c2}$ (Mixed / Vortex State):** Magnetic flux penetrates in discrete, quantized flux tubes called **Abrikosov vortices** (normal-state resistive cores surrounded by superconducting bulk).
+    - **$H > H_{c2}$:** Superconductivity is completely destroyed; $H_{c2}$ can reach $\sim 100\text{ T}$, enabling high-field magnets and modern superconducting technologies.

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-k" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Left: General Triclinic Unit Cell -->
+  <g transform="translate(20,10)">
+    <text x="125" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Unit Cell Parameters (a, b, c; α, β, γ)</text>
+
+    <!-- Back hidden edges -->
+    <line x1="95" y1="175" x2="215" y2="175" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="95" y1="175" x2="95" y2="75" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="95" y1="175" x2="45" y2="220" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+    <!-- Top & Front edges -->
+    <polygon points="95,75 215,75 165,120 45,120" fill="#dbeafe" fill-opacity="0.35" stroke="#334155" stroke-width="1.6"/>
+    <polygon points="45,120 165,120 165,220 45,220" fill="#eff6ff" fill-opacity="0.35" stroke="#334155" stroke-width="1.6"/>
+    <polygon points="165,120 215,75 215,175 165,220" fill="#bfdbfe" fill-opacity="0.35" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Basis Vectors from origin (95,175) -->
+    <line x1="95" y1="175" x2="53" y2="213" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arr-r)"/>
+    <line x1="95" y1="175" x2="207" y2="175" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-g)"/>
+    <line x1="95" y1="175" x2="95" y2="83" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-b)"/>
+
+    <!-- Axis extensions -->
+    <line x1="45" y1="220" x2="22" y2="240" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k)"/>
+    <line x1="215" y1="175" x2="245" y2="175" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k)"/>
+    <line x1="95" y1="75" x2="95" y2="42" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k)"/>
+
+    <!-- Angle arcs -->
+    <path d="M 95,152 A 23,23 0 0,1 118,175" fill="none" stroke="#334155" stroke-width="1.2"/>
+    <path d="M 79,190 A 22,22 0 0,1 95,153" fill="none" stroke="#334155" stroke-width="1.2"/>
+    <path d="M 80,189 A 22,22 0 0,0 116,175" fill="none" stroke="#334155" stroke-width="1.2"/>
+
+    <!-- Labels -->
+    <text x="18" y="252" font-size="12" font-weight="600" fill="#475569">x</text>
+    <text x="250" y="179" font-size="12" font-weight="600" fill="#475569">y</text>
+    <text x="95" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">z</text>
+
+    <text x="64" y="190" font-size="13" font-weight="700" fill="#b91c1c">a&#x20d7;</text>
+    <text x="160" y="169" font-size="13" font-weight="700" fill="#0f766e">b&#x20d7;</text>
+    <text x="103" y="114" font-size="13" font-weight="700" fill="#1d4ed8">c&#x20d7;</text>
+
+    <text x="115" y="159" font-size="12" font-weight="600" fill="#1e293b">α</text>
+    <text x="74" y="164" font-size="12" font-weight="600" fill="#1e293b">β</text>
+    <text x="98" y="199" font-size="12" font-weight="600" fill="#1e293b">γ</text>
+
+    <text x="125" y="250" text-anchor="middle" font-size="11.5" fill="#475569">V = |a&#x20d7; · (b&#x20d7; × c&#x20d7;)|</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="290" y1="25" x2="290" y2="250" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Right: BCC vs FCC -->
+  <g transform="translate(305,10)">
+    <text x="120" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Non-Primitive Cells</text>
+
+    <!-- BCC -->
+    <g transform="translate(10,52)">
+      <rect x="0" y="24" width="70" height="70" fill="#f8fafc" fill-opacity="0.4" stroke="#475569" stroke-width="1.4"/>
+      <polygon points="0,24 24,4 94,4 70,24" fill="#e2e8f0" fill-opacity="0.35" stroke="#475569" stroke-width="1.4"/>
+      <polygon points="70,24 94,4 94,74 70,94" fill="#cbd5e1" fill-opacity="0.35" stroke="#475569" stroke-width="1.4"/>
+      <line x1="24" y1="4" x2="24" y2="74" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="24" y1="74" x2="0" y2="94" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="24" y1="74" x2="94" y2="74" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <!-- Corners -->
+      <circle cx="0" cy="24" r="3.5" fill="#1e293b"/><circle cx="70" cy="24" r="3.5" fill="#1e293b"/>
+      <circle cx="0" cy="94" r="3.5" fill="#1e293b"/><circle cx="70" cy="94" r="3.5" fill="#1e293b"/>
+      <circle cx="24" cy="4" r="3.5" fill="#1e293b"/><circle cx="94" cy="4" r="3.5" fill="#1e293b"/>
+      <circle cx="24" cy="74" r="3.5" fill="#94a3b8"/><circle cx="94" cy="74" r="3.5" fill="#1e293b"/>
+      <!-- Body center -->
+      <circle cx="47" cy="49" r="5" fill="#dc2626"/>
+      <text x="47" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BCC (Z = 2)</text>
+      <text x="47" y="134" text-anchor="middle" font-size="10.5" fill="#475569">1 body-center</text>
+    </g>
+
+    <!-- FCC -->
+    <g transform="translate(135,52)">
+      <rect x="0" y="24" width="70" height="70" fill="#f8fafc" fill-opacity="0.4" stroke="#475569" stroke-width="1.4"/>
+      <polygon points="0,24 24,4 94,4 70,24" fill="#e2e8f0" fill-opacity="0.35" stroke="#475569" stroke-width="1.4"/>
+      <polygon points="70,24 94,4 94,74 70,94" fill="#cbd5e1" fill-opacity="0.35" stroke="#475569" stroke-width="1.4"/>
+      <line x1="24" y1="4" x2="24" y2="74" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="24" y1="74" x2="0" y2="94" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="24" y1="74" x2="94" y2="74" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <!-- Corners -->
+      <circle cx="0" cy="24" r="3.5" fill="#1e293b"/><circle cx="70" cy="24" r="3.5" fill="#1e293b"/>
+      <circle cx="0" cy="94" r="3.5" fill="#1e293b"/><circle cx="70" cy="94" r="3.5" fill="#1e293b"/>
+      <circle cx="24" cy="4" r="3.5" fill="#1e293b"/><circle cx="94" cy="4" r="3.5" fill="#1e293b"/>
+      <circle cx="24" cy="74" r="3.5" fill="#94a3b8"/><circle cx="94" cy="74" r="3.5" fill="#1e293b"/>
+      <!-- 6 Face centers -->
+      <circle cx="35" cy="59" r="4.5" fill="#2563eb"/>
+      <circle cx="47" cy="14" r="4.5" fill="#2563eb"/>
+      <circle cx="82" cy="49" r="4.5" fill="#2563eb"/>
+      <circle cx="12" cy="49" r="4.2" fill="#60a5fa"/>
+      <circle cx="47" cy="84" r="4.2" fill="#60a5fa"/>
+      <circle cx="59" cy="39" r="4.2" fill="#60a5fa"/>
+      <text x="47" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">FCC (Z = 4)</text>
+      <text x="47" y="134" text-anchor="middle" font-size="10.5" fill="#475569">6 face-centers</text>
+    </g>
+  </g>
+</svg>

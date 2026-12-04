@@ -1,0 +1,163 @@
+import SspDiagram from '../SspDiagram.astro';
+
+### Unit 2: Lattice Dynamics &amp; Normal Modes <span class="ssp-page-ref">pp. 18–32</span>
+
+#### 2.1 Harmonic &amp; Adiabatic Approximations <span class="ssp-page-ref">pp. 18–22</span>
+
+**Two Basic Assumptions (Ashcroft &amp; Mermin):**
+1. The **mean** equilibrium position of each ion is a Bravais lattice site (fails near the melting point).
+2. Excursions $\vec{u}(\vec{R})$ of each ion are small compared to the interatomic spacing (fails in solid helium).
+
+$$
+\vec{r}(\vec{R}) = \vec{R} + \vec{u}(\vec{R}), \qquad \text{with basis: } \vec{r}_j(\vec{R}) = \vec{R} + \vec{d}_j + \vec{u}_j(\vec{R})
+$$
+
+Assuming a pairwise interatomic potential $\phi(\vec{r})$, the dynamic potential energy and Hamiltonian are:
+
+$$
+U = \frac{1}{2}\sum_{\vec{R}\vec{R}'} \phi\big(\vec{R} - \vec{R}' + \vec{u}(\vec{R}) - \vec{u}(\vec{R}')\big), \qquad H = \sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M} + U
+$$
+
+Expanding $U$ via 3D Taylor's theorem about equilibrium:
+
+$$
+U = \frac{N}{2}\sum_{\vec{R}\neq 0}\phi(\vec{R}) + \frac{1}{2}\sum_{\vec{R}\vec{R}'}\big(\vec{u}(\vec{R})-\vec{u}(\vec{R}')\big)\cdot\vec{\nabla}\phi(\vec{R}-\vec{R}') + \frac{1}{4}\sum_{\vec{R}\vec{R}'}\Big[\big(\vec{u}(\vec{R})-\vec{u}(\vec{R}')\big)\cdot\vec{\nabla}\Big]^2\phi(\vec{R}-\vec{R}') + O(u^3)
+$$
+
+- The **linear term vanishes** because $\sum_{\vec{R}'}\vec{\nabla}\phi(\vec{R}-\vec{R}')$ is minus the net equilibrium force on the atom at $\vec{R}$, which is zero.
+- Dropping the constant $U^{\text{eq}}$ in dynamical equations and neglecting third- and higher-order **anharmonic terms** gives the **Harmonic Potential**:
+
+<div class="ssp-box is-key">
+
+$$
+U^{\text{harm}} = \frac{1}{4}\sum_{\vec{R}\vec{R}'}\big[u_\mu(\vec{R}) - u_\mu(\vec{R}')\big]\,\phi_{\mu\nu}(\vec{R}-\vec{R}')\,\big[u_\nu(\vec{R}) - u_\nu(\vec{R}')\big], \qquad \phi_{\mu\nu}(\vec{r}) = \frac{\partial^2\phi(\vec{r})}{\partial r_\mu\partial r_\nu}
+$$
+
+In general matrix form:
+
+$$
+\boxed{U^{\text{harm}} = \frac{1}{2}\sum_{\vec{R}\vec{R}'}\sum_{\mu\nu} u_\mu(\vec{R})\,D_{\mu\nu}(\vec{R}-\vec{R}')\,u_\nu(\vec{R}')}
+$$
+
+where $D_{\mu\nu}(\vec{R}-\vec{R}') = \delta_{\vec{R}\vec{R}'}\sum_{\vec{R}''}\phi_{\mu\nu}(\vec{R}-\vec{R}'') - \phi_{\mu\nu}(\vec{R}-\vec{R}')$.
+
+</div>
+
+- **Adiabatic Approximation:** Typical electron Fermi velocity $v_F \approx 10^8\text{ cm/s}$ vastly exceeds ionic velocities ($\lesssim 10^5\text{ cm/s}$), so electrons instantaneously remain in their ground state for any instantaneous ionic configuration.
+
+---
+
+#### 2.2 Classical Crystal Specific Heat (Dulong–Petit Law) <span class="ssp-page-ref">pp. 22–23</span>
+
+In classical statistical mechanics, the thermal energy density is:
+
+$$
+u = -\frac{1}{V}\frac{\partial}{\partial\beta}\ln \int d\tau\, e^{-\beta H}, \qquad \beta = \frac{1}{k_B T}, \quad d\tau = \prod_{\vec{R},\mu} du_\mu(\vec{R})\,dP_\mu(\vec{R})
+$$
+
+Rescaling $\bar{u}(\vec{R}) = \beta^{1/2}u(\vec{R})$ and $\bar{P}(\vec{R}) = \beta^{1/2}P(\vec{R})$ factors out $\beta^{-3N}$ while leaving the $6N$-dimensional Gaussian integral temperature-independent:
+
+$$
+u = -\frac{1}{V}\frac{\partial}{\partial\beta}\ln\left(e^{-\beta U^{\text{eq}}}\beta^{-3N}\cdot\text{const}\right) = u^{\text{eq}} + 3n k_B T \implies \boxed{C_v = \frac{\partial u}{\partial T} = 3n k_B}
+$$
+
+<SspDiagram
+  name="dulong-petit-cv-vs-t"
+  caption="Classical Dulong–Petit prediction (constant 3n k_B) compared with experimental specific heat C_v(T) vanishing as T³ near T = 0."
+/>
+
+---
+
+#### 2.3 Normal Modes of a 1D Monoatomic Bravais Lattice <span class="ssp-page-ref">pp. 24–25</span>
+
+For equilibrium sites $R = na$ and nearest-neighbor spring constant $K = \phi''(a)$:
+
+$$
+U^{\text{harm}} = \frac{1}{2}K\sum_n \big[u(na) - u((n+1)a)\big]^2 \implies M\ddot{u}(na) = -K\big[2u(na) - u((n-1)a) - u((n+1)a)\big]
+$$
+
+Applying **Born–von Karman periodic boundary conditions** ($u([N+1]a) = u(a)$) with plane-wave ansatz $u(na,t) \propto e^{i(kna - \omega t)}$:
+
+$$
+e^{ikNa} = 1 \implies k = \frac{2\pi}{a}\frac{n}{N}, \qquad k \in \left[-\frac{\pi}{a}, \frac{\pi}{a}\right]
+$$
+
+Substituting into the equation of motion gives $-M\omega^2 = -2K(1 - \cos ka)$:
+
+<div class="ssp-box is-key">
+
+$$
+\boxed{\omega(k) = \sqrt{\frac{2K(1 - \cos ka)}{M}} = 2\sqrt{\frac{K}{M}}\left|\sin\left(\frac{ka}{2}\right)\right|}
+$$
+
+*(Note: written with $\sqrt{2K/M}$ inside the square root in the handwritten box; using $1 - \cos ka = 2\sin^2(ka/2)$ gives factor $2\sqrt{K/M}$.)*
+
+Real displacements take the form $\cos(kna - \omega t)$ or $\sin(kna - \omega t)$, giving $N$ normal modes ($2N$ initial conditions). Phase velocity $c = \omega/k$ and group velocity $v_g = \partial\omega/\partial k$; for small $k$, $\omega \approx a\sqrt{K/M}\,|k|$ (dispersionless sound waves).
+
+</div>
+
+<SspDiagram
+  name="1d-monoatomic-dispersion"
+  caption="1D monoatomic dispersion curve ω(k) over the first Brillouin zone [−π/a, π/a]."
+/>
+
+---
+
+#### 2.4 Normal Modes of a 1D Lattice with a Basis <span class="ssp-page-ref">pp. 26–30</span>
+
+Consider a 1D diatomic chain of identical masses $M$ at equilibrium sites $na$ and $na + d$ ($d \le a/2$), coupled by alternating springs $K$ (within cell, length $d$) and $G$ (between cells, length $a - d$), with $K > G$:
+
+$$
+U^{\text{harm}} = \frac{K}{2}\sum_n \big[u_1(na) - u_2(na)\big]^2 + \frac{G}{2}\sum_n \big[u_2(na) - u_1((n+1)a)\big]^2
+$$
+
+Assuming $u_1(na) = \epsilon_1 e^{i(kna-\omega t)}$ and $u_2(na) = \epsilon_2 e^{i(kna-\omega t)}$ yields the $2\times 2$ secular equation:
+
+$$
+\begin{pmatrix} M\omega^2 - (K+G) & K + Ge^{-ika} \\ K + Ge^{ika} & M\omega^2 - (K+G) \end{pmatrix} \begin{pmatrix} \epsilon_1 \\ \epsilon_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+$$
+
+Setting the determinant to zero gives **$2N$ normal modes** (an **Optical** branch $+$ and an **Acoustic** branch $-$):
+
+$$
+\boxed{\omega^2 = \frac{K+G}{M} \pm \frac{\sqrt{K^2 + G^2 + 2KG\cos ka}}{M}}, \qquad \frac{\epsilon_2}{\epsilon_1} = \mp \frac{K + Ge^{ika}}{|K + Ge^{-ika}|}
+$$
+
+<SspDiagram
+  name="1d-diatomic-chain-dispersion"
+  size="wide"
+  caption="1D diatomic basis chain (alternating springs K and G) and the resulting Optical and Acoustic dispersion branches."
+/>
+
+- **Case 1 (Long Wavelength, $k \ll \pi/a$):**
+  - Optical ($+$): $\omega \approx \sqrt{\frac{2(K+G)}{M}} - O(ka)^2$, with $\epsilon_2 = -\epsilon_1$ (**$180^\circ$ out of phase**).
+  - Acoustic ($-$): $\omega \approx \sqrt{\frac{KG}{2M(K+G)}}(ka)$, with $\epsilon_2 = +\epsilon_1$ (**in phase**).
+- **Case 2 (Zone Boundary, $k = \pi/a$):**
+  - $\omega_+ = \sqrt{2K/M}$ ($\epsilon_1 = -\epsilon_2$, only spring $K$ stretches).
+  - $\omega_- = \sqrt{2G/M}$ ($\epsilon_1 = +\epsilon_2$, only spring $G$ stretches).
+- **Case 3 ($K \gg G$, weakly coupled molecular limit):** Optical modes flatten to $\omega \approx \sqrt{2K/M}[1 + O(G/K)]$ (analogous to tight-binding electronic levels broadening into a narrow band); acoustic modes behave as $\omega \approx \sqrt{2G/M}|\sin(ka/2)|[1 + O(G/K)]$.
+- **Case 4 ($K = G$):** Gap vanishes at $k = \pi/a$, reducing to a monoatomic lattice of spacing $a/2$.
+
+---
+
+#### 2.5 Normal Modes of a 3D Bravais Lattice &amp; Lattice with a Basis <span class="ssp-page-ref">pp. 30–32</span>
+
+In 3D matrix notation, $U^{\text{harm}} = \frac{1}{2}\sum_{RR'} u(R) D(R-R') u(R')$. Regardless of the specific interionic potential, $D(R-R')$ obeys three universal symmetries:
+1. $D_{\mu\nu}(R-R') = D_{\nu\mu}(R'-R)$ (mixed partial derivatives commute).
+2. $D_{\mu\nu}(R-R') = D_{\mu\nu}(R'-R) \implies D(R) = D(-R)$ (Bravais inversion symmetry).
+3. $\sum_R D_{\mu\nu}(R) = 0$ (uniform rigid translation of the crystal produces zero restoring force).
+
+Substituting $\vec{u}(\vec{R}, t) = \vec{\epsilon}\,e^{i(\vec{k}\cdot\vec{R} - \omega t)}$ with Born–von Karman BC $\vec{u}(\vec{R} + N_i\vec{a}_i) = \vec{u}(\vec{R})$ into $M\ddot{u}(R) = -\sum_{R'} D(R-R')u(R')$ yields the $3\times 3$ eigenvalue problem:
+
+$$
+M\omega^2 \vec{\epsilon} = D(\vec{k})\vec{\epsilon}, \qquad D(\vec{k}) = \sum_{\vec{R}} D(\vec{R}) e^{-i\vec{k}\cdot\vec{R}} = -2\sum_{\vec{R}} D(\vec{R})\sin^2\left(\frac{\vec{k}\cdot\vec{R}}{2}\right)
+$$
+
+Because $D(\vec{k})$ is real and symmetric, it has three orthonormal real eigenvectors $\vec{\epsilon}_s(\vec{k})$ ($s = 1, 2, 3$) with frequencies:
+
+$$
+\boxed{\omega_s(\vec{k}) = \sqrt{\frac{\lambda_s(\vec{k})}{M}}} \xrightarrow{\text{small } k} \omega_s(\vec{k}) = c_s(\hat{k}) k
+$$
+
+- In an **isotropic medium**, one mode is longitudinal ($\vec{\epsilon} \parallel \vec{k}$) and two are transverse ($\vec{\epsilon} \perp \vec{k}$). Along 3-, 4-, or 6-fold symmetry axes in an **anisotropic crystal**, the same decomposition holds with degenerate transverse modes.
+- **3D Lattice with a $p$-ion Basis (p. 32):** Gives **$3p$ normal-mode branches** for each $\vec{k}$ (**$3$ acoustic** + **$3(p-1)$ optical**), analogous to $3$ translational and $3(p-1)$ vibrational degrees of freedom of a $p$-atomic molecule, with mass-weighted orthogonality $\sum_{i=1}^p M_i\,\vec{\epsilon}_s^{i*}(\vec{k})\cdot\vec{\epsilon}_{s'}^i(\vec{k}) = \delta_{ss'}$.

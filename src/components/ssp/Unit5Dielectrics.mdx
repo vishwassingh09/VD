@@ -1,0 +1,106 @@
+import SspDiagram from '../SspDiagram.astro';
+
+### Unit 5: Dielectric Properties of Insulators &amp; Local Field <span class="ssp-page-ref">pp. 45–56</span>
+
+#### 5.1 Dielectric Polarization &amp; Microscopic vs. Macroscopic Fields <span class="ssp-page-ref">pp. 45–48</span>
+
+Because charges cannot flow freely in insulators (unlike conductors, where free electrons cancel external fields at the surface), external electric fields penetrate their interior and polarize both electrons and ions:
+
+1. **Static Dielectric Constant $\boxed{\epsilon_0}$:** response to a constant capacitor field.
+2. **Frequency-Dependent $\boxed{\epsilon(\omega)}$:** optical response ($n \sim \sqrt{\epsilon}$).
+3. **Intrinsic Electric Field:** long-range electrostatic forces between displaced ions in **ionic crystals** during lattice vibrations.
+
+- **Microscopic vs. Macroscopic Maxwell Equations:**
+
+$$
+\vec{\nabla}\cdot\vec{E}^{\text{micro}}(\vec{r}) = 4\pi\rho^{\text{micro}}(\vec{r}), \qquad \vec{\nabla}\cdot\vec{D}(\vec{r}) = 4\pi\rho_{\text{free}} = 0 \quad \text{(in an insulator)}
+$$
+
+With $\vec{D}(\vec{r}) = \vec{E}(\vec{r}) + 4\pi\vec{P}(\vec{r})$:
+
+$$
+\boxed{\vec{\nabla}\cdot\vec{E}(\vec{r}) = -4\pi\vec{\nabla}\cdot\vec{P}(\vec{r})}
+$$
+
+- **Lorentz Spatial Averaging (pp. 47–48):** Extending simple discrete, time, and weighted averages to a normalized smooth weight function $f(\vec{r})$ ($\int f(\vec{r})\,d\vec{r} = 1$) over a sphere of radius $r_0 \gg a$ (larger than interatomic spacing $a$):
+
+$$
+\vec{E}(\vec{r}) = \int d\vec{r}'\,f(\vec{r}')\,\vec{E}^{\text{micro}}(\vec{r} - \vec{r}')
+$$
+
+This washes out rapid atomic-scale oscillations while preserving macroscopic variations on scales $\gtrsim r_0$.
+
+<SspDiagram
+  name="lorentz-local-field"
+  size="wide"
+  caption="Left: Lorentz averaging sphere of radius r₀ ≫ a separating near and far regions. Right: averaging rapidly varying E_micro into smooth macroscopic E(r⃗)."
+/>
+
+---
+
+#### 5.2 Macroscopic Dipole Density $P(\vec{r}) = p(\vec{r})/v$ <span class="ssp-page-ref">pp. 49–51</span>
+
+Taking the divergence of the averaged field gives:
+
+$$
+\vec{\nabla}\cdot\vec{P}(\vec{r}) = -\int d\vec{r}'\,\rho^{\text{micro}}(\vec{r}-\vec{r}')\,f(\vec{r}')
+$$
+
+Decomposing the crystal charge density into localized ionic/atomic distributions centered at displaced sites $\vec{r}_j = \vec{r}_j^0 + \vec{\Delta}_j$ ($\rho_j(\bar{r}) = 0$ for $\bar{r} > a$, best suited for ionic/molecular rather than covalent crystals):
+
+$$
+\rho^{\text{micro}}(\vec{r}) = \sum_j \rho_j(\vec{r} - \vec{r}_j)
+$$
+
+Changing variables to $\bar{r} = \vec{r} - \vec{r}_j - \vec{r}'$ and Taylor-expanding $f\big(\vec{r}-\vec{r}_j^0 - (\bar{r}+\vec{\Delta}_j)\big)$ to first order gives:
+
+$$
+\vec{\nabla}\cdot\vec{E}(\vec{r}) = 4\pi\left[\sum_j e_j f(\vec{r}-\vec{r}_j^0) - \sum_j (\vec{p}_j + e_j\vec{\Delta}_j)\cdot\vec{\nabla}f(\vec{r}-\vec{r}_j^0)\right]
+$$
+
+where $e_j = \int d\bar{r}\,\rho_j(\bar{r})$ and $\vec{p}_j = \int d\bar{r}\,\rho_j(\bar{r})\bar{r}$. For neutral identical atoms/ions at Bravais sites $\vec{R}$ ($e_j = 0$):
+
+$$
+\boxed{\vec{\nabla}\cdot\vec{E}(\vec{r}) = -4\pi\vec{\nabla}\cdot\sum_{\vec{R}} f(\vec{r}-\vec{R})\vec{p}(\vec{R})} \implies \boxed{\vec{P}(\vec{r}) = \sum_{\vec{R}} f(\vec{r}-\vec{R})\vec{p}(\vec{R})}
+$$
+
+For slowly varying $\vec{p}(\vec{R})$ across primitive cells of volume $v$, replacing $\sum_{\vec{R}} v \to \int d\vec{R}$ and using $\int f\,d\vec{r}' = 1$ gives:
+
+<div class="ssp-box is-key">
+
+$$
+\boxed{\vec{P}(\vec{r}) = \frac{\vec{p}(\vec{r})}{v}}
+$$
+
+</div>
+
+---
+
+#### 5.3 Theory of the Local Field &amp; Polarizability <span class="ssp-page-ref">pp. 52–56</span>
+
+The **local field** $\vec{E}^{\text{loc}}(\vec{r})$ is the microscopic field acting at the nucleus of a target ion, **excluding the ion's own self-field** (since an atom does not polarize itself). Splitting contributions into a **near region** (within $r_0$ of $\vec{r}$) and a **far region** (distant crystal + external sources, where micro $\equiv$ macro):
+
+$$
+\vec{E}^{\text{loc}}(\vec{r}) = \vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) + \vec{E}_{\text{far}}^{\text{macro}}(\vec{r}), \qquad \vec{E}(\vec{r}) = \vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) + \vec{E}_{\text{far}}^{\text{macro}}(\vec{r})
+$$
+
+Subtracting eliminates $\vec{E}_{\text{far}}^{\text{macro}}$:
+
+$$
+\boxed{\vec{E}^{\text{loc}}(\vec{r}) = \vec{E}(\vec{r}) + \vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) - \vec{E}_{\text{near}}^{\text{macro}}(\vec{r})}
+$$
+
+For a spherical near region, a uniformly polarized sphere produces $\vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) = -\frac{4\pi}{3}\vec{P}(\vec{r})$, while by **cubic symmetry** the dipole sum over the remaining ions in the sphere vanishes ($\vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) = 0$). Using $\vec{D} = \epsilon\vec{E} = \vec{E} + 4\pi\vec{P} \implies \vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$:
+
+<div class="ssp-box is-key">
+
+$$
+\boxed{\vec{E}^{\text{loc}}(\vec{r}) = \vec{E}(\vec{r}) + \frac{4\pi}{3}\vec{P}(\vec{r})} \qquad \Longleftrightarrow \qquad \boxed{\vec{E}^{\text{loc}}(\vec{r}) = \frac{\epsilon + 2}{3}\vec{E}(\vec{r})}
+$$
+
+</div>
+
+- **Clausius–Mossotti &amp; Theory of Polarizability (pp. 55–56):**
+  Two mechanisms contribute to polarizability $\alpha$:
+  1. **Atomic (Electronic) Polarizability** ($\vec{p}$): distortion of the ionic electron cloud.
+  2. **Displacement (Ionic) Polarizability** ($e\vec{u}$): relative displacement of charged ions (absent in neutral molecular crystals, but comparable to electronic polarizability in ionic crystals).

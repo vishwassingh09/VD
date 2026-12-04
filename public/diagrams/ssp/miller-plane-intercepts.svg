@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+    </marker>
+    <marker id="arr-n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Plane intercepts (1/h, 1/k, 1/l) -->
+  <g transform="translate(20,10)">
+    <text x="120" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Miller Plane (hkl) Intercepts</text>
+
+    <!-- Axes from O(95,155) -->
+    <line x1="95" y1="155" x2="22" y2="216" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="95" y1="155" x2="230" y2="155" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="95" y1="155" x2="95" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Plane triangle ABC: A(47,195), B(195,155), C(95,70) -->
+    <polygon points="47,195 195,155 95,70" fill="#3b82f6" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2.2"/>
+    <circle cx="47" cy="195" r="4" fill="#1d4ed8"/>
+    <circle cx="195" cy="155" r="4" fill="#1d4ed8"/>
+    <circle cx="95" cy="70" r="4" fill="#1d4ed8"/>
+    <circle cx="95" cy="155" r="3.5" fill="#0f172a"/>
+
+    <!-- Normal vector d -->
+    <line x1="95" y1="155" x2="115" y2="128" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-n)"/>
+    <circle cx="117" cy="126" r="3" fill="#b91c1c"/>
+    <text x="115" y="145" font-size="11.5" font-weight="700" fill="#b91c1c">d</text>
+
+    <text x="14" y="226" font-size="12" font-weight="700" fill="#334155">x</text>
+    <text x="236" y="159" font-size="12" font-weight="700" fill="#334155">y</text>
+    <text x="95" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">z</text>
+    <text x="84" y="150" font-size="11.5" font-weight="600" fill="#0f172a">O</text>
+
+    <text x="25" y="191" font-size="11.5" font-weight="700" fill="#1e3a8a">a/h</text>
+    <text x="192" y="172" font-size="11.5" font-weight="700" fill="#1e3a8a">b/k</text>
+    <text x="103" y="72" font-size="11.5" font-weight="700" fill="#1e3a8a">c/l</text>
+  </g>
+
+  <line x1="280" y1="22" x2="280" y2="230" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Right: Interplanar Spacing d -->
+  <g transform="translate(295,10)">
+    <text x="125" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Parallel Planes &amp; Normal Distance d</text>
+
+    <!-- Plane 1 -->
+    <polygon points="35,175 115,65 185,85 105,195" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.8"/>
+    <!-- Plane 2 -->
+    <polygon points="105,195 185,85 235,100 155,210" fill="none" stroke="none"/>
+    <polygon points="110,192 190,82 250,102 170,212" fill="#dbeafe" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.8"/>
+
+    <!-- Perpendicular spacing d -->
+    <line x1="112" y1="130" x2="180" y2="149" stroke="#b91c1c" stroke-width="2.3"/>
+    <circle cx="112" cy="130" r="3.5" fill="#b91c1c"/>
+    <circle cx="180" cy="149" r="3.5" fill="#b91c1c"/>
+    <text x="147" y="132" font-size="13" font-weight="700" fill="#b91c1c">d</text>
+
+    <text x="72" y="213" font-size="11.5" font-weight="600" fill="#0369a1">(hkl) at origin</text>
+    <text x="195" y="220" font-size="11.5" font-weight="600" fill="#1d4ed8">next (hkl)</text>
+
+    <text x="125" y="236" text-anchor="middle" font-size="11.5" fill="#334155">cos α = hd/a,  cos β = kd/b,  cos γ = ld/c</text>
+  </g>
+</svg>

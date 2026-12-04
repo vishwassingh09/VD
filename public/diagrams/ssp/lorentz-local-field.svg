@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 245" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr-l" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ax4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Lorentz Averaging Sphere & Near/Far Regions -->
+  <g transform="translate(15,10)">
+    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Near &amp; Far Regions (r₀ ≫ a)</text>
+
+    <!-- External source shading -->
+    <rect x="6" y="42" width="22" height="156" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="222" y="42" width="22" height="156" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="17" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 17 122)">ext source</text>
+    <text x="233" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 233 122)">ext source</text>
+
+    <!-- Lattice dots -->
+    <g fill="#475569">
+      <circle cx="55" cy="60" r="2.6"/><circle cx="80" cy="60" r="2.6"/><circle cx="105" cy="60" r="2.6"/><circle cx="130" cy="60" r="2.6"/><circle cx="155" cy="60" r="2.6"/><circle cx="180" cy="60" r="2.6"/><circle cx="205" cy="60" r="2.6"/>
+      <circle cx="55" cy="85" r="2.6"/><circle cx="80" cy="85" r="2.6"/><circle cx="105" cy="85" r="2.6"/><circle cx="130" cy="85" r="2.6"/><circle cx="155" cy="85" r="2.6"/><circle cx="180" cy="85" r="2.6"/><circle cx="205" cy="85" r="2.6"/>
+      <circle cx="55" cy="110" r="2.6"/><circle cx="80" cy="110" r="2.6"/><circle cx="105" cy="110" r="2.6"/><circle cx="155" cy="110" r="2.6"/><circle cx="180" cy="110" r="2.6"/><circle cx="205" cy="110" r="2.6"/>
+      <circle cx="55" cy="135" r="2.6"/><circle cx="80" cy="135" r="2.6"/><circle cx="105" cy="135" r="2.6"/><circle cx="130" cy="135" r="2.6"/><circle cx="155" cy="135" r="2.6"/><circle cx="180" cy="135" r="2.6"/><circle cx="205" cy="135" r="2.6"/>
+      <circle cx="55" cy="160" r="2.6"/><circle cx="80" cy="160" r="2.6"/><circle cx="105" cy="160" r="2.6"/><circle cx="130" cy="160" r="2.6"/><circle cx="155" cy="160" r="2.6"/><circle cx="180" cy="160" r="2.6"/><circle cx="205" cy="160" r="2.6"/>
+    </g>
+
+    <!-- Near region sphere -->
+    <circle cx="130" cy="110" r="56" fill="#3b82f6" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="130" cy="110" r="5" fill="#dc2626"/>
+    <line x1="130" y1="110" x2="170" y2="70" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-l)"/>
+    <text x="155" y="96" font-size="11.5" font-weight="700" fill="#dc2626">r₀</text>
+    <text x="130" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">r⃗</text>
+
+    <!-- Spacing a -->
+    <line x1="80" y1="168" x2="105" y2="168" stroke="#0f172a" stroke-width="1.3"/>
+    <text x="92" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">a</text>
+
+    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#334155">E_loc = E + E_near^loc − E_near^macro</text>
+  </g>
+
+  <line x1="278" y1="22" x2="278" y2="230" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Right: Microscopic vs Macroscopic Field -->
+  <g transform="translate(292,10)">
+    <text x="128" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Microscopic vs. Macroscopic E(r⃗)</text>
+
+    <line x1="28" y1="185" x2="245" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#ax4)"/>
+    <line x1="28" y1="185" x2="28" y2="42" stroke="#334155" stroke-width="1.5" marker-end="url(#ax4)"/>
+
+    <!-- Rapidly oscillating E^micro -->
+    <path d="M 32,75 Q 40,42 48,88 T 64,95 T 80,102 T 96,108 T 112,115 T 128,122 T 144,128 T 160,135 T 176,142 T 192,148 T 208,154 T 224,160" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- Smooth macroscopic average E(r) -->
+    <path d="M 32,72 Q 128,118 228,158" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+
+    <!-- Atomic site dots on axis -->
+    <g fill="#475569">
+      <circle cx="48" cy="185" r="2.2"/><circle cx="72" cy="185" r="2.2"/><circle cx="96" cy="185" r="2.2"/><circle cx="120" cy="185" r="2.2"/><circle cx="144" cy="185" r="2.2"/><circle cx="168" cy="185" r="2.2"/><circle cx="192" cy="185" r="2.2"/><circle cx="216" cy="185" r="2.2"/>
+    </g>
+
+    <text x="108" y="68" font-size="11" font-weight="600" fill="#64748b">E^micro (atomic scale)</text>
+    <text x="155" y="114" font-size="11.5" font-weight="700" fill="#1d4ed8">E(r⃗) (averaged)</text>
+    <text x="248" y="189" font-size="11.5" font-weight="700" fill="#334155">r</text>
+    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#334155">E_loc(r⃗) = E(r⃗) + (4π/3)P(r⃗) (cubic)</text>
+  </g>
+</svg>

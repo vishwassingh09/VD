@@ -1,0 +1,60 @@
+### Unit 4: Electronic Theories of Solids (Drude Model) <span class="ssp-page-ref">pp. 42–44</span>
+
+#### 4.1 Free Electron Gas &amp; DC Conductivity <span class="ssp-page-ref">pp. 42–43</span>
+
+Roadmap of electronic theories of solids noted on p. 42: *Free classical (Drude) + quantum (Sommerfeld, Fermi–Dirac), periodic &amp; weak periodic potential, tight binding, semiclassical dynamics, and semiclassical theory of conduction in metals.*
+
+- **Drude Model:** Electrons in a metal behave like a classical free gas ($\text{number density } n = \frac{N}{V} = 6.023 \times 10^{23}\frac{Z\rho_m}{A}$).
+- In time $t$, electrons moving at average drift velocity $\vec{v} = \langle\vec{v}\rangle$ across area $A$ carry charge $-e(nAvt)$, giving current density:
+
+$$
+\boxed{\vec{J} = -ne\vec{v}}
+$$
+
+After each collision, the emerging random velocity $\vec{v}_0$ averages to zero ($\langle\vec{v}_0\rangle = 0$), leaving only the drift acquired from the applied field $\vec{E}$ over the mean free time (**relaxation time**) $\tau$:
+
+$$
+m\frac{d\vec{v}_E}{dt} = -e\vec{E} \implies \langle\vec{v}_E\rangle = -\frac{e\vec{E}}{m}\tau
+$$
+
+Substituting into $\vec{J} = -ne\langle\vec{v}_E\rangle$ yields Ohm's law $\vec{E} = \rho\vec{J}$ and $\vec{J} = \sigma\vec{E}$:
+
+<div class="ssp-box is-key">
+
+$$
+\boxed{\sigma = \frac{ne^2\tau}{m}}, \qquad \rho = \frac{m}{ne^2\tau}, \qquad \boxed{\tau = \frac{m}{\rho n e^2}}
+$$
+
+</div>
+
+---
+
+#### 4.2 AC Conductivity &amp; Wiedemann–Franz Law <span class="ssp-page-ref">p. 44</span>
+
+- **AC Equation of Motion:** Using $\vec{J} = -\frac{ne}{m}\vec{p}(t)$ and relaxation damping:
+
+$$
+\frac{d\vec{p}(t)}{dt} = -\frac{\vec{p}(t)}{\tau} - e\vec{E}(t)
+$$
+
+Taking harmonic fields $\vec{E}(t) = \operatorname{Re}\big(\vec{E}(\omega)e^{-i\omega t}\big)$ and $\vec{p}(t) = \operatorname{Re}\big(\vec{p}(\omega)e^{-i\omega t}\big)$ gives:
+
+$$
+\left(\frac{1}{\tau} - i\omega\right)\vec{p}(\omega) = -e\vec{E}(\omega) \implies \vec{J}(\omega) = \frac{ne^2\tau/m}{1 - i\omega\tau}\vec{E}(\omega) = \sigma(\omega)\vec{E}(\omega)
+$$
+
+$$
+\boxed{\sigma(\omega) = \frac{\sigma(0)}{1 - i\omega\tau}}, \qquad \sigma(0) = \frac{ne^2\tau}{m}
+$$
+
+- **Wiedemann–Franz Law (Thermal Conductivity &amp; Lorenz Number):** Treating conduction electrons as a monoatomic classical gas ($c_v = \frac{3}{2}k_B$, mean speed $\langle v\rangle = \sqrt{\frac{8k_BT}{\pi m}}$, scattering length $\lambda = \langle v\rangle\tau$):
+
+$$
+K = \frac{1}{3}n c_v \langle v\rangle \lambda = \frac{4}{\pi}\frac{n\tau k_B^2 T}{m} \implies L = \frac{K}{T\sigma} = \frac{4}{\pi}\left(\frac{k_B}{e}\right)^2
+$$
+
+Using $v_{\text{rms}}^2 = \frac{3k_B T}{m}$ instead of $\langle v\rangle^2$ gives Drude's classic expression for the **Lorenz number**:
+
+$$
+\boxed{L = \frac{3}{2}\left(\frac{k_B}{e}\right)^2}
+$$

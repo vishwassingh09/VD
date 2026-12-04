@@ -6,13 +6,59 @@ group: "Applied & Modern Physics"
 order: 7
 ---
 import NotesPdfViewer from '../../../components/NotesPdfViewer.astro';
+import SspReader from '../../../components/ssp/SspReader.astro';
+import Unit1CrystalXrd from '../../../components/ssp/Unit1CrystalXrd.mdx';
+import Unit2LatticeDynamics from '../../../components/ssp/Unit2LatticeDynamics.mdx';
+import Unit3QuantumHeat from '../../../components/ssp/Unit3QuantumHeat.mdx';
+import Unit4DrudeTheory from '../../../components/ssp/Unit4DrudeTheory.mdx';
+import Unit5Dielectrics from '../../../components/ssp/Unit5Dielectrics.mdx';
+import Unit6Superconductivity from '../../../components/ssp/Unit6Superconductivity.mdx';
 
 ## Solid State Physics (MSc Level)
 
-These are notes i tried to make using the legendary book by Ashcroft and Mermin and some other texts.
+These notes are based on Ashcroft &amp; Mermin (*Solid State Physics*) and complementary texts — available both as the **62-page handwritten PDF** and as a **complete, searchable digital edition** below.
 
 <NotesPdfViewer
-  title="Handwritten Notes: Solid State Physics"
+  title="Handwritten Notes: Solid State Physics (62 Pages)"
   src="/notes/solid_state_physics.pdf"
   viewerTitle="Solid State Physics Notes"
 />
+
+---
+
+### Digital Notes Edition (All 62 Pages)
+
+<SspReader
+  units={[
+    { id: 'ssp-u1', label: '1. Crystals, XRD & Reciprocal Lattice', pages: 'pp. 1–17' },
+    { id: 'ssp-u2', label: '2. Lattice Dynamics & Normal Modes', pages: 'pp. 18–32' },
+    { id: 'ssp-u3', label: '3. Phonons & Specific Heat', pages: 'pp. 33–41' },
+    { id: 'ssp-u4', label: '4. Free Electron Theory (Drude)', pages: 'pp. 42–44' },
+    { id: 'ssp-u5', label: '5. Dielectrics & Local Field', pages: 'pp. 45–56' },
+    { id: 'ssp-u6', label: '6. Superconductivity', pages: 'pp. 57–62' },
+  ]}
+>
+  <div id="ssp-u1" class="ssp-unit-panel active-ssp-unit">
+    <Unit1CrystalXrd />
+  </div>
+
+  <div id="ssp-u2" class="ssp-unit-panel">
+    <Unit2LatticeDynamics />
+  </div>
+
+  <div id="ssp-u3" class="ssp-unit-panel">
+    <Unit3QuantumHeat />
+  </div>
+
+  <div id="ssp-u4" class="ssp-unit-panel">
+    <Unit4DrudeTheory />
+  </div>
+
+  <div id="ssp-u5" class="ssp-unit-panel">
+    <Unit5Dielectrics />
+  </div>
+
+  <div id="ssp-u6" class="ssp-unit-panel">
+    <Unit6Superconductivity />
+  </div>
+</SspReader>
