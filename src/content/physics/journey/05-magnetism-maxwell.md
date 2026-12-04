@@ -17,8 +17,8 @@ order: 5
   <strong>Experiment $\rightarrow$ Theory $\rightarrow$ Experiment Triumph (1820–1887):</strong>
   <ul>
     <li><strong>Experiment (1820–1826):</strong> Ørsted discovers current deflects a compass; Jean-Baptiste Biot, Félix Savart, and André-Marie Ampère write the exact laws connecting currents $I$ to magnetic fields $\vec{B}$.</li>
-    <li><strong>Experiment (1831):</strong> After 10 years of trying stationary magnets, <strong>Michael Faraday</strong> discovered that only a <em>changing</em> magnetic flux induces an electric current ($\mathcal{E} = -d\Phi_B/dt$).</li>
-    <li><strong>Theory (1865):</strong> <strong>James Clerk Maxwell</strong> spotted a mathematical inconsistency in Ampère's law for charging capacitors, added the missing <em>displacement current</em> $\mu_0\varepsilon_0\frac{\partial \vec{E}}{\partial t}$, and watched a wave equation pop out whose predicted wave speed $1/\sqrt{\mu_0\varepsilon_0}$ matched the measured speed of light $c$!</li>
+    <li><strong>Experiment (1831):</strong> After 10 years of trying stationary magnets, <strong>Michael Faraday</strong><sup><a href="https://doi.org/10.1098/rstl.1832.0006" target="_blank" rel="noopener noreferrer" title="Michael Faraday (1832) — Experimental Researches in Electricity">[1]</a></sup> discovered that only a <em>changing</em> magnetic flux induces an electric current ($\mathcal{E} = -d\Phi_B/dt$).</li>
+    <li><strong>Theory (1865):</strong> <strong>James Clerk Maxwell</strong><sup><a href="https://doi.org/10.1098/rstl.1865.0008" target="_blank" rel="noopener noreferrer" title="James Clerk Maxwell (1865) — A Dynamical Theory of the Electromagnetic Field">[2]</a></sup> spotted a mathematical inconsistency in Ampère's law for charging capacitors, added the missing <em>displacement current</em> $\mu_0\varepsilon_0\frac{\partial \vec{E}}{\partial t}$, and watched a wave equation pop out whose predicted wave speed $1/\sqrt{\mu_0\varepsilon_0}$ matched the measured speed of light $c$!</li>
     <li><strong>Experimental Confirmation (1887):</strong> <strong>Heinrich Hertz</strong> built a spark-gap oscillator and wire loop detector across his laboratory, generating, reflecting, and measuring electromagnetic radio waves traveling at $c$!</li>
   </ul>
 </div>
@@ -59,14 +59,6 @@ $$
 
 **Light IS a self-sustaining transverse electromagnetic wave!** A changing $\vec{B}$ creates $\vec{E}$, which changes and creates $\vec{B}$, racing through empty vacuum at speed $c$!
 
-</div>
-
-<div class="ssp-box">
-  <strong>Primary Landmark Papers:</strong>
-  <ul>
-    <li>Michael Faraday (1832) — <em>Experimental Researches in Electricity</em> (First Series on Induction), Phil. Trans. R. Soc.: <a href="https://doi.org/10.1098/rstl.1832.0006" target="_blank" rel="noopener noreferrer">doi:10.1098/rstl.1832.0006</a></li>
-    <li>James Clerk Maxwell (1865) — <em>A Dynamical Theory of the Electromagnetic Field</em>, Phil. Trans. R. Soc.: <a href="https://doi.org/10.1098/rstl.1865.0008" target="_blank" rel="noopener noreferrer">doi:10.1098/rstl.1865.0008</a></li>
-  </ul>
 </div>
 
 <div class="ssp-next">

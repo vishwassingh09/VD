@@ -16,8 +16,8 @@ order: 9
 <div class="ssp-history">
   <strong>Two Complementary Breakthroughs Converge (1925–1926):</strong>
   <ul>
-    <li><strong>Heisenberg (1925):</strong> Throwing away unobservable classical electron orbits completely, <strong>Werner Heisenberg</strong> reformulated physics strictly around transition frequencies and intensities—discovering observables behave as <em>non-commuting matrices</em> ($xp - px = i\hbar$).</li>
-    <li><strong>Schrödinger (1926) &amp; Born (1926):</strong> Inspired by de Broglie's waves and Hamilton–Jacobi optics, <strong>Erwin Schrödinger</strong> wrote down the wave equation $i\hbar\partial_t\psi = \hat{H}\psi$, solving hydrogen's full 3D orbitals analytically—while Max Born interpreted $|\psi(\vec{r},t)|^2$ as <strong>probability density</strong>!</li>
+    <li><strong>Heisenberg (1925):</strong> Throwing away unobservable classical electron orbits completely, <strong>Werner Heisenberg</strong><sup><a href="https://doi.org/10.1007/BF01328377" target="_blank" rel="noopener noreferrer" title="W. Heisenberg (1925) — Matrix Mechanics (Z. Phys.)">[1]</a></sup> reformulated physics strictly around transition frequencies and intensities—discovering observables behave as <em>non-commuting matrices</em> ($xp - px = i\hbar$).</li>
+    <li><strong>Schrödinger (1926) &amp; Born (1926):</strong> Inspired by de Broglie's waves and Hamilton–Jacobi optics, <strong>Erwin Schrödinger</strong><sup><a href="https://doi.org/10.1002/andp.19263840404" target="_blank" rel="noopener noreferrer" title="E. Schrödinger (1926) — Quantisierung als Eigenwertproblem (Annalen der Physik)">[2]</a></sup> wrote down the wave equation $i\hbar\partial_t\psi = \hat{H}\psi$, solving hydrogen's full 3D orbitals analytically—while Max Born interpreted $|\psi(\vec{r},t)|^2$ as <strong>probability density</strong>!</li>
   </ul>
 </div>
 
@@ -58,14 +58,6 @@ $$
 $$
 
 Defining the probability current $\mathbf{j} = -\frac{i\hbar}{2m}(\psi^*\nabla\psi - \psi\nabla\psi^*)$ gives the exact **continuity equation** $\frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf{j} = 0$! Non-relativistic probability is strictly positive ($\rho \ge 0$) and strictly conserved!
-
-<div class="ssp-box">
-  <strong>Primary Research Papers:</strong>
-  <ul>
-    <li>Werner Heisenberg (1925) — <em>Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen</em>, Z. Phys.: <a href="https://doi.org/10.1007/BF01328377" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01328377</a></li>
-    <li>Erwin Schrödinger (1926) — <em>Quantisierung als Eigenwertproblem</em> (Part I), Annalen der Physik: <a href="https://doi.org/10.1002/andp.19263840404" target="_blank" rel="noopener noreferrer">doi:10.1002/andp.19263840404</a></li>
-  </ul>
-</div>
 
 <div class="ssp-next">
   <strong>Two Open Directions From Non-Relativistic Quantum Mechanics:</strong>

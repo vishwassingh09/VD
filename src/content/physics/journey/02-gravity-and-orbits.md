@@ -17,7 +17,7 @@ order: 2
   <strong>Observational Data $\rightarrow$ Unified Law $\rightarrow$ Precision Measurement (1580–1798):</strong>
   <ul>
     <li><strong>Experiment / Observations (1580s–1619):</strong> Without telescopes, Danish astronomer <strong>Tycho Brahe</strong> compiled planetary positions to arcminute accuracy. Using Tycho's Mars tables, <strong>Johannes Kepler (1609)</strong> discovered that planets trace ellipses with the Sun at one focus, sweep equal areas in equal times, and obey $T^2 \propto a^3$.</li>
-    <li><strong>Theory (1687):</strong> Newton compared the Moon's centripetal acceleration ($a_{\text{Moon}} \approx v^2/r \approx g/3600$) at distance $r \approx 60\,R_{\text{Earth}}$ directly against $g$ at $1\,R_{\text{Earth}}$, deducing an inverse-square universal law $F = GMm/r^2$ that derives all three of Kepler's empirical rules cleanly!</li>
+    <li><strong>Theory (1687):</strong> Newton<sup><a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener noreferrer" title="Isaac Newton (1687) — Principia Mathematica">[1]</a></sup> compared the Moon's centripetal acceleration ($a_{\text{Moon}} \approx v^2/r \approx g/3600$) at distance $r \approx 60\,R_{\text{Earth}}$ directly against $g$ at $1\,R_{\text{Earth}}$, deducing an inverse-square universal law $F = GMm/r^2$ that derives all three of Kepler's empirical rules cleanly!</li>
     <li><strong>Experiment (1798):</strong> <strong>Henry Cavendish</strong> used a sensitive torsion balance to measure the tiny gravitational tug between laboratory lead spheres, weighing Earth and determining Newton's constant $G = 6.674 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$.</li>
   </ul>
 </div>
@@ -48,14 +48,6 @@ Extend point-particle mechanics to extended objects:
   \frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2}, \qquad v = \sqrt{\frac{T}{\mu}}
   $$
 
-<div class="ssp-box">
-  <strong>Primary References &amp; Breakthrough Paper:</strong>
-  <ul>
-    <li>Isaac Newton (1687) — Universal Gravitation &amp; Orbital Mechanics, <em>Principia</em> Book I &amp; III: <a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener noreferrer">Archive.org Scan</a></li>
-    <li>Urbain Le Verrier (1859) &amp; Albert Einstein (1916) — Explaining Mercury's missing $43''$/century orbit precession: <a href="https://doi.org/10.1002/andp.19163540702" target="_blank" rel="noopener noreferrer">doi:10.1002/andp.19163540702</a></li>
-  </ul>
-</div>
-
 <div class="ssp-next">
-  <strong>Where Newtonian Gravity Shows a Tiny Crack:</strong> Newton's law predicted planetary orbits with breathtaking precision—<em>except one stubborn anomaly:</em> Mercury's perihelion shifts faster than all planetary tugs predict by $43$ arcseconds per century! We will uncover why in Chapter 7 (General Relativity). First, an equally basic mystery awaits: <strong>what is light, and how do electric and magnetic forces work?</strong> $\rightarrow$ <a href="#journey-optics">3. Rays, Waves &amp; Interference</a>
+  <strong>Where Newtonian Gravity Shows a Tiny Crack:</strong> Newton's law predicted planetary orbits with breathtaking precision—<em>except one stubborn anomaly:</em> Mercury's perihelion shifts faster than all planetary tugs predict by $43$ arcseconds per century (resolved later by Einstein<sup><a href="https://doi.org/10.1002/andp.19163540702" target="_blank" rel="noopener noreferrer" title="A. Einstein (1916) — General Relativity (Annalen der Physik)">[2]</a></sup> in Chapter 7)! First, an equally basic mystery awaits: <strong>what is light, and how do electric and magnetic forces work?</strong> $\rightarrow$ <a href="#journey-optics">3. Rays, Waves &amp; Interference</a>
 </div>

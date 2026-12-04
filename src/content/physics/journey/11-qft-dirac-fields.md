@@ -17,7 +17,7 @@ order: 11
   <strong>Mathematical Crisis $\rightarrow$ Prediction of Antimatter $\rightarrow$ Discovery (1926–1948):</strong>
   <ul>
     <li><strong>The Crisis (1926):</strong> Plugging $E \to i\hbar\partial_t$ and $\mathbf{p} \to -i\hbar\nabla$ directly into $E^2 = p^2c^2 + m^2c^4$ produced the <strong>Klein–Gordon equation</strong>—whose "probability density" $\rho$ could become <em>negative!</em></li>
-    <li><strong>Theoretical Breakthrough (1928):</strong> <strong>Paul Dirac</strong> refused to accept negative probabilities; taking a matrix "square root" of $E^2 = p^2c^2 + m^2c^4$ forced him to use $4\times 4$ matrices, spontaneously predicting electron spin-$1/2$ <em>and</em> a mirror particle of opposite charge (<strong>antimatter</strong>)!</li>
+    <li><strong>Theoretical Breakthrough (1928):</strong> <strong>Paul Dirac</strong><sup><a href="https://doi.org/10.1098/rspa.1928.0023" target="_blank" rel="noopener noreferrer" title="P. A. M. Dirac (1928) — The Quantum Theory of the Electron (Proc. R. Soc. A)">[1]</a></sup> refused to accept negative probabilities; taking a matrix "square root" of $E^2 = p^2c^2 + m^2c^4$ forced him to use $4\times 4$ matrices, spontaneously predicting electron spin-$1/2$ <em>and</em> a mirror particle of opposite charge (<strong>antimatter</strong>)!</li>
     <li><strong>Experimental Confirmation (1932 &amp; 1947):</strong> Carl Anderson spotted tracks of the <strong>positron</strong> in cosmic-ray cloud chambers (1932), while Willis Lamb's precision hydrogen spectrum shift (1947) pushed Schwinger, Feynman, and Tomonaga to elevate wavefunctions into full <strong>Quantum Electrodynamics (QED)</strong> fields!</li>
   </ul>
 </div>
@@ -100,13 +100,6 @@ Those $4$ components of the **Dirac spinor** describe spin-$\uparrow$/spin-$\dow
 - **Dirac (Standard) Basis** ($\gamma^0 = \operatorname{diag}(I, -I)$): cleanly isolates large upper particle components from small lower antiparticle components in the non-relativistic limit.
 - **Weyl (Chiral) Basis** ($\gamma^0 = \begin{pmatrix}0&I\\I&0\end{pmatrix}$): ideal for massless / ultra-relativistic limits and weak-interaction parity violation.
 - **Majorana Basis**: purely imaginary $\gamma^\mu$ making the Dirac equation purely real (particles equal to their own antiparticles).
-
-<div class="ssp-box">
-  <strong>Primary Research Paper:</strong>
-  <ul>
-    <li>P. A. M. Dirac (1928) — <em>The Quantum Theory of the Electron</em>, Proc. R. Soc. A: <a href="https://doi.org/10.1098/rspa.1928.0023" target="_blank" rel="noopener noreferrer">doi:10.1098/rspa.1928.0023</a></li>
-  </ul>
-</div>
 
 <div class="ssp-next">
   <strong>From One Field (QED) to All Fundamental Forces → <a href="#journey-standard-model">12. Nuclear Physics &amp; The Standard Model</a>:</strong> Dirac's equation quantized electromagnetism into photons + electrons (QED). Inside the atomic nucleus, however, two brand-new short-range forces operate—one holding protons together, another triggering radioactive decay!

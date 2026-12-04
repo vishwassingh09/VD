@@ -16,7 +16,7 @@ order: 6
 <div class="ssp-history">
   <strong>Industrial Experiments $\rightarrow$ Thermodynamic Laws $\rightarrow$ Atomic Statistics (1824–1900):</strong>
   <ul>
-    <li><strong>Engines to Abstract Law (1824–1850):</strong> Studying steam-engine efficiency ceilings, French engineer <strong>Sadi Carnot (1824)</strong> proved maximum efficiency depends only on reservoir temperatures ($1 - T_C/T_H$). <strong>James Prescott Joule (1843)</strong> showed mechanical work turns quantitatively into heat, and <strong>Rudolf Clausius (1850–1865)</strong> unified these into the First &amp; Second Laws via <em>Entropy ($S$)</em>.</li>
+    <li><strong>Engines to Abstract Law (1824–1850):</strong> Studying steam-engine efficiency ceilings, French engineer <strong>Sadi Carnot (1824)</strong><sup><a href="https://en.wikisource.org/wiki/Reflections_on_the_Motive_Power_of_Heat" target="_blank" rel="noopener noreferrer" title="Sadi Carnot (1824) — Reflections on the Motive Power of Fire">[1]</a></sup> proved maximum efficiency depends only on reservoir temperatures ($1 - T_C/T_H$). <strong>James Prescott Joule (1843)</strong> showed mechanical work turns quantitatively into heat, and <strong>Rudolf Clausius (1850–1865)</strong> unified these into the First &amp; Second Laws via <em>Entropy ($S$)</em>.</li>
     <li><strong>From Macroscopic Laws to Invisible Atoms (1860–1902):</strong> Defying skeptics who doubted atoms even existed, <strong>James Clerk Maxwell</strong> and <strong>Ludwig Boltzmann</strong> proved temperature is mean atomic kinetic energy and entropy counts microscopic arrangements: $S = k_B \ln \Omega$, later generalized into canonical ensembles by J. Willard Gibbs.</li>
   </ul>
 </div>
@@ -40,14 +40,6 @@ $$
 
 Entropy is not a mysterious fluid—it simply measures the logarithm of how many microscopic configurations $\Omega$ produce the same macroscopic appearance! An ice cube melts because "water in tea" corresponds to unimaginably more microstates $\Omega$ than "ordered crystal ice."
 
-</div>
-
-<div class="ssp-box">
-  <strong>Primary Historical Treatises:</strong>
-  <ul>
-    <li>Sadi Carnot (1824) — <em>Reflections on the Motive Power of Fire</em>: <a href="https://en.wikisource.org/wiki/Reflections_on_the_Motive_Power_of_Heat" target="_blank" rel="noopener noreferrer">Wikisource Full Text</a> | <a href="https://archive.org/details/reflectionsonmot0000carn_a8p6" target="_blank" rel="noopener noreferrer">Internet Archive</a></li>
-    <li>Rudolf Clausius (1850) — <em>Über die bewegende Kraft der Wärme</em>, Annalen der Physik 79, 368–397 (origin of the Second Law &amp; Mechanical Theory of Heat).</li>
-  </ul>
 </div>
 
 <div class="ssp-next">

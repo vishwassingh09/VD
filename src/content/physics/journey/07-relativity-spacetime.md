@@ -16,10 +16,10 @@ order: 7
 <div class="ssp-history">
   <strong>Experiment $\rightarrow$ Theory $\rightarrow$ Confirmation Cycle (1887–2016):</strong>
   <ul>
-    <li><strong>Null Experiment (1887):</strong> Using an optical interferometer accurate enough to detect Earth's orbital drift through the hypothetical "luminiferous aether," <strong>Albert Michelson</strong> and <strong>Edward Morley</strong> found <strong>exact zero shift</strong>—light speed $c$ stayed identical regardless of Earth's motion!</li>
-    <li><strong>Special Relativity (1905):</strong> Taking Maxwell seriously, <strong>Albert Einstein</strong> kept Galileo's Principle of Relativity <em>and</em> constant $c$ by abandoning absolute time and space: lengths contract and clocks tick slower for moving observers.</li>
-    <li><strong>General Relativity (1915–1916):</strong> Extending invariance to accelerated/curved frames via the Equivalence Principle, Einstein replaced Newtonian instantaneous gravity with curved 4D spacetime geometry—solving Mercury's $43''$/century precession immediately!</li>
-    <li><strong>Experiments (1919, 1955, 2016):</strong> Arthur Eddington measured starlight bending around the 1919 solar eclipse; <strong>A. K. Raychaudhuri (1955)</strong> proved geodesic focusing theorems behind gravitational collapse; and <strong>LIGO (2016)</strong> directly detected spacetime ripples (GW150914) from colliding black holes!</li>
+    <li><strong>Null Experiment (1887):</strong> Using an optical interferometer accurate enough to detect Earth's orbital drift through the hypothetical "luminiferous aether," <strong>Albert Michelson</strong> and <strong>Edward Morley</strong><sup><a href="https://doi.org/10.2475/ajs.s3-34.203.333" target="_blank" rel="noopener noreferrer" title="Michelson & Morley (1887) — Am. J. Sci.">[1]</a></sup> found <strong>exact zero shift</strong>—light speed $c$ stayed identical regardless of Earth's motion!</li>
+    <li><strong>Special Relativity (1905):</strong> Taking Maxwell seriously, <strong>Albert Einstein</strong><sup><a href="https://doi.org/10.1002/andp.19053221004" target="_blank" rel="noopener noreferrer" title="A. Einstein (1905) — Special Relativity (Annalen der Physik)">[2]</a></sup> kept Galileo's Principle of Relativity <em>and</em> constant $c$ by abandoning absolute time and space: lengths contract and clocks tick slower for moving observers.</li>
+    <li><strong>General Relativity (1915–1916):</strong> Extending invariance to accelerated/curved frames via the Equivalence Principle, Einstein<sup><a href="https://doi.org/10.1002/andp.19163540702" target="_blank" rel="noopener noreferrer" title="A. Einstein (1916) — General Relativity (Annalen der Physik)">[3]</a></sup> replaced Newtonian instantaneous gravity with curved 4D spacetime geometry—solving Mercury's $43''$/century precession immediately!</li>
+    <li><strong>Experiments (1919, 1955, 2016):</strong> Arthur Eddington measured starlight bending around the 1919 solar eclipse; <strong>A. K. Raychaudhuri (1955)</strong><sup><a href="https://doi.org/10.1103/PhysRev.98.1123" target="_blank" rel="noopener noreferrer" title="A. K. Raychaudhuri (1955) — Relativistic Cosmology I (Phys. Rev.)">[4]</a></sup> proved geodesic focusing theorems behind gravitational collapse; and <strong>LIGO (2016)</strong><sup><a href="https://doi.org/10.1103/PhysRevLett.116.061102" target="_blank" rel="noopener noreferrer" title="Abbott et al. / LIGO (2016) — GW150914 (PRL)">[5]</a></sup> directly detected spacetime ripples (GW150914) from colliding black holes!</li>
   </ul>
 </div>
 
@@ -51,17 +51,6 @@ $$
 
 Matter and energy ($T_{\mu\nu}$) instruct spacetime how to curve ($g_{\mu\nu}, R_{\mu\nu}$), and curved spacetime instructs planets, light rays, and gravitational waves how to move.
 
-</div>
-
-<div class="ssp-box">
-  <strong>Primary Research Papers:</strong>
-  <ul>
-    <li>Michelson &amp; Morley (1887) — <em>On the Relative Motion of the Earth and the Luminiferous Ether</em>, Am. J. Sci.: <a href="https://doi.org/10.2475/ajs.s3-34.203.333" target="_blank" rel="noopener noreferrer">doi:10.2475/ajs.s3-34.203.333</a></li>
-    <li>A. Einstein (1905) — <em>Zur Elektrodynamik bewegter Körper</em> (Special Relativity), Annalen der Physik: <a href="https://doi.org/10.1002/andp.19053221004" target="_blank" rel="noopener noreferrer">doi:10.1002/andp.19053221004</a></li>
-    <li>A. Einstein (1916) — <em>Die Grundlage der allgemeinen Relativitätstheorie</em> (General Relativity), Annalen der Physik: <a href="https://doi.org/10.1002/andp.19163540702" target="_blank" rel="noopener noreferrer">doi:10.1002/andp.19163540702</a></li>
-    <li>A. K. Raychaudhuri (1955) — <em>Relativistic Cosmology. I.</em> (Raychaudhuri Focusing Equation), Phys. Rev.: <a href="https://doi.org/10.1103/PhysRev.98.1123" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRev.98.1123</a></li>
-    <li>Abbott et al. / LIGO Scientific &amp; Virgo Collaborations (2016) — <em>Observation of Gravitational Waves from a Binary Black Hole Merger</em>, PRL: <a href="https://doi.org/10.1103/PhysRevLett.116.061102" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRevLett.116.061102</a></li>
-  </ul>
 </div>
 
 <div class="ssp-next">

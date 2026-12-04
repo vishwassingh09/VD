@@ -15,7 +15,7 @@ order: 13
 
 <div class="ssp-history">
   <strong>Origin &amp; Open Frontier (1963–Present):</strong>
-  In <strong>1963</strong>, British physicist <strong>John Hubbard</strong> formulated the minimal lattice Hamiltonian capturing both electron quantum tunneling ($t$) and same-site Coulomb repulsion ($U$). While solvable analytically in 1D, in 2D and 3D (relevant to high-$T_c$ cuprate superconductivity and quantum magnetism) the Hilbert space grows exponentially as $4^N$, driving modern research in exact diagonalization and quantum simulation algorithms like VQE!
+  In <strong>1963</strong>, British physicist <strong>John Hubbard</strong><sup><a href="https://doi.org/10.1098/rspa.1963.0204" target="_blank" rel="noopener noreferrer" title="J. Hubbard (1963) — Electron Correlations in Narrow Energy Bands (Proc. R. Soc. A)">[1]</a></sup> formulated the minimal lattice Hamiltonian capturing both electron quantum tunneling ($t$) and same-site Coulomb repulsion ($U$). While solvable analytically in 1D, in 2D and 3D (relevant to high-$T_c$ cuprate superconductivity and quantum magnetism, as well as related quantum spin-liquid models like Sachdev–Ye<sup><a href="https://arxiv.org/abs/cond-mat/9212030" target="_blank" rel="noopener noreferrer" title="Sachdev & Ye (1993) — arXiv:cond-mat/9212030">[2]</a></sup>) the Hilbert space grows exponentially as $4^N$, driving modern research in exact diagonalization and quantum simulation algorithms like VQE!
 </div>
 
 ---
@@ -122,14 +122,6 @@ A hybrid quantum–classical **Variational Quantum Eigensolver (VQE)** then prep
 <div style="text-align: center; margin: 24px 0;">
     <img src="/images/VQE.png" alt="Variational Quantum Eigensolver" style="max-width: 100%; height: auto; border: 1px solid var(--vd-border, #ccc); border-radius: 6px;">
     <p style="font-size: 0.9em; margin-top: 8px; opacity: 0.85;"><em>Hybrid quantum–classical Variational Quantum Eigensolver (VQE) loop.</em></p>
-</div>
-
-<div class="ssp-box">
-  <strong>Primary Research Papers:</strong>
-  <ul>
-    <li>John Hubbard (1963) — <em>Electron Correlations in Narrow Energy Bands</em>, Proc. R. Soc. A: <a href="https://doi.org/10.1098/rspa.1963.0204" target="_blank" rel="noopener noreferrer">doi:10.1098/rspa.1963.0204</a></li>
-    <li>Subir Sachdev &amp; Jinwu Ye (1993) — <em>Gapless Spin-Fluid Ground State in a Random, Quantum Heisenberg Magnet</em> (SY Model): <a href="https://arxiv.org/abs/cond-mat/9212030" target="_blank" rel="noopener noreferrer">arXiv:cond-mat/9212030</a></li>
-  </ul>
 </div>
 
 <div class="ssp-next">

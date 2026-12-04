@@ -16,9 +16,9 @@ order: 1
 <div class="ssp-history">
   <strong>Experiment $\rightarrow$ Theory Cycle (1638–1918):</strong>
   <ul>
-    <li><strong>Experiment (1638):</strong> Rolling bronze balls down smooth tilted ramps with a water clock, <strong>Galileo Galilei</strong> slowed falling motion down enough to measure $x \propto t^2$ cleanly and observed that on a flatter and flatter opposing ramp a ball tries to coast forever (inertia).</li>
-    <li><strong>Theory (1687):</strong> Building on Galileo and René Descartes, <strong>Isaac Newton</strong> unified geometry, instantaneous rates of change (fluxions/calculus), and dynamics in <em>Principia Mathematica</em>—defining <em>force</em> as the rate of change of momentum.</li>
-    <li><strong>Deeper Mathematical Reformulation (1788 &amp; 1918):</strong> Joseph-Louis Lagrange and William Rowan Hamilton showed Newton's vector force equations follow from a single scalar variational rule (Minimizing Action $S$), and <strong>Emmy Noether (1918)</strong> proved why conservation laws exist at all: every continuous symmetry creates a conserved quantity.</li>
+    <li><strong>Experiment (1638):</strong> Rolling bronze balls down smooth tilted ramps with a water clock, <strong>Galileo Galilei</strong><sup><a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener noreferrer" title="Galileo Galilei (1638) — Two New Sciences">[1]</a></sup> slowed falling motion down enough to measure $x \propto t^2$ cleanly and observed that on a flatter and flatter opposing ramp a ball tries to coast forever (inertia).</li>
+    <li><strong>Theory (1687):</strong> Building on Galileo and René Descartes, <strong>Isaac Newton</strong> unified geometry, instantaneous rates of change (fluxions/calculus), and dynamics in <em>Principia Mathematica</em><sup><a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener noreferrer" title="Isaac Newton (1687) — Principia Mathematica">[2]</a></sup>—defining <em>force</em> as the rate of change of momentum.</li>
+    <li><strong>Deeper Mathematical Reformulation (1788 &amp; 1918):</strong> Joseph-Louis Lagrange and William Rowan Hamilton showed Newton's vector force equations follow from a single scalar variational rule (Minimizing Action $S$), and <strong>Emmy Noether (1918)</strong><sup><a href="https://arxiv.org/abs/physics/0503066" target="_blank" rel="noopener noreferrer" title="Emmy Noether (1918) — Invariante Variationsprobleme (arXiv:physics/0503066)">[3]</a></sup> proved why conservation laws exist at all: every continuous symmetry creates a conserved quantity.</li>
   </ul>
 </div>
 
@@ -68,15 +68,6 @@ $$
 $$
 
 And in **1918**, **Emmy Noether** proved the deepest theorem connecting geometry and dynamics: **time-translation invariance conserves energy**, **space-translation invariance conserves momentum**, and **rotational invariance conserves angular momentum**! This exact variational language—not $F = ma$—is the staircase leading straight to Quantum Mechanics and String Theory.
-
-<div class="ssp-box">
-  <strong>Primary Sources &amp; Paper Links:</strong>
-  <ul>
-    <li>Galileo Galilei (1638) — <em>Dialogues Concerning Two New Sciences</em>: <a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener noreferrer">Online Library of Liberty Full Text</a> | <a href="https://archive.org/details/two-new-sciences-galileo-galilei" target="_blank" rel="noopener noreferrer">Internet Archive</a></li>
-    <li>Isaac Newton (1687) — <em>Philosophiæ Naturalis Principia Mathematica</em>: <a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener noreferrer">Royal Society First-Edition Scan (Archive.org)</a></li>
-    <li>Emmy Noether (1918) — <em>Invariante Variationsprobleme</em> (English translation M. A. Tavel): <a href="https://arxiv.org/abs/physics/0503066" target="_blank" rel="noopener noreferrer">arXiv:physics/0503066</a></li>
-  </ul>
-</div>
 
 <div class="ssp-next">
   <strong>What Remains Unanswered → <a href="#journey-gravity">2. Universal Gravitation &amp; Orbits</a>:</strong> Newton's laws tell us <em>how</em> objects respond to a force—but they don't tell us what force holds the Moon in orbit or pulls an apple to the ground!

@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ScienceLayout from '../components/ScienceLayout.astro';
-import AcademicLineageTree from '../components/AcademicLineageTree.astro';
 
 const ACTIVE_TABS = new Set(['introduction', 'journey', 'notes', 'exercises']);
 
@@ -53,7 +52,7 @@ const tabbedSections = [
 
 const introEntries = renderedByTab.get('introduction') ?? [];
 ---
-<ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="From Galileo and Newton's Laws to String Theory: an unbroken experiment-to-theory Physics Path with primary paper links, MSc Notes, Exercises, and 2D Academic Lineage.">
+<ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="From Galileo and Newton's Laws to String Theory: an unbroken experiment-to-theory Physics Path with primary paper links, MSc Notes, and Exercises.">
     <Fragment slot="head">
         <script is:inline>
             window.typesetPhysicsMath = function(root) {
@@ -131,8 +130,8 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             <span class="lang-mr">भौतिकशास्त्र</span>
         </h2>
         <p>
-            <span class="lang-en">Trace physics as one continuous experiment-and-theory story—from Newton's Laws to String Theory—with primary paper references, MSc Notes, Exercises, and Academic Lineage.</span>
-            <span class="lang-mr">न्यूटनच्या नियमांपासून स्ट्रिंग थिअरीपर्यंतचा अखंड प्रयोग-आणि-सिद्धांत प्रवास, मूळ संशोधन पेपर दुवे, MSc Notes, सराव प्रश्न आणि शैक्षणिक वंशावळ एकाच ठिकाणी पहा.</span>
+            <span class="lang-en">Trace physics as one continuous experiment-and-theory story—from Newton's Laws to String Theory—alongside MSc Notes and Exercises.</span>
+            <span class="lang-mr">न्यूटनच्या नियमांपासून स्ट्रिंग थिअरीपर्यंतचा अखंड प्रयोग-आणि-सिद्धांत प्रवास, MSc Notes आणि सराव प्रश्न एकाच ठिकाणी पहा.</span>
         </p>
     </div>
 
@@ -142,7 +141,6 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             <button class="tab-btn" data-i18n="physPath" onclick="openTab(event, 'physics-path')">Physics Path</button>
             <button class="tab-btn" data-i18n="physMscNotes" onclick="openTab(event, 'msc-notes')">MSc Notes</button>
             <button class="tab-btn" data-i18n="physExercises" onclick="openTab(event, 'exercises')">Exercises</button>
-            <button class="tab-btn" data-i18n="physLineage" onclick="openTab(event, 'genealogy')">Academic Lineage</button>
         </div>
 
         <section id="introduction" class="tab-content" style="display: block;">
@@ -200,9 +198,6 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                 );
             })}
 
-            <section id="genealogy" class="tab-content">
-                <AcademicLineageTree />
-            </section>
         </div>
 
         <script is:inline>
@@ -235,9 +230,6 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                 }
                 if (activeSub && window.syncPhysicsSidebarHighlight) {
                     window.syncPhysicsSidebarHighlight(activeSub.id);
-                }
-                if (sectionName === 'genealogy' && window.redrawAcademicLineage) {
-                    setTimeout(window.redrawAcademicLineage, 30);
                 }
                 if (window.typesetActivePhysicsView) {
                     window.typesetActivePhysicsView();

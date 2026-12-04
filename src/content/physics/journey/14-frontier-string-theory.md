@@ -17,7 +17,7 @@ order: 14
   <strong>From Accidental Hadron Model to Quantum Gravity (1968–Present):</strong>
   <ul>
     <li><strong>Birth as a Strong-Force Model (1968–1974):</strong> Gabriel Veneziano's amplitude led Nambu, Goto, Nielsen, and Susskind to model hadrons as vibrating relativistic strings—before Yoneya, Scherk, and Schwarz noticed a massless spin-$2$ vibration mode appearing inevitably in closed strings: <strong>the graviton</strong>!</li>
-    <li><strong>The Second Superstring Revolution (1994–1997):</strong> <strong>Ashoke Sen (1994)</strong> tested non-perturbative $S$-duality between strong and weak coupling; <strong>Joseph Polchinski (1995)</strong> discovered dynamical higher-dimensional surfaces called <strong>D-branes</strong>; and <strong>Juan Maldacena (1997)</strong> unveiled the <strong>AdS/CFT correspondence</strong>—proving quantum gravity in curved Anti-de Sitter space is mathematically dual to an ordinary boundary Quantum Field Theory!</li>
+    <li><strong>The Second Superstring Revolution (1994–1997):</strong> <strong>Ashoke Sen (1994)</strong><sup><a href="https://arxiv.org/abs/hep-th/9402002" target="_blank" rel="noopener noreferrer" title="A. Sen (1994) — Strong-Weak Coupling Duality (arXiv:hep-th/9402002)">[1]</a></sup> tested non-perturbative $S$-duality between strong and weak coupling; <strong>Joseph Polchinski (1995)</strong><sup><a href="https://arxiv.org/abs/hep-th/9510017" target="_blank" rel="noopener noreferrer" title="J. Polchinski (1995) — D-Branes (arXiv:hep-th/9510017)">[2]</a></sup> discovered dynamical higher-dimensional surfaces called <strong>D-branes</strong>; and <strong>Juan Maldacena (1997)</strong><sup><a href="https://arxiv.org/abs/hep-th/9711200" target="_blank" rel="noopener noreferrer" title="J. Maldacena (1997) — AdS/CFT Correspondence (arXiv:hep-th/9711200)">[3]</a></sup> unveiled the <strong>AdS/CFT correspondence</strong>—proving quantum gravity in curved Anti-de Sitter space is mathematically dual to an ordinary boundary Quantum Field Theory!</li>
   </ul>
 </div>
 
@@ -103,15 +103,6 @@ By compactifying $6$ of the $10$ dimensions onto microscopic Calabi–Yau manifo
 - **Microscopic Black Hole Entropy:** Strominger, Vafa, Sen, and others counted exact D-brane quantum microstates matching the Bekenstein–Hawking horizon entropy $S_{\text{BH}} = \frac{k_B c^3 A}{4G\hbar}$!
 - **AdS/CFT Holography:** Connecting gravitational bulk physics directly back to strongly correlated Quantum Field Theories like those in Chapter 13!
 
-<div class="ssp-box">
-  <strong>Landmark Research Papers to Explore Next:</strong>
-  <ul>
-    <li>Ashoke Sen (1994) — <em>Strong-Weak Coupling Duality in Four Dimensional String Theory</em>: <a href="https://arxiv.org/abs/hep-th/9402002" target="_blank" rel="noopener noreferrer">arXiv:hep-th/9402002</a></li>
-    <li>Joseph Polchinski (1995) — <em>Dirichlet-Branes and Ramond-Ramond Charges</em>, PRL: <a href="https://arxiv.org/abs/hep-th/9510017" target="_blank" rel="noopener noreferrer">arXiv:hep-th/9510017</a> | <a href="https://doi.org/10.1103/PhysRevLett.75.4724" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRevLett.75.4724</a></li>
-    <li>Juan M. Maldacena (1997) — <em>The Large N Limit of Superconformal Field Theories and Supergravity</em> (AdS/CFT): <a href="https://arxiv.org/abs/hep-th/9711200" target="_blank" rel="noopener noreferrer">arXiv:hep-th/9711200</a></li>
-  </ul>
-</div>
-
 <div class="ssp-next">
-  <strong>Where to Go From Here:</strong> You just walked unbroken from Galileo's ramps and Newton's 1687 <em>Principia</em> through Maxwell, Einstein, Planck, Schrödinger, BCS, Yang–Mills, Hubbard, and Maldacena! Dive next into the <strong>MSc Notes</strong> tab for full graduate derivations, test your hand in <strong>Exercises</strong>, or explore the <strong>Academic Lineage</strong> tree to see how modern condensed-matter and string theorists trace their mentorship and collaborations.
+  <strong>Where to Go From Here:</strong> You just walked unbroken from Galileo's ramps and Newton's 1687 <em>Principia</em> through Maxwell, Einstein, Planck, Schrödinger, BCS, Yang–Mills, Hubbard, and Maldacena! Dive next into the <strong>MSc Notes</strong> tab for full graduate derivations, or test your hand in <strong>Exercises</strong>.
 </div>

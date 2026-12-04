@@ -2930,5 +2930,16 @@ body.dark-mode .ssp-details summary {
     color: #60a5fa;
 }
 
+.vd-editorial-body sup a {
+    color: var(--vd-accent, #1d4ed8);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0 2px;
+}
+
+.vd-editorial-body sup a:hover {
+    text-decoration: underline;
+}
+
 
 
