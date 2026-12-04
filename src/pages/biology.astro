@@ -1,55 +1,49 @@
 ---
-// This is the Astro frontmatter. You can leave it empty for now!
+import ScienceLayout from '../components/ScienceLayout.astro';
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9667197563513742"
-     crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-9667197563513742">
-     
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biology | Vishwa Darpan</title>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" is:inline></script>
-    
-    <!-- FIX 1: Added forward slash for the public CSS file -->
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-    <header class="subject-header">
-        <!-- FIX 2: Removed .html from the link -->
-        <a href="/science" class="icon-btn" title="Back to Vigyan">⬅️</a>
-        <h1>Biology</h1>
-        <button class="icon-btn theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
-    </header>
+<ScienceLayout title="Biology" activeScience="biology" includeMathJax={true} description="Quantitative biology notes covering population genetics and ecological growth models at Vishwa Darpan.">
+  <div class="vd-section-hero">
+    <span class="vd-section-kicker">
+      <span class="lang-en">Science &middot; Quantitative Life Sciences</span>
+      <span class="lang-mr">विज्ञान &middot; परिमाणात्मक जीवशास्त्र</span>
+    </span>
+    <h2>
+      <span class="lang-en">Biology</span>
+      <span class="lang-mr">जीवशास्त्र</span>
+    </h2>
+    <p>
+      <span class="lang-en">Mathematical models of heredity, allele equilibrium, and population dynamics in ecosystems.</span>
+      <span class="lang-mr">आनुवंशिकता, युग्मविकल्पी समतोल आणि परिसंस्थेतील लोकसंख्या गतीची गणितीय मॉडेल्स.</span>
+    </p>
+  </div>
 
-    <div class="container">
-        <section id="genetics">
-            <h2>Population Genetics: Hardy-Weinberg</h2>
-            <p>The Hardy-Weinberg principle states that allele and genotype frequencies in a population will remain constant from generation to generation in the absence of other evolutionary influences. The equation for a diallelic gene is:</p>
-            <p style="text-align: center; font-size: 1.2em;">
-                <!-- No curly braces here, so it is safe to write normally -->
-                $$p^2 + 2pq + q^2 = 1$$
-            </p>
-        </section>
+  <div class="vd-editorial-card">
+    <section id="genetics">
+      <h3>
+        <span class="lang-en">Population Genetics: Hardy-Weinberg Principle</span>
+        <span class="lang-mr">लोकसंख्या आनुवंशिकशास्त्र: हार्डी-वेनबर्ग तत्त्व</span>
+      </h3>
+      <p>
+        <span class="lang-en">The Hardy-Weinberg principle states that allele and genotype frequencies in a population will remain constant from generation to generation in the absence of other evolutionary influences. The equation for a diallelic gene is:</span>
+        <span class="lang-mr">हार्डी-वेनबर्ग तत्त्वानुसार, इतर उत्क्रांतीजन्य घटकांच्या अनुपस्थितीत लोकसंख्येतील जनुकीय (allele) आणि जीनप्ररूप (genotype) वारंवारता पिढ्यानपिढ्या स्थिर राहते. द्वि-युग्मविकल्पी जनुकासाठीचे समीकरण खालीलप्रमाणे आहे:</span>
+      </p>
+      <div class="vd-math-display">
+        $$p^2 + 2pq + q^2 = 1$$
+      </div>
+    </section>
 
-        <hr>
+    <hr class="vd-divider" />
 
-        <section id="ecology">
-            <h2>Ecology: Logistic Growth</h2>
-            <p>In population ecology, the logistic model describes how a population grows exponentially at first, but slows as it reaches the carrying capacity of its environment:</p>
-            
-            <!-- FIX 3: Used set:html to hide the LaTeX curly braces from Astro -->
-            <p style="text-align: center; font-size: 1.2em;" set:html={"$$\\frac{dN}{dt} = rN \\left(1 - \\frac{N}{K}\\right)$$"} />
-        </section>
-    </div>
-
-    <!-- FIX 4: Added is:inline so the browser runs this script natively -->
-    <script is:inline>
-        function toggleTheme() {
-            document.body.classList.toggle("dark-mode");
-        }
-    </script> 
-</body>
-</html>
+    <section id="ecology">
+      <h3>
+        <span class="lang-en">Ecology: Logistic Growth</span>
+        <span class="lang-mr">परिस्थितिकी: लॉजिस्टिक वृद्धी मॉडेल</span>
+      </h3>
+      <p>
+        <span class="lang-en">In population ecology, the logistic model describes how a population grows exponentially at first, but slows as it reaches the carrying capacity of its environment:</span>
+        <span class="lang-mr">परिस्थितिकीमध्ये, लॉजिस्टिक मॉडेल दर्शवते की लोकसंख्या सुरुवातीला घातांकीय (exponential) वेगाने वाढते, परंतु पर्यावरणाच्या वहनक्षमतेजवळ (K) पोहोचताच तिचा वेग मंदावतो:</span>
+      </p>
+      <div class="vd-math-display" set:html={"$$\\frac{dN}{dt} = rN \\left(1 - \\frac{N}{K}\\right)$$"} />
+    </section>
+  </div>
+</ScienceLayout>

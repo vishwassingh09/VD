@@ -36,11 +36,23 @@ import SspDiagram from '../SspDiagram.astro';
   3. High-frequency AC electric field with $\hbar\omega \sim \Delta$ (breaking Cooper pairs across the gap).
 - **Thermoelectric Property:** Superconductors are poor thermal conductors and exhibit **no Peltier effect**, showing that the superconducting current carries **zero entropy**.
 
+<div class="ssp-box is-intuition">
+
+**Superconductor vs. "Perfect Conductor" (Ashcroft Ch. 34, p. 731):** A hypothetical classical metal with $\rho = 0$ ($\sigma = \infty$) obeys Faraday's law ($\dot{\vec{B}} = 0$), meaning it merely *freezes* whatever magnetic flux happens to be inside when cooled — trapping flux if cooled in a magnetic field. A true **superconductor** exhibits the **Meissner–Ochsenfeld effect**: cooling below $T_c$ *inside* a magnetic field actively expels the flux via surface screening currents so $\vec{B} = 0$ inside regardless of thermal/magnetic history. (Also note Table 34.1: magnetic elements like $\text{Fe, Co, Ni, Cr, Mn}$ do not superconduct at ambient pressure because magnetic ordering competes directly with Cooper pairing.)
+
+</div>
+
 ---
 
-#### 6.3 Critical Field: Type I vs. Type II Superconductors <span class="ssp-page-ref">pp. 60–62</span>
+#### 6.3 Critical Field: Type I vs. Type II Superconductors <span class="ssp-page-ref">pp. 60–62 &amp; Ashcroft Fig. 34.4</span>
 
 Expelling an external magnetic field costs condensation energy to sustain surface screening currents. Once the applied field becomes too strong, it is energetically favorable for flux to enter and break the superconducting state.
+
+<SspDiagram
+  name="sc-magnetization-curves"
+  size="wide"
+  caption="Magnetization (−4πM vs H) and internal field (B vs H) curves for Type I vs. Type II superconductors (Ashcroft Fig. 34.4)."
+/>
 
 - **Type I Superconductors ($\text{Pb}, \text{Hg}, \text{Al}$):**
   - Exhibit a **single critical field** $H_c(T)$ separating the Meissner (SC) phase from the Normal phase ("all-or-nothing" flux expulsion).

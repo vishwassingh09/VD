@@ -1,0 +1,240 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+<div class={`vd-controls${compact ? ' is-compact' : ''}`} role="group" aria-label="Reading and appearance controls">
+  <div class="vd-lang-group" role="group" aria-label="Language selector">
+    <button type="button" class="vd-ctrl-btn vd-lang-btn is-active" data-set-lang="en" title="English">EN</button>
+    <button type="button" class="vd-ctrl-btn vd-lang-btn" data-set-lang="mr" title="मराठी">मराठी</button>
+  </div>
+
+  <div class="vd-font-group" role="group" aria-label="Font size controls">
+    <button type="button" class="vd-ctrl-btn vd-font-btn" data-font-step="-0.08" title="Decrease font size" aria-label="Decrease font size">A−</button>
+    <button type="button" class="vd-ctrl-btn vd-font-btn vd-font-reset" data-font-reset="1" title="Reset font size" aria-label="Reset font size">100%</button>
+    <button type="button" class="vd-ctrl-btn vd-font-btn" data-font-step="0.08" title="Increase font size" aria-label="Increase font size">A+</button>
+  </div>
+
+  <div class="vd-theme-group" role="group" aria-label="Reading theme selector">
+    <button type="button" class="vd-ctrl-btn vd-theme-opt is-active" data-set-theme="light" title="Light Mode (Crisp White)" aria-label="Light mode">☀️</button>
+    <button type="button" class="vd-ctrl-btn vd-theme-opt" data-set-theme="warm" title="Warm Paper Mode (Eye Comfort)" aria-label="Warm reading mode">📜</button>
+    <button type="button" class="vd-ctrl-btn vd-theme-opt" data-set-theme="dark" title="Dark Mode" aria-label="Dark mode">🌙</button>
+  </div>
+</div>
+
+<script is:inline>
+(function initVdPreferences() {
+  if (window.__vdPrefsInitialized) {
+    if (window.__vdSyncControlsUI) window.__vdSyncControlsUI();
+    return;
+  }
+  window.__vdPrefsInitialized = true;
+
+  var THEME_KEY = 'vd_theme';
+  var FONT_KEY = 'vd_font_scale';
+  var LANG_KEY = 'vd_lang';
+  var MIN_SCALE = 0.84;
+  var MAX_SCALE = 1.40;
+
+  var UI_I18N = {
+    en: {
+      brand: 'Vishwa Darpan',
+      navEpaper: 'E-Paper (Marathi)',
+      navNews: 'News',
+      navScience: 'Science',
+      navSports: 'Sports',
+      navHealth: 'Health',
+      navBusiness: 'Business',
+      footerAbout: 'About Us',
+      footerContact: 'Contact',
+      footerPrivacy: 'Privacy Policy',
+      footerCopy: '© 2026 Vishwa Darpan. All rights reserved.',
+      sciHubTitle: 'Science Sections',
+      sciOverview: 'Science Journal',
+      physics: 'Physics',
+      chemistry: 'Chemistry',
+      maths: 'Mathematics',
+      biology: 'Biology',
+      physIntro: 'Introduction',
+      physLevel1: 'Level 1',
+      physLevel2: 'Level 2',
+      physLevel3: 'Level 3',
+      physExercises: 'Exercises',
+      physMscNotes: 'MSc Notes',
+      physLineage: 'Academic Lineage'
+    },
+    mr: {
+      brand: 'विश्वदर्पण',
+      navEpaper: 'ई-पेपर',
+      navNews: 'बातम्या',
+      navScience: 'विज्ञान',
+      navSports: 'क्रीडा',
+      navHealth: 'आरोग्य',
+      navBusiness: 'व्यवसाय',
+      footerAbout: 'आमच्याबद्दल',
+      footerContact: 'संपर्क',
+      footerPrivacy: 'गोपनीयता धोरण',
+      footerCopy: '© 2026 विश्वदर्पण (Vishwa Darpan). सर्व हक्क राखीव.',
+      sciHubTitle: 'विज्ञान विभाग',
+      sciOverview: 'विज्ञान जर्नल',
+      physics: 'भौतिकशास्त्र',
+      chemistry: 'रसायनशास्त्र',
+      maths: 'गणित',
+      biology: 'जीवशास्त्र',
+      physIntro: 'प्रस्तावना',
+      physLevel1: 'स्तर १ (Level 1)',
+      physLevel2: 'स्तर २ (Level 2)',
+      physLevel3: 'स्तर ३ (Level 3)',
+      physExercises: 'सराव प्रश्न',
+      physMscNotes: 'MSc Notes',
+      physLineage: 'शैक्षणिक वंशावळ'
+    }
+  };
+
+  function safeGet(key, fallback) {
+    try {
+      var val = window.localStorage ? window.localStorage.getItem(key) : null;
+      return val !== null ? val : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(key, String(val));
+    } catch (e) {}
+  }
+
+  function getLang() {
+    var lang = safeGet(LANG_KEY, 'en');
+    return lang === 'mr' ? 'mr' : 'en';
+  }
+
+  function getScale() {
+    var raw = parseFloat(safeGet(FONT_KEY, '1'));
+    if (isNaN(raw)) return 1;
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
+  }
+
+  function getTheme() {
+    var t = safeGet(THEME_KEY, 'light');
+    return (t === 'dark' || t === 'warm') ? t : 'light';
+  }
+
+  function applyTheme(theme) {
+    var resolved = (theme === 'dark' || theme === 'warm') ? theme : 'light';
+    if (document.body) {
+      document.body.classList.toggle('dark-mode', resolved === 'dark');
+      document.body.classList.toggle('warm-mode', resolved === 'warm');
+    }
+    document.documentElement.classList.toggle('dark-mode-root', resolved === 'dark');
+    document.documentElement.classList.toggle('warm-mode-root', resolved === 'warm');
+
+    var btns = document.querySelectorAll('.vd-theme-opt');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-set-theme') === resolved;
+      btns[i].classList.toggle('is-active', active);
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function applyScale(scale) {
+    var clamped = Math.round(Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale)) * 100) / 100;
+    document.documentElement.style.setProperty('--vd-font-scale', String(clamped));
+    var resets = document.querySelectorAll('.vd-font-reset');
+    for (var i = 0; i < resets.length; i++) {
+      resets[i].textContent = Math.round(clamped * 100) + '%';
+    }
+    return clamped;
+  }
+
+  function applyLang(lang) {
+    var resolved = lang === 'mr' ? 'mr' : 'en';
+    document.documentElement.setAttribute('data-vd-lang', resolved);
+    document.documentElement.setAttribute('lang', resolved);
+
+    var dict = UI_I18N[resolved] || UI_I18N.en;
+    var i18nEls = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < i18nEls.length; i++) {
+      var key = i18nEls[i].getAttribute('data-i18n');
+      if (key && dict[key]) {
+        i18nEls[i].textContent = dict[key];
+      }
+    }
+
+    var btns = document.querySelectorAll('.vd-lang-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var active = btns[j].getAttribute('data-set-lang') === resolved;
+      btns[j].classList.toggle('is-active', active);
+      btns[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    if (window.typesetActivePhysicsView) {
+      window.typesetActivePhysicsView();
+    } else if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise().catch(function() {});
+    }
+  }
+
+  function syncAll() {
+    applyTheme(getTheme());
+    applyScale(getScale());
+    applyLang(getLang());
+  }
+
+  window.__vdSyncControlsUI = syncAll;
+
+  window.setVdTheme = function(theme) {
+    var resolved = (theme === 'dark' || theme === 'warm') ? theme : 'light';
+    safeSet(THEME_KEY, resolved);
+    applyTheme(resolved);
+    window.dispatchEvent(new CustomEvent('vd:prefschange', { detail: { theme: resolved } }));
+  };
+
+  window.toggleTheme = function() {
+    var cur = getTheme();
+    var next = cur === 'light' ? 'warm' : cur === 'warm' ? 'dark' : 'light';
+    window.setVdTheme(next);
+  };
+
+  window.setVdLang = function(lang) {
+    var resolved = lang === 'mr' ? 'mr' : 'en';
+    safeSet(LANG_KEY, resolved);
+    applyLang(resolved);
+    window.dispatchEvent(new CustomEvent('vd:prefschange', { detail: { lang: resolved } }));
+  };
+
+  window.adjustVdFont = function(delta, isReset) {
+    var next = isReset ? 1 : (getScale() + delta);
+    var saved = applyScale(next);
+    safeSet(FONT_KEY, saved);
+    window.dispatchEvent(new CustomEvent('vd:prefschange', { detail: { fontScale: saved } }));
+  };
+
+  document.addEventListener('click', function(evt) {
+    var target = evt.target && evt.target.closest ? evt.target.closest('.vd-ctrl-btn') : null;
+    if (!target) return;
+
+    if (target.hasAttribute('data-set-theme')) {
+      window.setVdTheme(target.getAttribute('data-set-theme'));
+    } else if (target.hasAttribute('data-theme-toggle')) {
+      window.toggleTheme();
+    } else if (target.hasAttribute('data-set-lang')) {
+      window.setVdLang(target.getAttribute('data-set-lang'));
+    } else if (target.hasAttribute('data-font-reset')) {
+      window.adjustVdFont(0, true);
+    } else if (target.hasAttribute('data-font-step')) {
+      window.adjustVdFont(parseFloat(target.getAttribute('data-font-step') || '0'), false);
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncAll);
+  } else {
+    syncAll();
+  }
+})();
+</script>

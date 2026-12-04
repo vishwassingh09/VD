@@ -1,0 +1,424 @@
+---
+const researchers = [
+  // Generation 1: Pioneers & Mentors (y-tier 1)
+  {
+    id: 'raychaudhuri',
+    tier: 1,
+    name: 'Amal Kumar Raychaudhuri',
+    role: 'Undergrad Mentor (Presidency College)',
+    desc: 'Formulated the Raychaudhuri Equation in General Relativity, laying the mathematical foundation for singularity theorems.',
+    paperTitle: 'Relativistic Cosmology. I. — Phys. Rev. 98, 1123 (1955)',
+    paperUrl: 'https://doi.org/10.1103/PhysRev.98.1123',
+    field: 'Relativity',
+  },
+  {
+    id: 'sterman',
+    tier: 1,
+    name: 'George Sterman',
+    role: 'PhD Advisor (Stony Brook)',
+    desc: 'Pioneered perturbative Quantum Chromodynamics (QCD) and factorization theorems for high-energy strong interactions.',
+    paperTitle: 'Factorization of Hard Processes in QCD — arXiv:hep-ph/0409313',
+    paperUrl: 'https://arxiv.org/abs/hep-ph/0409313',
+    field: 'QCD',
+  },
+  {
+    id: 'hubbard',
+    tier: 1,
+    name: 'John Hubbard',
+    role: 'Condensed Matter Pioneer',
+    desc: 'Formulated the Hubbard Model in 1963 to describe electron correlations and metal–insulator transitions in narrow bands.',
+    paperTitle: 'Electron Correlations in Narrow Energy Bands — Proc. R. Soc. A (1963)',
+    paperUrl: 'https://doi.org/10.1098/rspa.1963.0204',
+    field: 'Condensed Matter',
+  },
+
+  // Generation 2: Core Bridges (y-tier 2)
+  {
+    id: 'sen',
+    tier: 2,
+    name: 'Ashoke Sen',
+    role: 'String Theory & S-Duality',
+    desc: 'Discovered Strong–Weak (S-) Duality, catalyzed the Second Superstring Revolution, and pioneered black hole entropy functions.',
+    paperTitle: 'Strong-Weak Coupling Duality in 4D String Theory — arXiv:hep-th/9402002',
+    paperUrl: 'https://arxiv.org/abs/hep-th/9402002',
+    field: 'String Theory',
+  },
+  {
+    id: 'sachdev',
+    tier: 2,
+    name: 'Subir Sachdev',
+    role: 'Quantum Matter & Holography',
+    desc: 'Advanced quantum phase transitions and co-created the Sachdev–Ye (SY) random quantum magnet model.',
+    paperTitle: 'Gapless Spin-Fluid Ground State (SY Model) — arXiv:cond-mat/9212030',
+    paperUrl: 'https://arxiv.org/abs/cond-mat/9212030',
+    field: 'Quantum Matter',
+  },
+  {
+    id: 'ye',
+    tier: 2,
+    name: 'Jinwu Ye',
+    role: 'Theoretical Physicist (SY Co-Author)',
+    desc: 'Co-authored the 1993 Sachdev–Ye model for quantum magnets with random infinite-range exchange interactions.',
+    paperTitle: 'PRL 70, 3339 (1993) with S. Sachdev — arXiv:cond-mat/9212030',
+    paperUrl: 'https://arxiv.org/abs/cond-mat/9212030',
+    field: 'Quantum Matter',
+  },
+
+  // Generation 3: Modern Holography & Chaos (y-tier 3)
+  {
+    id: 'maldacena',
+    tier: 3,
+    name: 'Juan M. Maldacena',
+    role: 'AdS/CFT Correspondence',
+    desc: 'Proposed gauge/gravity duality (AdS/CFT), linking quantum gravity in anti-de Sitter space to boundary conformal field theories.',
+    paperTitle: 'The Large N Limit of Superconformal Field Theories — arXiv:hep-th/9711200',
+    paperUrl: 'https://arxiv.org/abs/hep-th/9711200',
+    field: 'Holography',
+  },
+  {
+    id: 'kitaev',
+    tier: 3,
+    name: 'Alexei Yu. Kitaev',
+    role: 'SYK Model & Topological Quantum Computing',
+    desc: 'Proposed topological fault-tolerant quantum computation and generalized the SY model into the solvable SYK model of black hole chaos.',
+    paperTitle: 'Fault-Tolerant Quantum Computation by Anyons — arXiv:quant-ph/9707021',
+    paperUrl: 'https://arxiv.org/abs/quant-ph/9707021',
+    field: 'Quantum Chaos',
+  },
+] as const;
+
+const edges = [
+  { from: 'raychaudhuri', to: 'sen', label: 'Mentored' },
+  { from: 'sterman', to: 'sen', label: 'PhD Advisor' },
+  { from: 'hubbard', to: 'sachdev', label: 'Theoretical Foundation' },
+  { from: 'sen', to: 'maldacena', label: 'String Theory Collaboration' },
+  { from: 'sachdev', to: 'maldacena', label: 'Holographic Connections (AdS/CFT)' },
+  { from: 'sachdev', to: 'ye', label: 'Co-authored SY Model' },
+  { from: 'sachdev', to: 'kitaev', label: 'Extended to SYK Model' },
+] as const;
+---
+<div class="lineage-shell">
+  <div class="lineage-head">
+    <div>
+      <h2 style="margin: 0 0 6px;">Academic &amp; Conceptual Lineage (2D Tree)</h2>
+      <p style="margin: 0; color: var(--vd-muted, #64748b); font-size: 0.94em;">
+        Click or hover any physicist to highlight their mentorship and research connections, and open their landmark paper directly.
+      </p>
+    </div>
+    <button type="button" id="lineage-reset-btn" class="lineage-reset-btn" style="display: none;">Show All Connections</button>
+  </div>
+
+  <div class="lineage-board" id="lineage-board">
+    <svg class="lineage-svg" id="lineage-svg" aria-hidden="true"></svg>
+
+    <div class="lineage-tier" data-tier="1">
+      <div class="lineage-tier-label">Tier 1 • Foundational Mentors &amp; Pioneers</div>
+      <div class="lineage-row">
+        {researchers.filter(r => r.tier === 1).map((r) => (
+          <article class="lineage-node" data-node-id={r.id}>
+            <span class="lineage-badge">{r.field}</span>
+            <h3>{r.name}</h3>
+            <div class="lineage-role">{r.role}</div>
+            <p>{r.desc}</p>
+            <a href={r.paperUrl} target="_blank" rel="noopener noreferrer" class="lineage-paper-link">
+              📄 {r.paperTitle} ↗
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="lineage-tier" data-tier="2">
+      <div class="lineage-tier-label">Tier 2 • Dualities &amp; Correlated Quantum Matter</div>
+      <div class="lineage-row">
+        {researchers.filter(r => r.tier === 2).map((r) => (
+          <article class="lineage-node" data-node-id={r.id}>
+            <span class="lineage-badge">{r.field}</span>
+            <h3>{r.name}</h3>
+            <div class="lineage-role">{r.role}</div>
+            <p>{r.desc}</p>
+            <a href={r.paperUrl} target="_blank" rel="noopener noreferrer" class="lineage-paper-link">
+              📄 {r.paperTitle} ↗
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="lineage-tier" data-tier="3">
+      <div class="lineage-tier-label">Tier 3 • Holography, AdS/CFT &amp; Quantum Chaos</div>
+      <div class="lineage-row">
+        {researchers.filter(r => r.tier === 3).map((r) => (
+          <article class="lineage-node" data-node-id={r.id}>
+            <span class="lineage-badge">{r.field}</span>
+            <h3>{r.name}</h3>
+            <div class="lineage-role">{r.role}</div>
+            <p>{r.desc}</p>
+            <a href={r.paperUrl} target="_blank" rel="noopener noreferrer" class="lineage-paper-link">
+              📄 {r.paperTitle} ↗
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+.lineage-shell {
+  padding: 6px 0 18px;
+}
+
+.lineage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.lineage-reset-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--vd-border, #cbd5e1);
+  background: var(--vd-card, #ffffff);
+  color: var(--vd-accent, #2563eb);
+  font-size: 0.84em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lineage-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 20px 18px;
+  background: var(--vd-surface, #f8fafc);
+  border: 1px solid var(--vd-border, #e2e8f0);
+  border-radius: 16px;
+}
+
+.lineage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lineage-tier {
+  position: relative;
+  z-index: 2;
+}
+
+.lineage-tier-label {
+  font-size: 0.74em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vd-muted, #64748b);
+  margin-bottom: 10px;
+}
+
+.lineage-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.lineage-node {
+  background: var(--vd-card, #ffffff);
+  border: 1.5px solid var(--vd-border, #e2e8f0);
+  border-radius: 12px;
+  padding: 15px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.lineage-node:hover,
+.lineage-node.is-focused {
+  border-color: var(--vd-accent, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
+}
+
+.lineage-node.is-dimmed {
+  opacity: 0.42;
+}
+
+.lineage-badge {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--vd-accent, #2563eb);
+  margin-bottom: 7px;
+}
+
+.lineage-node h3 {
+  margin: 0 0 3px;
+  font-size: 1.06em;
+  color: var(--vd-ink, #0f172a);
+}
+
+.lineage-role {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: #b45309;
+  margin-bottom: 8px;
+}
+
+body.dark-mode .lineage-role {
+  color: #fbbf24;
+}
+
+.lineage-node p {
+  margin: 0 0 10px;
+  font-size: 0.86em;
+  line-height: 1.5;
+  color: var(--vd-muted, #475569);
+}
+
+.lineage-paper-link {
+  display: inline-block;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--vd-accent, #2563eb);
+  text-decoration: none;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  transition: background-color 0.16s ease;
+}
+
+.lineage-paper-link:hover {
+  background: rgba(37, 99, 235, 0.16);
+}
+</style>
+
+<script is:inline define:vars={{ edges }}>
+(function initAcademicTree() {
+  var board = document.getElementById('lineage-board');
+  var svg = document.getElementById('lineage-svg');
+  var resetBtn = document.getElementById('lineage-reset-btn');
+  if (!board || !svg) return;
+
+  var selectedId = null;
+
+  function drawEdges(focusId) {
+    if (!board.offsetParent) return;
+    var rect = board.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+    svg.innerHTML = '';
+
+    var defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    defs.innerHTML =
+      '<marker id="lin-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">' +
+      '<path d="M0,1 L6,3.5 L0,6 Z" fill="#2563eb" /></marker>' +
+      '<marker id="lin-arr-dim" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">' +
+      '<path d="M0,1 L6,3.5 L0,6 Z" fill="#94a3b8" /></marker>';
+    svg.appendChild(defs);
+
+    for (var i = 0; i < edges.length; i++) {
+      var e = edges[i];
+      var fromEl = board.querySelector('[data-node-id="' + e.from + '"]');
+      var toEl = board.querySelector('[data-node-id="' + e.to + '"]');
+      if (!fromEl || !toEl) continue;
+
+      var r1 = fromEl.getBoundingClientRect();
+      var r2 = toEl.getBoundingClientRect();
+
+      var x1 = r1.left - rect.left + r1.width / 2;
+      var y1 = r1.bottom - rect.top;
+      var x2 = r2.left - rect.left + r2.width / 2;
+      var y2 = r2.top - rect.top;
+
+      // Same-row horizontal connection (e.g. Sachdev <-> Ye)
+      if (Math.abs(r1.top - r2.top) < 30) {
+        y1 = r1.top - rect.top + r1.height / 2;
+        y2 = r2.top - rect.top + r2.height / 2;
+        x1 = r1.right - rect.left;
+        x2 = r2.left - rect.left;
+      }
+
+      var isRelated = !focusId || e.from === focusId || e.to === focusId;
+      var midY = (y1 + y2) / 2;
+      var d = Math.abs(r1.top - r2.top) < 30
+        ? ('M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2)
+        : ('M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + midY + ', ' + x2 + ' ' + midY + ', ' + x2 + ' ' + y2);
+
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', isRelated ? '#2563eb' : '#cbd5e1');
+      path.setAttribute('stroke-width', isRelated ? (focusId ? '2.6' : '1.9') : '1.2');
+      path.setAttribute('stroke-opacity', isRelated ? '0.85' : '0.35');
+      path.setAttribute('marker-end', isRelated ? 'url(#lin-arr)' : 'url(#lin-arr-dim)');
+      svg.appendChild(path);
+
+      if (focusId && isRelated) {
+        var lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lbl.setAttribute('x', String((x1 + x2) / 2));
+        lbl.setAttribute('y', String((y1 + y2) / 2 - 5));
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('font-size', '11');
+        lbl.setAttribute('font-weight', '700');
+        lbl.setAttribute('fill', '#2563eb');
+        lbl.textContent = e.label;
+        svg.appendChild(lbl);
+      }
+    }
+  }
+
+  function applyFocus(focusId) {
+    var nodes = board.querySelectorAll('.lineage-node');
+    var connected = {};
+    if (focusId) {
+      connected[focusId] = true;
+      for (var i = 0; i < edges.length; i++) {
+        if (edges[i].from === focusId) connected[edges[i].to] = true;
+        if (edges[i].to === focusId) connected[edges[i].from] = true;
+      }
+    }
+    for (var j = 0; j < nodes.length; j++) {
+      var id = nodes[j].getAttribute('data-node-id');
+      nodes[j].classList.toggle('is-focused', focusId === id);
+      nodes[j].classList.toggle('is-dimmed', !!focusId && !connected[id]);
+    }
+    if (resetBtn) resetBtn.style.display = selectedId ? 'inline-block' : 'none';
+    drawEdges(focusId);
+  }
+
+  board.addEventListener('click', function(evt) {
+    if (evt.target && evt.target.closest && evt.target.closest('a')) return;
+    var node = evt.target && evt.target.closest ? evt.target.closest('.lineage-node') : null;
+    if (!node) return;
+    var id = node.getAttribute('data-node-id');
+    selectedId = (selectedId === id) ? null : id;
+    applyFocus(selectedId);
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      selectedId = null;
+      applyFocus(null);
+    });
+  }
+
+  window.redrawAcademicLineage = function() {
+    drawEdges(selectedId);
+  };
+
+  window.addEventListener('resize', function() { drawEdges(selectedId); });
+  setTimeout(function() { drawEdges(selectedId); }, 60);
+})();
+</script>

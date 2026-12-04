@@ -1,3 +1,5 @@
+import SspDiagram from '../SspDiagram.astro';
+
 ### Unit 3: Quantum Theory of Harmonic Crystal &amp; Specific Heat <span class="ssp-page-ref">pp. 33–41</span>
 
 #### 3.1 Phonon Operators &amp; Normal-Mode Diagonalization <span class="ssp-page-ref">pp. 33–35</span>
@@ -96,4 +98,30 @@ $$
 
 </div>
 
-*(Note: Page 41 begins the heading **The Einstein Model** alongside a placeholder sheet labeled **Plasma Frequency**.)*
+<div class="ssp-box is-intuition">
+
+**Plain-English Intuition (Why $c_v \propto T^3$ at Low Temperature):** Thermal energy $k_B T$ can only excite vibrational modes with $\hbar\omega \lesssim k_B T$. For acoustic waves ($\omega = ck$), those active modes fill a sphere in $k$-space of radius $k_T \sim k_B T / \hbar c$. The number of active modes scales with the sphere's volume ($\propto k_T^3 \propto T^3$), and each active mode carries roughly $k_B T$ of thermal energy — giving total energy $u \propto T^4$ and specific heat $c_v = \partial u/\partial T \propto T^3$!
+
+</div>
+
+---
+
+#### 3.4 The Einstein Model &amp; Hybrid Debye + Einstein Scheme <span class="ssp-page-ref">p. 41 &amp; Ashcroft Ch. 23</span>
+
+Page 41 of the handwritten notebook begins *The Einstein Model*. In Ashcroft &amp; Mermin (Ch. 23, pp. 462–464), the **Einstein approximation** treats optical phonon branches (which have a nonzero frequency gap and narrow dispersion bandwidth) as having a single $\vec{k}$-independent frequency $\omega(\vec{k}) = \omega_E$.
+
+<SspDiagram
+  name="debye-vs-einstein"
+  size="wide"
+  caption="Left: Hybrid Debye (linear acoustic) + Einstein (flat optical ω_E) scheme (Ashcroft Fig. 23.4b). Right: Debye T³ onset vs. Einstein exponential freeze-out (Fig. 23.5)."
+/>
+
+For $p = 3(m-1)$ optical branches in a crystal with $n$ primitive cells per unit volume ($m$ ions per cell), each branch has thermal energy density $u^{\text{optical}} = \frac{n\hbar\omega_E}{e^{\hbar\omega_E/k_BT} - 1}$. Differentiating with respect to $T$ (with Einstein temperature $\Theta_E = \hbar\omega_E/k_B$) gives:
+
+$$
+\boxed{c_v^{\text{optical}} = p n k_B \frac{(\Theta_E / T)^2 e^{\Theta_E / T}}{\left(e^{\Theta_E / T} - 1\right)^2}}
+$$
+
+- **High $T$ ($T \gg \Theta_E$):** $c_v^{\text{optical}} \to p n k_B$, recovering Dulong–Petit.
+- **Low $T$ ($T \ll \Theta_E$):** $c_v^{\text{optical}} \propto (\Theta_E/T)^2 e^{-\Theta_E/T} \to 0$ **exponentially**, because there are zero modes below the gap $\hbar\omega_E$. (Historical note: Einstein originally applied this single-frequency formula to the *entire* crystal, which explained the drop below Dulong–Petit at intermediate $T$ but decayed too fast as $T \to 0$ because it ignored long-wavelength acoustic modes; combining **Debye for the 3 acoustic branches** + **Einstein for the $3(m-1)$ optical branches** fixes both!)
+- **Phonon Density of States &amp; Electron–Phonon Crossover (Ashcroft Eqs. 23.30–23.34):** Using $g(\omega) = \sum_s \int \frac{d\vec{k}}{(2\pi)^3}\delta(\omega - \omega_s(\vec{k}))$, in metals the $T^3$ lattice specific heat overtakes the linear electronic term $c_v^{\text{el}} \propto T$ above $T_0 = 0.145\left(\frac{Z\Theta_D}{T_F}\right)^{1/2}\Theta_D$ (typically only a few kelvin).

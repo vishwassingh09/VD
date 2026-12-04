@@ -1,4 +1,5 @@
 ---
+import SiteControls from '../components/SiteControls.astro';
 const { title, backHref = '/physics' } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -10,7 +11,24 @@ const { title, backHref = '/physics' } = Astro.props;
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{title} | Vishwa Darpan</title>
 
-        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/style.css?v=3">
+
+        <script is:inline>
+            (function () {
+                try {
+                    var t = localStorage.getItem('vd_theme');
+                    if (t === 'dark') document.documentElement.classList.add('dark-mode-root');
+                    else if (t === 'warm') document.documentElement.classList.add('warm-mode-root');
+                    var s = parseFloat(localStorage.getItem('vd_font_scale') || '1');
+                    if (!isNaN(s)) document.documentElement.style.setProperty('--vd-font-scale', String(s));
+                    var l = localStorage.getItem('vd_lang');
+                    if (l === 'mr' || l === 'en') {
+                        document.documentElement.setAttribute('data-vd-lang', l);
+                        document.documentElement.setAttribute('lang', l);
+                    }
+                } catch (e) {}
+            })();
+        </script>
 
         <!-- MathJax Configuration -->
         <script is:inline>
@@ -26,10 +44,19 @@ const { title, backHref = '/physics' } = Astro.props;
         <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" is:inline></script>
     </head>
     <body>
+        <script is:inline>
+            try {
+                var t = localStorage.getItem('vd_theme');
+                if (t === 'dark') document.body.classList.add('dark-mode');
+                else if (t === 'warm') document.body.classList.add('warm-mode');
+            } catch (e) {}
+        </script>
         <header class="subject-header">
-            <a href={backHref} class="icon-btn" title="Back to Physics">⬅️</a>
-            <h1>{title}</h1>
-            <button class="icon-btn theme-toggle" onclick="document.body.classList.toggle('dark-mode')" title="Toggle Dark Mode">🌙</button>
+            <div class="subject-header-left">
+                <a href={backHref} class="icon-btn" title="Back to Physics">⬅️</a>
+                <h1>{title}</h1>
+            </div>
+            <SiteControls compact={true} />
         </header>
 
         <div class="container" style="text-align: left; max-width: 960px; margin: 20px auto; padding: 20px;">

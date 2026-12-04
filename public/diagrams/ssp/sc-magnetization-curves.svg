@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ax-sc" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="280" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Magnetization &amp; Flux Penetration: Type I vs. Type II (Ashcroft Fig. 34.4)</text>
+
+  <!-- Top Row: Type I (-4piM vs H and B vs H) -->
+  <g transform="translate(30,28)">
+    <text x="245" y="12" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">(a) Type I Superconductor (All-or-Nothing Transition at H<tspan baseline-shift="sub" font-size="8.5">c</tspan>)</text>
+
+    <!-- -4piM vs H -->
+    <line x1="25" y1="88" x2="210" y2="88" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <line x1="25" y1="88" x2="25" y2="20" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <polyline points="25,88 105,30 105,88 195,88" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+    <text x="32" y="28" font-size="10.5" font-weight="700" fill="#334155">−4πM</text>
+    <text x="105" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">H<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+    <text x="214" y="92" font-size="10.5" font-weight="700" fill="#334155">H</text>
+
+    <!-- B vs H -->
+    <line x1="280" y1="88" x2="465" y2="88" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <line x1="280" y1="88" x2="280" y2="20" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <polyline points="280,88 360,88 360,48 445,22" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+    <line x1="280" y1="88" x2="360" y2="48" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="287" y="28" font-size="10.5" font-weight="700" fill="#334155">B</text>
+    <text x="360" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">H<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+    <text x="469" y="92" font-size="10.5" font-weight="700" fill="#334155">H</text>
+  </g>
+
+  <!-- Bottom Row: Type II (-4piM vs H and B vs H) -->
+  <g transform="translate(30,136)">
+    <text x="245" y="12" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">(b) Type II Superconductor (Mixed / Abrikosov Vortex State between H<tspan baseline-shift="sub" font-size="8.5">c1</tspan> and H<tspan baseline-shift="sub" font-size="8.5">c2</tspan>)</text>
+
+    <!-- -4piM vs H -->
+    <line x1="25" y1="88" x2="210" y2="88" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <line x1="25" y1="88" x2="25" y2="20" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <path d="M 25,88 L 65,55 Q 88,78 165,88 L 195,88" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="32" y="28" font-size="10.5" font-weight="700" fill="#334155">−4πM</text>
+    <text x="65" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">H<tspan baseline-shift="sub" font-size="8">c1</tspan></text>
+    <text x="165" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">H<tspan baseline-shift="sub" font-size="8">c2</tspan></text>
+    <text x="214" y="92" font-size="10.5" font-weight="700" fill="#334155">H</text>
+
+    <!-- B vs H -->
+    <line x1="280" y1="88" x2="465" y2="88" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <line x1="280" y1="88" x2="280" y2="20" stroke="#334155" stroke-width="1.4" marker-end="url(#ax-sc)"/>
+    <path d="M 280,88 L 320,88 Q 332,54 420,38 L 452,27" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+    <line x1="280" y1="88" x2="420" y2="38" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="287" y="28" font-size="10.5" font-weight="700" fill="#334155">B</text>
+    <text x="320" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">H<tspan baseline-shift="sub" font-size="8">c1</tspan></text>
+    <text x="420" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">H<tspan baseline-shift="sub" font-size="8">c2</tspan></text>
+    <text x="469" y="92" font-size="10.5" font-weight="700" fill="#334155">H</text>
+  </g>
+</svg>

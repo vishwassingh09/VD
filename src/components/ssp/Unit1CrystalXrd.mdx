@@ -100,6 +100,11 @@ $$
 \boxed{d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}} \qquad \left(d_{100} = a, \quad d_{110} = \frac{a}{\sqrt{2}}, \quad d_{111} = \frac{a}{\sqrt{3}}\right)
 $$
 
+- **Atomic Radius &amp; Packing Fraction (Hard-Sphere Model):**
+  - **SC** ($1$ atom/cell, $a = 2r$): $\text{PF} = \frac{\frac{4}{3}\pi r^3}{(2r)^3} = \frac{\pi}{6} \approx 52.4\%$.
+  - **BCC** ($2$ atoms/cell, $\sqrt{3}a = 4r$): $\text{PF} = \frac{2 \cdot \frac{4}{3}\pi r^3}{(4r/\sqrt{3})^3} = \frac{\sqrt{3}\pi}{8} \approx 68.0\%$.
+  - **FCC** ($4$ atoms/cell, $\sqrt{2}a = 4r$): $\text{PF} = \frac{4 \cdot \frac{4}{3}\pi r^3}{(4r/\sqrt{2})^3} = \frac{\sqrt{2}\pi}{6} \approx 74.0\%$ (close-packed).
+
 ---
 
 #### 1.4 X-Ray Diffraction: Bragg &amp; von Laue Formulations <span class="ssp-page-ref">pp. 6–8</span>
@@ -166,6 +171,12 @@ $$
 
 Thus, $\vec{k}$ satisfies the Laue condition if and only if its tip lies on the **Bragg plane** — the perpendicular bisector of the line joining the origin of $k$-space to a reciprocal lattice point $\vec{K}$.
 
+<div class="ssp-box is-intuition">
+
+**Plain-English Intuition (Why Reciprocal Space Exists):** Counting tilted atomic planes in 3D real space is messy. Taking the discrete Fourier transform turns every entire infinite family of parallel $(hkl)$ planes (spacing $d$) into a **single vector** $\vec{K}_0 = \frac{2\pi}{d}\hat{n}$ perpendicular to those planes (Ashcroft &amp; Mermin, Ch. 5). Tightly packed planes (small $d$) become points *far* from the origin in $k$-space; widely spaced planes sit *close* to the origin. Moreover, the reciprocal of the reciprocal lattice is the original direct Bravais lattice ($\text{SC} \leftrightarrow \text{SC}$ of side $2\pi/a$, $\text{FCC} \leftrightarrow \text{BCC}$ of side $4\pi/a$, and primitive cell volume $v^* = (2\pi)^3/v$).
+
+</div>
+
 ---
 
 #### 1.6 Equivalence Between Bragg and Laue Formulations <span class="ssp-page-ref">pp. 11–17</span>
@@ -176,7 +187,11 @@ Thus, $\vec{k}$ satisfies the Laue condition if and only if its tip lies on the 
 />
 
 - In the $k$-space isosceles triangle with base $\vec{K} = \vec{k}' - \vec{k}$ and equal sides $|\vec{k}| = |\vec{k}'| = k$, the perpendicular bisector of $\vec{K}$ also bisects the apex angle between $\vec{k}$ and $\vec{k}'$ ($\theta = \theta'$).
-- Because any reciprocal lattice vector $\vec{K}$ is perpendicular to a family of direct-lattice planes, the $k$-space Bragg plane is **parallel** to the real-space reflecting planes, so von Laue diffraction is geometrically identical to Bragg reflection at angle $\theta$.
+- **Ashcroft &amp; Mermin Lattice-Plane Theorem (Ch. 5, p. 90):** For any family of lattice planes separated by $d$, the shortest normal reciprocal lattice vector has length $K_0 = 2\pi/d$. Since any parallel $\vec{K} = n\vec{K}_0$ has length $K = 2\pi n / d$, combining with $K = 2k\sin\theta$ from the triangle immediately recovers **Bragg's Law**:
+
+$$
+2k\sin\theta = \frac{2\pi n}{d} \xrightarrow{k = 2\pi/\lambda} \boxed{2d\sin\theta = n\lambda}
+$$
 
 **The Three Laue Equations (pp. 14–16):** For path difference $\Delta = \vec{r}\cdot(\hat{k} - \hat{k}_0)$ and phase difference $\delta = \frac{2\pi}{\lambda}\Delta = 2\pi(\text{integer})$ along $\vec{a}, \vec{b}, \vec{c}$ with scattering normal $\vec{K} = \hat{k} - \hat{k}_0$ ($|\vec{K}| = 2\sin\theta$) making angles $\alpha, \beta, \gamma$ with $\vec{a}, \vec{b}, \vec{c}$:
 
@@ -190,17 +205,28 @@ $$
 }
 $$
 
-Since $\cos\alpha = \frac{hd}{a}$, $\cos\beta = \frac{kd}{b}$, and $\cos\gamma = \frac{ld}{c}$, substituting into any of the three Laue equations recovers **Bragg's Law**:
+Since $\cos\alpha = \frac{hd}{a}$, $\cos\beta = \frac{kd}{b}$, and $\cos\gamma = \frac{ld}{c}$, substituting into any of the three Laue equations again reduces directly to $2d\sin\theta = n\lambda$.
+
+---
+
+#### 1.7 Ewald Sphere, Brillouin Zones, Structure Factor &amp; Form Factor <span class="ssp-page-ref">p. 17 &amp; Ashcroft Ch. 5–6</span>
+
+<SspDiagram
+  name="ewald-and-brillouin"
+  size="wide"
+  caption="Left: Ewald sphere construction (Ashcroft Fig. 6.7) — diffraction occurs when a reciprocal lattice point K hits the sphere. Right: First Brillouin zone as the Wigner–Seitz cell of the reciprocal lattice."
+/>
+
+- **First Brillouin Zone:** Defined in Ashcroft &amp; Mermin (Ch. 5, p. 89) as the **Wigner–Seitz primitive cell of the reciprocal lattice** — the region of $k$-space closer to $\vec{K}=\vec{0}$ than to any other reciprocal lattice point, bounded by the innermost Bragg planes (e.g., a **rhombic dodecahedron** for BCC, and a **truncated octahedron** for FCC).
+- **Ewald Construction ($G^2 + 2\vec{k}\cdot\vec{G} = 0$):** Draw a sphere of radius $k = 2\pi/\lambda$ centered at the tip of the incident wave vector $\vec{k}$ (passing through origin $O$). A Bragg peak $\vec{k}' = \vec{k} + \vec{K}$ occurs **if and only if** another reciprocal lattice point $\vec{K}$ lies on the surface of the Ewald sphere:
+  - *Laue method:* Fixed crystal + continuous spectrum of wavelengths sweeps a thick shell between spheres of radii $k_0$ and $k_1$.
+  - *Rotating-crystal method:* Monochromatic beam + rotating crystal sweeps $\vec{K}$ vectors along circular orbits piercing the Ewald sphere.
+  - *Powder (Debye–Scherrer) method:* Polycrystalline averages smear every $\vec{K}$ into a sphere of radius $K$, intersecting the Ewald sphere in scattering cones of angle $\phi$ satisfying $K = 2k\sin(\phi/2)$.
+- **Geometrical Structure Factor &amp; Atomic Form Factor (Ashcroft Ch. 6, pp. 104–108):** For an $n$-atom basis at positions $\vec{d}_1, \dots, \vec{d}_n$ in each cell, the scattering amplitude sums over the basis:
 
 $$
-2a\sin\theta\left(\frac{hd}{a}\right) = nh\lambda \implies 2d\sin\theta = n\lambda
+S_{\vec{K}} = \sum_{j=1}^{n} f_j(\vec{K})\,e^{i\vec{K}\cdot\vec{d}_j}, \qquad f_j(\vec{K}) = -\frac{1}{e}\int d\vec{r}\,e^{i\vec{K}\cdot\vec{r}}\rho_j(\vec{r})
 $$
 
-<div class="ssp-box is-note">
-
-**Page 17 Summary Checklist:**
-- Applications of $2d\sin\theta = n\lambda$: electron diffraction, neutron diffraction, X-ray wavelength and crystal structure determination.
-- **Ewald's Sphere &amp; Brillouin Zones:** $G^2 + 2\vec{k}\cdot\vec{G} = 0$ (used to construct Brillouin zone boundaries).
-- **Atomic Scattering Factor / Form Factor** (topic flagged for further study).
-
-</div>
+  - Here $f_j(\vec{K})$ is the **atomic form factor** (Fourier transform of the $j$-th ion's electron charge density $\rho_j(\vec{r})$).
+  - *Monatomic BCC Extinction Rule:* Treating BCC as SC (side $a$) with 2-atom basis $\vec{d}_1 = \vec{0}$ and $\vec{d}_2 = \frac{a}{2}(\hat{x}+\hat{y}+\hat{z})$ gives $S_{\vec{K}} \propto 1 + (-1)^{n_1+n_2+n_3}$, which **vanishes completely** when $n_1 + n_2 + n_3$ is odd (because the body-centered atom plane sits halfway between adjacent $(100)$ cube-face planes and scatters $\pi$ out of phase!). Removing those extinguished points leaves the **FCC reciprocal lattice** of side $4\pi/a$.

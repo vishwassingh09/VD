@@ -10,7 +10,9 @@
 
   <!-- Left: Lorentz Averaging Sphere & Near/Far Regions -->
   <g transform="translate(15,10)">
-    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Near &amp; Far Regions (r₀ ≫ a)</text>
+    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+      Near &amp; Far Regions (r<tspan baseline-shift="sub" font-size="9">0</tspan> ≫ a)
+    </text>
 
     <!-- External source shading -->
     <rect x="6" y="42" width="22" height="156" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
@@ -31,21 +33,25 @@
     <circle cx="130" cy="110" r="56" fill="#3b82f6" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/>
     <circle cx="130" cy="110" r="5" fill="#dc2626"/>
     <line x1="130" y1="110" x2="170" y2="70" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-l)"/>
-    <text x="155" y="96" font-size="11.5" font-weight="700" fill="#dc2626">r₀</text>
-    <text x="130" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">r⃗</text>
+    <text x="155" y="96" font-size="11.5" font-weight="700" fill="#dc2626">r<tspan baseline-shift="sub" font-size="8.5">0</tspan></text>
+    <text x="130" y="126" text-anchor="middle" font-size="11.5" font-weight="700" font-style="italic" fill="#dc2626">r</text>
 
     <!-- Spacing a -->
     <line x1="80" y1="168" x2="105" y2="168" stroke="#0f172a" stroke-width="1.3"/>
     <text x="92" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">a</text>
 
-    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#334155">E_loc = E + E_near^loc − E_near^macro</text>
+    <text x="130" y="218" text-anchor="middle" font-size="10.8" fill="#334155">
+      E<tspan baseline-shift="sub" font-size="8">loc</tspan> = E + E<tspan baseline-shift="sub" font-size="8">near</tspan><tspan baseline-shift="super" font-size="8">loc</tspan> − E<tspan baseline-shift="sub" font-size="8">near</tspan><tspan baseline-shift="super" font-size="8">macro</tspan>
+    </text>
   </g>
 
   <line x1="278" y1="22" x2="278" y2="230" stroke="#e2e8f0" stroke-width="1.5"/>
 
   <!-- Right: Microscopic vs Macroscopic Field -->
   <g transform="translate(292,10)">
-    <text x="128" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Microscopic vs. Macroscopic E(r⃗)</text>
+    <text x="128" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+      Microscopic vs. Macroscopic E(<tspan font-style="italic">r</tspan>)
+    </text>
 
     <line x1="28" y1="185" x2="245" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#ax4)"/>
     <line x1="28" y1="185" x2="28" y2="42" stroke="#334155" stroke-width="1.5" marker-end="url(#ax4)"/>
@@ -61,9 +67,15 @@
       <circle cx="48" cy="185" r="2.2"/><circle cx="72" cy="185" r="2.2"/><circle cx="96" cy="185" r="2.2"/><circle cx="120" cy="185" r="2.2"/><circle cx="144" cy="185" r="2.2"/><circle cx="168" cy="185" r="2.2"/><circle cx="192" cy="185" r="2.2"/><circle cx="216" cy="185" r="2.2"/>
     </g>
 
-    <text x="108" y="68" font-size="11" font-weight="600" fill="#64748b">E^micro (atomic scale)</text>
-    <text x="155" y="114" font-size="11.5" font-weight="700" fill="#1d4ed8">E(r⃗) (averaged)</text>
+    <text x="108" y="68" font-size="11" font-weight="600" fill="#64748b">
+      E<tspan baseline-shift="super" font-size="8.5">micro</tspan> (atomic scale)
+    </text>
+    <text x="155" y="114" font-size="11.5" font-weight="700" fill="#1d4ed8">
+      E(<tspan font-style="italic">r</tspan>) (averaged)
+    </text>
     <text x="248" y="189" font-size="11.5" font-weight="700" fill="#334155">r</text>
-    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#334155">E_loc(r⃗) = E(r⃗) + (4π/3)P(r⃗) (cubic)</text>
+    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#334155">
+      E<tspan baseline-shift="sub" font-size="8">loc</tspan>(<tspan font-style="italic">r</tspan>) = E(<tspan font-style="italic">r</tspan>) + (4π/3)P(<tspan font-style="italic">r</tspan>)  (cubic)
+    </text>
   </g>
 </svg>

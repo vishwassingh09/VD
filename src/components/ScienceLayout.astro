@@ -1,0 +1,53 @@
+---
+import EditorialLayout from './EditorialLayout.astro';
+
+interface Props {
+  title: string;
+  activeScience: 'journal' | 'physics' | 'chemistry' | 'maths' | 'biology';
+  includeMathJax?: boolean;
+  description?: string;
+}
+
+const { title, activeScience, includeMathJax = false, description } = Astro.props;
+
+const scienceNav = [
+  { key: 'journal', href: '/science', icon: '🔬', labelEn: 'Science Journal', i18n: 'sciOverview' },
+  { key: 'physics', href: '/physics', icon: '⚛️', labelEn: 'Physics', i18n: 'physics' },
+  { key: 'chemistry', href: '/chemistry', icon: '🧪', labelEn: 'Chemistry', i18n: 'chemistry' },
+  { key: 'maths', href: '/maths', icon: '📐', labelEn: 'Mathematics', i18n: 'maths' },
+  { key: 'biology', href: '/biology', icon: '🧬', labelEn: 'Biology', i18n: 'biology' },
+] as const;
+---
+<EditorialLayout
+  title={title}
+  activeNav="science"
+  includeMathJax={includeMathJax}
+  wideShell={true}
+  description={description}
+>
+  <slot name="head" slot="head" />
+
+  <div class="vd-science-hub">
+    <aside class="vd-science-sidebar" aria-label="Science Sections">
+      <div class="vd-science-sidebar-title" data-i18n="sciHubTitle">Science Sections</div>
+      <ul class="vd-science-nav-list">
+        {scienceNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class={activeScience === item.key ? 'is-active-sidebar' : undefined}
+            >
+              <span class="vd-sci-icon" aria-hidden="true">{item.icon}</span>
+              <span data-i18n={item.i18n}>{item.labelEn}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <slot name="sidebar-extra" />
+    </aside>
+
+    <div class="vd-science-main">
+      <slot />
+    </div>
+  </div>
+</EditorialLayout>

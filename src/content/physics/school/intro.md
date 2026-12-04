@@ -1,12 +1,12 @@
 ---
-title: "School Physics"
+title: "Level 1"
 tab: "school"
 sectionId: "phys-intro"
-sidebarLabel: "🏠 School"
+sidebarLabel: "🏠 Level 1"
 isIntro: true
 order: 0
 ---
 
-## School Physics
+## Level 1
 
 *Subtopics can be accessed from the sidebar*

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr-eb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-eg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-er" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Ewald Sphere Construction (Ashcroft Fig. 6.7) -->
+  <g transform="translate(15,10)">
+    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ewald Sphere in k-Space (Fig. 6.7)</text>
+
+    <!-- Reciprocal lattice dots -->
+    <g fill="#64748b">
+      <circle cx="45" cy="70" r="2.8"/><circle cx="95" cy="70" r="2.8"/><circle cx="145" cy="70" r="2.8"/><circle cx="195" cy="70" r="2.8"/>
+      <circle cx="45" cy="120" r="2.8"/><circle cx="95" cy="120" r="2.8"/><circle cx="145" cy="120" r="2.8"/><circle cx="195" cy="120" r="2.8"/>
+      <circle cx="45" cy="170" r="2.8"/><circle cx="95" cy="170" r="4.5" fill="#0f172a"/><circle cx="145" cy="170" r="2.8"/><circle cx="195" cy="170" r="4.5" fill="#dc2626"/>
+      <circle cx="45" cy="215" r="2.8"/><circle cx="95" cy="215" r="2.8"/><circle cx="145" cy="215" r="2.8"/><circle cx="195" cy="215" r="2.8"/>
+    </g>
+
+    <!-- Ewald sphere centered at (145, 130) passing through O(95,170) and K(195,170): r = sqrt(50^2 + 40^2) = 64.03 -->
+    <circle cx="145" cy="130" r="64" fill="#3b82f6" fill-opacity="0.12" stroke="#1d4ed8" stroke-width="2"/>
+    <circle cx="145" cy="130" r="3" fill="#1d4ed8"/>
+
+    <!-- Vectors k, k', K -->
+    <line x1="95" y1="170" x2="141" y2="133" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-eb)"/>
+    <line x1="145" y1="130" x2="191" y2="167" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-eg)"/>
+    <line x1="99" y1="170" x2="189" y2="170" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-er)"/>
+
+    <text x="80" y="185" font-size="11.5" font-weight="700" fill="#0f172a">O</text>
+    <text x="110" y="146" font-size="12" font-weight="700" font-style="italic" fill="#1d4ed8">k</text>
+    <text x="172" y="144" font-size="12" font-weight="700" font-style="italic" fill="#0f766e">k′</text>
+    <text x="145" y="186" text-anchor="middle" font-size="12" font-weight="700" font-style="italic" fill="#dc2626">K</text>
+    <text x="125" y="236" text-anchor="middle" font-size="10.8" fill="#334155">Peak occurs when K lies on sphere of radius k</text>
+  </g>
+
+  <line x1="278" y1="22" x2="278" y2="245" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Right: First Brillouin Zone = Wigner-Seitz Cell in k-Space -->
+  <g transform="translate(295,10)">
+    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">First Brillouin Zone (Wigner–Seitz)</text>
+
+    <!-- 2D square reciprocal lattice points -->
+    <g fill="#475569">
+      <circle cx="55" cy="70" r="3"/><circle cx="125" cy="70" r="3.5"/><circle cx="195" cy="70" r="3"/>
+      <circle cx="55" cy="135" r="3.5"/><circle cx="125" cy="135" r="4.5" fill="#0f172a"/><circle cx="195" cy="135" r="3.5"/>
+      <circle cx="55" cy="200" r="3"/><circle cx="125" cy="200" r="3.5"/><circle cx="195" cy="200" r="3"/>
+    </g>
+
+    <!-- Connecting lines to nearest neighbors -->
+    <line x1="55" y1="135" x2="195" y2="135" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="125" y1="70" x2="125" y2="200" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <!-- First BZ square (bisectors at +/- 35, +/- 32.5) -->
+    <rect x="90" y="102.5" width="70" height="65" fill="#2563eb" fill-opacity="0.16" stroke="#1d4ed8" stroke-width="2.2"/>
+    <!-- 2nd BZ outer diamond hints -->
+    <polygon points="125,70 160,102.5 90,102.5" fill="#f59e0b" fill-opacity="0.15" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <polygon points="125,200 160,167.5 90,167.5" fill="#f59e0b" fill-opacity="0.15" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <polygon points="55,135 90,102.5 90,167.5" fill="#f59e0b" fill-opacity="0.15" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <polygon points="195,135 160,102.5 160,167.5" fill="#f59e0b" fill-opacity="0.15" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+    <text x="125" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1st BZ</text>
+    <text x="125" y="150" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Γ (K=0)</text>
+    <text x="125" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2nd BZ</text>
+    <text x="125" y="236" text-anchor="middle" font-size="10.8" fill="#334155">Bounded by Bragg planes (⊥ bisectors of K)</text>
+  </g>
+</svg>

@@ -1,13 +1,13 @@
 ---
-title: "Dynamics"
+title: "Level 2 — Dynamics"
 tab: "college"
 sectionId: "college-intro"
-sidebarLabel: "🎓 College"
+sidebarLabel: "🎓 Level 2"
 isIntro: true
 order: 0
 ---
 
-## Dynamics
+## Level 2 — Dynamics
 
 To simplify the study of dynamical systems we will divide it into six main parts depending on whether we are studying single/many body, at low/high speeds and if we are in the quantum/classical limits. For three out of four forces we have experimentally verified Quantum Theory. For the fourth force of Gravity we have a very beautiful classical theory by Einstein whose Quantum Part is yet to be discovered experimentally but still we have really a very strong candidate called String Theory which is mathematically consistent and brings all forces under one formalism. For now we will be exploring these experimentally verified regimes:
 

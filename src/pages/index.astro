@@ -1,300 +1,209 @@
 ---
-// Astro frontmatter
+import EditorialLayout from '../components/EditorialLayout.astro';
 ---
-<!DOCTYPE html>
-<html lang="mr">
-    <head>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9667197563513742" crossorigin="anonymous" is:inline></script>
-     
-        <meta name="google-adsense-account" content="ca-pub-9667197563513742">
+<EditorialLayout title="E-Paper" activeNav="epaper" includePdfJs={true} description="Daily Marathi E-Paper archive on Vishwa Darpan.">
+  <div class="epaper-classic-theme">
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <h2 id="month-title">Archive</h2>
+      <a id="download-btn" href="#" download class="btn-download">
+        <span>📥</span>
+        <span class="lang-en">Download Edition</span>
+        <span class="lang-mr">अंक डाउनलोड करा</span>
+      </a>
+    </div>
 
-        <!-- pdf embedding tool called "pdf.js" from firefox -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" is:inline></script>
-        <script is:inline>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-        </script>
-        
-        <!-- To make it mobile friendly -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <div class="calendar-weekdays">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
 
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-N1JR8GXH76" is:inline></script>
+    <div id="calendar-grid" class="calendar-grid"></div>
+  </div>
 
-        <script is:inline>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+  <div class="pdf-container">
+    <div class="vd-epaper-toolbar">
+      <button id="prev-page" class="btn-download" type="button">⬅️ Prev</button>
+      <span class="vd-epaper-page-status">
+        Page: <span id="page-num">1</span> / <span id="page-count">--</span>
+      </span>
+      <button id="next-page" class="btn-download" type="button">Next ➡️</button>
+    </div>
 
-            gtag('config', 'G-N1JR8GXH76');
-        </script>
+    <canvas id="pdf-render" style="max-width: 100%; border: 1px solid var(--vd-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);"></canvas>
+  </div>
+  </div>
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>विश्वदर्पण ई-पेपर</title>
-        
-        <!-- CSS Fix -->
-        <link rel="stylesheet" href="/style.css">
-    </head>
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", function() {
+      buildCalendar();
+    });
 
-    <body>
-        <div class="top-bar">
-        <div id="date-temp">Loading...</div>
-        </div>
-        
-        <header>
-            <h1>विश्वदर्पण</h1>
-        </header>
+    function buildCalendar() {
+      const today = new Date();
+      const currentYear = today.getFullYear();
+      const currentMonth = today.getMonth();
+      const currentDate = today.getDate();
 
-        <nav>
-           <!-- Spacer to balance the button on the right -->
-            <span class="nav-spacer"></span> 
-            
-        <div class="nav-links">
-            <!-- Link Fixes -->
-            <a href="/">ई-पेपर</a>
-            <a href="/news">बातम्या</a>
-            <a href="/science">विज्ञान</a>
-            <a href="/sports">क्रीडा</a>
-            <a href="/health">आरोग्य</a>
-            <a href="/business">व्यवसाय</a>
-        </div>
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById("month-title").innerText = `${monthNames[currentMonth]} ${currentYear}`;
 
-            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
-        </nav>
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
 
-            <div class="calendar-container">
-                <div class="calendar-header">
-                    <h2 id="month-title">Archive</h2>
-                    <a id="download-btn" href="#" download class="btn-download">📥 Download Edition</a>
-                </div>
-                
-                <div class="calendar-weekdays">
-                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-                </div>
-                
-                <div id="calendar-grid" class="calendar-grid"></div>
-            </div>
-            
-            <!--new pdf container-->
-            <div class="pdf-container" style="text-align: center; background: #eee; padding: 10px; border-radius: 5px;">
-                
-                <div style="margin-bottom: 10px;">
-                    <button id="prev-page" class="btn-download" style="padding: 5px 15px;">⬅️ Prev</button>
-                    <span style="margin: 0 15px; font-weight: bold;">Page: <span id="page-num">1</span> / <span id="page-count">--</span></span>
-                    <button id="next-page" class="btn-download" style="padding: 5px 15px;">Next ➡️</button>
-                </div>
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        let empty = document.createElement("div");
+        empty.className = "calendar-day empty-day";
+        grid.appendChild(empty);
+      }
 
-                <canvas id="pdf-render" style="max-width: 100%; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"></canvas>
-            </div>
+      for (let day = 1; day <= daysInMonth; day++) {
+        let dayBox = document.createElement("div");
+        dayBox.className = "calendar-day";
+        dayBox.id = `calendar-day-${day}`;
+        dayBox.innerText = day;
 
-        <!-- Script Fixes -->
-        <script is:inline>
-        function toggleTheme() {
-            document.body.classList.toggle("dark-mode");
+        if (day > currentDate) {
+          dayBox.classList.add("future-day");
+        } else {
+          dayBox.classList.add("active-day");
+
+          let dd = String(day).padStart(2, '0');
+          let mm = String(currentMonth + 1).padStart(2, '0');
+          let yyyy = currentYear;
+
+          let fileName = `/archive/${dd}-${mm}-${yyyy}-VISHWADARPAN.pdf`;
+
+          dayBox.onclick = function() {
+            changePaper(fileName, dayBox);
+          };
         }
-        </script>
+        grid.appendChild(dayBox);
+      }
 
-        <script is:inline>
-            // 1. Set the Date in Marathi
-            const now = new Date();
-            const options = { weekday: 'short', month: 'short', day: 'numeric' };
-            const dateStr = now.toLocaleDateString('mr-IN', options);
+      tryLoadLatestPaper(currentDate, currentMonth, currentYear);
+    }
 
-            // 2. Find the top bar element and set a loading message
-            const infoBox = document.getElementById('date-temp');
-            infoBox.innerText = `${dateStr} | हवामान लोड करत आहे...`; 
+    let pdfDoc = null,
+      pageNum = 1,
+      pageIsRendering = false,
+      pageNumIsPending = null;
 
-            // 3. Fetch live weather data for Pune 
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=18.5204&longitude=73.8567&current_weather=true')
-                .then(response => response.json())
-                .then(data => {
-                    const currentTemp = Math.round(data.current_weather.temperature);
-                    infoBox.innerText = `${dateStr} | पुणे: ${currentTemp}°C`;
-                })
-                .catch(error => {
-                    infoBox.innerText = `${dateStr} | पुणे: --°C`;
-                    console.error("Could not load weather data:", error);
-                });
-        </script>
+    const scale = 1.5,
+      canvas = document.getElementById('pdf-render'),
+      ctx = canvas.getContext('2d');
 
-        <!--Calender java script start-->
-        <script is:inline>
-        document.addEventListener("DOMContentLoaded", function() {
-            buildCalendar();
-        });
+    function renderPage(num) {
+      pageIsRendering = true;
 
-        function buildCalendar() {
-            const today = new Date();
-            const currentYear = today.getFullYear();
-            const currentMonth = today.getMonth(); 
-            const currentDate = today.getDate();
+      pdfDoc.getPage(num).then(page => {
+        const viewport = page.getViewport({ scale });
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
 
-            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            document.getElementById("month-title").innerText = `${monthNames[currentMonth]} ${currentYear}`;
+        const renderCtx = {
+          canvasContext: ctx,
+          viewport: viewport
+        };
 
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-            const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
-            const grid = document.getElementById("calendar-grid");
-            grid.innerHTML = ""; 
-
-            for (let i = 0; i < firstDayOfWeek; i++) {
-                let empty = document.createElement("div");
-                empty.className = "calendar-day empty-day";
-                grid.appendChild(empty);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                let dayBox = document.createElement("div");
-                dayBox.className = "calendar-day";
-                dayBox.id = `calendar-day-${day}`;
-                dayBox.innerText = day;
-
-                if (day > currentDate) {
-                    dayBox.classList.add("future-day");
-                } else {
-                    dayBox.classList.add("active-day");
-                    
-                    let dd = String(day).padStart(2, '0');
-                    let mm = String(currentMonth + 1).padStart(2, '0'); 
-                    let yyyy = currentYear;
-                    
-                    let fileName = `/archive/${dd}-${mm}-${yyyy}-VISHWADARPAN.pdf`;
-
-                    dayBox.onclick = function() {
-                        changePaper(fileName, dayBox);
-                    };
-                }
-                grid.appendChild(dayBox);
-            }
-
-            // Automatically load today's paper or fallback to the latest available day
-            tryLoadLatestPaper(currentDate, currentMonth, currentYear);
-        }
-        </script>
-
-        <script is:inline>
-        // --- PDF.js Variables ---
-        let pdfDoc = null,
-            pageNum = 1,
-            pageIsRendering = false,
+        page.render(renderCtx).promise.then(() => {
+          pageIsRendering = false;
+          if (pageNumIsPending !== null) {
+            renderPage(pageNumIsPending);
             pageNumIsPending = null;
-
-        const scale = 1.5, 
-            canvas = document.getElementById('pdf-render'),
-            ctx = canvas.getContext('2d');
-
-        function renderPage(num) {
-            pageIsRendering = true;
-
-            pdfDoc.getPage(num).then(page => {
-                const viewport = page.getViewport({ scale });
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-
-                const renderCtx = {
-                    canvasContext: ctx,
-                    viewport: viewport
-                };
-
-                page.render(renderCtx).promise.then(() => {
-                    pageIsRendering = false;
-                    if (pageNumIsPending !== null) {
-                        renderPage(pageNumIsPending);
-                        pageNumIsPending = null;
-                    }
-                });
-
-                document.getElementById('page-num').textContent = num;
-            });
-        }
-
-        function queueRenderPage(num) {
-            if (pageIsRendering) {
-                pageNumIsPending = num;
-            } else {
-                renderPage(num);
-            }
-        }
-
-        document.getElementById('prev-page').addEventListener('click', () => {
-            if (pageNum <= 1) return;
-            pageNum--;
-            queueRenderPage(pageNum);
+          }
         });
 
-        document.getElementById('next-page').addEventListener('click', () => {
-            if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
-            pageNum++;
-            queueRenderPage(pageNum);
-        });
+        document.getElementById('page-num').textContent = num;
+      });
+    }
 
-        function showNoPaperNotice() {
-            canvas.width = 650;
-            canvas.height = 220;
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "#cc0000";
-            ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("या तारखेचा ई-पेपर अद्याप उपलब्ध नाही.", canvas.width / 2, 95);
-            ctx.fillStyle = "#555555";
-            ctx.font = "14px 'Segoe UI', Tahoma, sans-serif";
-            ctx.fillText("मागील तारखेचा पेपर वाचण्यासाठी कृपया कॅलेंडरमधील तारखेवर क्लिक करा.", canvas.width / 2, 130);
-            document.getElementById('page-count').textContent = "--";
-            document.getElementById('page-num').textContent = "0";
+    function queueRenderPage(num) {
+      if (pageIsRendering) {
+        pageNumIsPending = num;
+      } else {
+        renderPage(num);
+      }
+    }
+
+    document.getElementById('prev-page').addEventListener('click', () => {
+      if (pageNum <= 1) return;
+      pageNum--;
+      queueRenderPage(pageNum);
+    });
+
+    document.getElementById('next-page').addEventListener('click', () => {
+      if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
+      pageNum++;
+      queueRenderPage(pageNum);
+    });
+
+    function showNoPaperNotice() {
+      canvas.width = 650;
+      canvas.height = 220;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#c4161c";
+      ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("या तारखेचा ई-पेपर अद्याप उपलब्ध नाही.", canvas.width / 2, 95);
+      ctx.fillStyle = "#475569";
+      ctx.font = "14px 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("मागील तारखेचा पेपर वाचण्यासाठी कृपया कॅलेंडरमधील तारखेवर क्लिक करा.", canvas.width / 2, 130);
+      document.getElementById('page-count').textContent = "--";
+      document.getElementById('page-num').textContent = "0";
+    }
+
+    function changePaper(fileUrl, clickedBox) {
+      document.getElementById("download-btn").href = fileUrl;
+
+      pdfjsLib.getDocument(fileUrl).promise.then(pdfDoc_ => {
+        pdfDoc = pdfDoc_;
+        document.getElementById('page-count').textContent = pdfDoc.numPages;
+        pageNum = 1;
+        renderPage(pageNum);
+      }).catch(err => {
+        console.log("No PDF found for date:", fileUrl);
+        pdfDoc = null;
+        showNoPaperNotice();
+      });
+
+      if (clickedBox) {
+        let allDays = document.getElementsByClassName("active-day");
+        for (let i = 0; i < allDays.length; i++) {
+          allDays[i].classList.remove("selected-day");
         }
+        clickedBox.classList.add("selected-day");
+      }
+    }
 
-        function changePaper(fileUrl, clickedBox) {
-            document.getElementById("download-btn").href = fileUrl; 
+    function tryLoadLatestPaper(day, month, year) {
+      if (day < 1) {
+        showNoPaperNotice();
+        return;
+      }
+      let dd = String(day).padStart(2, '0');
+      let mm = String(month + 1).padStart(2, '0');
+      let fileName = `/archive/${dd}-${mm}-${year}-VISHWADARPAN.pdf`;
+      let dayBox = document.getElementById(`calendar-day-${day}`);
 
-            pdfjsLib.getDocument(fileUrl).promise.then(pdfDoc_ => { 
-                pdfDoc = pdfDoc_;
-                document.getElementById('page-count').textContent = pdfDoc.numPages;
-                pageNum = 1; 
-                renderPage(pageNum);
-            }).catch(err => {
-                console.log("No PDF found for date:", fileUrl);
-                pdfDoc = null;
-                showNoPaperNotice();
-            });
-
-            if (clickedBox) {
-                let allDays = document.getElementsByClassName("active-day");
-                for (let i = 0; i < allDays.length; i++) {
-                    allDays[i].classList.remove("selected-day");
-                }
-                clickedBox.classList.add("selected-day");
-            }
+      pdfjsLib.getDocument(fileName).promise.then(pdfDoc_ => {
+        pdfDoc = pdfDoc_;
+        document.getElementById("download-btn").href = fileName;
+        document.getElementById('page-count').textContent = pdfDoc.numPages;
+        pageNum = 1;
+        renderPage(pageNum);
+        if (dayBox) {
+          let allDays = document.getElementsByClassName("active-day");
+          for (let i = 0; i < allDays.length; i++) {
+            allDays[i].classList.remove("selected-day");
+          }
+          dayBox.classList.add("selected-day");
         }
-
-        function tryLoadLatestPaper(day, month, year) {
-            if (day < 1) {
-                showNoPaperNotice();
-                return;
-            }
-            let dd = String(day).padStart(2, '0');
-            let mm = String(month + 1).padStart(2, '0'); 
-            let fileName = `/archive/${dd}-${mm}-${year}-VISHWADARPAN.pdf`;
-            let dayBox = document.getElementById(`calendar-day-${day}`);
-
-            pdfjsLib.getDocument(fileName).promise.then(pdfDoc_ => {
-                pdfDoc = pdfDoc_;
-                document.getElementById("download-btn").href = fileName;
-                document.getElementById('page-count').textContent = pdfDoc.numPages;
-                pageNum = 1;
-                renderPage(pageNum);
-                if (dayBox) {
-                    let allDays = document.getElementsByClassName("active-day");
-                    for (let i = 0; i < allDays.length; i++) {
-                        allDays[i].classList.remove("selected-day");
-                    }
-                    dayBox.classList.add("selected-day");
-                }
-            }).catch(() => {
-                // If today is not uploaded yet, fallback to previous available day
-                tryLoadLatestPaper(day - 1, month, year);
-            });
-        }
-        </script>
-    </body>
-</html>
+      }).catch(() => {
+        tryLoadLatestPaper(day - 1, month, year);
+      });
+    }
+  </script>
+</EditorialLayout>

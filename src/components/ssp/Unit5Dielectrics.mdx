@@ -100,7 +100,44 @@ $$
 
 </div>
 
-- **Clausius–Mossotti &amp; Theory of Polarizability (pp. 55–56):**
-  Two mechanisms contribute to polarizability $\alpha$:
-  1. **Atomic (Electronic) Polarizability** ($\vec{p}$): distortion of the ionic electron cloud.
-  2. **Displacement (Ionic) Polarizability** ($e\vec{u}$): relative displacement of charged ions (absent in neutral molecular crystals, but comparable to electronic polarizability in ionic crystals).
+<div class="ssp-box is-intuition">
+
+**Plain-English Intuition (Why $\vec{E}^{\text{loc}} &gt; \vec{E}$):** The macroscopic field $\vec{E}$ is an average over the entire lattice — including the negative depolarizing self-field $-\frac{4\pi}{3}\vec{P}$ inside a polarized sphere. An atom cannot push on itself, so removing that self-contribution is equivalent to carving out an empty spherical cavity around the atom: subtracting $-\frac{4\pi}{3}\vec{P}$ *adds* $+\frac{4\pi}{3}\vec{P}$ to $\vec{E}$! In cubic symmetry, the remaining nearby point dipoles inside the sphere cancel cleanly to zero.
+
+</div>
+
+---
+
+#### 5.4 Clausius–Mossotti Relation &amp; Atomic Polarizability <span class="ssp-page-ref">pp. 55–56 &amp; Ashcroft Ch. 27</span>
+
+Page 55 of the handwritten notebook reserves the heading **CLAUSSIUS-MOSSOTTI**. Completing the derivation from Ashcroft &amp; Mermin (Ch. 27, Eqs. 27.31–27.35, pp. 542–544):
+
+1. Each cell of volume $v$ acquires a total dipole moment $\vec{p} = \alpha \vec{E}^{\text{loc}}$, so the macroscopic polarization is:
+
+$$
+\vec{P}(\vec{r}) = \frac{\alpha}{v}\vec{E}^{\text{loc}}(\vec{r})
+$$
+
+2. Substituting $\vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$ and the Lorentz local field $\vec{E}^{\text{loc}} = \frac{\epsilon + 2}{3}\vec{E}$ gives:
+
+$$
+\frac{\epsilon - 1}{4\pi}\vec{E} = \frac{\alpha}{v}\left(\frac{\epsilon + 2}{3}\vec{E}\right)
+$$
+
+<div class="ssp-box is-key">
+
+**Clausius–Mossotti Relation (Lorentz–Lorenz at optical frequencies, $n = \sqrt{\epsilon}$):**
+
+$$
+\boxed{\frac{\epsilon - 1}{\epsilon + 2} = \frac{4\pi \alpha}{3v}}
+$$
+
+*(Because each dipole responds to a field already boosted by its neighbors, $\epsilon - 1 = \frac{4\pi\alpha/v}{1 - 4\pi\alpha/(3v)}$ instead of the naive dilute-gas limit $4\pi\alpha/v$.)*
+
+</div>
+
+- **Two Sources of Polarizability $\alpha$ (p. 56 &amp; Ashcroft Eqs. 27.43–27.44):**
+  1. **Atomic (Electronic) Polarizability ($\vec{p}$):** Distortion of the electron shell (charge $-Z_i e$, mass $Z_i m$) bound to the nucleus by harmonic spring $K = Z_i m \omega_0^2$:
+     $$\alpha^{\text{at}}(\omega) = \frac{Z_i e^2}{m(\omega_0^2 - \omega^2)}, \qquad \alpha^{\text{at}}(0) = \frac{Z_i e^2}{m\omega_0^2}$$
+     Since $\hbar\omega_0 \sim 10\text{ eV}$ lies in the ultraviolet, $\alpha^{\text{at}}$ stays nearly constant across optical and lower frequencies.
+  2. **Displacement (Ionic) Polarizability ($e\vec{u}$):** Relative shift of charged ions (absent in neutral molecular crystals, but comparable to $\alpha^{\text{at}}$ in ionic crystals and active at infrared phonon frequencies).

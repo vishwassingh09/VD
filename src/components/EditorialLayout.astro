@@ -1,0 +1,188 @@
+---
+import SiteControls from './SiteControls.astro';
+
+interface Props {
+  title: string;
+  activeNav?: 'epaper' | 'news' | 'science' | 'sports' | 'health' | 'business' | 'about' | 'contact' | 'privacy';
+  includeMathJax?: boolean;
+  includePdfJs?: boolean;
+  wideShell?: boolean;
+  description?: string;
+}
+
+const {
+  title,
+  activeNav,
+  includeMathJax = false,
+  includePdfJs = false,
+  wideShell = false,
+  description,
+} = Astro.props;
+
+const navItems = [
+  { key: 'epaper', href: '/', labelEn: 'E-Paper (Marathi)', i18n: 'navEpaper' },
+  { key: 'news', href: '/news', labelEn: 'News', i18n: 'navNews' },
+  { key: 'science', href: '/science', labelEn: 'Science', i18n: 'navScience' },
+  { key: 'sports', href: '/sports', labelEn: 'Sports', i18n: 'navSports' },
+  { key: 'health', href: '/health', labelEn: 'Health', i18n: 'navHealth' },
+  { key: 'business', href: '/business', labelEn: 'Business', i18n: 'navBusiness' },
+] as const;
+---
+<!DOCTYPE html>
+<html lang="en" data-vd-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Vishwa Darpan</title>
+    {description && <meta name="description" content={description} />}
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('vd_theme');
+          if (t === 'dark') document.documentElement.classList.add('dark-mode-root');
+          if (t === 'warm') document.documentElement.classList.add('warm-mode-root');
+          var s = parseFloat(localStorage.getItem('vd_font_scale') || '1');
+          if (!isNaN(s)) document.documentElement.style.setProperty('--vd-font-scale', String(s));
+          var l = localStorage.getItem('vd_lang');
+          if (l === 'mr' || l === 'en') {
+            document.documentElement.setAttribute('data-vd-lang', l);
+            document.documentElement.setAttribute('lang', l);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9667197563513742" crossorigin="anonymous" is:inline></script>
+    <meta name="google-adsense-account" content="ca-pub-9667197563513742" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N1JR8GXH76" is:inline></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-N1JR8GXH76');
+    </script>
+
+    {includePdfJs && (
+      <>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" is:inline></script>
+        <script is:inline>
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        </script>
+      </>
+    )}
+
+    {includeMathJax && (
+      <>
+        <script is:inline>
+          MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+          };
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" is:inline></script>
+      </>
+    )}
+
+    <slot name="head" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css?v=4" />
+  </head>
+
+  <body class="vd-editorial-body">
+    <script is:inline>
+      try {
+        var curT = localStorage.getItem('vd_theme');
+        if (curT === 'dark') document.body.classList.add('dark-mode');
+        if (curT === 'warm') document.body.classList.add('warm-mode');
+      } catch (e) {}
+    </script>
+
+    <div class="vd-utility-bar">
+      <div class="vd-utility-inner">
+        <div id="date-temp" class="vd-date-temp">Loading weather...</div>
+        <div class="vd-utility-links">
+          <a href="/about" data-i18n="footerAbout">About Us</a>
+          <a href="/contact" data-i18n="footerContact">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="vd-masthead">
+      <a href="/news" class="vd-brand-link">
+        <h1 data-i18n="brand">Vishwa Darpan</h1>
+      </a>
+    </header>
+
+    <nav class="vd-navbar" aria-label="Main Navigation">
+      <div class="vd-navbar-inner">
+        <div class="vd-nav-links">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={activeNav === item.key ? 'is-active' : undefined}
+              data-i18n={item.i18n}
+            >
+              {item.labelEn}
+            </a>
+          ))}
+        </div>
+        <SiteControls />
+      </div>
+    </nav>
+
+    <div class={`vd-page-shell${wideShell ? ' is-wide' : ''} vd-scalable`}>
+      <slot />
+    </div>
+
+    <footer class="vd-footer">
+      <div class="vd-footer-links">
+        <a href="/about" data-i18n="footerAbout">About Us</a>
+        <a href="/contact" data-i18n="footerContact">Contact</a>
+        <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+      </div>
+      <p class="vd-footer-copy" data-i18n="footerCopy">&copy; 2026 Vishwa Darpan. All rights reserved.</p>
+    </footer>
+
+    <script is:inline>
+      (function initWeatherBar() {
+        var latestTemp = null;
+
+        function renderDateWeather() {
+          var infoBox = document.getElementById('date-temp');
+          if (!infoBox) return;
+          var lang = document.documentElement.getAttribute('data-vd-lang') === 'mr' ? 'mr' : 'en';
+          var now = new Date();
+          var locale = lang === 'mr' ? 'mr-IN' : 'en-IN';
+          var dateStr = now.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+          var cityLabel = lang === 'mr' ? 'पुणे' : 'Pune';
+          if (latestTemp === null) {
+            var loadingText = lang === 'mr' ? 'हवामान लोड करत आहे...' : 'Loading weather...';
+            infoBox.textContent = dateStr + ' • ' + cityLabel + ': ' + loadingText;
+          } else if (latestTemp === '--') {
+            infoBox.textContent = dateStr + ' • ' + cityLabel + ': --°C';
+          } else {
+            infoBox.textContent = dateStr + ' • ' + cityLabel + ': ' + latestTemp + '°C';
+          }
+        }
+
+        renderDateWeather();
+        window.addEventListener('vd:prefschange', renderDateWeather);
+
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=18.5204&longitude=73.8567&current_weather=true')
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            latestTemp = Math.round(data.current_weather.temperature);
+            renderDateWeather();
+          })
+          .catch(function() {
+            latestTemp = '--';
+            renderDateWeather();
+          });
+      })();
+    </script>
+  </body>
+</html>

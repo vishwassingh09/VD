@@ -1,53 +1,47 @@
 ---
-// Astro frontmatter
+import ScienceLayout from '../components/ScienceLayout.astro';
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9667197563513742" crossorigin="anonymous" is:inline></script>
-    <meta name="google-adsense-account" content="ca-pub-9667197563513742">
-     
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mathematics | Vishwa Darpan</title>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" is:inline></script>
-    
-    <!-- CSS Fix -->
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-    <header class="subject-header">
-        <!-- Link Fix -->
-        <a href="/science" class="icon-btn" title="Back to Vigyan">⬅️</a>
-        <h1>Mathematics</h1>
-        <button class="icon-btn theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
-    </header>
+<ScienceLayout title="Mathematics" activeScience="maths" includeMathJax={true} description="Foundational mathematics notes on calculus and linear algebra at Vishwa Darpan.">
+  <div class="vd-section-hero">
+    <span class="vd-section-kicker">
+      <span class="lang-en">Science &middot; Core Foundations</span>
+      <span class="lang-mr">विज्ञान &middot; मूलभूत पाया</span>
+    </span>
+    <h2>
+      <span class="lang-en">Mathematics</span>
+      <span class="lang-mr">गणित</span>
+    </h2>
+    <p>
+      <span class="lang-en">Clean conceptual notes covering continuous change, integration, and linear transformations.</span>
+      <span class="lang-mr">सातत्यपूर्ण बदल, समाकलन आणि रेषीय रूपांतरणे यांचा स्पष्ट संकल्पनात्मक अभ्यास.</span>
+    </p>
+  </div>
 
-    <div class="container">
-        <section id="calculus">
-            <h2>Calculus: The Fundamental Theorem</h2>
-            <p>Calculus is the mathematical study of continuous change. The fundamental theorem of calculus links the concept of differentiating a function with the concept of integrating a function:</p>
-            
-            <!-- Escaped LaTeX Fix -->
-            <p style="text-align: center; font-size: 1.2em;" set:html={"$$\\int_{a}^{b} f(x) dx = F(b) - F(a)$$"} />
-        </section>
+  <div class="vd-editorial-card">
+    <section id="calculus">
+      <h3>
+        <span class="lang-en">Calculus: The Fundamental Theorem</span>
+        <span class="lang-mr">कलनशास्त्र: मूलभूत प्रमेय</span>
+      </h3>
+      <p>
+        <span class="lang-en">Calculus is the mathematical study of continuous change. The fundamental theorem of calculus links the concept of differentiating a function with the concept of integrating a function:</span>
+        <span class="lang-mr">कलनशास्त्र हे सातत्यपूर्ण बदलाचा गणितीय अभ्यास करते. कलनशास्त्राचे मूलभूत प्रमेय फलनाचे अवकलन (differentiation) आणि समाकलन (integration) या दोन संकल्पनांना जोडते:</span>
+      </p>
+      <div class="vd-math-display" set:html={"$$\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$$"} />
+    </section>
 
-        <hr>
+    <hr class="vd-divider" />
 
-        <section id="linear-algebra">
-            <h2>Linear Algebra: Eigenvalues</h2>
-            <p>In linear algebra, an eigenvector is a non-zero vector that changes at most by a scalar factor when a linear transformation is applied to it. The corresponding eigenvalue is the factor by which it is scaled:</p>
-            
-            <!-- Escaped LaTeX Fix -->
-            <p style="text-align: center; font-size: 1.2em;" set:html={"$$A \\mathbf{v} = \\lambda \\mathbf{v}$$"} />
-        </section>
-    </div>
-
-    <!-- Script Fix -->
-    <script is:inline>
-        function toggleTheme() {
-            document.body.classList.toggle("dark-mode");
-        }
-    </script>
-</body>
-</html>
+    <section id="linear-algebra">
+      <h3>
+        <span class="lang-en">Linear Algebra: Eigenvalues</span>
+        <span class="lang-mr">रेषीय बीजगणित: आयगेनमूल्ये (Eigenvalues)</span>
+      </h3>
+      <p>
+        <span class="lang-en">In linear algebra, an eigenvector is a non-zero vector that changes at most by a scalar factor when a linear transformation is applied to it. The corresponding eigenvalue is the factor by which it is scaled:</span>
+        <span class="lang-mr">रेषीय बीजगणितामध्ये, आयगेनसदिश (eigenvector) हा एक शून्येतर सदिश असतो ज्यावर रेषीय रूपांतरण लागू केल्यास त्याची दिशा न बदलता केवळ परिमाण एका अदिश गुणकाने (eigenvalue) बदलते:</span>
+      </p>
+      <div class="vd-math-display" set:html={"$$A \\mathbf{v} = \\lambda \\mathbf{v}$$"} />
+    </section>
+  </div>
+</ScienceLayout>
