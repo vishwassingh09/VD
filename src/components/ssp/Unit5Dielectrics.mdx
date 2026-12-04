@@ -1,70 +1,101 @@
 import SspDiagram from '../SspDiagram.astro';
 
-### Unit 5: Dielectric Properties of Insulators &amp; Local Field <span class="ssp-page-ref">pp. 45–56</span>
+### Unit 5: Dielectric Properties of Insulators &amp; Local Field Theory
 
-#### 5.1 Dielectric Polarization &amp; Microscopic vs. Macroscopic Fields <span class="ssp-page-ref">pp. 45–48</span>
+In a metal (Unit 4), free electrons flow until they cancel any static electric field inside the bulk. In an **insulator**, all electrons are bound tightly to ions or covalent bonds: macroscopic charge cannot flow across the sample, so an applied electric field penetrates deeply into the crystal, gently pulling negative electron clouds opposite to positive nuclei and displacing charged ions slightly from equilibrium. Understanding insulators requires connecting two vastly different length scales: at the atomic scale ($\sim 1\text{ \AA}$), the **microscopic field** spikes wildly near every nucleus; at the laboratory scale ($\gg a$), macroscopic Maxwell electrodynamics uses smooth fields $\vec{E}(\vec{r})$ and $\vec{P}(\vec{r})$. In this unit, we bridge those two scales explicitly—deriving macroscopic dipole density from Lorentz spatial averaging, computing the cavity depolarizing field $-\frac{4\pi}{3}\vec{P}$ cleanly from electrostatics, and deriving both the Clausius–Mossotti relation and atomic polarizability.
 
-Because charges cannot flow freely in insulators (unlike conductors, where free electrons cancel external fields at the surface), external electric fields penetrate their interior and polarize both electrons and ions:
+---
 
-1. **Static Dielectric Constant $\boxed{\epsilon_0}$:** response to a constant capacitor field.
-2. **Frequency-Dependent $\boxed{\epsilon(\omega)}$:** optical response ($n \sim \sqrt{\epsilon}$).
-3. **Intrinsic Electric Field:** long-range electrostatic forces between displaced ions in **ionic crystals** during lattice vibrations.
+#### 5.1 Microscopic vs. Macroscopic Fields &amp; Lorentz Spatial Averaging
 
-- **Microscopic vs. Macroscopic Maxwell Equations:**
+An insulator placed in an electric field responds across three regimes governed by its dielectric response:
+1. **Static dielectric constant ($\epsilon_0$):** quantifies the energy stored and charge bound in a static capacitor field.
+2. **Optical dielectric function ($\epsilon(\omega)$):** determines the refractive index $n(\omega) = \sqrt{\epsilon(\omega)}$ and optical dispersion.
+3. **Intrinsic dipole fields in ionic crystals:** displaced charged ions generate long-range electrostatic forces that modify lattice vibrations (splitting longitudinal and transverse optical phonon frequencies!).
 
-$$
-\vec{\nabla}\cdot\vec{E}^{\text{micro}}(\vec{r}) = 4\pi\rho^{\text{micro}}(\vec{r}), \qquad \vec{\nabla}\cdot\vec{D}(\vec{r}) = 4\pi\rho_{\text{free}} = 0 \quad \text{(in an insulator)}
-$$
-
-With $\vec{D}(\vec{r}) = \vec{E}(\vec{r}) + 4\pi\vec{P}(\vec{r})$:
+On the atomic scale, Maxwell's microscopic Gauss law relates the wildly fluctuating microscopic electric field $\vec{E}^{\text{micro}}(\vec{r})$ to the true microscopic charge density $\rho^{\text{micro}}(\vec{r})$ of all nuclei and electrons (in Gaussian CGS units):
 
 $$
-\boxed{\vec{\nabla}\cdot\vec{E}(\vec{r}) = -4\pi\vec{\nabla}\cdot\vec{P}(\vec{r})}
+\vec{\nabla}\cdot\vec{E}^{\text{micro}}(\vec{r}) = 4\pi \rho^{\text{micro}}(\vec{r})
 $$
 
-- **Lorentz Spatial Averaging (pp. 47–48):** Extending simple discrete, time, and weighted averages to a normalized smooth weight function $f(\vec{r})$ ($\int f(\vec{r})\,d\vec{r} = 1$) over a sphere of radius $r_0 \gg a$ (larger than interatomic spacing $a$):
+In macroscopic electrostatics with zero free charge ($\rho_{\text{free}} = 0$), Maxwell's equation for the smooth macroscopic field $\vec{E}(\vec{r})$ and polarization (dipole moment density) $\vec{P}(\vec{r})$ reads:
 
 $$
-\vec{E}(\vec{r}) = \int d\vec{r}'\,f(\vec{r}')\,\vec{E}^{\text{micro}}(\vec{r} - \vec{r}')
+\vec{\nabla}\cdot\vec{D}(\vec{r}) = 4\pi\rho_{\text{free}} = 0, \qquad \vec{D}(\vec{r}) = \vec{E}(\vec{r}) + 4\pi\vec{P}(\vec{r}) \implies \boxed{\vec{\nabla}\cdot\vec{E}(\vec{r}) = -4\pi\vec{\nabla}\cdot\vec{P}(\vec{r})}
 $$
 
-This washes out rapid atomic-scale oscillations while preserving macroscopic variations on scales $\gtrsim r_0$.
+##### How Lorentz Spatial Averaging Smooths Atomic Spikes
+
+To derive macroscopic $\vec{E}(\vec{r})$ and $\vec{P}(\vec{r})$ rigorously from $\vec{E}^{\text{micro}}(\vec{r})$ and $\rho^{\text{micro}}(\vec{r})$, choose a smooth, isotropic, normalized weighting function $f(\vec{r}')$ (non-zero only inside a sphere of averaging radius $r_0 \gg a$ yet much smaller than any macroscopic field variation wavelength, decaying smoothly to zero near $r_0$):
+
+$$
+f(\vec{r}') \ge 0, \qquad \int d^3r'\,f(\vec{r}') = 1
+$$
+
+Define the **macroscopic field** $\vec{E}(\vec{r})$ as the spatial convolution average centered at $\vec{r}$:
+
+$$
+\vec{E}(\vec{r}) \equiv \int d^3r'\,f(\vec{r}')\,\vec{E}^{\text{micro}}(\vec{r} - \vec{r}')
+$$
+
+Because $f(\vec{r}')$ spreads evenly over many lattice constants ($r_0 \gg a$), rapid atomic-scale fluctuations cancel smoothly while macroscopic variations on length scales $\gtrsim r_0$ remain completely intact.
 
 <SspDiagram
   name="lorentz-local-field"
   size="wide"
-  caption="Left: Lorentz averaging sphere of radius r₀ ≫ a separating near and far regions. Right: averaging rapidly varying E_micro into smooth macroscopic E(r⃗)."
+  caption="Left: Lorentz sphere of radius r₀ ≫ a separating near-field discrete dipoles from far-field continuum polarization. Right: Spatial averaging over r₀ smooths spiky E_micro into macroscopic E(r)."
 />
 
 ---
 
-#### 5.2 Macroscopic Dipole Density $P(\vec{r}) = p(\vec{r})/v$ <span class="ssp-page-ref">pp. 49–51</span>
+#### 5.2 Deriving Macroscopic Polarization $\vec{P}(\vec{r}) = \vec{p}(\vec{r})/v$
 
-Taking the divergence of the averaged field gives:
+Let us now compute $\vec{\nabla}\cdot\vec{E}(\vec{r})$ explicitly from the Lorentz integral and prove why $\vec{P}(\vec{r})$ equals the total dipole moment per unit cell volume $v$. Taking the divergence with respect to $\vec{r}$ passes straight inside the $\vec{r}'$-integral:
 
 $$
-\vec{\nabla}\cdot\vec{P}(\vec{r}) = -\int d\vec{r}'\,\rho^{\text{micro}}(\vec{r}-\vec{r}')\,f(\vec{r}')
+\vec{\nabla}_r \cdot \vec{E}(\vec{r}) = \int d^3r'\,f(\vec{r}')\,\vec{\nabla}_r\cdot\vec{E}^{\text{micro}}(\vec{r}-\vec{r}') = 4\pi\int d^3r'\,f(\vec{r}')\,\rho^{\text{micro}}(\vec{r}-\vec{r}')
 $$
 
-Decomposing the crystal charge density into localized ionic/atomic distributions centered at displaced sites $\vec{r}_j = \vec{r}_j^0 + \vec{\Delta}_j$ ($\rho_j(\bar{r}) = 0$ for $\bar{r} > a$, best suited for ionic/molecular rather than covalent crystals):
+Now decompose the microscopic charge density of an ionic or molecular insulator into localized non-overlapping charge clouds $\rho_j$ centered at the displaced instantaneous positions $\vec{r}_j = \vec{r}_j^0 + \vec{\Delta}_j$ (where $\rho_j(\bar{r}) = 0$ outside an atomic radius $a$):
 
 $$
 \rho^{\text{micro}}(\vec{r}) = \sum_j \rho_j(\vec{r} - \vec{r}_j)
 $$
 
-Changing variables to $\bar{r} = \vec{r} - \vec{r}_j - \vec{r}'$ and Taylor-expanding $f\big(\vec{r}-\vec{r}_j^0 - (\bar{r}+\vec{\Delta}_j)\big)$ to first order gives:
+Substitute this into the integral and change the integration variable from $\vec{r}'$ to the internal relative coordinate inside the $j$-th ion, $\bar{r} \equiv \vec{r} - \vec{r}_j - \vec{r}'$ (so $\vec{r}' = \vec{r} - \vec{r}_j^0 - (\bar{r} + \vec{\Delta}_j)$ and $d^3r' = d^3\bar{r}$):
 
 $$
-\vec{\nabla}\cdot\vec{E}(\vec{r}) = 4\pi\left[\sum_j e_j f(\vec{r}-\vec{r}_j^0) - \sum_j (\vec{p}_j + e_j\vec{\Delta}_j)\cdot\vec{\nabla}f(\vec{r}-\vec{r}_j^0)\right]
+\vec{\nabla}\cdot\vec{E}(\vec{r}) = 4\pi \sum_j \int d^3\bar{r}\,\rho_j(\bar{r})\,f\Big(\vec{r} - \vec{r}_j^0 - (\bar{r} + \vec{\Delta}_j)\Big)
 $$
 
-where $e_j = \int d\bar{r}\,\rho_j(\bar{r})$ and $\vec{p}_j = \int d\bar{r}\,\rho_j(\bar{r})\bar{r}$. For neutral identical atoms/ions at Bravais sites $\vec{R}$ ($e_j = 0$):
+Because $f$ varies slowly over an atomic radius ($|\bar{r} + \vec{\Delta}_j| \sim a \ll r_0$), Taylor-expand $f$ in powers of $(\bar{r} + \vec{\Delta}_j)$ around $\vec{r} - \vec{r}_j^0$:
 
 $$
-\boxed{\vec{\nabla}\cdot\vec{E}(\vec{r}) = -4\pi\vec{\nabla}\cdot\sum_{\vec{R}} f(\vec{r}-\vec{R})\vec{p}(\vec{R})} \implies \boxed{\vec{P}(\vec{r}) = \sum_{\vec{R}} f(\vec{r}-\vec{R})\vec{p}(\vec{R})}
+f\big(\vec{r}-\vec{r}_j^0 - (\bar{r}+\vec{\Delta}_j)\big) = f(\vec{r}-\vec{r}_j^0) - (\bar{r}+\vec{\Delta}_j)\cdot\vec{\nabla}_r f(\vec{r}-\vec{r}_j^0) + \dots
 $$
 
-For slowly varying $\vec{p}(\vec{R})$ across primitive cells of volume $v$, replacing $\sum_{\vec{R}} v \to \int d\vec{R}$ and using $\int f\,d\vec{r}' = 1$ gives:
+Integrating over $\bar{r}$ inside each ion defines its net monopole charge $e_j$ and internal electronic dipole moment $\vec{p}_j$:
+
+$$
+e_j \equiv \int d^3\bar{r}\,\rho_j(\bar{r}), \qquad \vec{p}_j \equiv \int d^3\bar{r}\,\bar{r}\,\rho_j(\bar{r})
+$$
+
+Substituting gives:
+
+$$
+\vec{\nabla}\cdot\vec{E}(\vec{r}) = 4\pi \sum_j e_j\,f(\vec{r}-\vec{r}_j^0) - 4\pi\,\vec{\nabla}\cdot\sum_j (\vec{p}_j + e_j\vec{\Delta}_j)\,f(\vec{r}-\vec{r}_j^0)
+$$
+
+Check what both sums mean!
+- Each primitive unit cell $\vec{R}$ of an insulating crystal is **electrically neutral overall** ($\sum_{\text{cell } \vec{R}} e_j = 0$), so the monopole term vanishes cleanly when smoothed over $r_0 \gg a$!
+- Meanwhile, the total dipole moment of the unit cell at $\vec{R}$ is the sum of internal electronic polarization plus ionic displacement dipoles: $\vec{p}(\vec{R}) = \sum_{\text{cell } \vec{R}} (\vec{p}_j + e_j\vec{\Delta}_j)$. Comparing with $\vec{\nabla}\cdot\vec{E} = -4\pi\vec{\nabla}\cdot\vec{P}$ identifies the exact smoothed polarization:
+
+$$
+\vec{P}(\vec{r}) = \sum_{\vec{R}} f(\vec{r} - \vec{R})\,\vec{p}(\vec{R})
+$$
+
+When the dipole moment $\vec{p}(\vec{R})$ varies negligibly across a primitive cell of volume $v$, pass from discrete sum to integral via $\sum_{\vec{R}} v \to \int d^3R$. Since $\int f(\vec{r}-\vec{R})\,d^3R = 1$:
 
 <div class="ssp-box is-key">
 
@@ -72,25 +103,74 @@ $$
 \boxed{\vec{P}(\vec{r}) = \frac{\vec{p}(\vec{r})}{v}}
 $$
 
+Macroscopic polarization is literally the **total electric dipole moment per primitive unit cell divided by cell volume $v$**.
+
 </div>
 
 ---
 
-#### 5.3 Theory of the Local Field &amp; Polarizability <span class="ssp-page-ref">pp. 52–56</span>
+#### 5.3 Deriving the Lorentz Local Field $\vec{E}^{\text{loc}}$ Without Guessing
 
-The **local field** $\vec{E}^{\text{loc}}(\vec{r})$ is the microscopic field acting at the nucleus of a target ion, **excluding the ion's own self-field** (since an atom does not polarize itself). Splitting contributions into a **near region** (within $r_0$ of $\vec{r}$) and a **far region** (distant crystal + external sources, where micro $\equiv$ macro):
+What electric field actually twists an atom or ion at lattice site $\vec{r}$? **It is NOT simply the macroscopic field $\vec{E}(\vec{r})$!** Why? Because $\vec{E}(\vec{r})$ is the spatial average of $\vec{E}^{\text{micro}}$ over the Lorentz sphere—including the huge inward self-field produced *by the atom itself*! An atom cannot exert a net electrostatic force on itself; only the fields generated by **all other atoms** in the crystal plus external sources polarize it. That actual polarizing field acting at site $\vec{r}$ is called the **Local Field $\vec{E}^{\text{loc}}(\vec{r})$**.
+
+##### Step 1: Splitting Near and Far Regions
+
+Surround the target ion at $\vec{r}$ with an imaginary **Lorentz sphere** of radius $r_0$ satisfying $a \ll r_0 \ll \lambda_{\text{macro}}$. Split both the true local field $\vec{E}^{\text{loc}}(\vec{r})$ and the smoothed macroscopic field $\vec{E}(\vec{r})$ into contributions from **outside** ($&gt; r_0$, far region) and **inside** ($&lt; r_0$, near region):
 
 $$
 \vec{E}^{\text{loc}}(\vec{r}) = \vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) + \vec{E}_{\text{far}}^{\text{macro}}(\vec{r}), \qquad \vec{E}(\vec{r}) = \vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) + \vec{E}_{\text{far}}^{\text{macro}}(\vec{r})
 $$
 
-Subtracting eliminates $\vec{E}_{\text{far}}^{\text{macro}}$:
+Crucial observation: because every source in the far region lies a distance $\gg a$ away from $\vec{r}$, its atomic-scale ripples have completely decayed, so its exact field at $\vec{r}$ is **identical** to its smoothed macroscopic field ($\vec{E}_{\text{far}}^{\text{loc}} \equiv \vec{E}_{\text{far}}^{\text{macro}}$)! Subtracting the two equations eliminates $\vec{E}_{\text{far}}^{\text{macro}}$ completely:
 
 $$
 \boxed{\vec{E}^{\text{loc}}(\vec{r}) = \vec{E}(\vec{r}) + \vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) - \vec{E}_{\text{near}}^{\text{macro}}(\vec{r})}
 $$
 
-For a spherical near region, a uniformly polarized sphere produces $\vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) = -\frac{4\pi}{3}\vec{P}(\vec{r})$, while by **cubic symmetry** the dipole sum over the remaining ions in the sphere vanishes ($\vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) = 0$). Using $\vec{D} = \epsilon\vec{E} = \vec{E} + 4\pi\vec{P} \implies \vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$:
+##### Step 2: Explicit Electrostatic Integral for $\vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) = -\frac{4\pi}{3}\vec{P}$
+
+What is $\vec{E}_{\text{near}}^{\text{macro}}(\vec{r})$, the macroscopic electric field at the center of a sphere of radius $r_0$ carrying virtually uniform polarization $\vec{P} = P\hat{z}$?
+Inside a uniformly polarized medium, bound volume charge vanishes ($\rho_b = -\vec{\nabla}\cdot\vec{P} = 0$), leaving only a **bound surface charge density** on the inner boundary of the sphere at radius $r_0$:
+
+$$
+\sigma_b(\theta) = \vec{P}\cdot\hat{n}_{\text{out}} = P\cos\theta
+$$
+
+where $\theta$ is the polar angle measured from $\vec{P}$ ($\hat{z}$). By Coulomb's law, a surface patch $dS = r_0^2\sin\theta\,d\theta\,d\phi$ at position $r_0\hat{n}_{\text{out}}$ exerts a field at the sphere's center pointing from the patch *to* the center (direction $-\hat{n}_{\text{out}}$):
+
+$$
+\vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) = \int_{\text{sphere}} \frac{\sigma_b(\theta)\,dS}{r_0^2}\,(-\hat{n}_{\text{out}})
+$$
+
+By azimuthal ($\phi$) symmetry, the $x$ and $y$ components integrate to zero; only the $z$-component $\hat{z}\cdot(-\hat{n}_{\text{out}}) = -\cos\theta$ survives:
+
+$$
+E_{\text{near}, z}^{\text{macro}} = -\int_0^{2\pi} d\phi \int_0^\pi \frac{(P\cos\theta)(r_0^2\sin\theta\,d\theta)}{r_0^2}\cos\theta = -2\pi P \int_0^\pi \cos^2\theta\,\sin\theta\,d\theta
+$$
+
+Notice $r_0^2$ cancels completely! Substitute $u = \cos\theta$ ($du = -\sin\theta\,d\theta$, limits $1 \to -1$):
+
+$$
+E_{\text{near}, z}^{\text{macro}} = -2\pi P \int_{-1}^{+1} u^2\,du = -2\pi P \left[\frac{u^3}{3}\right]_{-1}^{+1} = -2\pi P \left(\frac{2}{3}\right) = -\frac{4\pi}{3} P
+$$
+
+Thus, $\vec{E}_{\text{near}}^{\text{macro}}(\vec{r}) = -\frac{4\pi}{3}\vec{P}(\vec{r})$ identically!
+
+##### Step 3: Why $\vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) = \vec{0}$ in Cubic Crystals
+
+Now evaluate $\vec{E}_{\text{near}}^{\text{loc}}(\vec{r})$: the exact microscopic field at the center due to all *other* discrete dipoles $\vec{p}_j$ located at crystal sites $\vec{R}_j \neq \vec{0}$ inside the sphere ($|\vec{R}_j| &lt; r_0$). For identical parallel dipoles $\vec{p}_j = \vec{p}$, the field at the origin from dipole $\vec{R}$ is:
+
+$$
+E_{\text{dipole}, \alpha}(\vec{R}) = \sum_{\beta} \frac{3 R_\alpha R_\beta - R^2\delta_{\alpha\beta}}{R^5} p_\beta
+$$
+
+In any **cubic crystal** (SC, BCC, or FCC), invariance under $90^\circ$ rotations means every lattice shell satisfies $\sum_{\vec{R}} R_x^2 = \sum_{\vec{R}} R_y^2 = \sum_{\vec{R}} R_z^2 = \frac{1}{3}\sum_{\vec{R}} R^2$, while cross-sums $\sum_{\vec{R}} R_\alpha R_\beta = 0$ for $\alpha \neq \beta$ by mirror reflections ($\vec{R}_\alpha \to -\vec{R}_\alpha$). Plugging both directly into the dipole sum gives $3 R_\alpha^2 - R^2 = R^2 - R^2 = 0$:
+
+$$
+\vec{E}_{\text{near}}^{\text{loc}}(\vec{r}) = \vec{0} \qquad (\text{cubic symmetry})
+$$
+
+Subtracting $\vec{E}_{\text{near}}^{\text{macro}} = -\frac{4\pi}{3}\vec{P}$ yields the celebrated **Lorentz Local Field Relation** (with $\vec{D} = \epsilon\vec{E} = \vec{E} + 4\pi\vec{P} \implies \vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$):
 
 <div class="ssp-box is-key">
 
@@ -98,46 +178,43 @@ $$
 \boxed{\vec{E}^{\text{loc}}(\vec{r}) = \vec{E}(\vec{r}) + \frac{4\pi}{3}\vec{P}(\vec{r})} \qquad \Longleftrightarrow \qquad \boxed{\vec{E}^{\text{loc}}(\vec{r}) = \frac{\epsilon + 2}{3}\vec{E}(\vec{r})}
 $$
 
-</div>
-
-<div class="ssp-box is-intuition">
-
-**Plain-English Intuition (Why $\vec{E}^{\text{loc}} &gt; \vec{E}$):** The macroscopic field $\vec{E}$ is an average over the entire lattice — including the negative depolarizing self-field $-\frac{4\pi}{3}\vec{P}$ inside a polarized sphere. An atom cannot push on itself, so removing that self-contribution is equivalent to carving out an empty spherical cavity around the atom: subtracting $-\frac{4\pi}{3}\vec{P}$ *adds* $+\frac{4\pi}{3}\vec{P}$ to $\vec{E}$! In cubic symmetry, the remaining nearby point dipoles inside the sphere cancel cleanly to zero.
+Physically, the local field acting on an ion is **stronger** than the macroscopic field $\vec{E}$ because removing the depolarizing self-field $-\frac{4\pi}{3}\vec{P}$ of the smoothed polarization leaves behind a spherical Lorentz cavity contribution $+\frac{4\pi}{3}\vec{P}$.
 
 </div>
 
 ---
 
-#### 5.4 Clausius–Mossotti Relation &amp; Atomic Polarizability <span class="ssp-page-ref">pp. 55–56 &amp; Ashcroft Ch. 27</span>
+#### 5.4 The Clausius–Mossotti Relation &amp; Microscopic Polarizabilities
 
-Page 55 of the handwritten notebook reserves the heading **CLAUSSIUS-MOSSOTTI**. Completing the derivation from Ashcroft &amp; Mermin (Ch. 27, Eqs. 27.31–27.35, pp. 542–544):
-
-1. Each cell of volume $v$ acquires a total dipole moment $\vec{p} = \alpha \vec{E}^{\text{loc}}$, so the macroscopic polarization is:
-
-$$
-\vec{P}(\vec{r}) = \frac{\alpha}{v}\vec{E}^{\text{loc}}(\vec{r})
-$$
-
-2. Substituting $\vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$ and the Lorentz local field $\vec{E}^{\text{loc}} = \frac{\epsilon + 2}{3}\vec{E}$ gives:
+Once we know the true polarizing field $\vec{E}^{\text{loc}}$, each primitive unit cell responds linearly with total induced dipole moment $\vec{p} = \alpha \vec{E}^{\text{loc}}$, where $\alpha$ is the **polarizability** (units of volume in CGS). Combining $\vec{P} = \frac{\vec{p}}{v} = \frac{\alpha}{v}\vec{E}^{\text{loc}}$ with $\vec{P} = \frac{\epsilon - 1}{4\pi}\vec{E}$ and $\vec{E}^{\text{loc}} = \frac{\epsilon + 2}{3}\vec{E}$:
 
 $$
 \frac{\epsilon - 1}{4\pi}\vec{E} = \frac{\alpha}{v}\left(\frac{\epsilon + 2}{3}\vec{E}\right)
 $$
 
+Dividing out $\vec{E}$ and gathering all $\epsilon$-dependence on the left directly produces the **Clausius–Mossotti Relation** (called the **Lorentz–Lorenz formula** at optical frequencies where $\epsilon(\omega) = n(\omega)^2$):
+
 <div class="ssp-box is-key">
 
-**Clausius–Mossotti Relation (Lorentz–Lorenz at optical frequencies, $n = \sqrt{\epsilon}$):**
-
 $$
-\boxed{\frac{\epsilon - 1}{\epsilon + 2} = \frac{4\pi \alpha}{3v}}
+\boxed{\frac{\epsilon - 1}{\epsilon + 2} = \frac{4\pi\alpha}{3v}} \qquad \Longleftrightarrow \qquad \epsilon - 1 = \frac{4\pi\alpha/v}{1 - \frac{4\pi\alpha}{3v}}
 $$
 
-*(Because each dipole responds to a field already boosted by its neighbors, $\epsilon - 1 = \frac{4\pi\alpha/v}{1 - 4\pi\alpha/(3v)}$ instead of the naive dilute-gas limit $4\pi\alpha/v$.)*
+Notice the cooperative denominator $1 - \frac{4\pi\alpha}{3v}$! Because every dipole polarizes in a local field already reinforced by its polarized neighbors, dense dielectrics enhance $\epsilon$ far above the naive dilute-gas limit $\epsilon - 1 \approx 4\pi\alpha/v$—and if $\frac{4\pi\alpha}{3v} \to 1$, $\epsilon \to \infty$, signaling spontaneous **ferroelectric polarization**!
 
 </div>
 
-- **Two Sources of Polarizability $\alpha$ (p. 56 &amp; Ashcroft Eqs. 27.43–27.44):**
-  1. **Atomic (Electronic) Polarizability ($\vec{p}$):** Distortion of the electron shell (charge $-Z_i e$, mass $Z_i m$) bound to the nucleus by harmonic spring $K = Z_i m \omega_0^2$:
-     $$\alpha^{\text{at}}(\omega) = \frac{Z_i e^2}{m(\omega_0^2 - \omega^2)}, \qquad \alpha^{\text{at}}(0) = \frac{Z_i e^2}{m\omega_0^2}$$
-     Since $\hbar\omega_0 \sim 10\text{ eV}$ lies in the ultraviolet, $\alpha^{\text{at}}$ stays nearly constant across optical and lower frequencies.
-  2. **Displacement (Ionic) Polarizability ($e\vec{u}$):** Relative shift of charged ions (absent in neutral molecular crystals, but comparable to $\alpha^{\text{at}}$ in ionic crystals and active at infrared phonon frequencies).
+##### Two Physical Sources of Polarizability $\alpha$
+
+1. **Atomic (Electronic) Polarizability $\alpha^{\text{at}}$ (Distortion of the Electron Cloud):**  
+   Model an ion of atomic number $Z_i$ (electronic cloud charge $-Z_i e$, mass $Z_i m_e$) bound to its nucleus by an effective isotropic harmonic restoring spring of stiffness $K = (Z_i m_e)\omega_0^2$, driven by a local electric field $\vec{E}^{\text{loc}}(t) = \vec{E}_0^{\text{loc}} e^{-i\omega t}$. Newton's second law for the cloud displacement $\vec{x}(t) = \vec{x}_0 e^{-i\omega t}$ reads:
+   $$
+   (Z_i m_e)\ddot{\vec{x}} = -(Z_i m_e)\omega_0^2 \vec{x} - (Z_i e)\vec{E}^{\text{loc}} \implies (-\omega^2 + \omega_0^2)\vec{x} = -\frac{e}{m_e}\vec{E}^{\text{loc}}
+   $$
+   The induced electric dipole moment is $\vec{p} = (-Z_i e)\vec{x} = \frac{Z_i e^2}{m_e(\omega_0^2 - \omega^2)}\vec{E}^{\text{loc}}$, giving:
+   $$
+   \boxed{\alpha^{\text{at}}(\omega) = \frac{Z_i e^2}{m_e(\omega_0^2 - \omega^2)}}, \qquad \alpha^{\text{at}}(0) = \frac{Z_i e^2}{m_e \omega_0^2}
+   $$
+   Because electronic excitation energies sit in the ultraviolet ($\hbar\omega_0 \sim 10\text{ eV}$), $\omega \ll \omega_0$ throughout the infrared and visible spectrum, keeping $\alpha^{\text{at}}$ nearly frequency-independent below UV absorption!
+2. **Displacement (Ionic) Polarizability $\alpha^{\text{disp}}$ (Relative Ion Shift):**  
+   In **ionic crystals** (such as $\text{Na}^+\text{Cl}^-$), an electric field also pulls positive cations and negative anions slightly in opposite directions ($\vec{\Delta}_+ - \vec{\Delta}_-$), generating a huge additional dipole moment $e(\vec{\Delta}_+ - \vec{\Delta}_-)$. Because ionic masses $M \gg m_e$ are thousands of times heavier than electrons, ionic resonances sit in the **infrared** ($\omega_{\text{IR}} \sim 10^{13}\text{ rad/s}$): below infrared frequencies both $\alpha^{\text{at}}$ and $\alpha^{\text{disp}}$ contribute to $\epsilon_0$, whereas at optical frequencies the heavy ions freeze out cleanly and only $\alpha^{\text{at}}$ remains ($n_{\text{opt}}^2 &lt; \epsilon_0$).

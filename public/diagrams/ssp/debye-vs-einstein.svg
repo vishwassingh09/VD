@@ -5,9 +5,9 @@
     </marker>
   </defs>
 
-  <!-- Left: Hybrid Debye (Acoustic) + Einstein (Optical) Dispersion (Ashcroft Fig. 23.4b) -->
+  <!-- Left: Hybrid Debye (Acoustic) + Einstein (Optical) Dispersion -->
   <g transform="translate(15,10)">
-    <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Debye + Einstein Dispersion (Fig. 23.4b)</text>
+    <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Debye + Einstein Dispersion</text>
 
     <line x1="36" y1="195" x2="235" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-de)"/>
     <line x1="36" y1="195" x2="36" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-de)"/>
@@ -37,9 +37,9 @@
 
   <line x1="276" y1="22" x2="276" y2="236" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <!-- Right: Debye vs Einstein Specific Heat (Ashcroft Fig. 23.5) -->
+  <!-- Right: Debye vs Einstein Specific Heat -->
   <g transform="translate(290,10)">
-    <text x="128" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Debye vs. Einstein c<tspan baseline-shift="sub" font-size="9">v</tspan>(T) (Fig. 23.5)</text>
+    <text x="128" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Debye vs. Einstein c<tspan baseline-shift="sub" font-size="9">v</tspan>(T)</text>
 
     <line x1="38" y1="195" x2="245" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-de)"/>
     <line x1="38" y1="195" x2="38" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-de)"/>

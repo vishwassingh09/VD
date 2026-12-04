@@ -11,9 +11,9 @@
     </marker>
   </defs>
 
-  <!-- Left: Ewald Sphere Construction (Ashcroft Fig. 6.7) -->
+  <!-- Left: Ewald Sphere Construction -->
   <g transform="translate(15,10)">
-    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ewald Sphere in k-Space (Fig. 6.7)</text>
+    <text x="125" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ewald Sphere in k-Space</text>
 
     <!-- Reciprocal lattice dots -->
     <g fill="#64748b">
