@@ -214,6 +214,10 @@ if (!window.__vdProblemInitialized) {
         btn.textContent = isHidden
             ? (btn.getAttribute('data-hide-label') || 'Hide')
             : (btn.getAttribute('data-show-label') || 'Show');
+
+        if (isHidden && window.typesetPhysicsMath) {
+            window.typesetPhysicsMath(panel);
+        }
     };
 }
 </script>

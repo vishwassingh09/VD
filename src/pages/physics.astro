@@ -58,13 +58,66 @@ const introEntries = renderedByTab.get('introduction') ?? [];
         <meta name="google-adsense-account" content="ca-pub-9667197563513742">
 
         <script is:inline>
+            window.typesetPhysicsMath = function(root) {
+                if (!root || !window.MathJax || !window.MathJax.typesetPromise) return Promise.resolve();
+                if (root.dataset && root.dataset.mjxDone === '1') return Promise.resolve();
+                if (root.dataset) root.dataset.mjxDone = '1';
+                return window.MathJax.typesetPromise([root]).catch(function(err) {
+                    if (root.dataset) delete root.dataset.mjxDone;
+                    console.warn('MathJax typeset error:', err);
+                });
+            };
+
+            window.typesetActivePhysicsView = function() {
+                var tabs = document.getElementsByClassName('tab-content');
+                var activeTab = null;
+                for (var i = 0; i < tabs.length; i++) {
+                    if (tabs[i].style.display === 'block') {
+                        activeTab = tabs[i];
+                        break;
+                    }
+                }
+                if (!activeTab) return;
+
+                var activeSub = activeTab.querySelector('.school-note-section.active-school-section');
+                if (activeSub) {
+                    if (activeSub.id === 'notes-ed') {
+                        if (window.ensureActiveEdChapterLoaded) {
+                            window.ensureActiveEdChapterLoaded();
+                        }
+                        var edHeader = activeSub.querySelector('h2');
+                        if (edHeader) window.typesetPhysicsMath(edHeader);
+                        return;
+                    }
+                    if (activeSub.id === 'notes-ssp') {
+                        var activeUnit = activeSub.querySelector('.ssp-unit-panel.active-ssp-unit');
+                        if (activeUnit) {
+                            window.typesetPhysicsMath(activeUnit);
+                        }
+                        return;
+                    }
+                    window.typesetPhysicsMath(activeSub);
+                } else {
+                    window.typesetPhysicsMath(activeTab);
+                }
+            };
+
             MathJax = {
                 tex: {
                     inlineMath: [['$', '$']],
                     displayMath: [['$$', '$$']],
                     packages: {'[+]': ['physics', 'ams']}
                 },
-                loader: {load: ['[tex]/physics']}
+                loader: {load: ['[tex]/physics']},
+                startup: {
+                    typeset: false,
+                    ready: function() {
+                        MathJax.startup.defaultReady();
+                        if (window.typesetActivePhysicsView) {
+                            window.typesetActivePhysicsView();
+                        }
+                    }
+                }
             };
         </script>
         <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" is:inline></script>
@@ -249,7 +302,9 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                     });
 
                 let angle = 0;
+                const genealogySection = document.getElementById('genealogy');
                 setInterval(() => {
+                    if (!genealogySection || genealogySection.style.display !== 'block') return;
                     Graph.cameraPosition({
                         x: 150 * Math.sin(angle),
                         z: 150 * Math.cos(angle)
@@ -295,6 +350,9 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                         defaultSub.classList.add('active-school-section');
                     }
                 }
+                if (window.typesetActivePhysicsView) {
+                    window.typesetActivePhysicsView();
+                }
             }
         }
 
@@ -333,6 +391,10 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             var target = document.getElementById(sectionId);
             if (target) {
                 target.classList.add("active-school-section");
+                var parentTab = target.closest('.tab-content');
+                if (parentTab && parentTab.style.display === 'block' && window.typesetActivePhysicsView) {
+                    window.typesetActivePhysicsView();
+                }
             }
             if (updateHash && history.replaceState) {
                 history.replaceState(null, '', '#' + sectionId);

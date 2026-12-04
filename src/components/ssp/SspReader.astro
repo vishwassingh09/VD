@@ -232,9 +232,15 @@ body.dark-mode .ssp-pager-btn {
         if (activeIdx === -1) return;
 
         var panels = document.querySelectorAll('.ssp-unit-panel');
+        var activePanel = null;
         for (var i = 0; i < panels.length; i++) {
             var isMatch = panels[i].id === unitId;
             panels[i].classList.toggle('active-ssp-unit', isMatch);
+            if (isMatch) activePanel = panels[i];
+        }
+
+        if (activePanel && window.typesetPhysicsMath) {
+            window.typesetPhysicsMath(activePanel);
         }
 
         var btns = document.querySelectorAll('.ssp-unit-btn');

@@ -678,9 +678,40 @@ body.dark-mode .ed-bottom-pager {
         grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
     }
 }
+
+.ed-loading-msg {
+    padding: 18px 20px;
+    border: 1px dashed var(--border-color, #cbd5e1);
+    border-radius: 8px;
+    color: var(--text-color, #475569);
+    font-weight: 600;
+    background: rgba(0, 123, 255, 0.03);
+}
 </style>
 
 <script is:inline>
+if (!window.__vdProblemInitialized) {
+    window.__vdProblemInitialized = true;
+
+    window.toggleProblemReveal = function(btn, target) {
+        var card = btn.closest('.problem-card');
+        if (!card) return;
+        var panel = card.querySelector(target === 'answer' ? '.problem-answer' : '.problem-solution');
+        if (!panel) return;
+
+        var isHidden = panel.style.display === 'none' || panel.style.display === '';
+        panel.style.display = isHidden ? 'block' : 'none';
+        btn.classList.toggle('is-active', isHidden);
+        btn.textContent = isHidden
+            ? (btn.getAttribute('data-hide-label') || 'Hide')
+            : (btn.getAttribute('data-show-label') || 'Show');
+
+        if (isHidden && window.typesetPhysicsMath) {
+            window.typesetPhysicsMath(panel);
+        }
+    };
+}
+
 if (!window.changeEdChapter) {
     window.changeEdChapter = function(chapterId) {
         var panels = document.getElementsByClassName('ed-chapter-panel');
@@ -692,6 +723,9 @@ if (!window.changeEdChapter) {
         if (target) {
             target.style.display = 'block';
             target.classList.add('active-ed-chapter');
+            if (window.loadEdChapter) {
+                window.loadEdChapter(target);
+            }
             if (typeof target.__edOnActivate === 'function') {
                 target.__edOnActivate();
             }
@@ -742,13 +776,15 @@ if (!window.changeEdChapter) {
     }
 
     var state = loadState();
-    var panels = document.querySelectorAll('.ed-chapter-panel');
+    var inflightLoads = {};
 
-    for (var p = 0; p < panels.length; p++) {
-        (function setupChapterPanel(panel) {
-            var chapterId = panel.id || ('ed-ch-' + (p + 1));
-            var secEls = panel.querySelectorAll('section.ed-sec-block');
-            if (!secEls.length) return;
+    function setupChapterPanel(panel) {
+        if (!panel || panel.dataset.edWorkbenchReady === '1') return;
+        var secEls = panel.querySelectorAll('section.ed-sec-block');
+        if (!secEls.length) return;
+        panel.dataset.edWorkbenchReady = '1';
+
+        var chapterId = panel.id || 'ed-ch-unknown';
 
             var tocBtns = panel.querySelectorAll('.ed-chapter-toc button');
             var tocMap = {};
@@ -1147,6 +1183,19 @@ if (!window.changeEdChapter) {
                 syncTheoryView(activeSec);
                 refreshBadges();
 
+                if (window.typesetPhysicsMath) {
+                    var probHeader = activeProb.card.querySelector('.problem-header');
+                    var probStatement = activeProb.card.querySelector('.problem-statement');
+                    if (probHeader) window.typesetPhysicsMath(probHeader);
+                    if (probStatement) window.typesetPhysicsMath(probStatement);
+                    if (isTheoryOpen && activeSec.hasOwnTheory && activeSec.theoryContainer) {
+                        window.typesetPhysicsMath(activeSec.theoryContainer);
+                    }
+                    if (isFormulaOpen) {
+                        window.typesetPhysicsMath(formulaDrawer);
+                    }
+                }
+
                 if (shouldScrollIntoView) {
                     if (activeProb.qBtn && activeProb.qBtn.scrollIntoView) {
                         activeProb.qBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -1177,10 +1226,16 @@ if (!window.changeEdChapter) {
                 if (!activeSec.hasOwnTheory) {
                     setFormulaOpen(!isFormulaOpen);
                     syncTheoryView(activeSec);
+                    if (isFormulaOpen && window.typesetPhysicsMath) {
+                        window.typesetPhysicsMath(formulaDrawer);
+                    }
                     return;
                 }
                 isTheoryOpen = !isTheoryOpen;
                 syncTheoryView(activeSec);
+                if (isTheoryOpen && activeSec.theoryContainer && window.typesetPhysicsMath) {
+                    window.typesetPhysicsMath(activeSec.theoryContainer);
+                }
             });
 
             theoryClose.addEventListener('click', function() {
@@ -1191,6 +1246,9 @@ if (!window.changeEdChapter) {
             formulaBtn.addEventListener('click', function() {
                 setFormulaOpen(!isFormulaOpen);
                 syncTheoryView(sections[problems[currentIdx].secIndex]);
+                if (isFormulaOpen && window.typesetPhysicsMath) {
+                    window.typesetPhysicsMath(formulaDrawer);
+                }
             });
 
             formulaClose.addEventListener('click', function() {
@@ -1230,10 +1288,84 @@ if (!window.changeEdChapter) {
                 addToList(chState.visited, problems[currentIdx].num);
                 saveState(state);
                 refreshBadges();
+                if (window.typesetPhysicsMath) {
+                    var curCard = problems[currentIdx].card;
+                    var curHeader = curCard.querySelector('.problem-header');
+                    var curStmt = curCard.querySelector('.problem-statement');
+                    if (curHeader) window.typesetPhysicsMath(curHeader);
+                    if (curStmt) window.typesetPhysicsMath(curStmt);
+                }
             };
 
             selectProblem(currentIdx, false, panel.classList.contains('active-ed-chapter'));
-        })(panels[p]);
+    }
+
+    window.loadEdChapter = function(panel) {
+        if (!panel) return Promise.resolve();
+        if (panel.dataset.edWorkbenchReady === '1') {
+            return Promise.resolve();
+        }
+        var src = panel.getAttribute('data-chapter-src');
+        if (!src) {
+            setupChapterPanel(panel);
+            return Promise.resolve();
+        }
+        if (inflightLoads[src]) {
+            return inflightLoads[src];
+        }
+
+        panel.innerHTML = '<p class="ed-loading-msg">Loading chapter content &amp; problems...</p>';
+        inflightLoads[src] = fetch(src)
+            .then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            })
+            .then(function(htmlText) {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(htmlText, 'text/html');
+                var frag = doc.querySelector('[data-ed-fragment]');
+                panel.innerHTML = frag ? frag.innerHTML : htmlText;
+                setupChapterPanel(panel);
+                if (typeof panel.__edOnActivate === 'function') {
+                    panel.__edOnActivate();
+                }
+            })
+            .catch(function(err) {
+                delete inflightLoads[src];
+                panel.innerHTML = '<div class="ed-loading-msg">Could not load chapter (' + (err && err.message ? err.message : 'network error') + '). <button type="button" class="ed-tool-btn" style="margin-left:8px;">Retry</button></div>';
+                var retryBtn = panel.querySelector('button');
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', function() {
+                        window.loadEdChapter(panel);
+                    });
+                }
+            });
+
+        return inflightLoads[src];
+    };
+
+    window.ensureActiveEdChapterLoaded = function() {
+        var edSection = document.getElementById('notes-ed');
+        var mscTab = document.getElementById('msc-notes');
+        if (!edSection || !mscTab) return;
+        if (mscTab.style.display === 'none' || !edSection.classList.contains('active-school-section')) {
+            return;
+        }
+        var activePanel = edSection.querySelector('.ed-chapter-panel.active-ed-chapter') || edSection.querySelector('.ed-chapter-panel');
+        if (activePanel) {
+            if (activePanel.dataset.edWorkbenchReady === '1' && typeof activePanel.__edOnActivate === 'function') {
+                activePanel.__edOnActivate();
+            } else {
+                window.loadEdChapter(activePanel);
+            }
+        }
+    };
+
+    var preloadedPanels = document.querySelectorAll('.ed-chapter-panel');
+    for (var p = 0; p < preloadedPanels.length; p++) {
+        if (preloadedPanels[p].querySelector('section.ed-sec-block')) {
+            setupChapterPanel(preloadedPanels[p]);
+        }
     }
 
     document.addEventListener('keydown', function(evt) {

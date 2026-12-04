@@ -1,0 +1,35 @@
+---
+import Chapter1 from '../../components/ed/Chapter1.astro';
+import Chapter2 from '../../components/ed/Chapter2.astro';
+import Chapter3 from '../../components/ed/Chapter3.astro';
+import Chapter4 from '../../components/ed/Chapter4.astro';
+import Chapter5 from '../../components/ed/Chapter5.astro';
+import Chapter6 from '../../components/ed/Chapter6.astro';
+import Chapter7 from '../../components/ed/Chapter7.astro';
+import Chapter8 from '../../components/ed/Chapter8.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { chapter: 'ed-ch1' } },
+    { params: { chapter: 'ed-ch2' } },
+    { params: { chapter: 'ed-ch3' } },
+    { params: { chapter: 'ed-ch4' } },
+    { params: { chapter: 'ed-ch5' } },
+    { params: { chapter: 'ed-ch6' } },
+    { params: { chapter: 'ed-ch7' } },
+    { params: { chapter: 'ed-ch8' } },
+  ];
+}
+
+const { chapter } = Astro.params;
+---
+<div data-ed-fragment={chapter}>
+  {chapter === 'ed-ch1' && <Chapter1 />}
+  {chapter === 'ed-ch2' && <Chapter2 />}
+  {chapter === 'ed-ch3' && <Chapter3 />}
+  {chapter === 'ed-ch4' && <Chapter4 />}
+  {chapter === 'ed-ch5' && <Chapter5 />}
+  {chapter === 'ed-ch6' && <Chapter6 />}
+  {chapter === 'ed-ch7' && <Chapter7 />}
+  {chapter === 'ed-ch8' && <Chapter8 />}
+</div>

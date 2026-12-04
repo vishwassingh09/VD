@@ -7,14 +7,6 @@ order: 5
 ---
 import NotesPdfViewer from '../../../components/NotesPdfViewer.astro';
 import EdChapterPicker from '../../../components/ed/EdChapterPicker.astro';
-import Chapter1 from '../../../components/ed/Chapter1.astro';
-import Chapter2 from '../../../components/ed/Chapter2.astro';
-import Chapter3 from '../../../components/ed/Chapter3.astro';
-import Chapter4 from '../../../components/ed/Chapter4.astro';
-import Chapter5 from '../../../components/ed/Chapter5.astro';
-import Chapter6 from '../../../components/ed/Chapter6.astro';
-import Chapter7 from '../../../components/ed/Chapter7.astro';
-import Chapter8 from '../../../components/ed/Chapter8.astro';
 
 ## Electrodynamics (MSc Level)
 
@@ -44,35 +36,21 @@ This is my first reading of D.J. Griffiths (*Introduction to Electrodynamics*).
     { id: 'ed-ch8', label: 'Chapter 8: Conservation Laws (All 24 Problems)' },
   ]}
 >
-  <div id="ed-ch1" class="ed-chapter-panel active-ed-chapter">
-    <Chapter1 />
+  <div id="ed-ch1" class="ed-chapter-panel active-ed-chapter" data-chapter-src="/ed-chapters/ed-ch1/">
+    <p class="ed-loading-msg">Select a chapter or open Electrodynamics to load problems...</p>
   </div>
 
-  <div id="ed-ch2" class="ed-chapter-panel" style="display: none;">
-    <Chapter2 />
-  </div>
+  <div id="ed-ch2" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch2/"></div>
 
-  <div id="ed-ch3" class="ed-chapter-panel" style="display: none;">
-    <Chapter3 />
-  </div>
+  <div id="ed-ch3" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch3/"></div>
 
-  <div id="ed-ch4" class="ed-chapter-panel" style="display: none;">
-    <Chapter4 />
-  </div>
+  <div id="ed-ch4" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch4/"></div>
 
-  <div id="ed-ch5" class="ed-chapter-panel" style="display: none;">
-    <Chapter5 />
-  </div>
+  <div id="ed-ch5" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch5/"></div>
 
-  <div id="ed-ch6" class="ed-chapter-panel" style="display: none;">
-    <Chapter6 />
-  </div>
+  <div id="ed-ch6" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch6/"></div>
 
-  <div id="ed-ch7" class="ed-chapter-panel" style="display: none;">
-    <Chapter7 />
-  </div>
+  <div id="ed-ch7" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch7/"></div>
 
-  <div id="ed-ch8" class="ed-chapter-panel" style="display: none;">
-    <Chapter8 />
-  </div>
+  <div id="ed-ch8" class="ed-chapter-panel" style="display: none;" data-chapter-src="/ed-chapters/ed-ch8/"></div>
 </EdChapterPicker>
