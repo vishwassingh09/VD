@@ -3,9 +3,11 @@ import { getCollection, render } from 'astro:content';
 import ScienceLayout from '../components/ScienceLayout.astro';
 import AcademicLineageTree from '../components/AcademicLineageTree.astro';
 
-const allEntries = (await getCollection('physics')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const ACTIVE_TABS = new Set(['introduction', 'journey', 'notes', 'exercises']);
+
+const allEntries = (await getCollection('physics'))
+  .filter((entry) => ACTIVE_TABS.has(entry.data.tab))
+  .sort((a, b) => a.data.order - b.data.order);
 
 const renderedByTab = new Map<string, Array<{ entry: (typeof allEntries)[number]; Content: any }>>();
 
@@ -44,16 +46,14 @@ function buildSidebar(tab: string) {
 }
 
 const tabbedSections = [
-  { tabKey: 'school', domId: 'school-physics' },
-  { tabKey: 'college', domId: 'college-physics' },
-  { tabKey: 'research', domId: 'research-physics' },
-  { tabKey: 'exercises', domId: 'exercises' },
+  { tabKey: 'journey', domId: 'physics-path' },
   { tabKey: 'notes', domId: 'msc-notes' },
+  { tabKey: 'exercises', domId: 'exercises' },
 ] as const;
 
 const introEntries = renderedByTab.get('introduction') ?? [];
 ---
-<ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="Structured physics notes from Level 1 to Level 3, exercises, MSc Notes, and a 2D Academic Lineage tree with landmark paper links.">
+<ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="From Galileo and Newton's Laws to String Theory: an unbroken experiment-to-theory Physics Path with primary paper links, MSc Notes, Exercises, and 2D Academic Lineage.">
     <Fragment slot="head">
         <script is:inline>
             window.typesetPhysicsMath = function(root) {
@@ -131,19 +131,17 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             <span class="lang-mr">भौतिकशास्त्र</span>
         </h2>
         <p>
-            <span class="lang-en">Navigate smoothly across Level 1, Level 2, Level 3, Exercises, MSc Notes, and the 2D Academic Lineage tree.</span>
-            <span class="lang-mr">स्तर १, स्तर २, स्तर ३, सराव प्रश्न, MSc Notes आणि २D संशोधन वंशावळ वृक्ष यांचा सुलभ अभ्यास करा.</span>
+            <span class="lang-en">Trace physics as one continuous experiment-and-theory story—from Newton's Laws to String Theory—with primary paper references, MSc Notes, Exercises, and Academic Lineage.</span>
+            <span class="lang-mr">न्यूटनच्या नियमांपासून स्ट्रिंग थिअरीपर्यंतचा अखंड प्रयोग-आणि-सिद्धांत प्रवास, मूळ संशोधन पेपर दुवे, MSc Notes, सराव प्रश्न आणि शैक्षणिक वंशावळ एकाच ठिकाणी पहा.</span>
         </p>
     </div>
 
     <div class="vd-physics-shell">
         <div class="tab-box">
             <button class="tab-btn active" data-i18n="physIntro" onclick="openTab(event, 'introduction')">Introduction</button>
-            <button class="tab-btn" data-i18n="physLevel1" onclick="openTab(event, 'school-physics')">Level 1</button>
-            <button class="tab-btn" data-i18n="physLevel2" onclick="openTab(event, 'college-physics')">Level 2</button>
-            <button class="tab-btn" data-i18n="physLevel3" onclick="openTab(event, 'research-physics')">Level 3</button>
-            <button class="tab-btn" data-i18n="physExercises" onclick="openTab(event, 'exercises')">Exercises</button>
+            <button class="tab-btn" data-i18n="physPath" onclick="openTab(event, 'physics-path')">Physics Path</button>
             <button class="tab-btn" data-i18n="physMscNotes" onclick="openTab(event, 'msc-notes')">MSc Notes</button>
+            <button class="tab-btn" data-i18n="physExercises" onclick="openTab(event, 'exercises')">Exercises</button>
             <button class="tab-btn" data-i18n="physLineage" onclick="openTab(event, 'genealogy')">Academic Lineage</button>
         </div>
 
@@ -254,20 +252,68 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             }
         }
 
+        var LEGACY_SECTION_MAP = {
+            'school-physics': 'physics-path',
+            'college-physics': 'physics-path',
+            'research-physics': 'physics-path',
+            'phys-intro': 'journey-intro',
+            'college-intro': 'journey-intro',
+            'research-intro': 'journey-intro',
+            'phys-units': 'journey-origins',
+            'phys-straight': 'journey-origins',
+            'phys-plane': 'journey-origins',
+            'phys-laws': 'journey-origins',
+            'phys-work': 'journey-origins',
+            'phys-com': 'journey-gravity',
+            'phys-rotation': 'journey-gravity',
+            'phys-gravitation': 'journey-gravity',
+            'phys-oscillations': 'journey-gravity',
+            'phys-waves': 'journey-gravity',
+            'phys-geom-optics': 'journey-optics',
+            'phys-wave-optics': 'journey-optics',
+            'phys-electrostatics': 'journey-electrostatics',
+            'phys-current': 'journey-electrostatics',
+            'phys-capacitor': 'journey-electrostatics',
+            'phys-moving-charges': 'journey-maxwell',
+            'phys-magnetism': 'journey-maxwell',
+            'phys-emi': 'journey-maxwell',
+            'phys-ac': 'journey-maxwell',
+            'phys-em-waves': 'journey-maxwell',
+            'phys-properties': 'journey-thermo',
+            'phys-thermo': 'journey-thermo',
+            'college-cm': 'journey-origins',
+            'college-sm': 'journey-thermo',
+            'college-str': 'journey-relativity',
+            'phys-dual-nature': 'journey-quantum-birth',
+            'phys-atoms': 'journey-quantum-birth',
+            'college-qm': 'journey-qm',
+            'phys-semi': 'journey-cmp',
+            'college-cmp': 'journey-cmp',
+            'college-ssp': 'journey-cmp',
+            'college-ed': 'journey-maxwell',
+            'college-qft': 'journey-qft',
+            'college-NP': 'journey-standard-model',
+            'college-PP': 'journey-standard-model',
+            'research-hubbard': 'journey-hubbard',
+            'research-supercond': 'journey-cmp',
+            'research-string': 'journey-string'
+        };
+
         function handleHashRouting() {
             var hash = window.location.hash.replace('#', '');
             if (!hash) return;
-            var targetEl = document.getElementById(hash);
+            var mapped = LEGACY_SECTION_MAP[hash] || hash;
+            var targetEl = document.getElementById(mapped);
             if (!targetEl) return;
 
             if (targetEl.classList.contains('tab-content')) {
-                activateTabByName(hash);
+                activateTabByName(mapped);
             } else if (targetEl.classList.contains('school-note-section')) {
                 var parentTab = targetEl.closest('.tab-content');
                 if (parentTab) {
                     activateTabByName(parentTab.id);
                 }
-                showSchoolSection(hash, false);
+                showSchoolSection(mapped, false);
             }
         }
 
@@ -296,6 +342,10 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             if (target) {
                 target.classList.add("active-school-section");
                 window.syncPhysicsSidebarHighlight(sectionId);
+                var scrollHost = target.closest('.school-main-content');
+                if (scrollHost) {
+                    scrollHost.scrollTop = 0;
+                }
                 var parentTab = target.closest('.tab-content');
                 if (parentTab && parentTab.style.display === 'block' && window.typesetActivePhysicsView) {
                     window.typesetActivePhysicsView();

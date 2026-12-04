@@ -1,65 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265" font-family="Segoe UI, Arial, sans-serif">
   <defs>
-    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+    <marker id="m-ax" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#475569"/>
     </marker>
-    <marker id="arr-n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M0,1 L7,4 L0,7 Z" fill="#b91c1c"/>
+    <marker id="m-n1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="m-n2" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <path d="M7,1 L0,3.5 L7,6 Z" fill="#b91c1c"/>
     </marker>
   </defs>
 
-  <!-- Left: Plane intercepts (1/h, 1/k, 1/l) -->
-  <g transform="translate(20,10)">
-    <text x="120" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Miller Plane (hkl) Intercepts</text>
+  <!-- LEFT PANEL: Single (hkl) Plane Intercepts & Unit Normal -->
+  <g transform="translate(10,10)">
+    <text x="135" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Miller Plane (hkl) Intercepts</text>
 
-    <!-- Axes from O(95,155) -->
-    <line x1="95" y1="155" x2="22" y2="216" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
-    <line x1="95" y1="155" x2="230" y2="155" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
-    <line x1="95" y1="155" x2="95" y2="38" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+    <!-- Faint 3D box frame cues for intercepts (A=dx:-52,dy:44; B=dx:95,dy:0; C=dx:0,dy:-88) from O(95,168) -->
+    <!-- O=(95,168), A=(43,212), B=(190,168), C=(95,80) -->
+    <polygon points="43,212 138,212 190,168 95,168" fill="#f1f5f9" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="95" y1="80" x2="43" y2="124" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="43" y1="124" x2="43" y2="212" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
 
-    <!-- Plane triangle ABC: A(47,195), B(195,155), C(95,70) -->
-    <polygon points="47,195 195,155 95,70" fill="#3b82f6" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2.2"/>
-    <circle cx="47" cy="195" r="4" fill="#1d4ed8"/>
-    <circle cx="195" cy="155" r="4" fill="#1d4ed8"/>
-    <circle cx="95" cy="70" r="4" fill="#1d4ed8"/>
-    <circle cx="95" cy="155" r="3.5" fill="#0f172a"/>
+    <!-- Shaded (hkl) triangle -->
+    <polygon points="43,212 190,168 95,80" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
 
-    <!-- Normal vector d -->
-    <line x1="95" y1="155" x2="115" y2="128" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-n)"/>
-    <circle cx="117" cy="126" r="3" fill="#b91c1c"/>
-    <text x="115" y="145" font-size="11.5" font-weight="700" fill="#b91c1c">d</text>
+    <!-- Coordinate Axes -->
+    <line x1="95" y1="168" x2="22" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#m-ax)"/>
+    <line x1="95" y1="168" x2="228" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#m-ax)"/>
+    <line x1="95" y1="168" x2="95" y2="42" stroke="#475569" stroke-width="1.5" marker-end="url(#m-ax)"/>
 
-    <text x="14" y="226" font-size="12" font-weight="700" fill="#334155">x</text>
-    <text x="236" y="159" font-size="12" font-weight="700" fill="#334155">y</text>
-    <text x="95" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">z</text>
-    <text x="84" y="150" font-size="11.5" font-weight="600" fill="#0f172a">O</text>
+    <!-- Perpendicular d from O(95,168) to foot P(115,147) on plane -->
+    <line x1="95" y1="168" x2="115" y2="147" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#m-n1)"/>
+    <!-- Right angle cue at foot P -->
+    <polyline points="110,152 117,156 121,150" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+    <!-- Unit normal extension arrow -->
+    <line x1="115" y1="147" x2="142" y2="119" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#m-n1)"/>
 
-    <text x="25" y="191" font-size="11.5" font-weight="700" fill="#1e3a8a">a/h</text>
-    <text x="192" y="172" font-size="11.5" font-weight="700" fill="#1e3a8a">b/k</text>
-    <text x="103" y="72" font-size="11.5" font-weight="700" fill="#1e3a8a">c/l</text>
+    <!-- Dots -->
+    <circle cx="95" cy="168" r="3.5" fill="#0f172a"/>
+    <circle cx="43" cy="212" r="4" fill="#1d4ed8"/>
+    <circle cx="190" cy="168" r="4" fill="#1d4ed8"/>
+    <circle cx="95" cy="80" r="4" fill="#1d4ed8"/>
+    <circle cx="115" cy="147" r="2.8" fill="#b91c1c"/>
+
+    <!-- Axis & Intercept Labels -->
+    <text x="13" y="241" font-size="11.5" font-weight="700" fill="#475569">x</text>
+    <text x="235" y="172" font-size="11.5" font-weight="700" fill="#475569">y</text>
+    <text x="95" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">z</text>
+    <text x="82" y="162" font-size="11" font-weight="700" fill="#0f172a">O</text>
+
+    <text x="20" y="206" font-size="11.5" font-weight="700" fill="#1e3a8a">a/h</text>
+    <text x="184" y="184" font-size="11.5" font-weight="700" fill="#1e3a8a">b/k</text>
+    <text x="103" y="81" font-size="11.5" font-weight="700" fill="#1e3a8a">c/l</text>
+
+    <!-- Haloed d and n̂ labels -->
+    <text x="108" y="138" font-size="12" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">d<tspan baseline-shift="sub" font-size="8.5">hkl</tspan></text>
+    <text x="147" y="118" font-size="11.5" font-weight="700" fill="#b91c1c">n̂</text>
+    <text x="135" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Plane equation:  (hx/a) + (ky/b) + (lz/c) = 1</text>
   </g>
 
-  <line x1="280" y1="22" x2="280" y2="230" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Vertical Divider -->
+  <line x1="292" y1="22" x2="292" y2="245" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <!-- Right: Interplanar Spacing d -->
-  <g transform="translate(295,10)">
-    <text x="125" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Parallel Planes &amp; Normal Distance d</text>
+  <!-- RIGHT PANEL: Two Parallel (hkl) Planes at 1x and 2x Intercepts -->
+  <g transform="translate(306,10)">
+    <text x="142" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Adjacent Parallel (hkl) Planes</text>
 
-    <!-- Plane 1 -->
-    <polygon points="35,175 115,65 185,85 105,195" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.8"/>
-    <!-- Plane 2 -->
-    <polygon points="105,195 185,85 235,100 155,210" fill="none" stroke="none"/>
-    <polygon points="110,192 190,82 250,102 170,212" fill="#dbeafe" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.8"/>
+    <!-- Origin O=(72, 182), x-dir=(-0.72, +0.62), y-dir=(+1, 0), z-dir=(0, -1) -->
+    <!-- Plane 1 intercepts (1x): A1=(34, 214), B1=(137, 182), C1=(72, 124) -->
+    <!-- Plane 2 intercepts (2x): A2=(14, 232), B2=(202, 182), C2=(72, 66) -->
+    <!--Wait: O=(72,182): dx1=-36,dy1=+31 => A1=(36,213), 2x => A2=(0,244)! Let's keep O=(82,175), dx1=-32,dy1=+26 => A1=(50,201), A2=(18,227); B1=(144,175), B2=(206,175); C1=(82,121), C2=(82,67) -->
 
-    <!-- Perpendicular spacing d -->
-    <line x1="112" y1="130" x2="180" y2="149" stroke="#b91c1c" stroke-width="2.3"/>
-    <circle cx="112" cy="130" r="3.5" fill="#b91c1c"/>
-    <circle cx="180" cy="149" r="3.5" fill="#b91c1c"/>
-    <text x="147" y="132" font-size="13" font-weight="700" fill="#b91c1c">d</text>
+    <!-- Coordinate Axes -->
+    <line x1="82" y1="175" x2="10" y2="233" stroke="#475569" stroke-width="1.4" marker-end="url(#m-ax)"/>
+    <line x1="82" y1="175" x2="242" y2="175" stroke="#475569" stroke-width="1.4" marker-end="url(#m-ax)"/>
+    <line x1="82" y1="175" x2="82" y2="40" stroke="#475569" stroke-width="1.4" marker-end="url(#m-ax)"/>
 
-    <text x="72" y="213" font-size="11.5" font-weight="600" fill="#0369a1">(hkl) at origin</text>
-    <text x="195" y="220" font-size="11.5" font-weight="600" fill="#1d4ed8">next (hkl)</text>
+    <!-- Plane 2 (outer, drawn first underneath) -->
+    <polygon points="18,227 206,175 82,67" fill="#dbeafe" fill-opacity="0.38" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Plane 1 (inner, closer to origin) -->
+    <polygon points="50,201 144,175 82,121" fill="#99f6e4" fill-opacity="0.45" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
 
-    <text x="125" y="236" text-anchor="middle" font-size="11.5" fill="#334155">cos α = hd/a,  cos β = kd/b,  cos γ = ld/c</text>
+    <!-- Common Perpendicular Normal Ray from O(82,175) -> P1(98,159) -> P2(114,143) -> outward -->
+    <line x1="82" y1="175" x2="98" y2="159" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+    <line x1="114" y1="143" x2="144" y2="113" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#m-ax)"/>
+
+    <!-- Exact Perpendicular Spacing Segment between Plane 1 (P1) and Plane 2 (P2) -->
+    <line x1="98" y1="159" x2="114" y2="143" stroke="#b91c1c" stroke-width="2.6"/>
+    <!-- Right-angle cues at P1 and P2 -->
+    <polyline points="94,163 101,166 105,161" fill="none" stroke="#0f766e" stroke-width="1.3"/>
+    <polyline points="110,147 117,150 121,145" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>
+
+    <!-- Intersection dots -->
+    <circle cx="82" cy="175" r="3.2" fill="#0f172a"/>
+    <circle cx="98" cy="159" r="3" fill="#b91c1c"/>
+    <circle cx="114" cy="143" r="3" fill="#b91c1c"/>
+
+    <!-- Clean side callout arrow/label for d_hkl without overlapping line -->
+    <line x1="114" y1="143" x2="146" y2="143" stroke="#b91c1c" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="150" y="147" font-size="12" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#ffffff" stroke-width="3">d<tspan baseline-shift="sub" font-size="8.5">hkl</tspan></text>
+
+    <!-- Plane Tags -->
+    <text x="22" y="150" font-size="10.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">Plane 1</text>
+    <text x="16" y="162" font-size="9.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">(a/h, b/k, c/l)</text>
+
+    <text x="154" y="96" font-size="10.5" font-weight="700" fill="#1d4ed8">Plane 2 (next)</text>
+    <text x="154" y="108" font-size="9.5" fill="#1d4ed8">(2a/h, 2b/k, 2c/l)</text>
+
+    <!-- Axes Labels -->
+    <text x="4" y="242" font-size="11" font-weight="700" fill="#475569">x</text>
+    <text x="247" y="179" font-size="11" font-weight="700" fill="#475569">y</text>
+    <text x="82" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">z</text>
+    <text x="69" y="171" font-size="10.5" font-weight="700" fill="#0f172a">O</text>
+    <text x="148" y="112" font-size="11" font-weight="700" fill="#475569">n̂</text>
+
+    <text x="142" y="246" text-anchor="middle" font-size="10.5" fill="#334155">cos α = hd/a,   cos β = kd/b,   cos γ = ld/c</text>
   </g>
 </svg>
