@@ -2,7 +2,16 @@ import SspDiagram from '../SspDiagram.astro';
 
 ### Unit 6: Superconductivity
 
-Throughout our discussion of metals in Unit 4, electrical resistivity arose because conduction electrons constantly scatter off lattice vibrations (phonons) and impurities, dissipating energy into heat. Yet in 1911, Heike Kamerlingh Onnes discovered a startling phenomenon: when mercury is cooled below a sharp **critical temperature $T_c \approx 4.2\text{ K}$**, its DC electrical resistivity does not merely become small—it plunges abruptly to **zero**. Even more remarkably, Walter Meissner and Robert Ochsenfeld (1933) proved that superconductors are not simply "perfect conductors" with $\rho = 0$; they actively **expel magnetic flux** from their interior, revealing superconductivity as a genuinely new thermodynamic equilibrium phase of matter. In this unit, we trace which solids become superconducting, prove mathematically why a superconductor differs from a hypothetical $\rho = 0$ metal, derive the London magnetic screening equation cleanly, and compare Type I and Type II critical fields.
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Guiding Question (Beyond Ordinary Resistance)</span>
+  <strong>"According to Drude theory and phonon scattering, real metals always contain lattice defects and impurities, so electrical resistance should level off at a small constant value as $T \to 0$. What actually happens in the lab near absolute zero—could resistance ever plunge suddenly to zero?"</strong>
+</div>
+
+<div class="ssp-history">
+  <strong>Experimental Milestones (1911–1957):</strong> In <strong>1908</strong>, Dutch physicist <strong>Heike Kamerlingh Onnes</strong> became the first person in history to liquefy helium ($4.2\text{ K}$), opening the ultra-cold frontier. Testing ultra-pure mercury in <strong>1911</strong> to see whether resistance gently froze out or dipped to a constant impurity plateau, Onnes watched the resistance vanish abruptly below $T_c \approx 4.2\text{ K}$! For two decades people thought superconductors were simply metals with $\rho = 0$—until <strong>1933</strong>, when <strong>Walther Meissner</strong> and <strong>Robert Ochsenfeld</strong> proved superconductors actively <em>expel</em> pre-existing magnetic fields. In <strong>1935</strong>, <strong>Fritz</strong> and <strong>Heinz London</strong> formulated the magnetic screening depth $\lambda_L$, and in <strong>1957</strong> <strong>Alexei Abrikosov</strong> predicted quantized flux vortices defining Type II superconductors (the same year Bardeen, Cooper, and Schrieffer unveiled the microscopic BCS electron-pairing theory).
+</div>
+
+Below, we trace which elements and pressurized insulators enter this phase, prove mathematically why a superconductor differs fundamentally from a hypothetical $\rho = 0$ perfect conductor, derive the London screening law $\nabla^2\vec{B} = \vec{B}/\lambda_L^2$, and classify Type I versus Type II critical fields.
 
 ---
 
@@ -121,3 +130,7 @@ Depending on the sign of the **normal–superconducting interface energy** (set 
   1. **$H &lt; H_{c1}$ (Complete Meissner State):** Perfect flux expulsion ($B = 0$), identical to Type I.
   2. **$H_{c1} &lt; H &lt; H_{c2}$ (Mixed / Abrikosov Vortex State):** Magnetic flux enters in the form of discrete quantized magnetic flux tubes called **Abrikosov vortices**, each carrying exactly one superconducting flux quantum $\Phi_0 = \frac{hc}{2e}$ ($= \frac{h}{2e}$ in SI) through a narrow normal core surrounded by circulating supercurrents, while the surrounding matrix stays superconducting.
   3. **$H &gt; H_{c2}$ (Normal State):** Vortex cores overlap completely and bulk superconductivity disappears. Because $H_{c2}$ can reach $20\text{–}100+\text{ T}$, Type II superconductors power MRI magnets, particle accelerators, and fusion coils.
+
+<div class="ssp-next">
+  <strong>Looking Across the 6-Unit Arc:</strong> We began with a child-like geometric question—<em>"What does a crystal look like?"</em> (14 Bravais lattices &amp; X-ray diffraction)—followed how those atoms vibrate and quantize into phonons (specific heat $T^3$), saw what happens when valence electrons roam freely (Drude metals) or stay bound (Lorentz dielectrics), and closed with electrons coupling back with lattice phonons to condense into frictionless zero-entropy Cooper pairs!
+</div>

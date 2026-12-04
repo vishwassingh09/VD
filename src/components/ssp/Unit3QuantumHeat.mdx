@@ -2,7 +2,16 @@ import SspDiagram from '../SspDiagram.astro';
 
 ### Unit 3: Quantum Theory of the Harmonic Crystal &amp; Specific Heat
 
-Unit 2 reduced the classical dynamics of $N$ coupled 3D ions into $3N$ independent normal modes indexed by $(\vec{k}, s)$, yet classical equipartition still failed at low temperatures ($c_v^{\text{cl}} = 3nk_B$ instead of $c_v \propto T^3$). The reason is quantum mechanical: a harmonic oscillator of angular frequency $\omega_s(\vec{k})$ cannot absorb arbitrarily tiny fractions of thermal energy $k_B T$; its energy comes strictly in discrete quanta $\hbar\omega_s(\vec{k})$. Whenever $k_B T \ll \hbar\omega_s(\vec{k})$, thermal fluctuations cannot excite that mode even once, freezing it cleanly out of the specific heat. In this unit, we explicitly diagonalize the quantum harmonic Hamiltonian, derive the exact thermal energy density and $T^3$ law without skipping steps, and show how the Debye and Einstein models capture acoustic and optical vibrations across all temperatures.
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Guiding Question (Solving the Low-Temperature Heat Crisis)</span>
+  <strong>"If classical physics says every crystal wave absorbs thermal energy $k_B T$, why does diamond's heat capacity freeze out below room temperature—and why do all insulating crystals follow a universal $T^3$ curve near absolute zero?"</strong>
+</div>
+
+<div class="ssp-history">
+  <strong>Historical Turning Points (1907–1912):</strong> In <strong>1907</strong>, <strong>Albert Einstein</strong> became the first person to apply Max Planck's quantum hypothesis to solids rather than light: modeling every atom as an independent quantum harmonic oscillator of single frequency $\omega_E$, he explained why specific heat drops below Dulong–Petit at low $T$! However, experiments around $10\text{ K}$ revealed Einstein's exponential curve died <em>too fast</em>. In <strong>1912</strong>, <strong>Peter Debye</strong> fixed this discrepancy by quantizing the long-wavelength collective <em>sound waves</em> ($\omega = ck$) derived in Unit 2, matching the measured $T^3$ law down to millikelvin temperatures.
+</div>
+
+The resolution is quantum mechanical: a normal mode $(\vec{k}, s)$ cannot absorb arbitrarily tiny fractions of thermal energy $k_B T$; its energy comes strictly in discrete quanta $\hbar\omega_s(\vec{k})$ called **phonons**. Whenever $k_B T \ll \hbar\omega_s(\vec{k})$, thermal fluctuations cannot excite that mode even once, freezing it out. Below, we diagonalize $H^{\text{harm}}$ explicitly, derive the $T^3$ law without skipping steps, and unite Debye and Einstein into the modern picture.
 
 ---
 
@@ -275,3 +284,7 @@ $$
 - **High $T$ ($T \gg \Theta_E$):** Expanding $e^{\Theta_E/T} - 1 \approx \Theta_E/T$ gives $c_v^{\text{optical}} \to p n k_B$, so adding the $3$ Debye acoustic branches ($3nk_B$) recovers the exact Dulong–Petit limit $3(1+p/3)nk_B = 3mnk_B$!
 - **Low $T$ ($T \ll \Theta_E$):** Since $e^{\Theta_E/T} \gg 1$, $c_v^{\text{optical}} \approx pnk_B (\Theta_E/T)^2 e^{-\Theta_E/T} \to 0$ **exponentially fast**, because thermal energy $k_B T$ cannot bridge the optical gap $\hbar\omega_E$. (This is why Einstein's original 1907 single-frequency model for an *entire* solid failed at very low $T$: it ignored the gapless $\omega = ck$ acoustic modes described by Debye!)
 - **Lattice vs. Electronic Heat Capacity in Metals:** In metals, conduction electrons contribute a linear term $c_v^{\text{el}} = \gamma T \propto \frac{T}{T_F}n k_B$, whereas phonons contribute $c_v^{\text{lat}} \propto (T/\Theta_D)^3 n k_B$. Below a few kelvin ($T \lesssim 5\text{ K}$), the linear $T$ electronic term dominates; above it, $T^3$ lattice vibrations rapidly overtake electrons.
+
+<div class="ssp-next">
+  <strong>Limitation &amp; Next Question → Unit 4:</strong> Phonons fully explain how vibrations store heat in insulators—but metals have something insulators lack: a sea of mobile valence electrons that carry electric current and extra heat! <strong>How do free electrons move, scatter, reflect light, and conduct both charge and heat?</strong>
+</div>

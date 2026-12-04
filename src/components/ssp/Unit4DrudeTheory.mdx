@@ -1,6 +1,15 @@
 ### Unit 4: Free Electron Theory of Metals (Drude Model)
 
-Up to this point we studied the atomic lattice—its geometry and its vibrations. Yet what truly separates a shiny, electrically and thermally conductive metal like copper from a transparent insulator like quartz is not the ionic lattice, but its **mobile valence electrons**. When atoms condense into a metallic crystal, the outermost valence electrons detach from their parent ions and wander throughout the entire solid while the tightly bound core electrons remain localized on the ionic lattice. Immediately after J. J. Thomson discovered the electron in 1897, Paul Drude (1900) asked a bold question: *what if we apply the classical kinetic theory of gases directly to this mobile sea of conduction electrons?* Despite ignoring quantum statistics, Drude's model explains Ohm's law, AC optical reflectivity, the Hall effect, and the striking proportionality between thermal and electrical conductivity.
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Guiding Question (From Ionic Lattices to Metals)</span>
+  <strong>"Why does a block of copper gleam like a mirror and conduct electricity and heat a trillion times better than a crystal of diamond, even though both are made of atoms packed tightly into cubic lattices?"</strong>
+</div>
+
+<div class="ssp-history">
+  <strong>Experimental Clues &amp; Birth of Electron Transport (1853–1900):</strong> In <strong>1853</strong>, German physicists <strong>Gustav Wiedemann</strong> and <strong>Rudolph Franz</strong> discovered an empirical puzzle: for almost any metal, the ratio of thermal conductivity to electrical conductivity ($K/\sigma$) is universal and strictly proportional to temperature $T$. Why would heat flow and charge flow track each other identically? In <strong>1879</strong>, <strong>Edwin Hall</strong> bent current sideways with a magnetic field to measure carrier sign and density directly. Finally, just three years after <strong>J. J. Thomson</strong> discovered the electron in <strong>1897</strong>, <strong>Paul Drude (1900)</strong> proposed treating detached valence electrons in metals as a classical gas colliding off fixed ions—giving the first microscopic theory of Ohm's law, metallic optics, and the Wiedemann–Franz law!
+</div>
+
+When atoms condense into a metallic crystal, the outermost valence electrons detach from their parent ions and wander throughout the solid while core electrons remain bound. Let us trace Drude's kinetic assumptions, derive DC/AC conductivity, optical reflectivity, the Hall effect, and Wiedemann–Franz step-by-step—and pinpoint precisely where this classical picture breaks down.
 
 ---
 
@@ -199,4 +208,8 @@ $$
 **Why Did Drude's Classical Lorenz Number Come So Close Despite Wrong Assumptions?**  
 Experimentally, nearly all simple metals obey the Wiedemann–Franz law with $L_{\text{exp}} \approx 2.44 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2$—astonishingly close to Drude's $\frac{3}{2}(k_B/e)^2$, yet classical equipartition assigns electrons $100\times$ too much heat capacity at room temperature! How did Drude get lucky? In quantum Fermi–Dirac (Sommerfeld) theory, Pauli exclusion suppresses the electronic heat capacity by a factor of $\frac{\pi^2}{3}\left(\frac{T}{T_F}\right)$, while the actual speed of conduction electrons at the Fermi surface is boosted from $v_{\text{rms}}^2 \sim \frac{3k_B T}{m}$ up to $v_F^2 = \frac{2k_B T_F}{m}$—a factor of $\left(\frac{T_F}{T}\right)$ larger! Inside the product $K \propto c_v^{\text{per }e}\,v^2$, those huge factors of $T/T_F$ and $T_F/T$ **cancel out cleanly**, yielding the exact quantum Lorenz number $L_{\text{quantum}} = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 = 2.44 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2$.
 
+</div>
+
+<div class="ssp-next">
+  <strong>Where Drude Breaks Down &amp; Next Question → Unit 5:</strong> Drude's classical gas fails to explain why electronic heat capacity is tiny ($c_v^{\text{el}} \propto T/T_F$), why some metals show a <em>positive</em> Hall coefficient ($R_H > 0$, explained by quantum Bloch hole bands), and—most fundamentally—<em>why insulators don't conduct at all!</em> <strong>If electrons are locked to atoms in an insulator so they cannot drift, what actually happens inside glass, quartz, or ionic salts when an electric field turns on?</strong>
 </div>

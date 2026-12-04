@@ -2,7 +2,16 @@ import SspDiagram from '../SspDiagram.astro';
 
 ### Unit 2: Classical Lattice Dynamics &amp; Normal Modes
 
-In Unit 1 we treated ions as motionless points pinned rigidly to Bravais lattice sites. In reality, even at absolute zero ions execute quantum zero-point oscillations, and at finite temperature $T$ they vibrate vigorously around equilibrium. Those coupled vibrations govern sound propagation, elastic stiffness, thermal expansion, heat capacity, and electron–phonon scattering (which causes ordinary electrical resistance in metals). Our goal in this unit is to turn a hopelessly coupled $10^{23}$-body system into independent **normal modes**, carefully tracing every approximation and mathematical step without skipping algebra.
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Guiding Question (Moving Beyond Static Lattices)</span>
+  <strong>"Once we know a crystal's atoms sit in one of the 14 Bravais lattices, what happens when you heat the crystal or tap one end of a metal bar—why doesn't a lattice tear apart, and how do atoms pass energy and sound across 10²³ neighbors?"</strong>
+</div>
+
+<div class="ssp-history">
+  <strong>Experimental Clues &amp; Timeline (1819–1912):</strong> Back in <strong>1819</strong>, French chemists <strong>Pierre Louis Dulong</strong> and <strong>Alexis Thérèse Petit</strong> discovered an astonishing universal rule: nearly all solid elements at room temperature share almost the exact same molar heat capacity ($C_v \approx 3R \approx 25\text{ J/mol}\cdot\text{K}$), whether they are light aluminum or heavy lead! Yet by the late 1800s, cryogenic measurements revealed a deep puzzle: below room temperature, $C_v$ plummets toward zero! In <strong>1912</strong>, <strong>Max Born</strong> and <strong>Theodore von Kármán</strong> analyzed coupled harmonic crystal waves using periodic boundary conditions to find the true normal-mode frequencies $\omega(\vec{k})$.
+</div>
+
+In Unit 1 we treated ions as motionless points pinned rigidly to Bravais lattice sites. In reality, ions oscillate continuously around equilibrium, governing sound propagation, elastic stiffness, thermal expansion, heat capacity, and electron–phonon scattering. Our goal in this unit is to turn a coupled $10^{23}$-body lattice into independent **normal modes** cleanly without skipping algebra.
 
 ---
 
@@ -351,3 +360,7 @@ $$
 - **Generalization to a 3D Crystal with a $p$-Ion Basis:** Each primitive cell now carries $3p$ displacement coordinates, expanding $\mathbf{D}(\vec{k})$ into a $3p \times 3p$ Hermitian matrix. Diagonalizing it yields **$3p$ normal-mode branches** for every $\vec{k}$:
   - **$3$ Acoustic branches** ($\omega_s(\vec{k}) \to 0$ linearly as $\vec{k} \to \vec{0}$), corresponding to rigid in-phase unit-cell translations in 3 spatial directions.
   - **$3p - 3$ Optical branches** ($\omega_s(\vec{0}) > 0$), corresponding to internal out-of-phase vibrations of the $p$ ions inside each unit cell.
+
+<div class="ssp-next">
+  <strong>Where Classical Lattice Dynamics Breaks Down &amp; Next Question → Unit 3:</strong> We successfully decomposed $10^{23}$ interacting atoms into clean acoustic and optical waves $\omega_s(\vec{k})$. Yet Section 2.2 proved that <em>any</em> classical harmonic crystal obeys $c_v = 3nk_B$ at <em>every</em> temperature! <strong>Why do real crystals lose their ability to store heat near $T \to 0$, and why did classical physics miss the $T^3$ curve completely?</strong>
+</div>
