@@ -1,0 +1,60 @@
+---
+title: "Optics & the Wave Puzzle"
+tab: "journey"
+sectionId: "journey-optics"
+group: "II. Light & Electromagnetism"
+order: 3
+---
+import ResearchMilestone from '../../../components/ResearchMilestone.astro';
+
+## Rays, Interference &amp; the Riddle of Light
+
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Question</span>
+  Light throws crisp straight shadows like speeding particles, yet can two separate beams of light overlap on a screen and cancel each other into darkness?
+</div>
+
+<ResearchMilestone
+  year="1804"
+  researcher="Thomas Young"
+  photo="/images/researchers/young.jpg"
+  paperTitle="The Bakerian Lecture: Experiments and Calculations Relative to Physical Optics"
+  paperUrl="https://doi.org/10.1098/rstl.1804.0001"
+  knownBefore="Following Newton's Opticks, most physicists modeled light beams as tiny corpuscular bullets because shadows looked sharp."
+  breakthrough="Sending coherent sunlight through two narrow slits produced alternating bright and dark interference fringes—proving light propagates as waves capable of destructive cancellation."
+/>
+
+---
+
+### Geometrical Rays
+
+When wavelength ($\lambda \approx 400\text{–}700\text{ nm}$) is far smaller than lenses or apertures, wave fronts collapse onto optical rays obeying Fermat's Principle of Least Time. Extremizing optical path length yields reflection ($\theta_i = \theta_r$), Snell's refraction law ($n_1\sin\theta_1 = n_2\sin\theta_2$ with refractive index $n = c/v$), and focal relations for thin lenses of index $n$ and radii $R_1, R_2$:
+
+$$
+\frac{1}{f} = \frac{1}{v} - \frac{1}{u}, \qquad \frac{1}{f} = (n - 1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)
+$$
+
+---
+
+### Double-Slit Interference &amp; Transverse Waves
+
+Two coherent sources separated by slit spacing $d$ reaching a distant screen ($D \gg d$) at angle $\theta$ differ in travel distance by path difference $\Delta x = d\sin\theta \approx dy/D$, corresponding to phase shift $\Delta\phi = \frac{2\pi}{\lambda}d\sin\theta$. Adding equal-amplitude waves shifts screen intensity as:
+
+$$
+\boxed{I(\theta) = 4I_0\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)}
+$$
+
+Constructive maxima appear when $\Delta x = m\lambda$ ($y_{\text{bright}} = m\lambda D/d$), while destructive dark bands appear when $\Delta x = (m + \frac{1}{2})\lambda$. Passing light through polarizing crystals obeys Malus's law ($I = I_0\cos^2\theta$), demonstrating that light oscillates transversely perpendicular to its direction of travel.
+
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Fringe Spacing Measurement</span>
+  Monochromatic red light ($\lambda = 650\text{ nm}$) illuminating slits $d = 0.25\text{ mm}$ apart casts bright fringes onto a screen $D = 1.5\text{ m}$ away separated by $\Delta y = \frac{\lambda D}{d} = \frac{(6.5\times 10^{-7})(1.5)}{2.5\times 10^{-4}} = 3.9\text{ mm}$.
+</div>
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Interference proves light behaves as a transverse wave, yet mechanical sound requires air and ocean waves require water—leaving unanswered what medium supports starlight across empty space and what physical entity oscillates inside a light beam.
+
+</div>

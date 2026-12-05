@@ -1,0 +1,97 @@
+---
+title: "Electrostatics & Currents"
+tab: "journey"
+sectionId: "journey-electrostatics"
+group: "II. Light & Electromagnetism"
+order: 4
+---
+import SspConcept from '../../../components/SspConcept.astro';
+import ResearchMilestone from '../../../components/ResearchMilestone.astro';
+
+## Static Charges, Fields &amp; Electric Currents
+
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Question</span>
+  Rubbed amber or glass pulls paper scraps across air even though gravitational attraction between those tiny objects is negligible. What property of matter generates forces trillions of times stronger than gravity, and how does it drive steady currents through wires?
+</div>
+
+<ResearchMilestone
+  year="1785"
+  researcher="Charles-Augustin de Coulomb"
+  paperTitle="Premier mémoire sur l'électricité et le magnétisme"
+  knownBefore="Electrostatic attraction and repulsion were documented qualitatively without an exact distance law or force unit."
+  breakthrough="Measuring micro-newton twists on a sensitive torsion fiber, Coulomb demonstrated inverse-square scaling F ∝ q₁q₂/r² governing both attraction and repulsion between two opposite charge signs."
+/>
+
+<ResearchMilestone
+  year="1832"
+  researcher="Michael Faraday"
+  photo="/images/researchers/faraday.jpg"
+  paperTitle="Experimental Researches in Electricity"
+  paperUrl="https://doi.org/10.1098/rstl.1832.0006"
+  knownBefore="Electrical forces were viewed as mysterious instantaneous leaps across empty space."
+  breakthrough="Faraday introduced continuous lines of force filling all space around charges and batteries, shifting physics from action-at-a-distance toward local field dynamics."
+/>
+
+---
+
+### Coulomb Force &amp; Electric Flux
+
+<SspConcept
+  diagram="/diagrams/ed/coulomb-vectors.svg"
+  caption="Source coordinates, field observation point, and separation displacement vector between discrete charges."
+>
+
+Two stationary charges $q_1, q_2$ separated by distance $r$ interact via Coulomb's inverse-square force ($\varepsilon_0 \approx 8.854 \times 10^{-12}\text{ C}^2\text{N}^{-1}\text{m}^{-2}$):
+
+$$
+\vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\hat{r}_{12}
+$$
+
+Factoring out a unit test probe defines local electric field $\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r}$ and electrostatic potential $V(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r}$ satisfying $\vec{E} = -\nabla V$ and conservative zero loop work $\oint \vec{E}\cdot d\vec{l} = 0$.
+
+</SspConcept>
+
+<SspConcept
+  diagram="/diagrams/ed/gaussian-pillbox.svg"
+  caption="Closed Gaussian surface integrating outward electric flux across localized surface charge density."
+>
+
+Because spherical area grows as $r^2$ while point-charge field drops as $1/r^2$, net outward flux through any closed surface encloses total charge $q_{\text{enc}}$ independently of surface shape (Gauss's Law):
+
+$$
+\boxed{\oint \vec{E} \cdot d\vec{A} = \frac{q_{\text{enc}}}{\varepsilon_0}} \qquad \Longleftrightarrow \qquad \boxed{\vec{\nabla}\cdot\vec{E} = \frac{\rho}{\varepsilon_0}}
+$$
+
+</SspConcept>
+
+---
+
+### Capacitors &amp; Electrostatic Field Energy
+
+Parallel conducting plates of area $A$ separated by gap $d$ holding charges $\pm Q$ trap uniform internal field $E = Q/(A\varepsilon_0)$ and voltage $V = Ed$, defining vacuum capacitance $C_0 = \varepsilon_0 A/d$ and field energy density:
+
+$$
+U = \frac{1}{2}CV^2 = \frac{Q^2}{2C} \implies \boxed{u_E = \frac{1}{2}\varepsilon_0 E^2}
+$$
+
+Inserting a dielectric slab of relative permittivity $K$ polarizes internal atomic dipoles to raise capacitance to $C = K C_0$.
+
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Parallel Plate Energy Density</span>
+  A vacuum capacitor with plate area $A = 0.04\text{ m}^2$ and gap $d = 1.0\text{ mm}$ holds capacitance $C_0 = \frac{(8.854\times 10^{-12})(0.04)}{10^{-3}} \approx 354\text{ pF}$. Charged to $V = 100\text{ V}$ ($E = 10^5\text{ V/m}$), it stores total electrostatic energy $U = \frac{1}{2}C_0 V^2 \approx 1.77\ \mu\text{J}$ distributed throughout the inter-plate volume $Ad$.
+</div>
+
+---
+
+### Drift Currents &amp; Circuits
+
+Driving charge density $n$ of electrons $-e$ through wire cross section $A$ at drift velocity $v_d$ gives steady current $I = n e A v_d$, obeying macroscopic $V = IR$ and local $\vec{J} = \sigma\vec{E}$. Network analysis rests on charge conservation at nodes ($\sum I = 0$) and single-valued potential around loops ($\sum \Delta V = 0$).
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Electrostatics assumes charges stand still, yet moving electric charges bend nearby magnetic compass needles—revealing a tight link between electricity, magnetism, and electromagnetic radiation.
+
+</div>

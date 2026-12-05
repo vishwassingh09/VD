@@ -1,0 +1,20 @@
+---
+interface Props {
+  diagram: string;
+  caption?: string;
+  alt?: string;
+}
+
+const { diagram, caption, alt } = Astro.props;
+const src = diagram.startsWith('/') ? diagram : `/diagrams/ssp/${diagram}.svg`;
+const label = alt ?? caption ?? diagram;
+---
+<div class="vd-concept-split">
+  <figure class="vd-concept-figure">
+    <img src={src} alt={label} class="physics-diagram-img" loading="lazy" />
+    {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
+  </figure>
+  <div class="vd-concept-text">
+    <slot />
+  </div>
+</div>

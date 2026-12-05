@@ -1,215 +1,134 @@
-### Unit 4: Free Electron Theory of Metals (Drude Model)
+import SspConcept from '../SspConcept.astro';
+import McqCard from '../McqCard.astro';
+import ResearchMilestone from '../ResearchMilestone.astro';
+
+### Free Electron Gas in Metals
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Guiding Question (From Ionic Lattices to Metals)</span>
-  <strong>"Why does a block of copper gleam like a mirror and conduct electricity and heat a trillion times better than a crystal of diamond, even though both are made of atoms packed tightly into cubic lattices?"</strong>
+  <span class="ssp-question-kicker">Question</span>
+  Why does a block of copper gleam like a mirror and conduct both electricity and heat a trillion times better than quartz or diamond, even though all three pack atoms tightly into crystal lattices?
 </div>
-
-<div class="ssp-history">
-  <strong>Experimental Clues &amp; Birth of Electron Transport (1853–1900):</strong> In <strong>1853</strong>, German physicists <strong>Gustav Wiedemann</strong> and <strong>Rudolph Franz</strong> discovered an empirical puzzle: for almost any metal, the ratio of thermal conductivity to electrical conductivity ($K/\sigma$) is universal and strictly proportional to temperature $T$. Why would heat flow and charge flow track each other identically? In <strong>1879</strong>, <strong>Edwin Hall</strong> bent current sideways with a magnetic field to measure carrier sign and density directly. Finally, just three years after <strong>J. J. Thomson</strong> discovered the electron in <strong>1897</strong>, <strong>Paul Drude (1900)</strong> proposed treating detached valence electrons in metals as a classical gas colliding off fixed ions—giving the first microscopic theory of Ohm's law, metallic optics, and the Wiedemann–Franz law!
-</div>
-
-When atoms condense into a metallic crystal, the outermost valence electrons detach from their parent ions and wander throughout the solid while core electrons remain bound. Let us trace Drude's kinetic assumptions, derive DC/AC conductivity, optical reflectivity, the Hall effect, and Wiedemann–Franz step-by-step—and pinpoint precisely where this classical picture breaks down.
 
 ---
 
-#### 4.1 Kinetic Picture, Carrier Density &amp; DC Electrical Conductivity
+#### Drift Under Steady Fields
 
-Drude modeled a metal of volume $V$ containing $N$ free conduction electrons as a classical dilute gas of point charges $-e$ and mass $m$, characterized by a uniform **number density** $n = N/V$. For an element of atomic mass $A$ ($\text{g/mol}$), mass density $\rho_m$ ($\text{g/cm}^3$), and chemical valence $Z$ (free electrons donated per atom), one mole occupies volume $A/\rho_m$ and supplies $Z N_A$ conduction electrons ($N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$), giving:
+<ResearchMilestone
+  year="1900"
+  researcher="Paul Drude"
+  photo="/images/researchers/drude.jpg"
+  paperTitle="Zur Elektronentheorie der Metalle (Annalen der Physik)"
+  knownBefore="Electric conduction, Ohm's law, metallic reflection, and the empirical 1853 Wiedemann–Franz heat-to-charge ratio were known separately with no shared microscopic mechanism."
+  breakthrough="Applying kinetic gas theory to the newly discovered electron, Drude modeled valence carriers as a dilute gas colliding off fixed ions—unifying DC resistance, metallic optics, and thermal conduction."
+/>
 
-$$
-n = N_A \frac{Z \rho_m}{A}
-$$
+<SspConcept
+  diagram="drude-scattering"
+  caption="Random thermal zigzag paths (dashed) gain a net drift opposite to applied electric field E through uniform relaxation collisions at rate 1/τ."
+>
 
-(Typical metallic densities sit around $n \sim 10^{22}\text{–}10^{23}\text{ cm}^{-3}$.) Drude's kinetic dynamics rests on **three explicit physical assumptions**:
-1. **Free-Electron &amp; Independent-Electron Approximations:** Between collisions, conduction electrons neither interact with each other nor feel the periodic ionic potential; they move in straight lines governed only by external electromagnetic fields $\vec{E}, \vec{B}$.
-2. **Instantaneous Relaxation Collisions:** Each electron experiences random collisions with a constant probability per unit time $1/\tau$, so the probability of colliding in an infinitesimal interval $dt$ is $dt/\tau$. Equivalently, $\tau$ is the **mean free time (relaxation time)** since the electron's last collision.
-3. **Thermalization After Scattering:** Immediately after every collision, an electron emerges with a random velocity $\vec{v}_0$ whose direction is completely uncorrelated with its velocity before impact, meaning $\langle \vec{v}_0 \rangle = \vec{0}$ on average.
+When metallic atoms pack into a lattice, $Z$ outer valence electrons per atom detach and wander at density $n = N_A Z\rho_m/A$ ($\sim 10^{22}\text{–}10^{23}\text{ cm}^{-3}$). Kinetic transport rests on three assumptions: free ballistic motion between impacts obeying external fields $\vec{E}, \vec{B}$; instantaneous random collisions at constant probability rate $1/\tau$ (mean free time $\tau$); and full velocity randomization immediately after each impact ($\langle \vec{v}_0 \rangle = \vec{0}$).
 
-##### Step-by-Step Derivation of Ohm's Law and $\sigma$
+</SspConcept>
 
-Suppose a steady, uniform electric field $\vec{E}$ acts on the metal. Consider electrons moving with average drift velocity $\vec{v}_{\text{drift}}$ across a cross-sectional area $A$. In a small time interval $\Delta t$, all electrons within a cylinder of volume $A\,v_{\text{drift}}\,\Delta t$ pass through the surface, transporting total charge $\Delta Q = (-e)(n A v_{\text{drift}} \Delta t)$. The electric current density $\vec{J}$ (charge per unit area per unit time) is therefore:
+Across area $A$ over interval $\Delta t$, electrons moving with average drift velocity $\vec{v}_{\text{drift}}$ carry charge $\Delta Q = (-e)(n A v_{\text{drift}}\Delta t)$, giving electric current density:
 
 $$
 \boxed{\vec{J} = -n e \vec{v}_{\text{drift}}}
 $$
 
-Now compute $\vec{v}_{\text{drift}} = \langle \vec{v} \rangle$ rigorously from Newton's second law between collisions. If an electron picked at random collided a time $t$ ago with post-collision velocity $\vec{v}_0$, then at the present instant under constant force $\vec{F} = -e\vec{E}$ its velocity is:
+An electron whose last collision occurred time $t$ ago moves under $\vec{F} = -e\vec{E}$ with velocity $\vec{v}(t) = \vec{v}_0 - \frac{e\vec{E}}{m}t$. Under a Poisson collision rate $1/\tau$, the probability of having collided between $t$ and $t+dt$ ago is $\frac{1}{\tau}e^{-t/\tau}\,dt$, giving mean backward flight time $\langle t \rangle = \int_0^\infty t\,\frac{1}{\tau}e^{-t/\tau}\,dt = \tau$. Ensemble averaging wipes out $\langle\vec{v}_0\rangle = \vec{0}$, leaving $\vec{v}_{\text{drift}} = -\frac{e\tau}{m}\vec{E}$ and Ohm's law $\vec{J} = \sigma\vec{E}$:
 
 $$
-\vec{v}(t) = \vec{v}_0 + \vec{a}\,t = \vec{v}_0 - \frac{e\vec{E}}{m}t
+\boxed{\sigma = \frac{n e^2 \tau}{m}}, \qquad \boxed{\rho = \frac{m}{n e^2 \tau}}
 $$
 
-Taking the ensemble average over all electrons:
-- $\langle \vec{v}_0 \rangle = \vec{0}$ by Assumption 3.
-- What is the average time $\langle t \rangle$ elapsed since an electron's previous collision? Under a Poisson collision process with rate $1/\tau$, the survival probability of traveling for time $t$ without a collision is $P_{\text{surv}}(t) = e^{-t/\tau}$, so the probability density of having last collided between $t$ and $t + dt$ ago is $\frac{1}{\tau}e^{-t/\tau}\,dt$:
-  $$
-  \langle t \rangle = \int_0^\infty t \left(\frac{1}{\tau}e^{-t/\tau}\right) dt = \tau \int_0^\infty y e^{-y}\,dy = \tau\cdot 1! = \tau
-  $$
-
-Therefore, the average drift velocity is strictly linear in $\vec{E}$:
-
-$$
-\vec{v}_{\text{drift}} = -\frac{e\tau}{m}\vec{E}
-$$
-
-Substituting $\vec{v}_{\text{drift}}$ into $\vec{J} = -ne\vec{v}_{\text{drift}}$ yields Ohm's law $\vec{J} = \sigma \vec{E}$ (or $\vec{E} = \rho\vec{J}$ with resistivity $\rho = 1/\sigma$):
-
-<div class="ssp-box is-key">
-
-$$
-\boxed{\sigma = \frac{n e^2 \tau}{m}}, \qquad \boxed{\rho = \frac{m}{n e^2 \tau}} \qquad \implies \qquad \tau = \frac{m}{\rho n e^2}
-$$
-
-Measuring macroscopic DC resistivity $\rho$ directly determines the microscopic relaxation time $\tau$ (typically $\tau \sim 10^{-14}\text{ s}$ in copper at room temperature).
-
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Relaxation Time in Room-Temperature Copper</span>
+  Copper ($Z = 1$, $A = 63.5\text{ g/mol}$, $\rho_m = 8.96\text{ g/cm}^3$) has carrier density $n = \frac{(6.022\times 10^{23})(8.96)}{63.5} \approx 8.49\times 10^{28}\text{ m}^{-3}$. Using room-temperature resistivity $\rho = 1.68\times 10^{-8}\ \Omega\cdot\text{m}$ gives $\tau = \frac{m}{\rho n e^2} \approx \frac{9.11\times 10^{-31}}{(1.68\times 10^{-8})(8.49\times 10^{28})(1.60\times 10^{-19})^2} \approx 2.5\times 10^{-14}\text{ s}$.
 </div>
 
 ---
 
-#### 4.2 Momentum Relaxation Equation, AC Conductivity &amp; Plasma Frequency
+#### Time-Varying Fields and Metallic Optics
 
-Notice how we can compress that Poisson-collision average into a single differential equation for the **average momentum per electron** $\vec{p}(t)$—allowing us to handle *time-dependent* fields $\vec{E}(t)$ effortlessly!
-
-Consider $\vec{p}(t)$ over an infinitesimal step $dt$:
-- The fraction of electrons that **avoid collision** is $\left(1 - \frac{dt}{\tau}\right)$; each starts at $\vec{p}(t)$ and acquires impulse $\vec{f}(t)\,dt$, reaching $\vec{p}(t) + \vec{f}(t)\,dt$.
-- The fraction that **does collide** is $\frac{dt}{\tau}$; their post-collision momentum averages to $\vec{0}$ plus only an $O(dt)$ impulse, contributing order $(dt)^2$.
-
-Adding both contributions and keeping terms up to first order in $dt$:
+Track mean electron momentum $\vec{p}(t)$ across an infinitesimal step $dt$: the uncollided fraction $(1 - dt/\tau)$ evolves to $\vec{p}(t) + \vec{f}(t)\,dt$, while the colliding fraction $dt/\tau$ resets post-impact momentum average to zero up to $O(dt^2)$:
 
 $$
-\vec{p}(t + dt) = \left(1 - \frac{dt}{\tau}\right)\big[\vec{p}(t) + \vec{f}(t)\,dt\big] + O(dt^2) = \vec{p}(t) - \frac{\vec{p}(t)}{\tau}dt + \vec{f}(t)\,dt + O(dt^2)
+\vec{p}(t + dt) = \left(1 - \frac{dt}{\tau}\right)\big[\vec{p}(t) + \vec{f}(t)\,dt\big] + O(dt^2) \implies \boxed{\frac{d\vec{p}(t)}{dt} = -\frac{\vec{p}(t)}{\tau} + \vec{f}(t)}
 $$
 
-Dividing by $dt$ gives the exact **Drude Equation of Motion**:
-
-$$
-\boxed{\frac{d\vec{p}(t)}{dt} = -\frac{\vec{p}(t)}{\tau} + \vec{f}(t)}
-$$
-
-Collisions manifest macroscopically as a linear frictional damping force $-\vec{p}/\tau$!
-
-##### (a) AC Optical Conductivity $\sigma(\omega)$
-
-Apply a monochromatic oscillating electric field $\vec{E}(t) = \operatorname{Re}\big(\vec{E}(\omega)e^{-i\omega t}\big)$, so $\vec{f}(t) = -e\vec{E}(t)$. Seek steady-state harmonic solutions $\vec{p}(t) = \operatorname{Re}\big(\vec{p}(\omega)e^{-i\omega t}\big)$:
-
-$$
--i\omega\vec{p}(\omega) = -\frac{\vec{p}(\omega)}{\tau} - e\vec{E}(\omega) \implies \left(\frac{1}{\tau} - i\omega\right)\vec{p}(\omega) = -e\vec{E}(\omega)
-$$
-
-Multiply numerator and denominator by $\tau$: $\vec{p}(\omega) = -\frac{e\tau}{1 - i\omega\tau}\vec{E}(\omega)$. Using $\vec{J}(\omega) = -ne\frac{\vec{p}(\omega)}{m} = \sigma(\omega)\vec{E}(\omega)$:
-
-<div class="ssp-box is-key">
+For monochromatic waves $\vec{E}(t) = \operatorname{Re}\big(\vec{E}(\omega)e^{-i\omega t}\big)$ with $\vec{f} = -e\vec{E}$, substituting $\vec{p}(t) = \operatorname{Re}\big(\vec{p}(\omega)e^{-i\omega t}\big)$ gives $\big(\frac{1}{\tau} - i\omega\big)\vec{p}(\omega) = -e\vec{E}(\omega)$, yielding complex AC conductivity:
 
 $$
 \boxed{\sigma(\omega) = \frac{\sigma(0)}{1 - i\omega\tau}}, \qquad \sigma(0) = \frac{n e^2 \tau}{m}
 $$
 
-At $\omega = 0$, this recovers DC conductivity $\sigma(0)$. Notice that for $\omega\tau \ll 1$, $\sigma(\omega) \approx \sigma(0)$ is real and resistive (dissipative heating); for $\omega\tau \gg 1$, $\sigma(\omega) \approx i\frac{ne^2}{m\omega}$ becomes purely imaginary (electrons oscillate $90^\circ$ out of phase with $\vec{E}$ without absorbing net energy).
-
-</div>
-
-##### (b) Optical Response and the Plasma Frequency $\omega_p$
-
-How do metals interact with light? In CGS/Gaussian electrodynamics, Maxwell's curl equations for neutral conductors ($\rho_{\text{ext}} = 0$) with $\vec{E}, \vec{B} \propto e^{-i\omega t}$ read:
+In neutral metals ($\rho_{\text{ext}} = 0$, CGS units), Maxwell's curl equations yield wave dispersion $k^2 c^2 = \omega^2\epsilon(\omega)$ where $\epsilon(\omega) = 1 + \frac{4\pi i\,\sigma(\omega)}{\omega}$. At high optical frequencies ($\omega\tau \gg 1$), $\sigma(\omega) \approx \frac{i n e^2}{m\omega}$ turns $\epsilon(\omega)$ real:
 
 $$
-\vec{\nabla} \times \vec{E} = \frac{i\omega}{c}\vec{B}, \qquad \vec{\nabla} \times \vec{B} = \frac{4\pi}{c}\vec{J} - \frac{i\omega}{c}\vec{E} = -\frac{i\omega}{c}\left(1 + \frac{4\pi i\,\sigma(\omega)}{\omega}\right)\vec{E}
+\boxed{\epsilon(\omega) = 1 - \frac{\omega_p^2}{\omega^2}}, \qquad \omega_p \equiv \sqrt{\frac{4\pi n e^2}{m}}
 $$
 
-Identifying the complex frequency-dependent dielectric function $\epsilon(\omega) \equiv 1 + \frac{4\pi i\,\sigma(\omega)}{\omega}$ in the high-frequency collisionless regime ($\omega\tau \gg 1$, where $\sigma(\omega) \approx \frac{ine^2}{m\omega}$):
-
-$$
-\epsilon(\omega) = 1 + \frac{4\pi i}{\omega}\left(\frac{i n e^2}{m\omega}\right) = 1 - \frac{4\pi n e^2}{m\omega^2} = \boxed{1 - \frac{\omega_p^2}{\omega^2}}, \qquad \omega_p \equiv \sqrt{\frac{4\pi n e^2}{m}}
-$$
-
-(In SI units, replace $4\pi \to 1/\varepsilon_0$, giving $\omega_p^2 = \frac{n e^2}{\varepsilon_0 m}$.) Taking the curl of $\vec{\nabla}\times\vec{E}$ gives the dispersion relation $k^2 c^2 = \omega^2 \epsilon(\omega) = \omega^2 - \omega_p^2$:
-- When **$\omega &lt; \omega_p$**, $\epsilon(\omega) &lt; 0$, so $k$ is **purely imaginary**! Waves decay exponentially into the metal and cannot propagate—meaning metals **reflect visible light strongly**, giving them their characteristic metallic luster!
-- When **$\omega &gt; \omega_p$** (ultraviolet frequencies for typical alkali metals), $\epsilon(\omega) &gt; 0$, $k$ becomes **real**, and the metal abruptly turns **transparent**!
+Below the plasma frequency ($\omega &lt; \omega_p$), $\epsilon(\omega) &lt; 0$ makes $k$ purely imaginary: electromagnetic waves decay exponentially at the surface and reflect completely, giving metals their mirror sheen. Above $\omega_p$ (deep ultraviolet for simple metals), $\epsilon(\omega) &gt; 0$ turns $k$ real and metals become transparent.
 
 ---
 
-#### 4.3 The Hall Effect &amp; Magnetoresistance
+#### Transverse Deflection in Magnetic Fields
 
-Apply both an electric field $\vec{E} = (E_x, E_y, 0)$ and a steady perpendicular magnetic field $\vec{B} = (0, 0, B)$ in a long metallic strip carrying DC current along $x$ ($J_y = 0$). Wait: in steady state ($\frac{d\vec{p}}{dt} = \vec{0}$), the Drude force equation $\vec{f} = -e\left(\vec{E} + \frac{\vec{p}}{mc}\times\vec{B}\right)$ gives:
+<SspConcept
+  diagram="hall-effect-geometry"
+  caption="Perpendicular magnetic field B_z deflects drifting electrons until accumulated surface charges establish a balancing transverse Hall field E_y."
+>
+
+Apply static electric field $\vec{E} = (E_x, E_y, 0)$ alongside perpendicular magnetic field $\vec{B} = (0, 0, B)$ on a conducting bar with steady longitudinal current $J_x$ ($J_y = 0$). In steady state ($d\vec{p}/dt = \vec{0}$), the Lorentz force balances collisional drag:
 
 $$
 0 = -\frac{p_x}{\tau} - eE_x - \frac{eB}{mc}p_y, \qquad 0 = -\frac{p_y}{\tau} - eE_y + \frac{eB}{mc}p_x
 $$
 
-Multiplying through by $-\frac{ne}{m}$ (and writing $\vec{J} = -\frac{ne}{m}\vec{p}$, $\omega_c \equiv \frac{eB}{mc}$, $\sigma_0 = \frac{ne^2\tau}{m}$):
+</SspConcept>
+
+Multiplying both components by $-\frac{ne}{m}$ and defining cyclotron frequency $\omega_c \equiv \frac{eB}{mc}$ gives $\sigma_0 E_x = J_x + \omega_c\tau\,J_y$ and $\sigma_0 E_y = -\omega_c\tau\,J_x + J_y$. Under open-circuit conditions ($J_y = 0$), $\tau$ cancels cleanly from the transverse ratio, giving Hall coefficient $R_H$ and field-independent resistivity $\rho(B) = E_x/J_x = 1/\sigma_0$:
 
 $$
-\sigma_0 E_x = J_x + \omega_c \tau\,J_y, \qquad \sigma_0 E_y = -\omega_c \tau\,J_x + J_y
+\boxed{R_H \equiv \frac{E_y}{J_x B} = -\frac{1}{n e c}}
 $$
 
-Setting steady open-circuit transverse current $J_y = 0$ immediately produces two remarkable predictions:
-1. **Hall Field &amp; Hall Coefficient $R_H$:** A transverse electric field builds up along $y$ to cancel the magnetic Lorentz deflection:
-   $$
-   \sigma_0 E_y = -\omega_c \tau J_x \implies E_y = -\left(\frac{eB}{mc}\right)\left(\frac{m}{ne^2}\right)J_x = -\frac{1}{n e c} B J_x \implies \boxed{R_H \equiv \frac{E_y}{J_x B} = -\frac{1}{n e c}}
-   $$
-   Notice $\tau$ cancels out completely! Measuring $R_H$ directly reveals both the **charge density $n$** and the **sign of the charge carriers** (negative for free electrons—whereas some metals like Al or Be experimentally show $R_H > 0$, revealing hole bands that require Bloch quantum theory!).
-2. **Transverse DC Magnetoresistance:** Along $x$, $\sigma_0 E_x = J_x$, so $\rho(B) = E_x / J_x = 1/\sigma_0$ is predicted by simple single-band Drude theory to be strictly independent of magnetic field $B$.
+Measured $R_H$ gives carrier density directly, yet elements such as aluminum and beryllium yield positive $R_H &gt; 0$, proving single-band classical free electrons miss quantum hole bands.
 
 ---
 
-#### 4.4 Thermal Conductivity &amp; the Wiedemann–Franz Law
+#### Coupled Charge and Heat Transport
 
-Good electrical conductors are almost universally good thermal conductors. Drude explained this empirical correlation (**Wiedemann–Franz Law**: $K / \sigma \propto T$) by attributing heat conduction in metals primarily to the mobile electron gas rather than the ionic lattice.
-
-##### Step-by-Step Derivation of Electronic Thermal Conductivity $K$
-
-Imagine a metal rod with a small steady temperature gradient $dT/dx$ along $x$, and fix a plane at position $x$. Let $\mathcal{E}(T)$ be the average thermal energy carried by an electron at local temperature $T$.
-- Electrons arriving at $x$ from the **left** (traveling with $v_x &gt; 0$) suffered their last collision around $x - v_x\tau$, so each brings energy $\mathcal{E}(T(x - v_x\tau))$.
-- Electrons arriving at $x$ from the **right** ($v_x &lt; 0$) last collided around $x - v_x\tau = x + |v_x|\tau$, carrying energy $\mathcal{E}(T(x - v_x\tau))$ across in the negative direction.
-
-Integrating the net energy flux $j_q^x = n \langle v_x \mathcal{E}(T(x - v_x\tau)) \rangle$ by expanding $\mathcal{E}(T(x - v_x\tau))$ to first order in the small spatial shift $-v_x\tau$:
+Under a temperature gradient $dT/dx$, electrons crossing plane $x$ from the left ($v_x &gt; 0$) carry average thermal energy $\mathcal{E}(T(x - v_x\tau))$ from their previous impact, while right-to-left electrons ($v_x &lt; 0$) carry $\mathcal{E}(T(x - v_x\tau))$ backward. Expanding to first order in $-v_x\tau$ and using isotropy ($\langle v_x \rangle = 0$ and $\langle v_x^2 \rangle = \frac{1}{3}v_{\text{rms}}^2$) yields Fourier heat flux $j_q^x = n\langle v_x \mathcal{E}(T(x-v_x\tau))\rangle = -K\frac{dT}{dx}$:
 
 $$
-\mathcal{E}\big(T(x - v_x\tau)\big) \approx \mathcal{E}(T(x)) - v_x\tau \frac{d\mathcal{E}}{dT}\frac{dT}{dx}
+K = \frac{1}{3}n c_v^{\text{per }e}\,v_{\text{rms}}^2\,\tau
 $$
 
-Averaging over all electron velocities:
-1. By isotropy in zero electric field, $\langle v_x \rangle = 0$, so the leading term $\langle v_x \mathcal{E}(T(x)) \rangle$ vanishes identically.
-2. Since $v_x^2 + v_y^2 + v_z^2 = v^2$ and thermal velocities are isotropic ($\langle v_x^2 \rangle = \langle v_y^2 \rangle = \langle v_z^2 \rangle$), we have $\langle v_x^2 \rangle = \frac{1}{3}\langle v^2 \rangle = \frac{1}{3}v_{\text{rms}}^2$.
-
-Therefore, the heat current density obeys Fourier's law $j_q^x = -K\frac{dT}{dx}$:
+Assigning classical monoatomic ideal-gas values $c_v^{\text{per }e} = \frac{3}{2}k_B$ and $\frac{1}{2}m v_{\text{rms}}^2 = \frac{3}{2}k_B T$ gives $K = \frac{3}{2}\frac{n\tau k_B^2 T}{m}$. Dividing by $T\sigma$ cancels both $n$ and $\tau$ cleanly, yielding the Wiedemann–Franz Lorenz ratio:
 
 $$
-j_q^x = -n \tau \langle v_x^2 \rangle \frac{d\mathcal{E}}{dT} \frac{dT}{dx} = -\left(\frac{1}{3}n \frac{d\mathcal{E}}{dT} v_{\text{rms}}^2 \tau\right)\frac{dT}{dx} \implies K = \frac{1}{3}n c_v^{\text{per }e}\,v_{\text{rms}}^2\,\tau
+\boxed{L \equiv \frac{K}{T\sigma} = \frac{3}{2}\left(\frac{k_B}{e}\right)^2 \approx 1.11 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2}
 $$
 
-where $c_v^{\text{per }e} = \frac{d\mathcal{E}}{dT}$ is the heat capacity per electron. Treating electrons as a **classical monoatomic ideal gas** assigns every electron three translational degrees of freedom:
+Measured metals obey $L_{\text{exp}} \approx 2.44 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2$. Classical theory came within a factor of two only by accidental cancellation: Pauli exclusion suppresses electronic heat capacity by $\frac{\pi^2}{3}(T/T_F)$ while boosting carrier speed squared from $3k_B T/m$ up to Fermi velocity $v_F^2 = 2k_B T_F/m$, canceling $T/T_F$ cleanly in $K$ to produce $L_{\text{quantum}} = \frac{\pi^2}{3}(k_B/e)^2$.
 
-$$
-\mathcal{E}(T) = \frac{3}{2}k_B T \implies c_v^{\text{per }e} = \frac{3}{2}k_B, \qquad \frac{1}{2}m v_{\text{rms}}^2 = \frac{3}{2}k_B T \implies v_{\text{rms}}^2 = \frac{3k_B T}{m}
-$$
+<McqCard
+  questionText={String.raw`At optical frequencies $\omega > \omega_p$ inside a simple Drude metal ($\omega\tau \gg 1$), what sign does the dielectric function $\epsilon(\omega) = 1 - \omega_p^2/\omega^2$ take, and what happens to incident light?`}
+  optA="Positive; wave vector k becomes real and the metal turns transparent"
+  optB="Negative; waves decay evanescently within nanometers"
+  optC="Zero; static charge accumulates at the surface"
+  optD="Purely imaginary; light turns into longitudinal phonons"
+  correctOpt="A"
+  explanation={String.raw`When $\omega > \omega_p$, $\omega_p^2/\omega^2 < 1$, making $\epsilon(\omega) > 0$ so $k = (\omega/c)\sqrt{\epsilon(\omega)}$ is real and electromagnetic waves propagate freely.`}
+/>
 
-Substituting these into $K$:
+<div class="ssp-limitations">
 
-$$
-K = \frac{1}{3} n \left(\frac{3}{2}k_B\right) \left(\frac{3k_B T}{m}\right) \tau = \frac{3}{2}\frac{n \tau k_B^2 T}{m}
-$$
+#### Limitations
 
-Now divide $K$ by $T\sigma$, where $\sigma = \frac{ne^2\tau}{m}$—notice **both $n$ and $\tau$ cancel identically!**:
+Drude theory cannot explain why electronic heat capacity is tiny ($c_v^{\text{el}} \propto T$), why some metals show positive Hall coefficients ($R_H &gt; 0$), or why bound electrons in glass, quartz, and ionic salts cannot conduct charge at all yet amplify capacitor energy storage and bend light.
 
-<div class="ssp-box is-key">
-
-$$
-\boxed{L \equiv \frac{K}{T\sigma} = \frac{\frac{3}{2}\frac{n\tau k_B^2 T}{m}}{T \left(\frac{n e^2 \tau}{m}\right)} = \frac{3}{2}\left(\frac{k_B}{e}\right)^2 \approx 1.11 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2}
-$$
-
-*(If one instead uses the Maxwell–Boltzmann mean speed $\langle v \rangle^2 = \frac{8 k_B T}{\pi m}$ inside $K = \frac{1}{3}n c_v \langle v\rangle^2 \tau$, one gets $\frac{4}{\pi}(k_B/e)^2$.)*
-
-</div>
-
-<div class="ssp-box is-intuition">
-
-**Why Did Drude's Classical Lorenz Number Come So Close Despite Wrong Assumptions?**  
-Experimentally, nearly all simple metals obey the Wiedemann–Franz law with $L_{\text{exp}} \approx 2.44 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2$—astonishingly close to Drude's $\frac{3}{2}(k_B/e)^2$, yet classical equipartition assigns electrons $100\times$ too much heat capacity at room temperature! How did Drude get lucky? In quantum Fermi–Dirac (Sommerfeld) theory, Pauli exclusion suppresses the electronic heat capacity by a factor of $\frac{\pi^2}{3}\left(\frac{T}{T_F}\right)$, while the actual speed of conduction electrons at the Fermi surface is boosted from $v_{\text{rms}}^2 \sim \frac{3k_B T}{m}$ up to $v_F^2 = \frac{2k_B T_F}{m}$—a factor of $\left(\frac{T_F}{T}\right)$ larger! Inside the product $K \propto c_v^{\text{per }e}\,v^2$, those huge factors of $T/T_F$ and $T_F/T$ **cancel out cleanly**, yielding the exact quantum Lorenz number $L_{\text{quantum}} = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2 = 2.44 \times 10^{-8}\text{ W}\cdot\Omega/\text{K}^2$.
-
-</div>
-
-<div class="ssp-next">
-  <strong>Where Drude Breaks Down &amp; Next Question → Unit 5:</strong> Drude's classical gas fails to explain why electronic heat capacity is tiny ($c_v^{\text{el}} \propto T/T_F$), why some metals show a <em>positive</em> Hall coefficient ($R_H > 0$, explained by quantum Bloch hole bands), and—most fundamentally—<em>why insulators don't conduct at all!</em> <strong>If electrons are locked to atoms in an insulator so they cannot drift, what actually happens inside glass, quartz, or ionic salts when an electric field turns on?</strong>
 </div>

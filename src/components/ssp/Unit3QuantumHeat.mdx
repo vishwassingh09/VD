@@ -1,66 +1,58 @@
-import SspDiagram from '../SspDiagram.astro';
+import SspConcept from '../SspConcept.astro';
+import McqCard from '../McqCard.astro';
+import ResearchMilestone from '../ResearchMilestone.astro';
 
-### Unit 3: Quantum Theory of the Harmonic Crystal &amp; Specific Heat
+### Quantized Vibrations &amp; Thermal Freeze-Out
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Guiding Question (Solving the Low-Temperature Heat Crisis)</span>
-  <strong>"If classical physics says every crystal wave absorbs thermal energy $k_B T$, why does diamond's heat capacity freeze out below room temperature—and why do all insulating crystals follow a universal $T^3$ curve near absolute zero?"</strong>
+  <span class="ssp-question-kicker">Question</span>
+  If classical physics says every crystal wave holds average energy $k_B T$, why does diamond's specific heat plunge below Dulong–Petit around room temperature—and why do all insulating crystals obey a universal $T^3$ curve near absolute zero?
 </div>
-
-<div class="ssp-history">
-  <strong>Historical Turning Points (1907–1912):</strong> In <strong>1907</strong>, <strong>Albert Einstein</strong> became the first person to apply Max Planck's quantum hypothesis to solids rather than light: modeling every atom as an independent quantum harmonic oscillator of single frequency $\omega_E$, he explained why specific heat drops below Dulong–Petit at low $T$! However, experiments around $10\text{ K}$ revealed Einstein's exponential curve died <em>too fast</em>. In <strong>1912</strong>, <strong>Peter Debye</strong> fixed this discrepancy by quantizing the long-wavelength collective <em>sound waves</em> ($\omega = ck$) derived in Unit 2, matching the measured $T^3$ law down to millikelvin temperatures.
-</div>
-
-The resolution is quantum mechanical: a normal mode $(\vec{k}, s)$ cannot absorb arbitrarily tiny fractions of thermal energy $k_B T$; its energy comes strictly in discrete quanta $\hbar\omega_s(\vec{k})$ called **phonons**. Whenever $k_B T \ll \hbar\omega_s(\vec{k})$, thermal fluctuations cannot excite that mode even once, freezing it out. Below, we diagonalize $H^{\text{harm}}$ explicitly, derive the $T^3$ law without skipping steps, and unite Debye and Einstein into the modern picture.
 
 ---
 
-#### 3.1 Quantizing the Harmonic Crystal: Explicit Operator Diagonalization
+#### Quantizing the Lattice Hamiltonian
 
-Start from the 3D harmonic Hamiltonian for $N$ identical ions of mass $M$:
+<ResearchMilestone
+  year="1907"
+  researcher="Albert Einstein"
+  photo="/images/researchers/einstein.png"
+  paperTitle="Die Plancksche Theorie der Strahlung und die Theorie der spezifischen Wärme"
+  paperUrl="https://doi.org/10.1002/andp.19063270110"
+  knownBefore="Quantum discreteness had been invoked only for electromagnetic cavity radiation; every classical theory of solids predicted temperature-independent specific heat down to zero kelvin."
+  breakthrough="Modeling each crystal atom as a quantized harmonic oscillator of discrete energy spacing ħω_E, Einstein explained why solid heat capacities drop steeply toward zero upon cooling."
+/>
 
-$$
-H^{\text{harm}} = \sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M} + \frac{1}{2}\sum_{\vec{R},\vec{R}'}\sum_{\mu,\nu} u_\mu(\vec{R})\,D_{\mu\nu}(\vec{R}-\vec{R}')\,u_\nu(\vec{R}')
-$$
+<ResearchMilestone
+  year="1912"
+  researcher="Peter Debye"
+  photo="/images/researchers/debye.jpg"
+  paperTitle="Zur Theorie der spezifischen Wärmen"
+  paperUrl="https://doi.org/10.1002/andp.19123441404"
+  knownBefore="Einstein's single-frequency formula decayed exponentially below 20 K—far faster than cryogenic calorimetry measurements on real crystals."
+  breakthrough="Quantizing the full continuous spectrum of collective acoustic sound waves ω = ck up to a mode-counting cutoff, Debye predicted the universal low-temperature T³ law."
+/>
 
-Promoting ionic positions and momenta to Hermitian operators obeying canonical equal-time commutation relations:
+<SspConcept
+  diagram="phonon-ladder"
+  caption="Discrete harmonic energy rungs separated by ħω freeze out whenever ambient thermal fluctuations k_B T fall far below a mode's excitation quantum."
+>
 
-$$
-\big[u_\mu(\vec{R}), P_\nu(\vec{R}')\big] = i\hbar\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}, \qquad \big[u_\mu(\vec{R}), u_\nu(\vec{R}')\big] = \big[P_\mu(\vec{R}), P_\nu(\vec{R}')\big] = 0
-$$
-
-Because normal modes decouple in $\vec{k}$-space along the orthogonal real eigenvectors $\vec{\epsilon}_s(\vec{k})$ of $\mathbf{D}(\vec{k})$ (where $\mathbf{D}(\vec{k}) = \mathbf{D}(-\vec{k})$, so $\omega_s(-\vec{k}) = \omega_s(\vec{k})$ and we may choose $\vec{\epsilon}_s(-\vec{k}) = \vec{\epsilon}_s(\vec{k})$), define **phonon annihilation and creation operators** for each mode $(\vec{k}, s)$ by Fourier-transforming the standard 1D ladder operators:
+Promoting ionic displacements $u_\mu(\vec{R})$ and momenta $P_\mu(\vec{R})$ in $H^{\text{harm}}$ to canonical Hermitian operators obeying $[u_\mu(\vec{R}), P_\nu(\vec{R}')] = i\hbar\,\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}$ (with $[u,u] = [P,P] = 0$), introduce Fourier-transformed annihilation and creation operators along the orthonormal real polarization eigenvectors $\vec{\epsilon}_s(\vec{k}) = \vec{\epsilon}_s(-\vec{k})$:
 
 $$
 a_{\vec{k}s} = \frac{1}{\sqrt{N}}\sum_{\vec{R}} e^{-i\vec{k}\cdot\vec{R}}\,\vec{\epsilon}_s(\vec{k})\cdot\left[\sqrt{\frac{M\omega_s(\vec{k})}{2\hbar}}\,\vec{u}(\vec{R}) + \frac{i}{\sqrt{2\hbar M\omega_s(\vec{k})}}\,\vec{P}(\vec{R})\right]
 $$
 
-$$
-a_{\vec{k}s}^\dagger = \frac{1}{\sqrt{N}}\sum_{\vec{R}} e^{+i\vec{k}\cdot\vec{R}}\,\vec{\epsilon}_s(\vec{k})\cdot\left[\sqrt{\frac{M\omega_s(\vec{k})}{2\hbar}}\,\vec{u}(\vec{R}) - \frac{i}{\sqrt{2\hbar M\omega_s(\vec{k})}}\,\vec{P}(\vec{R})\right]
-$$
-
-##### Step 1: Verifying the Bosonic Commutation Relations
-
-Compute $[a_{\vec{k}s}, a_{\vec{k}'s'}^\dagger]$ directly using linearity, $[u,u] = [P,P] = 0$, and $[u_\mu(\vec{R}), P_\nu(\vec{R}')] = i\hbar\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}$:
+Using $[u_\mu(\vec{R}), P_\nu(\vec{R}')] = i\hbar\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}$, $\frac{1}{N}\sum_{\vec{R}} e^{i(\vec{k}'-\vec{k})\cdot\vec{R}} = \delta_{\vec{k}\vec{k}'}$, and $\vec{\epsilon}_s(\vec{k})\cdot\vec{\epsilon}_{s'}(\vec{k}) = \delta_{ss'}$, the cross commutators evaluate to standard bosonic relations:
 
 $$
-\begin{aligned}
-\big[a_{\vec{k}s}, a_{\vec{k}'s'}^\dagger\big] &= \frac{1}{N}\sum_{\vec{R},\vec{R}'}\sum_{\mu,\nu} e^{-i\vec{k}\cdot\vec{R}+i\vec{k}'\cdot\vec{R}'}\,[\vec{\epsilon}_s(\vec{k})]_\mu [\vec{\epsilon}_{s'}(\vec{k}')]_\nu \\
-&\quad \times \left(-\frac{i}{2\hbar}\sqrt{\frac{\omega_s(\vec{k})}{\omega_{s'}(\vec{k}')}}\big[u_\mu(\vec{R}), P_\nu(\vec{R}')\big] + \frac{i}{2\hbar}\sqrt{\frac{\omega_{s'}(\vec{k}')}{\omega_s(\vec{k})}}\big[P_\mu(\vec{R}), u_\nu(\vec{R}')\big]\right)
-\end{aligned}
+\boxed{\big[a_{\vec{k}s}, a_{\vec{k}'s'}^\dagger\big] = \delta_{\vec{k}\vec{k}'}\delta_{ss'}}, \qquad \big[a_{\vec{k}s}, a_{\vec{k}'s'}\big] = \big[a_{\vec{k}s}^\dagger, a_{\vec{k}'s'}^\dagger\big] = 0
 $$
 
-Using $[P_\mu(\vec{R}), u_\nu(\vec{R}')] = -i\hbar\delta_{\mu\nu}\delta_{\vec{R}\vec{R}'}$ turns both terms positive ($\frac{1}{2} + \frac{1}{2}$ when $\vec{k} = \vec{k}'$ and $s = s'$!), and the lattice Fourier orthogonality identity $\frac{1}{N}\sum_{\vec{R}} e^{i(\vec{k}'-\vec{k})\cdot\vec{R}} = \delta_{\vec{k}\vec{k}'}$ forces $\vec{k} = \vec{k}'$:
+</SspConcept>
 
-$$
-\big[a_{\vec{k}s}, a_{\vec{k}'s'}^\dagger\big] = \delta_{\vec{k}\vec{k}'}\sum_{\mu}[\vec{\epsilon}_s(\vec{k})]_\mu [\vec{\epsilon}_{s'}(\vec{k})]_\mu \cdot \frac{1}{2}\left(\sqrt{\frac{\omega_s(\vec{k})}{\omega_{s'}(\vec{k})}} + \sqrt{\frac{\omega_{s'}(\vec{k})}{\omega_s(\vec{k})}}\right) = \boxed{\delta_{\vec{k}\vec{k}'}\delta_{ss'}}
-$$
-
-(because $\vec{\epsilon}_s(\vec{k})\cdot\vec{\epsilon}_{s'}(\vec{k}) = \delta_{ss'}$, setting $s=s'$ turns the frequency factor into $\frac{1}{2}(1+1)=1$!). Similarly, $\big[a_{\vec{k}s}, a_{\vec{k}'s'}\big] = \big[a_{\vec{k}s}^\dagger, a_{\vec{k}'s'}^\dagger\big] = 0$.
-
-##### Step 2: Inverting to Express $\vec{u}(\vec{R})$ and $\vec{P}(\vec{R})$ and Diagonalizing $H^{\text{harm}}$
-
-Form the combination $a_{\vec{k}s} + a_{-\vec{k}s}^\dagger$. Because $\omega_s(-\vec{k}) = \omega_s(\vec{k})$ and $\vec{\epsilon}_s(-\vec{k}) = \vec{\epsilon}_s(\vec{k})$, the momentum terms cancel cleanly and the displacement terms double! Similarly, $a_{\vec{k}s} - a_{-\vec{k}s}^\dagger$ cancels the displacement terms. Multiplying by $\frac{1}{\sqrt{N}}e^{i\vec{k}\cdot\vec{R}}\vec{\epsilon}_s(\vec{k})$ and summing over all $(\vec{k}, s)$ (using $\frac{1}{N}\sum_{\vec{k}} e^{i\vec{k}\cdot(\vec{R}-\vec{R}')} = \delta_{\vec{R}\vec{R}'}$ and completeness $\sum_{s=1}^3 [\vec{\epsilon}_s]_\mu[\vec{\epsilon}_s]_\nu = \delta_{\mu\nu}$) yields the exact inverse transformations:
+Inverting these Fourier relations gives the canonical displacement and momentum operators:
 
 $$
 \vec{u}(\vec{R}) = \frac{1}{\sqrt{N}}\sum_{\vec{k}s} \sqrt{\frac{\hbar}{2M\omega_s(\vec{k})}}\left(a_{\vec{k}s} + a_{-\vec{k}s}^\dagger\right)\vec{\epsilon}_s(\vec{k})\,e^{i\vec{k}\cdot\vec{R}}
@@ -70,221 +62,110 @@ $$
 \vec{P}(\vec{R}) = \frac{-i}{\sqrt{N}}\sum_{\vec{k}s} \sqrt{\frac{\hbar M\omega_s(\vec{k})}{2}}\left(a_{\vec{k}s} - a_{-\vec{k}s}^\dagger\right)\vec{\epsilon}_s(\vec{k})\,e^{i\vec{k}\cdot\vec{R}}
 $$
 
-Now substitute both into $H^{\text{harm}}$:
-- In the **kinetic energy** $\sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M}$, the lattice sum collapses $\vec{k}' = -\vec{k}$, and polarization orthogonality sets $s' = s$:
-  $$
-  \sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M} = -\frac{1}{4}\sum_{\vec{k}s} \hbar\omega_s(\vec{k})\left(a_{\vec{k}s} - a_{-\vec{k}s}^\dagger\right)\left(a_{-\vec{k}s} - a_{\vec{k}s}^\dagger\right)
-  $$
-- In the **potential energy** $\frac{1}{2}\sum_{\vec{R},\vec{R}'} \vec{u}^T(\vec{R})\mathbf{D}(\vec{R}-\vec{R}')\vec{u}(\vec{R}')$, summing over $\vec{R}'$ converts $\sum_{\vec{R}'} \mathbf{D}(\vec{R}-\vec{R}')\vec{\epsilon}_s(\vec{k})e^{i\vec{k}\cdot\vec{R}'}$ into $e^{i\vec{k}\cdot\vec{R}}\mathbf{D}(-\vec{k})\vec{\epsilon}_s(\vec{k}) = e^{i\vec{k}\cdot\vec{R}} M\omega_s^2(\vec{k})\vec{\epsilon}_s(\vec{k})$! Thus the factors of $M\omega_s$ match the kinetic energy identically, with opposite sign on the cross terms:
-  $$
-  U^{\text{harm}} = +\frac{1}{4}\sum_{\vec{k}s} \hbar\omega_s(\vec{k})\left(a_{\vec{k}s} + a_{-\vec{k}s}^\dagger\right)\left(a_{-\vec{k}s} + a_{\vec{k}s}^\dagger\right)
-  $$
-
-Adding $K + U^{\text{harm}}$ cancels all off-diagonal $a_{\vec{k}s}a_{-\vec{k}s}$ and $a_{-\vec{k}s}^\dagger a_{\vec{k}s}^\dagger$ terms identically, leaving $\frac{1}{2}\sum_{\vec{k}s}\hbar\omega_s(\vec{k})(a_{\vec{k}s}a_{\vec{k}s}^\dagger + a_{\vec{k}s}^\dagger a_{\vec{k}s})$. Applying $a_{\vec{k}s}a_{\vec{k}s}^\dagger = a_{\vec{k}s}^\dagger a_{\vec{k}s} + 1$ produces the exact diagonalized Hamiltonian:
-
-<div class="ssp-box is-key">
+Substituting both expressions into $K = \sum_{\vec{R}} \frac{\vec{P}^2(\vec{R})}{2M}$ and $U^{\text{harm}} = \frac{1}{2}\sum_{\vec{R},\vec{R}'}\vec{u}^T(\vec{R})\mathbf{D}(\vec{R}-\vec{R}')\vec{u}(\vec{R}')$ leverages $\mathbf{D}(-\vec{k})\vec{\epsilon}_s(\vec{k}) = M\omega_s^2(\vec{k})\vec{\epsilon}_s(\vec{k})$, causing $a_{\vec{k}s}a_{-\vec{k}s}$ and $a_{-\vec{k}s}^\dagger a_{\vec{k}s}^\dagger$ cross terms to cancel cleanly between kinetic and potential energies. Using $a_{\vec{k}s}a_{\vec{k}s}^\dagger = a_{\vec{k}s}^\dagger a_{\vec{k}s} + 1$ reduces the lattice Hamiltonian to independent quantum oscillators whose discrete excitation quanta $\hbar\omega_s(\vec{k})$ are phonons:
 
 $$
 \boxed{H^{\text{harm}} = \sum_{\vec{k}, s} \hbar\omega_s(\vec{k})\left(a_{\vec{k}s}^\dagger a_{\vec{k}s} + \frac{1}{2}\right)}
 $$
 
-Every normal mode $(\vec{k}, s)$ behaves as an independent quantum harmonic oscillator whose excitation quantum of energy $\hbar\omega_s(\vec{k})$ is called a **phonon**. An energy eigenstate specified by integer occupation numbers $n_{\vec{k}s} = 0, 1, 2, \dots$ has total crystal energy:
-
-$$
-E\big(\{n_{\vec{k}s}\}\big) = U^{\text{eq}} + \sum_{\vec{k}, s} \left(n_{\vec{k}s} + \frac{1}{2}\right)\hbar\omega_s(\vec{k})
-$$
-
-</div>
-
 ---
 
-#### 3.2 Exact Quantum Thermal Energy &amp; Specific Heat
+#### Thermal Energy and Heat Capacity
 
-Because all $3N$ phonon modes are independent and have unrestricted occupation numbers $n_{\vec{k}s} = 0, 1, 2, \dots$ (phonons are bosons whose total number is not conserved), the canonical partition function factorizes cleanly into a product over modes:
-
-$$
-Z = e^{-\beta U^{\text{eq}}} \prod_{\vec{k}, s} \left[\sum_{n=0}^{\infty} e^{-\beta\hbar\omega_s(\vec{k})(n + 1/2)}\right]
-$$
-
-For each mode, the sum is a standard geometric series $\sum_{n=0}^\infty r^n = \frac{1}{1-r}$ with $r = e^{-\beta\hbar\omega_s(\vec{k})} &lt; 1$:
+Since phonons are non-conserved bosons with unrestricted integer occupations $n_{\vec{k}s} = 0, 1, 2, \dots$, the canonical partition function factorizes across all $3N$ modes, each summing a geometric series with ratio $r = e^{-\beta\hbar\omega_s(\vec{k})} &lt; 1$:
 
 $$
-\sum_{n=0}^{\infty} e^{-\beta\hbar\omega_s(n+1/2)} = \frac{e^{-\beta\hbar\omega_s/2}}{1 - e^{-\beta\hbar\omega_s}}
+Z = e^{-\beta U^{\text{eq}}} \prod_{\vec{k}, s} \frac{e^{-\beta\hbar\omega_s(\vec{k})/2}}{1 - e^{-\beta\hbar\omega_s(\vec{k})}}
 $$
 
-Taking the logarithm and dividing by crystal volume $V$ to form $f(T) \equiv \frac{1}{V}\ln Z$:
-
-$$
-f = -\frac{\beta U^{\text{eq}}}{V} - \frac{1}{V}\sum_{\vec{k},s} \frac{1}{2}\beta\hbar\omega_s(\vec{k}) - \frac{1}{V}\sum_{\vec{k},s} \ln\left(1 - e^{-\beta\hbar\omega_s(\vec{k})}\right)
-$$
-
-Differentiating $u = -\frac{\partial f}{\partial \beta}$ carefully (using the chain rule on $\ln(1 - e^{-\beta\hbar\omega_s})$: $\frac{d}{d\beta}[-\ln(1 - e^{-\beta\hbar\omega_s})] = -\frac{\hbar\omega_s e^{-\beta\hbar\omega_s}}{1 - e^{-\beta\hbar\omega_s}} = -\frac{\hbar\omega_s}{e^{\beta\hbar\omega_s} - 1}$):
+Forming free-energy density proxy $f = \frac{1}{V}\ln Z$ and differentiating $u = -\frac{\partial f}{\partial \beta}$ gives total energy density:
 
 $$
 u = u^{\text{eq}} + \frac{1}{V}\sum_{\vec{k},s} \frac{1}{2}\hbar\omega_s(\vec{k}) + \frac{1}{V}\sum_{\vec{k},s} \frac{\hbar\omega_s(\vec{k})}{e^{\beta\hbar\omega_s(\vec{k})} - 1}
 $$
 
-Here $n_s(\vec{k}) = \frac{1}{e^{\beta\hbar\omega_s(\vec{k})} - 1}$ is the **Planck (Bose–Einstein) thermal phonon occupation number** at zero chemical potential. Since the static cohesive energy and quantum zero-point energy do not depend on temperature $T$, differentiating with respect to $T$ ($\beta = 1/(k_B T)$, $\frac{\partial \beta}{\partial T} = -\frac{1}{k_B T^2}$) gives the exact harmonic specific heat:
-
-<div class="ssp-box is-key">
+Static cohesion and zero-point vibration remain constant with temperature, so differentiating with respect to $T$ ($\beta = 1/(k_B T)$) produces the exact harmonic specific heat:
 
 $$
-\boxed{c_v(T) = \frac{\partial u}{\partial T} = \frac{1}{V}\sum_{\vec{k}, s} \frac{\partial}{\partial T}\left(\frac{\hbar\omega_s(\vec{k})}{e^{\hbar\omega_s(\vec{k})/(k_B T)} - 1}\right) = \frac{k_B}{V}\sum_{\vec{k}, s} \frac{\big(\beta\hbar\omega_s(\vec{k})\big)^2 e^{\beta\hbar\omega_s(\vec{k})}}{\left(e^{\beta\hbar\omega_s(\vec{k})} - 1\right)^2}}
+\boxed{c_v(T) = \frac{\partial u}{\partial T} = \frac{k_B}{V}\sum_{\vec{k}, s} \frac{\big(\beta\hbar\omega_s(\vec{k})\big)^2 e^{\beta\hbar\omega_s(\vec{k})}}{\left(e^{\beta\hbar\omega_s(\vec{k})} - 1\right)^2}}
 $$
-
-</div>
 
 ---
 
-#### 3.3 High-$T$ Classical Recovery &amp; Exact Low-$T$ ($T^3$) Law
+#### Behavior at Extremes
 
-Passing to the thermodynamic limit ($V \to \infty$), where the density of allowed Born–von Karman $\vec{k}$-points in reciprocal space is $\frac{V}{(2\pi)^3}$, we convert $\frac{1}{V}\sum_{\vec{k}} \to \int_{\text{1st BZ}} \frac{d^3k}{(2\pi)^3}$.
+Passing to the macroscopic continuum limit converts wave-vector sums over the First Brillouin Zone into integrals via $\frac{1}{V}\sum_{\vec{k}} \to \int_{\text{1st BZ}} \frac{d^3k}{(2\pi)^3}$.
 
-##### (a) High-Temperature Regime ($k_B T \gg \hbar\omega_{\max}$)
+When $k_B T \gg \hbar\omega_{\max}$, let $x = \beta\hbar\omega_s(\vec{k}) \ll 1$. Expanding $\frac{1}{e^x - 1} = \frac{1}{x} - \frac{1}{2} + \frac{x}{12} + O(x^2)$ yields $\frac{\hbar\omega_s}{e^x - 1} = k_B T - \frac{1}{2}\hbar\omega_s + \frac{(\hbar\omega_s)^2}{12k_B T} + \dots$, canceling the zero-point sum and leaving the Dulong–Petit law $3nk_B$ plus its leading quantum correction.
 
-Let $x \equiv \beta\hbar\omega_s(\vec{k}) \ll 1$. Taylor-expand $\frac{1}{e^x - 1}$ carefully around $x = 0$:
-
-$$
-e^x - 1 = x + \frac{x^2}{2} + \frac{x^3}{6} + O(x^4) = x\left[1 + \left(\frac{x}{2} + \frac{x^2}{6}\right) + O(x^3)\right]
-$$
-
-Using $(1 + \delta)^{-1} = 1 - \delta + \delta^2 - \dots$:
+Near absolute zero ($k_B T \ll \hbar\omega_{\min}$), any optical branch stays frozen out by its gap ($\propto e^{-\hbar\omega_{\min}/(k_B T)}$), leaving only long-wavelength acoustic modes where $\omega_s(\vec{k}) = c_s(\hat{k})\,k$. Because higher $k$ terms decay exponentially, the integral extends to all of $k$-space in spherical coordinates using $x = \beta\hbar c_s(\hat{k})k$:
 
 $$
-\frac{1}{e^x - 1} = \frac{1}{x}\left[1 - \frac{x}{2} - \frac{x^2}{6} + \frac{x^2}{4} + O(x^3)\right] = \frac{1}{x} - \frac{1}{2} + \frac{x}{12} + O(x^2)
+u_{\text{thermal}}(T) = \sum_{s=1}^3 \int\frac{d\Omega}{4\pi}\,\frac{1}{2\pi^2}\frac{(k_B T)^4}{\big[\hbar c_s(\hat{k})\big]^3}\int_0^\infty \frac{x^3\,dx}{e^x - 1}
 $$
 
-Multiplying by $\hbar\omega_s = k_B T \cdot x$:
+Expanding $\frac{e^{-x}}{1 - e^{-x}} = \sum_{m=1}^\infty e^{-mx}$ gives $\int_0^\infty \frac{x^3\,dx}{e^x - 1} = 3!\sum_{m=1}^\infty \frac{1}{m^4} = \frac{6\pi^4}{90} = \frac{\pi^4}{15}$. Defining an orientation-averaged sound speed $\frac{1}{c^3} \equiv \frac{1}{3}\sum_{s=1}^3\int\frac{d\Omega}{4\pi}\frac{1}{c_s(\hat{k})^3}$ simplifies $u_{\text{thermal}} = \frac{\pi^2}{10}\frac{(k_B T)^4}{(\hbar c)^3}$, and differentiating with respect to $T$ proves the universal cubic law:
 
 $$
-\frac{\hbar\omega_s}{e^x - 1} = k_B T - \frac{1}{2}\hbar\omega_s + \frac{(\hbar\omega_s)^2}{12 k_B T} + \dots
+\boxed{c_v(T) = \frac{2\pi^2}{5}k_B\left(\frac{k_B T}{\hbar c}\right)^3}
 $$
 
-Notice that the $-\frac{1}{2}\hbar\omega_s$ term **cancels the zero-point energy** $+\frac{1}{2}\hbar\omega_s$ at high temperatures! Differentiating with respect to $T$ over all $3N$ modes recovers the **Dulong–Petit law** plus the leading $1/T^2$ quantum downturn:
-
-$$
-c_v(T) = \frac{3N}{V}k_B\left[1 - \frac{\hbar^2}{12(k_B T)^2}\left(\frac{1}{3N}\sum_{\vec{k},s}\omega_s(\vec{k})^2\right) + \dots\right]
-$$
-
-##### (b) Low-Temperature Regime ($k_B T \ll \hbar\omega_D$): Exact Derivation of the $T^3$ Law
-
-As $T \to 0$, three simplifications become **mathematically exact** in a crystal with a basis:
-1. Any **optical branch** has a finite frequency floor $\omega_{\text{opt}} \ge \omega_{\min} > 0$, so its occupation $e^{-\hbar\omega_{\min}/(k_B T)}$ vanishes exponentially fast and can be dropped completely.
-2. Only **long-wavelength acoustic modes** with $\hbar\omega_s(\vec{k}) \lesssim k_B T$ contribute; for these small $|\vec{k}|$, dispersion is linear: $\omega_s(\vec{k}) = c_s(\hat{k})\,k$.
-3. Because the integrand dies exponentially for $\hbar c_s k \gg k_B T$, extending the integral from the First Brillouin Zone to **all of $k$-space** introduces only exponentially negligible error!
-
-Write $d^3k = k^2 dk\,d\Omega_{\hat{k}}$ in spherical coordinates in reciprocal space:
-
-$$
-u_{\text{thermal}}(T) = \sum_{s=1}^3 \int \frac{d\Omega}{4\pi} \int_0^\infty \frac{4\pi k^2\,dk}{(2\pi)^3} \frac{\hbar c_s(\hat{k}) k}{e^{\beta\hbar c_s(\hat{k}) k} - 1}
-$$
-
-Change variables along each direction $\hat{k}$ to the dimensionless variable $x \equiv \beta\hbar c_s(\hat{k}) k$, so $k = \frac{k_B T}{\hbar c_s(\hat{k})}x$ and $dk = \frac{k_B T}{\hbar c_s(\hat{k})}dx$:
-
-$$
-u_{\text{thermal}}(T) = \sum_{s=1}^3 \int\frac{d\Omega}{4\pi}\,\frac{1}{2\pi^2}\frac{(k_B T)^4}{\big[\hbar c_s(\hat{k})\big]^3} \int_0^\infty \frac{x^3\,dx}{e^x - 1}
-$$
-
-Wait—how do we evaluate $I = \int_0^\infty \frac{x^3\,dx}{e^x - 1}$ cleanly without looking it up? Multiply numerator and denominator by $e^{-x}$ and expand as a convergent geometric series $\frac{1}{1 - e^{-x}} = \sum_{m=0}^\infty e^{-mx}$:
-
-$$
-\int_0^\infty \frac{x^3 e^{-x}}{1 - e^{-x}}\,dx = \sum_{m=1}^\infty \int_0^\infty x^3 e^{-mx}\,dx \xrightarrow{y = mx} \sum_{m=1}^\infty \frac{1}{m^4}\int_0^\infty y^3 e^{-y}\,dy = \left(\sum_{m=1}^\infty \frac{1}{m^4}\right)\cdot 3! = \frac{\pi^4}{90}\cdot 6 = \frac{\pi^4}{15}
-$$
-
-Define the direction-averaged inverse-cubed sound speed $\frac{1}{c^3} \equiv \frac{1}{3}\sum_{s=1}^3 \int\frac{d\Omega}{4\pi}\frac{1}{c_s(\hat{k})^3}$. Then the three acoustic branches simplify to:
-
-$$
-u_{\text{thermal}}(T) = \frac{3}{2\pi^2}\frac{(k_B T)^4}{(\hbar c)^3}\cdot\frac{\pi^4}{15} = \frac{\pi^2}{10}\frac{(k_B T)^4}{(\hbar c)^3}
-$$
-
-Differentiating with respect to $T$ yields the exact low-temperature phonon $T^3$ law:
-
-<div class="ssp-box is-key">
-
-$$
-\boxed{c_v(T) = \frac{\partial u_{\text{thermal}}}{\partial T} = \frac{2\pi^2}{5}k_B\left(\frac{k_B T}{\hbar c}\right)^3}
-$$
-
-</div>
-
-<div class="ssp-box is-intuition">
-
-**Why $c_v \propto T^3$ Physically:** Thermal energy $k_B T$ can only excite sound modes with $\hbar ck \lesssim k_B T$, filling a sphere in 3D $k$-space of radius $k_T \sim k_B T / (\hbar c)$. The volume of active modes scales as $k_T^3 \propto T^3$, and each active mode absorbs roughly $k_B T$ of thermal energy—giving $u_{\text{thermal}} \propto T^4$ and $c_v = \partial u/\partial T \propto T^3$!
-
-</div>
+Thermal fluctuations excite sound spheres in 3D $k$-space up to radius $k_T \sim k_B T/(\hbar c)$; active mode volume scales as $k_T^3 \propto T^3$ and each active mode stores $k_B T$, producing $u \propto T^4$ and $c_v \propto T^3$.
 
 ---
 
-#### 3.4 The Debye &amp; Einstein Interpolation Models
+#### Hybrid Crystal Spectrum
 
-While the $T \to 0$ and $T \to \infty$ limits are exact, computing intermediate temperatures over realistic Brillouin-zone dispersions requires numerical integrals. Two complementary analytical models bridge the entire temperature range cleanly.
+<SspConcept
+  diagram="debye-vs-einstein"
+  caption="Left: Linear Debye approximation for acoustic branches paired with a flat Einstein optical frequency ω_E. Right: Resulting T³ acoustic rise and exponential optical onset."
+>
 
-##### (a) The Debye Model (Acoustic Branches)
+Evaluating intermediate temperatures analytically models the $3$ acoustic branches with linear dispersion $\omega_s(\vec{k}) = c k$ inside a Debye sphere preserving total mode count $N$ via $\frac{V}{(2\pi)^3}\frac{4}{3}\pi k_D^3 = N \implies n = k_D^3/(6\pi^2)$. Defining Debye frequency $\omega_D = c k_D$ and Debye temperature $\Theta_D = \hbar\omega_D/k_B$, integrating up to $x_D = \Theta_D/T$ yields Debye's interpolation curve:
 
-Debye approximated the $3$ acoustic branches over all wave vectors by linear isotropic sound dispersion $\omega_s(\vec{k}) = c k$, while preserving the **exact total number of $k$-modes $N$** by replacing the faceted First Brillouin Zone with a sphere of **Debye cutoff radius $k_D$**:
-
-$$
-\frac{V}{(2\pi)^3} \cdot \frac{4}{3}\pi k_D^3 = N \implies \boxed{n = \frac{N}{V} = \frac{k_D^3}{6\pi^2}}
-$$
-
-Defining the **Debye frequency** $\omega_D \equiv c k_D$ and **Debye temperature** $\Theta_D \equiv \frac{\hbar\omega_D}{k_B} = \frac{\hbar c k_D}{k_B}$, the total thermal energy density for the $3$ acoustic modes up to $k_D$ is:
-
-$$
-u_{\text{Debye}}(T) = 3 \int_0^{k_D} \frac{4\pi k^2\,dk}{(2\pi)^3} \frac{\hbar c k}{e^{\beta\hbar c k} - 1} = \frac{3\hbar c}{2\pi^2} \int_0^{k_D} \frac{k^3\,dk}{e^{\hbar c k/(k_B T)} - 1}
-$$
-
-Substitute $x = \frac{\hbar c k}{k_B T}$ (so upper limit $k = k_D$ maps to $x_D = \frac{\hbar c k_D}{k_B T} = \frac{\Theta_D}{T}$), and use $\frac{1}{2\pi^2} = \frac{3n}{k_D^3}$:
-
-$$
-u_{\text{Debye}}(T) = 9 n k_B T \left(\frac{T}{\Theta_D}\right)^3 \int_0^{\Theta_D/T} \frac{x^3\,dx}{e^x - 1}
-$$
-
-To find $c_v = \left(\frac{\partial u}{\partial T}\right)_V$, remember that $T$ appears *directly* inside the integrand only if we stay in the original $k$-variable before substituting $x$! Differentiating with respect to $T$ inside the $k$-integral first gives:
-
-$$
-\frac{\partial}{\partial T}\left(\frac{\hbar c k}{e^{\hbar c k/(k_B T)} - 1}\right) = \frac{(\hbar c k)^2 e^{\hbar c k/(k_B T)}}{k_B T^2\big(e^{\hbar c k/(k_B T)} - 1\big)^2}
-$$
-
-Now substitute $x = \frac{\hbar c k}{k_B T}$ ($k^2 dk = \left(\frac{k_B T}{\hbar c}\right)^3 x^2 dx$) and use $\frac{3}{2\pi^2}\left(\frac{k_B T}{\hbar c}\right)^3 = 9n\left(\frac{T}{\Theta_D}\right)^3$:
-
-<div class="ssp-box is-key">
+</SspConcept>
 
 $$
 \boxed{c_v^{\text{Debye}}(T) = 9 n k_B \left(\frac{T}{\Theta_D}\right)^3 \int_0^{\Theta_D/T} \frac{x^4 e^x\,dx}{(e^x - 1)^2}}
 $$
 
-- **Low $T$ ($T \ll \Theta_D$):** The upper limit $\Theta_D/T \to \infty$. Integrating $\int_0^\infty \frac{x^4 e^x}{(e^x-1)^2}dx = 4\int_0^\infty \frac{x^3}{e^x-1}dx = \frac{4\pi^4}{15}$ (by integration by parts with $u=x^4$, $dv = \frac{e^x}{(e^x-1)^2}dx$) gives:
-  $$
-  c_v^{\text{Debye}}(T) \approx \frac{12\pi^4}{5} n k_B \left(\frac{T}{\Theta_D}\right)^3 \approx 234\,n k_B \left(\frac{T}{\Theta_D}\right)^3
-  $$
-- **High $T$ ($T \gg \Theta_D$):** Upper limit $x \le \Theta_D/T \ll 1$, so $\frac{x^4 e^x}{(e^x-1)^2} \approx \frac{x^4(1)}{x^2} = x^2$, and $\int_0^{\Theta_D/T} x^2 dx = \frac{1}{3}(\Theta_D/T)^3$, yielding $c_v^{\text{Debye}} \to 9nk_B \cdot \frac{1}{3} = \mathbf{3nk_B}$.
-
-</div>
-
-##### (b) The Einstein Model (Optical Branches) &amp; Hybrid Picture
-
-For a crystal with $m$ ions per primitive cell, there are $3$ acoustic branches plus $p = 3(m - 1)$ **optical branches**. Optical modes typically sit in a narrow frequency band around a finite gap $\omega_E$ ($\omega(\vec{k}) \approx \omega_E$ independent of $\vec{k}$). Assigning the same frequency $\omega_E$ to all $N$ wave vectors in an optical branch gives $N$ identical quantum oscillators per branch:
-
-<SspDiagram
-  name="debye-vs-einstein"
-  size="wide"
-  caption="Left: Hybrid approximation combining Debye linear dispersion for acoustic modes with a flat Einstein frequency ω_E for optical modes. Right: Characteristic T³ acoustic onset versus exponential Einstein freeze-out."
-/>
-
-$$
-u_{\text{opt}}(T) = p n \frac{\hbar\omega_E}{e^{\hbar\omega_E/(k_B T)} - 1}
-$$
-
-Defining the **Einstein temperature** $\Theta_E \equiv \frac{\hbar\omega_E}{k_B}$ and differentiating with respect to $T$:
+Using integration by parts at $T \ll \Theta_D$ gives $c_v^{\text{Debye}} \approx \frac{12\pi^4}{5} n k_B (T/\Theta_D)^3$, while expanding $e^x - 1 \approx x$ at $T \gg \Theta_D$ smoothly recovers Dulong–Petit $3nk_B$. For a crystal with $m$ ions per primitive cell, the remaining $p = 3(m-1)$ optical branches cluster near a single Einstein frequency $\omega_E$ ($\Theta_E = \hbar\omega_E/k_B$):
 
 $$
 \boxed{c_v^{\text{optical}}(T) = p n k_B \frac{(\Theta_E / T)^2 e^{\Theta_E / T}}{\left(e^{\Theta_E / T} - 1\right)^2}}
 $$
 
-- **High $T$ ($T \gg \Theta_E$):** Expanding $e^{\Theta_E/T} - 1 \approx \Theta_E/T$ gives $c_v^{\text{optical}} \to p n k_B$, so adding the $3$ Debye acoustic branches ($3nk_B$) recovers the exact Dulong–Petit limit $3(1+p/3)nk_B = 3mnk_B$!
-- **Low $T$ ($T \ll \Theta_E$):** Since $e^{\Theta_E/T} \gg 1$, $c_v^{\text{optical}} \approx pnk_B (\Theta_E/T)^2 e^{-\Theta_E/T} \to 0$ **exponentially fast**, because thermal energy $k_B T$ cannot bridge the optical gap $\hbar\omega_E$. (This is why Einstein's original 1907 single-frequency model for an *entire* solid failed at very low $T$: it ignored the gapless $\omega = ck$ acoustic modes described by Debye!)
-- **Lattice vs. Electronic Heat Capacity in Metals:** In metals, conduction electrons contribute a linear term $c_v^{\text{el}} = \gamma T \propto \frac{T}{T_F}n k_B$, whereas phonons contribute $c_v^{\text{lat}} \propto (T/\Theta_D)^3 n k_B$. Below a few kelvin ($T \lesssim 5\text{ K}$), the linear $T$ electronic term dominates; above it, $T^3$ lattice vibrations rapidly overtake electrons.
+In metals below a few kelvin, mobile conduction electrons contribute a linear heat capacity $c_v^{\text{el}} = \gamma T$ that overtakes the $T^3$ lattice curve near $T \to 0$.
 
-<div class="ssp-next">
-  <strong>Limitation &amp; Next Question → Unit 4:</strong> Phonons fully explain how vibrations store heat in insulators—but metals have something insulators lack: a sea of mobile valence electrons that carry electric current and extra heat! <strong>How do free electrons move, scatter, reflect light, and conduct both charge and heat?</strong>
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Why Diamond Defies Room-Temperature Equipartition</span>
+  Diamond has stiff covalent carbon bonds and tiny atomic mass, pushing its Debye temperature up to $\Theta_D \approx 2230\text{ K}$. At $T = 300\text{ K}$, the thermal ratio is $T/\Theta_D \approx 0.135 \ll 1$, placing room-temperature diamond deep inside the quantum freeze-out regime where $c_v \approx 234\,n k_B (0.135)^3 \approx 0.58\,nk_B$—less than one-fifth of Dulong–Petit $3nk_B$.
+</div>
+
+<McqCard
+  questionText={String.raw`Why did Einstein's 1907 crystal heat model fail below ~15 K even though it succeeded brilliantly near room temperature?`}
+  optA="It ignored gapless long-wavelength acoustic sound modes ω = ck, giving exponential freeze-out instead of T³"
+  optB="Optical frequencies turn imaginary below 15 K"
+  optC="Zero-point energy vanishes in insulating solids"
+  optD="Electron thermal motion dominates insulators at all temperatures"
+  correctOpt="A"
+  explanation={String.raw`Because Einstein assigned all modes a nonzero minimum gap $\hbar\omega_E$, thermal occupation drops exponentially as $e^{-\Theta_E/T}$; real crystals always contain gapless acoustic sound modes whose small-$k$ phase space yields $c_v \propto T^3$.`}
+/>
+
+<McqCard
+  questionText={String.raw`Suppose a crystal has atomic number density $n = 6.0 \times 10^{22}\text{ cm}^{-3}$ and Debye temperature $\Theta_D = 300\text{ K}$. What molar-equivalent factor multiplies $n k_B$ at $T = 30\text{ K}$ ($T/\Theta_D = 0.10$) in the low-temperature Debye limit?`}
+  optA="2.34 nk_B"
+  optB="0.234 nk_B"
+  optC="3.00 nk_B"
+  optD="0.0234 nk_B"
+  correctOpt="B"
+  explanation={String.raw`Using $c_v^{\text{Debye}} \approx \frac{12\pi^4}{5} n k_B (T/\Theta_D)^3 \approx 234\,n k_B (T/\Theta_D)^3$, setting $T/\Theta_D = 0.10$ gives $(0.10)^3 = 10^{-3}$, so $c_v \approx 234 \times 10^{-3}\,n k_B = 0.234\,n k_B$.`}
+/>
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Lattice phonons explain thermal energy storage and heat capacity across insulators cleanly, yet metals harbor a dense sea of detached valence electrons that respond instantly to electric and magnetic fields, reflect visible light, and transport far more heat than lattice vibrations alone.
+
 </div>

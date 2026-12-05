@@ -1,5 +1,6 @@
 ---
 import ScienceLayout from '../components/ScienceLayout.astro';
+import ResearchMilestone from '../components/ResearchMilestone.astro';
 ---
 <ScienceLayout title="Science" activeScience="journal" includeMathJax={true} description="Science journalism, theoretical physics profiles, and open study notes on Vishwa Darpan.">
   <div class="vd-section-hero" style="text-align: center;">
@@ -78,6 +79,16 @@ import ScienceLayout from '../components/ScienceLayout.astro';
           <h2>Strong–Weak Duality (S-Duality)</h2>
           <p>One of Sen's most celebrated discoveries is Strong–Weak Duality (S-Duality). When interactions in a quantum theory are strongly coupled, standard perturbation methods fail; S-duality shows that a strongly coupled theory can often be mapped onto an equivalent weakly coupled description, revealing deep connections across all five superstring theories and 11-dimensional supergravity.</p>
 
+          <ResearchMilestone
+            year="1994"
+            researcher="Ashoke Sen"
+            photo="/images/ashok.png"
+            paperTitle="Strong-Weak Coupling Duality in Four-Dimensional String Theory"
+            paperUrl="https://arxiv.org/abs/hep-th/9402002"
+            knownBefore="Strongly coupled string regimes defied standard perturbative series expansions, obscuring links across the five superstring formulations."
+            breakthrough="Showing dyon bound states match weak–strong S-duality symmetry mapped strongly interacting theories cleanly onto dual weakly coupled descriptions."
+          />
+
           <h2>Black Holes, String Field Theory &amp; Recognition</h2>
           <p>Sen also made seminal contributions to black hole microstate entropy, tachyon condensation, and non-perturbative string field theory. His honours include the ICTP Prize (1989), Shanti Swarup Bhatnagar Prize (1994), Padma Shri (2001), Padma Bhushan (2013), the Breakthrough Prize in Fundamental Physics (2012), and the ICTP Dirac Medal (2014, shared with Andrew Strominger and Gabriele Veneziano).</p>
 
@@ -150,10 +161,18 @@ import ScienceLayout from '../components/ScienceLayout.astro';
           <p>At Caltech, Dhar served as a teaching assistant for Richard Feynman's advanced quantum mechanics course — an experience that deeply shaped his clarity of exposition. Completing his Ph.D. in 1978 under Jon Mathews on solid melting and critical behavior on fractals, he returned to India and joined TIFR Mumbai, where he mentored generations of leading statistical physicists (including Satya Majumdar, Abhishek Dhar, Sanjib Sabhapandit, and Kabir Ramola), before later serving at IISER Pune and ICTS-TIFR Bengaluru.</p>
 
           <h2>Landmark Contributions to Statistical Physics</h2>
+          <ResearchMilestone
+            year="1990"
+            researcher="Deepak Dhar"
+            photo="/images/DHAR.jpg"
+            paperTitle="Self-Organized Critical State of Sandpile Automaton Models (Phys. Rev. Lett.)"
+            knownBefore="Power-law critical fluctuations in statistical mechanics appeared to require precise external tuning of temperature or coupling constants."
+            breakthrough="Solving the exact Abelian algebra of sandpile toppling operators revealed how dissipative lattice dynamics evolve naturally into self-organized critical avalanches."
+          />
           <ul>
-            <li><strong>Self-Organized Criticality (SOC) &amp; the Abelian Sandpile Model:</strong> Dhar solved the exact mathematical structure of the Abelian sandpile model, explaining how natural and complex systems naturally evolve toward critical tipping points like earthquakes or avalanches without external fine-tuning.</li>
-            <li><strong>Spectral Dimension of Fractals:</strong> He introduced the spectral dimension <span set:html={"$d_s$"} /> for irregular fractal networks, showing how random walks obey <span set:html={"$P(t) \\sim t^{-d_s/2}$"} /> independent of simple Euclidean embedding dimension.</li>
-            <li><strong>Exact Enumeration of Random Lattice Clusters:</strong> His exact combinatorial methods for random geometric shapes and directed animals transformed polymer physics and percolation theory.</li>
+            <li>Self-Organized Criticality (SOC) &amp; the Abelian Sandpile Model — Dhar solved the exact mathematical structure of the Abelian sandpile model, explaining how natural and complex systems naturally evolve toward critical tipping points like earthquakes or avalanches without external fine-tuning.</li>
+            <li>Spectral Dimension of Fractals — He introduced the spectral dimension <span set:html={"$d_s$"} /> for irregular fractal networks, showing how random walks obey <span set:html={"$P(t) \\sim t^{-d_s/2}$"} /> independent of simple Euclidean embedding dimension.</li>
+            <li>Exact Enumeration of Random Lattice Clusters — His exact combinatorial methods for random geometric shapes and directed animals transformed polymer physics and percolation theory.</li>
           </ul>
 
           <p>Echoing Isaac Newton upon receiving the Boltzmann Medal, Dhar reminded students that behind every solved equation lies a vast, unexplored ocean of truth — a spirit honored anew by the 2026 Dirac Medal.</p>
@@ -165,9 +184,9 @@ import ScienceLayout from '../components/ScienceLayout.astro';
           <p>३० ऑक्टोबर १९५१ रोजी जन्मलेल्या धर यांनी अलाहाबाद विद्यापीठ (B.Sc.), IIT कानपूर (M.Sc.) आणि कॅलटेक (Ph.D.) येथे शिक्षण घेतले. कॅलटेकमध्ये रिचर्ड फाईनमन यांच्या वर्गासाठी टीचिंग असिस्टंट म्हणून त्यांनी काम केले आणि १९७८ मध्ये TIFR मुंबईत रुजू झाले.</p>
           <h2>सांख्यिकीय भौतिकशास्त्रातील योगदान</h2>
           <ul>
-            <li><strong>एबेलियन सँडपाइल मॉडेल आणि SOC:</strong> गुंतागुंतीच्या प्रणाली बाह्य हस्तक्षेपाशिवाय क्रिटिकल अवस्थेत कशा पोहोचतात याचे अचूक गणितीय विश्लेषण केले.</li>
-            <li><strong>फ्रॅक्टल्सचे स्पेक्ट्रल डायमेन्शन:</strong> <span set:html={"$d_s$"} /> संकल्पना मांडून <span set:html={"$P(t) \\sim t^{-d_s/2}$"} /> हे सूत्र सिद्ध केले.</li>
-            <li><strong>रँडम क्लस्टर्सची अचूक गणना:</strong> पॉलिमर फिजिक्स आणि पर्क्युलेशन थिअरीला नवी दिशा दिली.</li>
+            <li>एबेलियन सँडपाइल मॉडेल आणि SOC — गुंतागुंतीच्या प्रणाली बाह्य हस्तक्षेपाशिवाय क्रिटिकल अवस्थेत कशा पोहोचतात याचे अचूक गणितीय विश्लेषण केले.</li>
+            <li>फ्रॅक्टल्सचे स्पेक्ट्रल डायमेन्शन — <span set:html={"$d_s$"} /> संकल्पना मांडून <span set:html={"$P(t) \\sim t^{-d_s/2}$"} /> हे सूत्र सिद्ध केले.</li>
+            <li>रँडम क्लस्टर्सची अचूक गणना — पॉलिमर फिजिक्स आणि पर्क्युलेशन थिअरीला नवी दिशा दिली.</li>
           </ul>
         </div>
       </div>

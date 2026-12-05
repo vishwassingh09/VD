@@ -1,574 +1,370 @@
 import SspDiagram from '../SspDiagram.astro';
+import SspConcept from '../SspConcept.astro';
 import MaterialsArchive from './MaterialsArchive.astro';
 import McqCard from '../McqCard.astro';
+import ResearchMilestone from '../ResearchMilestone.astro';
 
-### Unit 1: Crystal Structure, Bravais Lattices &amp; X-Ray Diffraction
+### Crystal Structure, Bravais Lattices &amp; X-Ray Diffraction
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Starting Question</span>
-  <strong>"If you pick up a grain of table salt, a quartz crystal, or a bar of iron and zoom in a billion times, what does the inside of a solid actually look like?"</strong>
-  <p style="margin: 6px 0 0;">Before asking how electrons flow, why crystals conduct heat, or how metals turn superconducting, we first have to answer this basic geometric question: <em>how can atoms pack endlessly in three dimensions without chaos?</em></p>
-</div>
-
-<div class="ssp-history">
-  <strong>How the Question Developed (1669–1848):</strong> In <strong>1669</strong>, Danish naturalist <strong>Nicolas Steno</strong> measured quartz crystals of completely different overall sizes and noticed a baffling regularity: the angles between corresponding flat crystal faces were always identical. Why would macroscopic rocks remember fixed angles? In <strong>1784</strong>, French mineralogist <strong>René-Just Haüy</strong> dropped a calcite crystal; it shattered cleanly into tiny identical rhombohedra, inspiring the hypothesis that crystals are built by stacking identical microscopic building blocks without gaps. Finally, in <strong>1848</strong>, French physicist <strong>Auguste Bravais</strong> (correcting an 1842 list by Moritz Frankenheim) proved mathematically that in three dimensions there are <strong>not infinitely many</strong> ways to stack points periodically—there are <strong>exactly 14</strong>!
+  <span class="ssp-question-kicker">Question</span>
+  If you pick up a grain of table salt, a quartz crystal, or a bar of iron and zoom in a billion times, what does the inside of a solid actually look like?
 </div>
 
 ---
 
-#### 1.1 Know Your Materials: Why Crystals Are Hard to Spot in What We Hold
+#### Knowing Your Materials
 
-Pick up any everyday object in your hand—a granite pebble, a copper spoon, a pane of window glass, a plastic ruler, or a lump of table salt—and ask: *can you see a crystal lattice?* Almost always, the answer is **no**.
-
-Two obstacles hid the atomic world for thousands of years:
-1. **Scale Barrier:** Neighboring atoms sit only $\sim 1\text{–}3\text{ \AA}$ ($10^{-10}\text{ m}$) apart—roughly **ten thousand times smaller** than the wavelength of visible light ($\sim 4000\text{–}7000\text{ \AA}$), so even the finest optical microscope blurs right past them.
-2. **Everyday Messiness:** Most solids we hold are *not* clean single crystals. Window glass freezes atoms in complete disorder (**amorphous**); rocks like granite mash multiple mineral species together (**composites**); and ordinary metal bars consist of trillions of microscopic grains rotated randomly (**polycrystalline**), hiding flat crystal facets from the naked eye. Only rare, slowly grown minerals (like halite cubes or quartz prisms) give away external geometric clues.
-
-Before zooming into ideal crystal grids, let us step back and survey the real zoo of materials on Earth—what kinds exist, how Earth forged them over billions of years, and how humans figured out what each substance was chemically long before X-rays or electron microscopes.
+Pick up any everyday solid—a granite pebble, a copper spoon, window glass, a plastic ruler, or table salt. Almost none of them reveal a visible atomic grid at a glance, for two reasons:
+- Neighboring atoms sit roughly $1\text{–}3\text{ Å}$ ($10^{-10}\text{ m}$) apart, thousands of times smaller than the wavelength of visible light ($4000\text{–}7000\text{ Å}$), so optical microscopes blur straight past them.
+- Real solids mix multiple mineral grains (granite composites), trap atoms in disordered tangles (glass, polymers), or split into microscopic randomly oriented crystal domains (metals), hiding flat external faces.
 
 <MaterialsArchive />
 
-##### How Did People Know What Material Was What Chemically? (Before Modern Probes)
+<ResearchMilestone
+  year="1669"
+  researcher="Nicolas Steno"
+  photo="/images/researchers/steno.jpg"
+  paperTitle="De solido intra solidum naturaliter contento dissertationis prodromus"
+  knownBefore="Early naturalists assumed mineral crystal shapes grew haphazardly like biological plants or depended only on external rock cavities."
+  breakthrough="Measuring quartz specimens of wildly different sizes, Steno discovered that interfacial angles between matching crystal faces remain invariant—revealing an unseen fixed internal geometry."
+/>
 
-Long before X-ray crystallography (1912) or mass spectrometers, miners, metallurgists, and early chemists identified an unknown solid in hand through four increasingly sharp detective toolkits:
-
-1. **Physical &amp; Field Tests (Antiquity – 1700s):** Archimedes used water displacement to measure **specific gravity** (telling pure gold from copper-alloyed fakes by density). Mineralogists tested **Mohs scratch hardness** (quartz scratches steel and glass; diamond scratches everything), **streak color** on unglazed porcelain, **magnetism** (lodestone/magnetite), **solubility/taste** (halite vs. calcite), and **cleavage angles** (Steno 1669; Haüy 1784).
-2. **Fire, Blowpipes &amp; Wet Chemistry (1700s – early 1800s):** Heating a pinch of mineral in a **flame** gave telltale colors (bright yellow for sodium, blue-green for copper, lilac for potassium). Focusing a **charcoal blowpipe** reduced ores into tiny metallic beads (tin, lead, copper); dropping **acid** fizzed carbonates ($\text{CO}_2$ gas); and **Lavoisier, Proust, and Dalton** weighed exact reactant/product masses to prove constant stoichiometric formulas—famously burning a diamond with a giant magnifying lens (1772) to prove it produced pure $\text{CO}_2$, chemically identical to charcoal and graphite!
-3. **Optical Polarimetry &amp; Atomic Spectroscopy (1859–1900):** **Robert Bunsen and Gustav Kirchhoff (1859)** passed heated vapor light through a prism and discovered that every chemical element emits a unique barcode of sharp spectral lines (even spotting helium in sunlight before finding it on Earth). Meanwhile, **polarizing petrographic microscopes** identified transparent minerals by refractive index and double refraction (birefringence).
-4. **X-Rays Unite Chemistry &amp; Geometry (1912–1913):** **Henry Moseley** showed that characteristic X-ray frequencies pin down an element's exact atomic number $Z$, while **von Laue and the Braggs** mapped where those atoms sit in 3D space.
-
-##### How Earth Formed These Materials Over 4.5 Billion Years
-
-<div class="ssp-history">
-
-**From Stardust to Rocks &amp; Crystals (Geological Timeline):**
-
-- **Stellar Forging &amp; Core Separation (~4.6–4.5 Ga):** Elements heavier than helium ($\text{C, O, Si, Fe, Cu}$) were cooked inside ancient stars and supernovae. As the young molten Earth differentiated, dense metallic iron and nickel sank to the core while lighter silicates rose to build the mantle and crust.
-- **Cooling Speed Decides Order vs. Disorder:** When magma cools *slowly* kilometers underground over thousands of years, atoms have time to diffuse onto regular lattice sites, growing large crystals (quartz, feldspar, granite). When silica-rich lava erupts into cool air or water and quenches *instantaneously*, atoms freeze mid-motion into amorphous volcanic glass (**obsidian**).
-- **Evaporation, Oceans &amp; Life:** Arid inland seas evaporating over millions of years left thick crystalline beds of **halite ($\text{NaCl}$)** and **gypsum**. Living organisms precipitated ordered shells (**calcite, nacre**) and left organic resins and biomass that compressed into **amber**, coal, and hydrocarbon feedstocks for polymers.
-- **Tectonic Pressure &amp; Metamorphism:** Deep crustal burial and plate collisions recrystallized rocks in the solid state—squeezing shallow carbon into layered **graphite** and deep-mantle carbon ($> 4.5\text{ GPa}$) into rigid tetrahedral **diamond**.
-
-</div>
-
-<div class="ssp-box is-intuition">
-
-**Why Focus on What Is Predictable?**  
-Out of all the material classes in the archive above—tangled polymers, disordered glasses, and mixed-grain rocks—**periodic crystals** occupy a privileged place in physics. Once atoms repeat on a regular grid, symmetry forces $10^{23}$ interacting particles to obey the **same laws across every unit cell**, making mechanical cleavage, sound waves, X-ray spots, and electronic conductivity mathematically predictable from just a single repeating box!
-
-</div>
+<ResearchMilestone
+  year="1784"
+  researcher="René-Just Haüy"
+  photo="/images/researchers/hauy.jpg"
+  paperTitle="Essai d'une théorie sur la structure des cristaux"
+  knownBefore="Steno proved interfacial angles stay fixed, yet nobody knew what internal building blocks caused smooth tilted planes to form."
+  breakthrough="Observing calcite shatter into identical microscopic rhombohedra, Haüy demonstrated that macroscopic crystals arise by stacking identical polyhedral units without gaps."
+/>
 
 ---
 
-#### 1.2 Separating Geometry from Chemistry: Lattice + Basis
+#### Lattice, Basis &amp; Unit Cells
 
-Instead of trying to catalog all $10^{23}$ atomic coordinates one by one, solid state physics begins with a single clean factorization: separate **where symmetry repeats points in space** from **what group of atoms sits at each point**.
+<SspConcept
+  diagram="unit-cell-axes"
+  caption="General triclinic unit cell with edge lengths (a, b, c) and angles (α, β, γ), beside non-primitive BCC and FCC cells."
+>
+  <p>A periodic crystal separates naturally into pure geometric translation and atomic chemistry:</p>
+  <p>$$\text{Crystal} = \text{Bravais Lattice} + \text{Basis}$$</p>
+  <p>A Bravais lattice is an infinite array of points $\vec{R} = n_1 \vec{a}_1 + n_2 \vec{a}_2 + n_3 \vec{a}_3$ ($n_i \in \mathbb{Z}$) generated by three non-coplanar primitive vectors so every lattice site sees an identical environment. Attached identically to every lattice point is the basis—one or more atoms at offsets $\vec{d}_j$, giving all atomic sites $\vec{R} + \vec{d}_j$.</p>
+</SspConcept>
 
-<div class="ssp-box is-key">
-
-$$\text{Crystal Structure} = \text{Bravais Lattice} + \text{Basis}$$
-
-- **Bravais Lattice:** An infinite, purely geometric array of discrete mathematical points generated by all integer linear combinations of three non-coplanar primitive translation vectors $\vec{a}_1, \vec{a}_2, \vec{a}_3$:
-  $$
-  \vec{R} = n_1 \vec{a}_1 + n_2 \vec{a}_2 + n_3 \vec{a}_3, \qquad n_1, n_2, n_3 \in \mathbb{Z}
-  $$
-  By construction, the crystal environment looks *identical* in every direction from any lattice point $\vec{R}_1$ as it does from any other lattice point $\vec{R}_2$.
-- **Basis:** A fixed molecule or cluster of one or more atoms placed identically at every lattice point. If the $j$-th atom inside a basis sits at offset $\vec{d}_j$ relative to its host lattice point, the physical coordinates of every atom in the crystal are $\vec{R} + \vec{d}_j$.
-
-</div>
-
-Why bother with this distinction? Because translational periodicity turns differential equations on an infinite solid into boundary-value problems on a **single repeating building block** called a **unit cell**.
-
-<SspDiagram
-  name="unit-cell-axes"
-  size="wide"
-  caption="General triclinic primitive cell specified by edge lengths (a, b, c) and interaxial angles (α, β, γ), compared with conventional non-primitive BCC and FCC cubic cells."
-/>
-
-- **Primitive Unit Cell (PUC):** A region of space which, when translated by every Bravais lattice vector $\vec{R}$, tiles all space with zero gaps and zero overlaps. Because there is one copy per lattice point, **every primitive cell contains exactly $1$ net lattice point**. The parallelepiped spanned by $\vec{a}_1, \vec{a}_2, \vec{a}_3$ has volume:
-  $$
-  V_{\text{prim}} = |\vec{a}_1 \cdot (\vec{a}_2 \times \vec{a}_3)|
-  $$
-- **Conventional (Non-Primitive) Unit Cell:** Primitive vectors of highly symmetric lattices often meet at slanted angles like $60^\circ$ or $109.47^\circ$, hiding cubic symmetry. In those cases we use a larger, right-angled **conventional cell** containing multiple lattice points:
-  - **Simple Cubic (SC):** $8$ corners $\times \frac{1}{8}$ sharing $= \mathbf{1}$ lattice point per cell (already primitive).
-  - **Body-Centered Cubic (BCC):** $8 \times \frac{1}{8} + 1$ unshared body center $= \mathbf{2}$ lattice points per cell.
-  - **Face-Centered Cubic (FCC):** $8 \times \frac{1}{8} + 6 \times \frac{1}{2}$ shared faces $= \mathbf{4}$ lattice points per cell.
+A primitive unit cell tiles all space under lattice translations with zero gaps and zero overlaps, holding exactly $1$ lattice point and volume $V = |\vec{a}_1 \cdot (\vec{a}_2 \times \vec{a}_3)|$. When primitive vectors meet at oblique angles that obscure symmetry, a larger conventional orthogonal cell makes cubic axes explicit:
+- Simple Cubic (SC): $8$ shared corners ($8 \times \frac{1}{8}$) give $1$ lattice point per cell.
+- Body-Centered Cubic (BCC): $8$ corners plus $1$ interior center give $2$ lattice points per cell.
+- Face-Centered Cubic (FCC): $8$ corners plus $6$ half-shared faces ($6 \times \frac{1}{2}$) give $4$ lattice points per cell.
 
 ---
 
-#### 1.3 Answer to Question 1: The 7 Crystal Systems &amp; 14 Bravais Lattices
+#### Bravais Lattices
 
-If you stretch, tilt, or add centered points to a unit cell box, how many genuinely distinct periodic lattices can exist in 3D? The answer is **7 crystal systems** (classified by point symmetry / cell edge lengths $a, b, c$ and angles $\alpha, \beta, \gamma$) subdividing into **14 Bravais lattices** (classified by centering type: **P**rimitive, **I**nnenzentriert / Body-centered, **F**ace-centered, **C** / Base-centered, and **R**hombohedral).
-
-<SspDiagram
-  name="bravais-lattices"
-  size="wide"
-  caption="Complete visual classification of all 14 three-dimensional Bravais lattices across the 7 crystal systems, color-coded by centering type (P, I, F, C)."
-/>
+<SspConcept
+  diagram="bravais-lattices"
+  caption="All 14 three-dimensional Bravais lattices across the 7 crystal systems."
+>
+  <p>Compatibility between discrete translational periodicity and rotational symmetry allows only $1$-, $2$-, $3$-, $4$-, and $6$-fold rotations in three dimensions. Combining these point symmetries with distinct centering operations (Primitive $P$, Body-Centered $I$, Face-Centered $F$, Base-Centered $C$, and Rhombohedral $R$) produces exactly $7$ crystal systems and $14$ unique Bravais lattices.</p>
+</SspConcept>
 
 <div class="ssp-table-wrap">
   <table class="ssp-table">
     <thead>
       <tr>
         <th>Crystal System</th>
-        <th>Unit-Cell Constraints</th>
-        <th>Allowed Centerings</th>
-        <th>Count</th>
-        <th>Physical Examples</th>
+        <th>Constraints</th>
+        <th>Centerings</th>
+        <th>Examples</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>1. Cubic</strong></td>
+        <td>Cubic</td>
         <td>$a = b = c$, $\alpha = \beta = \gamma = 90^\circ$</td>
         <td>$P$ (SC), $I$ (BCC), $F$ (FCC)</td>
-        <td>$3$</td>
-        <td>$\alpha\text{-Po}$ ($P$), $\text{Fe, W, Na}$ ($I$), $\text{Cu, Al, NaCl}$ ($F$)</td>
+        <td>$\alpha\text{-Po}$, $\text{Fe}$, $\text{Cu, NaCl}$</td>
       </tr>
       <tr>
-        <td><strong>2. Tetragonal</strong></td>
+        <td>Tetragonal</td>
         <td>$a = b \neq c$, $\alpha = \beta = \gamma = 90^\circ$</td>
         <td>$P$, $I$</td>
-        <td>$2$</td>
-        <td>$\text{TiO}_2$ rutile ($P$), $\beta\text{-Sn}$, $\text{In}$ ($I$)</td>
+        <td>$\text{TiO}_2$, $\beta\text{-Sn, In}$</td>
       </tr>
       <tr>
-        <td><strong>3. Orthorhombic</strong></td>
+        <td>Orthorhombic</td>
         <td>$a \neq b \neq c$, $\alpha = \beta = \gamma = 90^\circ$</td>
         <td>$P$, $C$, $I$, $F$</td>
-        <td>$4$</td>
-        <td>$\text{Ga}$ ($C$), $\alpha\text{-S}$ ($F$), $\text{BaSO}_4$ ($P$)</td>
+        <td>$\text{BaSO}_4$, $\text{Ga}$, $\alpha\text{-S}$</td>
       </tr>
       <tr>
-        <td><strong>4. Hexagonal</strong></td>
-        <td>$a = b \neq c$, $\alpha = \beta = 90^\circ$, $\gamma = 120^\circ$</td>
+        <td>Hexagonal</td>
+        <td>$a = b \neq c$, $\alpha = \beta = 90^\circ, \gamma = 120^\circ$</td>
         <td>$P$</td>
-        <td>$1$</td>
-        <td>Graphite, $\text{Zn, Mg, Cd}$ (HCP = Hexagonal + 2-atom basis)</td>
+        <td>Graphite, $\text{Zn, Mg}$</td>
       </tr>
       <tr>
-        <td><strong>5. Rhombohedral (Trigonal)</strong></td>
+        <td>Rhombohedral</td>
         <td>$a = b = c$, $\alpha = \beta = \gamma \neq 90^\circ$</td>
-        <td>$R$ (Primitive)</td>
-        <td>$1$</td>
-        <td>Calcite ($\text{CaCO}_3$), Quartz, $\text{As, Sb, Bi}$</td>
+        <td>$R$</td>
+        <td>Calcite, Quartz, $\text{Bi}$</td>
       </tr>
       <tr>
-        <td><strong>6. Monoclinic</strong></td>
+        <td>Monoclinic</td>
         <td>$a \neq b \neq c$, $\alpha = \gamma = 90^\circ \neq \beta$</td>
         <td>$P$, $C$</td>
-        <td>$2$</td>
-        <td>Gypsum ($\text{CaSO}_4\cdot 2\text{H}_2\text{O}$), $\beta\text{-S}$</td>
+        <td>Gypsum, $\beta\text{-S}$</td>
       </tr>
       <tr>
-        <td><strong>7. Triclinic</strong></td>
+        <td>Triclinic</td>
         <td>$a \neq b \neq c$, $\alpha \neq \beta \neq \gamma \neq 90^\circ$</td>
         <td>$P$</td>
-        <td>$1$</td>
         <td>$\text{K}_2\text{Cr}_2\text{O}_7$, $\text{CuSO}_4\cdot 5\text{H}_2\text{O}$</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-Wait—why are $5$-fold crystals absent from that list, and why doesn't multiplying $7$ crystal systems $\times 4$ centerings give $28$ lattices instead of $14$? That is purely a consequence of **Discrete Group Theory**! You can inspect the complete proof below or jump directly to packing fractions in §1.4.
-
-<SspDiagram
-  name="crystallographic-restriction"
-  size="wide"
-  caption="Left: Geometric rotation argument forcing cos θ to be a half-integer in any 2D/3D Bravais lattice. Right: Squares (n=4) and hexagons (n=6) tile space cleanly, whereas pentagons (n=5) leave an unfillable 36° wedge."
-/>
-
 <details class="ssp-details">
-  <summary>Optional Derivation (Discrete Group Theory): Why Exactly 5 Rotational Orders &amp; Exactly 14 Bravais Lattices Exist</summary>
+  <summary>Optional Proof (Discrete Group Theory): Allowed Rotations and the 14 Lattices</summary>
   <div class="ssp-details-body">
 
-**Part A: The Crystallographic Restriction Theorem via Integer Matrix Traces**
-
-Every symmetry operation that leaves a Bravais lattice invariant forms a **space group**. Focusing only on rigid proper rotations $\mathcal{R} \in SO(3)$ about a lattice point chosen as the origin, $\mathcal{R}$ must carry every primitive basis vector $\vec{a}_i$ ($i = 1, 2, 3$) onto another Bravais lattice point—meaning its image is an integer linear combination of $\vec{a}_1, \vec{a}_2, \vec{a}_3$:
-
-$$
-\mathcal{R}\vec{a}_i = \sum_{j=1}^3 M_{ji}\,\vec{a}_j, \qquad M_{ji} \in \mathbb{Z}
-$$
-
-Stacking $\vec{a}_1, \vec{a}_2, \vec{a}_3$ as columns of the invertible $3\times 3$ change-of-basis matrix $\mathbf{A}$, this reads $\mathcal{R}\mathbf{A} = \mathbf{A}\mathbf{M}$, or $\mathbf{M} = \mathbf{A}^{-1}\mathcal{R}\mathbf{A}$. Because similarity transformations preserve the matrix trace, $\operatorname{Tr}(\mathbf{M}) = \operatorname{Tr}(\mathcal{R})$.
-
-Now evaluate $\operatorname{Tr}(\mathcal{R})$ in an orthonormal Cartesian coordinate frame whose $z$-axis points along the rotation axis of $\mathcal{R}$ by angle $\theta$:
+<SspConcept
+  diagram="crystallographic-restriction"
+  caption="Left: Adjacent lattice points rotated by ±θ must differ by an integer multiple of a. Right: Squares and hexagons tile flat space while pentagons leave a 36° gap."
+>
+  <p>A rigid rotation $\mathcal{R}$ leaving a Bravais lattice invariant sends every primitive vector $\vec{a}_i$ to an integer combination of primitive vectors, $\mathcal{R}\vec{a}_i = \sum_{j=1}^3 M_{ji}\vec{a}_j$ with $M_{ji} \in \mathbb{Z}$. Because similarity transformation $\mathbf{M} = \mathbf{A}^{-1}\mathcal{R}\mathbf{A}$ preserves trace, the trace of the rotation matrix in orthonormal coordinates must be an integer:</p>
+</SspConcept>
 
 $$
-\mathcal{R}_{\text{Cart}} = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} \implies \operatorname{Tr}(\mathcal{R}) = 1 + 2\cos\theta
+\operatorname{Tr}(\mathcal{R}) = 1 + 2\cos\theta = m \in \mathbb{Z} \implies \cos\theta = \frac{m - 1}{2}
 $$
 
-Because every diagonal entry $M_{ii}$ of $\mathbf{M}$ is an integer, $\operatorname{Tr}(\mathbf{M}) = m$ must also be an **integer**! Equivalently, geometrically (see figure above): rotating adjacent lattice points separated by vector $a$ by $+\theta$ and $-\theta$ generates two new lattice points separated by $a - 2a\cos\theta$, which must be an integer multiple of $a$:
+With $|\cos\theta| \le 1$, the five integers $m \in \{-1, 0, 1, 2, 3\}$ permit only $\theta \in \{0^\circ, 60^\circ, 90^\circ, 120^\circ, 180^\circ\}$, giving $n \in \{1, 2, 3, 4, 6\}$. A $5$-fold rotation requires $1 + 2\cos 72^\circ \approx 1.618 \notin \mathbb{Z}$, and any $n \ge 7$ lies strictly between $2$ and $3$, ruling them out in periodic crystals.
 
-$$
-1 + 2\cos\theta = m \in \mathbb{Z} \implies \cos\theta = \frac{m - 1}{2}
-$$
+Centered variations that look distinct reduce whenever an alternate primitive basis preserves all angular constraints:
+- Triclinic: half-diagonals define a smaller triclinic $P$ cell for any $C$, $I$, or $F$ centering.
+- Cubic: placing centers only on two opposite faces breaks three-fold cube-diagonal symmetry into tetragonal.
+- Tetragonal: rotating the square base by $45^\circ$ via $\vec{a}'_1 = \frac{1}{2}(\vec{a}_1+\vec{a}_2)$, $\vec{a}'_2 = \frac{1}{2}(\vec{a}_2-\vec{a}_1)$, $\vec{a}'_3 = \vec{a}_3$ turns $C$-tetragonal into $P$-tetragonal and turns $F$-tetragonal into $I$-tetragonal (BCT).
+- Monoclinic: choosing $\vec{a}'_3 = \vec{a}_1 + \vec{a}_3$ reduces monoclinic $I$ and $F$ directly into monoclinic $C$.
 
-Since $|\cos\theta| \le 1$, the integer $m$ can only take five values ($m \in \{-1, 0, 1, 2, 3\}$), giving **all allowed rotation angles $\theta = 2\pi/n$**:
-- $m = 3 \implies \cos\theta = +1 \implies \theta = 0^\circ$ ($n = 1$-fold identity)
-- $m = 2 \implies \cos\theta = +1/2 \implies \theta = 60^\circ$ ($n = 6$-fold symmetry)
-- $m = 1 \implies \cos\theta = 0 \implies \theta = 90^\circ$ ($n = 4$-fold symmetry)
-- $m = 0 \implies \cos\theta = -1/2 \implies \theta = 120^\circ$ ($n = 3$-fold symmetry)
-- $m = -1 \implies \cos\theta = -1 \implies \theta = 180^\circ$ ($n = 2$-fold symmetry)
-
-Notice why **$5$-fold crystals ($72^\circ$)** and **$n \ge 7$ crystals** are strictly impossible in any periodic Bravais lattice: $\cos(72^\circ) = \frac{\sqrt{5}-1}{4} \implies 1 + 2\cos 72^\circ = \frac{1+\sqrt{5}}{2} \approx 1.618 \notin \mathbb{Z}$, and for $n \ge 7$, $1 &lt; 1 + 2\cos(2\pi/n) &lt; 3$ never hits the integer $2$ (except $n=6$)!
-
----
-
-**Part B: Why $7$ Systems $\times 4$ Centerings Collapses to Exactly $14$ Distinct Lattices**
-
-Combining the allowed rotational point groups with inversion yields the $7$ crystal systems above. Why doesn't placing extra points at Base ($C$), Body ($I$), or Face ($F$) centers yield $7 \times 4 = 28$ lattices? Because many centered cells either **destroy the crystal system's defining symmetry** or **reduce identically to an already-counted smaller unit cell**! Checking each excluded case explicitly:
-
-1. **Triclinic ($P$ only):** With zero symmetry restrictions on $a,b,c,\alpha,\beta,\gamma$, adding $C$, $I$, or $F$ points simply defines a smaller valid skewed parallelepiped using half-diagonals as new primitive vectors $\vec{a}'_1, \vec{a}'_2, \vec{a}'_3$—still Triclinic $P$.
-2. **Cubic (only $P, I, F$; no $C$):** Placing centers *only* on the top/bottom ($z=0, a$) faces makes the $z$-axis inequivalent to $x$ and $y$, breaking the $3$-fold $[111]$ cube-diagonal rotations and dropping symmetry to **Tetragonal**!
-3. **Tetragonal (only $P, I$; no $C$ or $F$):**
-   - **Why no Base-Centered Tetragonal ($C$)?** Rotating the square $xy$-base by $45^\circ$ using new axes $\vec{a}'_1 = \frac{1}{2}(\vec{a}_1 + \vec{a}_2)$, $\vec{a}'_2 = \frac{1}{2}(\vec{a}_2 - \vec{a}_1)$, $\vec{a}'_3 = \vec{a}_3$ preserves $a' = b' = a/\sqrt{2} \neq c$ and all $90^\circ$ angles, eliminating the face center so it becomes **Tetragonal $P$**!
-   - **Why no Face-Centered Tetragonal ($F$)?** Applying the *exact same* $45^\circ$ rotation ($\vec{a}'_1 = \frac{1}{2}(\vec{a}_1 + \vec{a}_2)$, $\vec{a}'_2 = \frac{1}{2}(\vec{a}_2 - \vec{a}_1)$, $\vec{a}'_3 = \vec{a}_3$) turns the side-face centers $(\frac{a}{2}, 0, \frac{c}{2})$ and $(0, \frac{a}{2}, \frac{c}{2})$ directly into the **body center** $(\frac{1}{2}, \frac{1}{2}, \frac{1}{2})$ of the new $a'$-cell—so **FCT $\equiv$ BCT (Tetragonal $I$)**!
-4. **Monoclinic (only $P, C$; no $I$ or $F$):** Because $\beta \neq 90^\circ$ already tilts $\vec{a}_1$ and $\vec{a}_3$, redefining $\vec{a}'_1 = \vec{a}_1$ and $\vec{a}'_3 = \vec{a}_1 + \vec{a}_3$ (preserving $\alpha=\gamma=90^\circ$) transforms Monoclinic $I$ or $F$ into **Monoclinic $C$**!
-5. **Hexagonal &amp; Rhombohedral ($P$ and $R$ only):** Base/face centerings break $6$-fold or $3$-fold rotational symmetry, while body-centering a rhombohedron yields a primitive rhombohedral cell with modified $\alpha'$. *(Only Orthorhombic, having $3$ perpendicular unequal axes $a \neq b \neq c$, retains all $4$ distinct centerings $P, C, I, F$!)*
-
-Adding them up: $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ **Bravais lattices**.
+Summing the surviving centerings across the seven systems yields $3 + 2 + 4 + 1 + 1 + 2 + 1 = 14$.
 
   </div>
 </details>
 
 ---
 
-#### 1.4 Packing Fractions &amp; How Dense Real Crystals Pack
+#### Packing Fraction
 
-Given those $14$ geometric scaffolds, how tightly do real metallic atoms pack inside SC, BCC, and FCC cells if we model atoms as identical rigid spheres of radius $r$ touching their nearest neighbors?
+Modeling identical atoms as hard spheres of radius $r$ touching nearest neighbors inside a cubic cell of side $a$ measures how densely atoms fill space via $\text{PF} = \frac{(\text{atoms per cell}) \times \frac{4}{3}\pi r^3}{a^3}$.
 
-$$
-\text{Packing Fraction (PF)} = \frac{(\text{Atoms per cell}) \times \left(\frac{4}{3}\pi r^3\right)}{\text{Cell Volume } a^3}
-$$
-
-1. **Simple Cubic (SC, $1$ atom/cell):** Nearest neighbors sit along a cube edge ($a = 2r$):
-   $$
-   \text{PF}_{\text{SC}} = \frac{1 \times \frac{4}{3}\pi r^3}{(2r)^3} = \frac{\frac{4}{3}\pi r^3}{8r^3} = \frac{\pi}{6} \approx 52.4\%
-   $$
-   *(So nearly half of SC is empty void—which is why almost no pure metal crystallizes in SC, except polonium!)*
-2. **Body-Centered Cubic (BCC, $2$ atoms/cell):** Nearest neighbors sit along the body diagonal from $(0,0,0)$ to $(\frac{a}{2}, \frac{a}{2}, \frac{a}{2})$. Across the body diagonal of length $\sqrt{a^2 + a^2 + a^2} = \sqrt{3}a$, spheres touch as $r + 2r + r = 4r \implies a = \frac{4r}{\sqrt{3}}$:
-   $$
-   \text{PF}_{\text{BCC}} = \frac{2 \times \frac{4}{3}\pi r^3}{\left(\frac{4r}{\sqrt{3}}\right)^3} = \frac{\frac{8}{3}\pi r^3}{\frac{64}{3\sqrt{3}}r^3} = \frac{\sqrt{3}\pi}{8} \approx 68.0\%
-   $$
-3. **Face-Centered Cubic (FCC, $4$ atoms/cell):** Nearest neighbors touch along the face diagonal of length $\sqrt{a^2 + a^2} = \sqrt{2}a = 4r \implies a = 2\sqrt{2}r$:
-   $$
-   \text{PF}_{\text{FCC}} = \frac{4 \times \frac{4}{3}\pi r^3}{\left(2\sqrt{2}r\right)^3} = \frac{\frac{16}{3}\pi r^3}{16\sqrt{2}r^3} = \frac{\sqrt{2}\pi}{6} \approx 74.0\%
-   $$
-   This $74\%$ efficiency is the theoretical maximum density for equal spheres in 3D (shared with HCP).
-
----
-
-#### 1.5 Numbering the Crystals: Directions $[uvw]$, Miller Planes $(hkl)$ &amp; Spacing $d_{hkl}$
-
-Because crystals are **anisotropic**—sound speed, electrical conduction, and cleavage planes depend strongly on direction—physicists need a universal, scale-free coordinate language measured in units of the lattice parameters $(a, b, c)$ rather than meters. Here is the exact step-by-step procedure to number any crystal **direction**, **plane**, or **interplanar spacing**, followed by worked examples and a quick self-check quiz.
-
-##### Part A: Step-by-Step Procedure for Crystallographic Directions $[uvw]$
-
-<div class="ssp-box">
-
-1. **Choose the vector tail and head:** Place a convenient lattice point as the origin $(0,0,0)$. Read the coordinates of the vector's **tail** $(x_1, y_1, z_1)$ and **head** $(x_2, y_2, z_2)$ in fractional multiples of $(a, b, c)$. *(If the vector already starts at the origin, the tail is simply $(0,0,0)$.)*
-2. **Subtract tail from head:** Compute the vector components $(\Delta x, \Delta y, \Delta z) = (x_2 - x_1,\; y_2 - y_1,\; z_2 - z_1)$. Because directions depend only on orientation, any shifted parallel vector has the same direction indices.
-3. **Clear fractions &amp; reduce:** Multiply or divide $(\Delta x, \Delta y, \Delta z)$ by a common positive factor until you obtain the **smallest set of integers** $(u, v, w)$.
-4. **Enclose in square brackets $[uvw]$:** Write the integers without commas. Indicate negative components with an **overbar** (e.g. $[\bar{1}\,1\,0]$ instead of $[-1\,1\,0]$). Use angle brackets $\langle uvw \rangle$ for the entire symmetry-equivalent family (e.g. $\langle 100 \rangle = \{[100], [\bar{1}00], [010], [0\bar{1}0], [001], [00\bar{1}]\}$ in a cube).
-
-**Angle Formula (Cubic Crystals):** The angle $\theta$ between two directions $[uvw]$ and $[u'v'w']$ in a cubic lattice follows directly from the Euclidean dot product:
-$$
-\cos\theta = \frac{uu' + vv' + ww'}{\sqrt{u^2 + v^2 + w^2}\sqrt{u'^2 + v'^2 + w'^2}}
-$$
-
-</div>
-
-**Worked Examples — Directions $[uvw]$:**
-- **Example 1 (Fractional Vector from Origin):** A vector runs from $(0,0,0)$ to $(\frac{1}{2}, 1, 0)$ in units of $(a,b,c)$.
-  - Step 1–2: $\Delta = (\frac{1}{2}, 1, 0)$.
-  - Step 3: Multiply by $2$ to clear the fraction $\implies (1, 2, 0)$.
-  - Step 4: Direction is **$[1\,2\,0]$**.
-- **Example 2 (Non-Origin Tail &amp; Negative Component):** Find the direction pointing from $(1, 0, \frac{1}{2})$ to $(0, \frac{1}{2}, 1)$.
-  - Step 1–2: Subtract tail from head: $(0 - 1,\; \frac{1}{2} - 0,\; 1 - \frac{1}{2}) = (-1, \frac{1}{2}, \frac{1}{2})$.
-  - Step 3: Multiply by $2$ to clear fractions $\implies (-2, 1, 1)$.
-  - Step 4: Replace $-2$ with $\bar{2} \implies$ **$[\bar{2}\,1\,1]$**.
-- **Example 3 (Angle Between Cube Edge and Body Diagonal):** Find the angle between $[100]$ and $[111]$ in a cubic crystal:
+- Simple Cubic ($1$ atom/cell): nearest neighbors touch along the cube edge ($a = 2r$), giving $\text{PF} = \frac{\frac{4}{3}\pi r^3}{(2r)^3} = \frac{\pi}{6} \approx 52.4\%$.
+- Body-Centered Cubic ($2$ atoms/cell): nearest neighbors touch along the body diagonal ($\sqrt{3}a = 4r \implies a = \frac{4r}{\sqrt{3}}$), giving:
   $$
-  \cos\theta = \frac{1(1) + 0(1) + 0(1)}{\sqrt{1^2+0^2+0^2}\sqrt{1^2+1^2+1^2}} = \frac{1}{\sqrt{3}} \implies \theta = \arccos\!\left(\frac{1}{\sqrt{3}}\right) \approx 54.74^\circ
+  \text{PF}_{\text{BCC}} = \frac{2 \cdot \frac{4}{3}\pi r^3}{\left(4r/\sqrt{3}\right)^3} = \frac{\sqrt{3}\pi}{8} \approx 68.0\%
   $$
+- Face-Centered Cubic ($4$ atoms/cell): nearest neighbors touch across the face diagonal ($\sqrt{2}a = 4r \implies a = 2\sqrt{2}r$), yielding the tightest equal-sphere density in three dimensions:
+
+$$
+\boxed{\text{PF}_{\text{FCC}} = \frac{4 \cdot \frac{4}{3}\pi r^3}{\left(2\sqrt{2}r\right)^3} = \frac{\sqrt{2}\pi}{6} \approx 74.0\%}
+$$
 
 ---
 
-##### Part B: Step-by-Step Procedure for Miller Indices $(hkl)$ of Planes
+#### Numbering the Crystals
 
-<div class="ssp-box">
+<SspConcept
+  diagram="crystal-directions-only"
+  caption="Lattice vectors along cube edges, face diagonals, and body diagonals expressed in units of (a, b, c)."
+>
+  <p>Crystals behave differently along different directions—sound travels faster and faces cleave cleanly along densely packed rows. To label directions independently of sample size, measure the vector connecting a tail $(x_1, y_1, z_1)$ to a head $(x_2, y_2, z_2)$ in fractional multiples of $(a, b, c)$. Subtract tail from head to obtain $(\Delta x, \Delta y, \Delta z)$, scale by the smallest positive common factor to clear fractions into minimal integers $(u, v, w)$, and write without commas in square brackets as $[uvw]$ (with overbars such as $[\bar{1}\,1\,0]$ for negatives, and $\langle uvw \rangle$ for symmetry-equivalent families).</p>
+</SspConcept>
 
-1. **Check the origin:** Make sure the plane **does not pass through $(0,0,0)$**. If it does, shift the origin by one lattice translation (e.g. to $(1,0,0)$) or pick the next parallel plane in the stack.
-2. **Find axis intercepts:** Record where the plane cuts the $a, b, c$ axes as multiples $(x_0, y_0, z_0)$ of the lattice parameters $(a, b, c)$. If a plane runs **parallel** to an axis (never meeting it), its intercept is $\infty$.
-3. **Take reciprocals:** Invert each intercept to form $(1/x_0,\, 1/y_0,\, 1/z_0)$, using $\frac{1}{\infty} = 0$. *(Why reciprocals? To turn awkward infinities into clean zeros!)*
-4. **Clear fractions:** Multiply by the least common denominator to obtain integers $(h, k, l)$. *(Reduce to smallest integers for a lattice plane family; in X-ray diffraction, unreduced multiples like $(200)$ label harmonic sub-planes at half the spacing of $(100)$.)*
-5. **Enclose in parentheses $(hkl)$:** Write without commas, using overbars for negative intercepts (e.g. $(1\,\bar{1}\,0)$). Curly braces $\{hkl\}$ denote the symmetry-equivalent family of planes.
+For cubic crystals ($a = b = c, \ 90^\circ$), the angle $\theta$ between directions $[uvw]$ and $[u'v'w']$ follows from the Euclidean dot product:
 
+$$
+\boxed{\cos\theta = \frac{uu' + vv' + ww'}{\sqrt{u^2 + v^2 + w^2}\sqrt{u'^2 + v'^2 + w'^2}}}
+$$
+
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Indexing a Non-Origin Direction &amp; Angle</span>
+  A vector runs from tail $(1, 0, \tfrac{1}{2})$ to head $(0, \tfrac{1}{2}, 1)$ in units of $(a, b, c)$. Subtracting tail from head gives $(-1, \tfrac{1}{2}, \tfrac{1}{2})$. Multiplying by $2$ yields integers $(-2, 1, 1)$, denoted $[\bar{2}\,1\,1]$. Between cube edge $[100]$ and body diagonal $[111]$ in a cubic crystal, $\cos\theta = \frac{1}{\sqrt{1}\sqrt{3}} \implies \theta \approx 54.74^\circ$.
 </div>
 
-<SspDiagram
-  name="crystal-directions-examples"
-  size="wide"
-  caption="Left: Common crystallographic directions [100], [110], [111], and [120] inside a unit cube. Right: Key cubic Miller planes (100), (110), and (111) with their axis intercepts."
-/>
+<SspConcept
+  diagram="miller-planes-cubic"
+  caption="Primary cubic planes (100), (110), and (111) cutting the unit cell axes."
+>
+  <p>A crystal plane parallel to an axis would have an infinite intercept, so planes are indexed by reciprocals. Choose a plane not passing through the origin $(0,0,0)$ (or shift the origin by one lattice translation), read its intercepts $(x_0, y_0, z_0)$ in units of $(a, b, c)$, take reciprocals $(1/x_0, 1/y_0, 1/z_0)$ with $1/\infty = 0$, clear fractions to integers $(h, k, l)$, and enclose in parentheses as $(hkl)$ (overbars for negative intercepts; curly braces $\{hkl\}$ for equivalent families).</p>
+</SspConcept>
 
-**Worked Examples — Miller Planes $(hkl)$:**
-- **Example 4 (Parallel to Two Axes):** A cube's front face cuts the $a$-axis at $1a$ and runs parallel to both the $b$- and $c$-axes.
-  - Intercepts: $(1, \infty, \infty) \xrightarrow{\text{reciprocals}} (1/1, 1/\infty, 1/\infty) = (1, 0, 0) \implies$ **$(100)$**.
-- **Example 5 (Fractional Intercepts):** A plane cuts the axes at $x_0 = \frac{1}{2}a$, $y_0 = 1b$, and $z_0 = \frac{3}{4}c$.
-  - Intercepts: $(\frac{1}{2}, 1, \frac{3}{4})$.
-  - Reciprocals: $(2, 1, \frac{4}{3})$.
-  - Multiply by $3$ to clear fractions: $(6, 3, 4) \implies$ **$(6\,3\,4)$**.
-- **Example 6 (Plane Passing Through the Origin):** Find the Miller indices of the diagonal plane containing $(0,0,0)$, $(1,1,0)$, and $(0,0,1)$.
-  - Its equation in the original frame is $x - y = 0$. Because it passes through $(0,0,0)$, shift the origin to $(1,0,0)$ by setting $x' = x - 1$, $y' = y$, $z' = z$.
-  - The plane equation becomes $(x' + 1) - y' = 0 \implies y' - x' = 1$, giving intercepts $x'_0 = -1$, $y'_0 = +1$, and $z'_0 = \infty$ (parallel to the $z$-axis).
-  - Reciprocals: $(-1, 1, 0) \implies$ **$({\bar{1}}\,1\,0)$** (equivalent by flipping all signs to $(1\,\bar{1}\,0)$).
-
-<div class="ssp-table-wrap">
-  <table class="ssp-table">
-    <thead>
-      <tr>
-        <th>Notation</th>
-        <th>Meaning</th>
-        <th>Example</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>$[uvw]$</strong></td>
-        <td>One specific crystal <strong>direction</strong> vector</td>
-        <td>$[111]$ (one cube body diagonal)</td>
-      </tr>
-      <tr>
-        <td><strong>$\langle uvw \rangle$</strong></td>
-        <td>Symmetry-equivalent <strong>family of directions</strong></td>
-        <td>$\langle 111 \rangle$ (all 4 cube body diagonals &amp; opposites)</td>
-      </tr>
-      <tr>
-        <td><strong>$(hkl)$</strong></td>
-        <td>One set of parallel <strong>Miller planes</strong></td>
-        <td>$(110)$ (one diagonal plane stack)</td>
-      </tr>
-      <tr>
-        <td><strong>$\{hkl\}$</strong></td>
-        <td>Symmetry-equivalent <strong>family of planes</strong></td>
-        <td>$\{100\}$ (all 6 faces of a cube)</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Finding Miller Indices</span>
+  A plane cuts the axes at $x_0 = \tfrac{1}{2}a$, $y_0 = 1b$, and $z_0 = \tfrac{3}{4}c$. Taking reciprocals gives $(2, 1, \tfrac{4}{3})$. Clearing fractions by multiplying through by $3$ yields $(6\,3\,4)$. A diagonal plane containing $(0,0,0)$, $(1,1,0)$, and $(0,0,1)$ has equation $x - y = 0$; shifting the origin to $(1,0,0)$ via $x' = x - 1$ turns the equation into $y' - x' = 1$, giving intercepts $(-1, 1, \infty)$ and reciprocals $(\bar{1}\,1\,0)$.
 </div>
 
 ---
 
-##### Part C: Step-by-Step Procedure &amp; Derivation for Interplanar Spacing $d_{hkl}$
+#### Normal Distance Between Planes
 
-<SspDiagram
-  name="miller-plane-intercepts"
-  size="wide"
-  caption="First non-zero plane from the origin with intercepts (a/h, b/k, c/l) and normal distance d_hkl."
-/>
-
-###### Geometric Derivation of $d_{hkl}$ (Orthogonal Axes $\alpha=\beta=\gamma=90^\circ$)
-
-Place the origin $O(0,0,0)$ on one plane of the $(hkl)$ stack. The adjacent parallel plane has intercepts $\frac{a}{h}, \frac{b}{k}, \frac{c}{l}$, so its Cartesian equation is:
+<SspConcept
+  diagram="miller-plane-intercepts"
+  caption="Left: First non-zero (hkl) plane and its normal distance d_hkl from O. Right: Adjacent parallel plane cutting twice as far along every axis."
+>
+  <p>Place the origin $O(0,0,0)$ on one plane of an orthogonal crystal ($\alpha = \beta = \gamma = 90^\circ$). The nearest parallel $(hkl)$ plane intercepts the axes at $(a/h, b/k, c/l)$ and satisfies the Cartesian plane equation below.</p>
+</SspConcept>
 
 $$
 \frac{x}{a/h} + \frac{y}{b/k} + \frac{z}{c/l} = 1 \quad \Longleftrightarrow \quad \vec{N}\cdot\vec{r} = 1, \qquad \vec{N} = \left(\frac{h}{a}, \frac{k}{b}, \frac{l}{c}\right)
 $$
 
-Because $\vec{N}\cdot\vec{r} = 1$ holds for every point $\vec{r}$ on the plane, $\vec{N}$ is strictly perpendicular to the plane. Normalizing gives the unit normal $\hat{n} = \vec{N}/|\vec{N}|$. Projecting the intercept point $\vec{r}_A = (a/h, 0, 0)$ onto $\hat{n}$ directly yields the interplanar spacing $d_{hkl}$:
+Because $\vec{N}\cdot\vec{r} = 1$ holds everywhere on the plane, $\vec{N}$ is perpendicular to it, giving unit normal $\hat{n} = \vec{N}/|\vec{N}|$. Projecting any point on the plane, such as $\vec{r}_A = (a/h, 0, 0)$, onto $\hat{n}$ yields the perpendicular interplanar spacing $d_{hkl} = \vec{r}_A \cdot \hat{n}$:
 
 $$
-d_{hkl} = \vec{r}_A \cdot \hat{n} = \frac{a}{h}\cdot\frac{h/a}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}} = \boxed{\frac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}}
+\boxed{d_{hkl} = \frac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}} \qquad \xrightarrow{a=b=c} \qquad \boxed{d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}}
 $$
 
-###### How to Calculate $d_{hkl}$ in 4 Practical Steps
-
-<div class="ssp-box is-key">
-
-1. **Read off $(a, b, c)$ and $(h, k, l)$:** Identify the unit cell dimensions and the plane's Miller indices.
-2. **Select the crystal system formula:**
-   - **Cubic ($a=b=c$, $90^\circ$):** $d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$
-   - **Tetragonal ($a=b\neq c$, $90^\circ$):** $d_{hkl} = \dfrac{1}{\sqrt{\frac{h^2 + k^2}{a^2} + \frac{l^2}{c^2}}}$
-   - **Orthorhombic ($a\neq b\neq c$, $90^\circ$):** $d_{hkl} = \dfrac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}$
-   - *(Hexagonal note: $\frac{1}{d_{hkl}^2} = \frac{4}{3}\frac{h^2+hk+k^2}{a^2} + \frac{l^2}{c^2}$.)*
-3. **Substitute and simplify:** Evaluate the square root before dividing to keep units consistent (usually $\text{\AA}$ or $\text{nm}$).
-4. **Sanity check:** Higher Miller indices mean more planes sliced per unit cell, so $d_{hkl}$ must **shrink** as $h^2+k^2+l^2$ grows ($d_{100} > d_{110} > d_{111}$).
-
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Interplanar Spacing in Copper and Orthorhombic Lattices</span>
+  Copper is FCC with $a = 3.61\text{ Å}$:
+  $$
+  d_{111} = \frac{3.61\text{ Å}}{\sqrt{1^2 + 1^2 + 1^2}} \approx 2.08\text{ Å}, \qquad d_{220} = \frac{3.61\text{ Å}}{\sqrt{2^2 + 2^2 + 0^2}} \approx 1.28\text{ Å}
+  $$
+  An orthorhombic crystal with $a = 3.0\text{ Å}$, $b = 4.0\text{ Å}$, $c = 6.0\text{ Å}$ has $\frac{1}{d_{110}^2} = \frac{1}{9} + \frac{1}{16} = \frac{25}{144}\text{ Å}^{-2}$, giving $d_{110} = 2.40\text{ Å}$.
 </div>
 
-**Worked Examples — Interplanar Spacing $d_{hkl}$:**
-- **Example 7 (Cubic Copper, FCC):** Copper has lattice constant $a = 3.61\text{ \AA}$. Calculate $d_{111}$ and $d_{220}$:
-  $$
-  d_{111} = \frac{3.61\text{ \AA}}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{3.61}{\sqrt{3}} \approx 2.08\text{ \AA}, \qquad
-  d_{220} = \frac{3.61\text{ \AA}}{\sqrt{2^2 + 2^2 + 0^2}} = \frac{3.61}{\sqrt{8}} \approx 1.28\text{ \AA}
-  $$
-- **Example 8 (Orthorhombic Crystal):** An orthorhombic crystal has $a = 3.0\text{ \AA}$, $b = 4.0\text{ \AA}$, $c = 6.0\text{ \AA}$. Find $d_{110}$:
-  $$
-  \frac{1}{d_{110}^2} = \frac{1^2}{(3.0)^2} + \frac{1^2}{(4.0)^2} + \frac{0^2}{(6.0)^2} = \frac{1}{9} + \frac{1}{16} = \frac{25}{144}\text{ \AA}^{-2} \implies d_{110} = \frac{12}{5} = 2.40\text{ \AA}
-  $$
-
----
-
-##### Quick Check: Test Your Crystal Numbering
-
 <McqCard
-  questionNum="1"
   questionText={String.raw`A crystallographic vector in a cubic unit cell starts at tail $(1,\; \tfrac{1}{2},\; 0)$ and ends at head $(\tfrac{1}{2},\; 1,\; \tfrac{1}{2})$ in units of $(a, b, c)$. What are its direction indices?`}
   optA={String.raw`$[1\,1\,1]$`}
   optB={String.raw`$[\bar{1}\,1\,1]$`}
   optC={String.raw`$[\bar{1}\,2\,1]$`}
   optD={String.raw`$[1\,\bar{1}\,1]$`}
   correctOpt="B"
-  explanation={String.raw`Subtract tail from head: $(\frac{1}{2} - 1,\; 1 - \frac{1}{2},\; \frac{1}{2} - 0) = (-\frac{1}{2},\; \frac{1}{2},\; \frac{1}{2})$. Multiplying by $2$ clears fractions to $(-1, 1, 1)$, written in square brackets with an overbar as $[\bar{1}\,1\,1]$.`}
+  explanation={String.raw`Subtracting tail from head gives $(-\tfrac{1}{2},\; \tfrac{1}{2},\; \tfrac{1}{2})$. Multiplying by $2$ yields $(-1, 1, 1)$, written as $[\bar{1}\,1\,1]$.`}
 />
 
 <McqCard
-  questionNum="2"
   questionText={String.raw`A crystal plane intercepts the axes at $x_0 = \tfrac{1}{2}a$, $y_0 = -\tfrac{1}{3}b$, and runs parallel to the $c$-axis. What are its Miller indices $(hkl)$?`}
   optA={String.raw`$(2\,\bar{3}\,0)$`}
   optB={String.raw`$(3\,\bar{2}\,0)$`}
   optC={String.raw`$(2\,\bar{3}\,1)$`}
   optD={String.raw`$(\tfrac{1}{2},\; -\tfrac{1}{3},\; 0)$`}
   correctOpt="A"
-  explanation={String.raw`Write intercepts in units of $(a,b,c)$: $(\frac{1}{2},\; -\frac{1}{3},\; \infty)$. Taking reciprocals gives $(2,\; -3,\; 0)$ because $1/\infty = 0$. All three values are already integers, so the plane is $(2\,\bar{3}\,0)$.`}
+  explanation={String.raw`Taking reciprocals of $(\tfrac{1}{2},\; -\tfrac{1}{3},\; \infty)$ gives $(2, -3, 0)$, so the plane is $(2\,\bar{3}\,0)$.`}
 />
 
 <McqCard
-  questionNum="3"
-  questionText={String.raw`A simple cubic crystal has lattice parameter $a = 4.20\text{ \AA}$. What is the interplanar spacing $d_{221}$?`}
-  optA={String.raw`$0.47\text{ \AA}$`}
-  optB={String.raw`$1.40\text{ \AA}$`}
-  optC={String.raw`$2.10\text{ \AA}$`}
-  optD={String.raw`$4.20\text{ \AA}$`}
+  questionText={String.raw`A simple cubic crystal has lattice parameter $a = 4.20\text{ Å}$. What is the interplanar spacing $d_{221}$?`}
+  optA={String.raw`$0.47\text{ Å}$`}
+  optB={String.raw`$1.40\text{ Å}$`}
+  optC={String.raw`$2.10\text{ Å}$`}
+  optD={String.raw`$4.20\text{ Å}$`}
   correctOpt="B"
-  explanation={String.raw`For a cubic crystal, $d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$. Substituting $(h,k,l) = (2,2,1)$ gives $\sqrt{2^2 + 2^2 + 1^2} = \sqrt{9} = 3$, so $d_{221} = \dfrac{4.20\text{ \AA}}{3} = 1.40\text{ \AA}$.`}
+  explanation={String.raw`With $a = 4.20\text{ Å}$ and $\sqrt{2^2 + 2^2 + 1^2} = 3$, $d_{221} = 4.20 / 3 = 1.40\text{ Å}$.`}
 />
 
 ---
 
-#### 1.6 Next Question: How Can Anyone Prove Atoms Sit in These 14 Lattices? (X-Ray Diffraction)
+#### Probing the Lattice
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Experimental Question (1912)</span>
-  <strong>"Atoms are only ~1–3 Å apart—thousands of times smaller than the wavelength of visible light (~5000 Å). Even the best optical microscope blurs right past them. How can we experimentally <em>see</em> a Bravais lattice?"</strong>
+  <span class="ssp-question-kicker">Question</span>
+  Atoms sit roughly $1\text{–}3\text{ Å}$ apart, ten thousand times smaller than visible light waves. How can any experiment resolve spacing inside an opaque solid?
 </div>
 
-<div class="ssp-history">
-  <strong>Breakthrough Experiments (1912–1913):</strong> In <strong>1912</strong>, German physicist <strong>Max von Laue</strong> realized that if X-rays are electromagnetic waves of wavelength $\lambda \sim 1\text{ \AA}$, a periodic crystal should behave like a 3D optical diffraction grating! That same year, <strong>Walter Friedrich</strong> and <strong>Paul Knipping</strong> fired an X-ray beam at a copper sulfate crystal and recorded the first sharp spot pattern on a photographic plate—simultaneously proving both the wave nature of X-rays and the atomic periodicity of crystals. Within months in <strong>1913</strong>, <strong>William Henry Bragg</strong> and his 22-year-old son <strong>William Lawrence Bragg</strong> solved the first atomic crystal structures ($\text{NaCl}, \text{KCl}, \text{diamond}$) and reframed the geometry into Bragg's Law.
-</div>
-
-Physically, an incoming X-ray wave $\vec{E} = \vec{E}_0 e^{i(\vec{k}\cdot\vec{r}-\omega t)}$ shakes the light atomic electrons at frequency $\omega$ (massive nuclei barely move), making every atom re-radiate elastic spherical waves of the same wavelength ($|\vec{k}'| = |\vec{k}| = 2\pi/\lambda$). Two complementary ways compute where bright spots appear:
-
-##### (a) Bragg's Specular-Plane Picture ($2d\sin\theta = n\lambda$)
-
-<SspDiagram
-  name="bragg-law"
-  caption="Glancing-angle reflection from adjacent atomic planes separated by d, producing an extra optical path difference 2d sin θ."
+<ResearchMilestone
+  year="1912"
+  researcher="Max von Laue, Walter Friedrich & Paul Knipping"
+  photo="/images/researchers/laue.jpg"
+  paperTitle="Interferenz-Erscheinungen bei Röntgenstrahlen (Sitzungsberichte Bayer. Akad. Wiss.)"
+  knownBefore="Neither the wave nature of X-rays nor the physical reality of regular 3D atomic lattices inside crystals had been confirmed directly."
+  breakthrough="Aiming a narrow X-ray beam through copper sulfate produced sharp symmetric diffraction spots on photographic film—confirming both short-wavelength X-ray waves and periodic atomic lattices."
 />
 
-Modeling each $(hkl)$ atomic sheet as a partial mirror separated by spacing $d$ at glancing angle $\theta$, the beam reflecting off the second sheet travels extra path $\Delta = d\sin\theta + d\sin\theta = 2d\sin\theta$, giving constructive interference whenever:
+<ResearchMilestone
+  year="1913"
+  researcher="William Lawrence Bragg"
+  photo="/images/researchers/bragg.jpg"
+  paperTitle="The Structure of Some Crystals as Indicated by Their Diffraction of X-rays (Proc. R. Soc. A)"
+  paperUrl="https://doi.org/10.1098/rspa.1913.0083"
+  knownBefore="Laue spots were recorded geometrically in transmission, yet solving unknown crystal bases from complex patterns was difficult."
+  breakthrough="Modeling atomic layers as specular glancing mirrors separated by d yielded 2d sin θ = nλ, solving the first crystal structures including NaCl, KCl, and diamond."
+/>
+
+When an incoming X-ray wave $\vec{E} = \vec{E}_0 e^{i(\vec{k}\cdot\vec{r} - \omega t)}$ sweeps across a crystal, massive nuclei barely respond while light atomic electrons oscillate at frequency $\omega$ and re-radiate spherical waves of unchanged wavelength ($|\vec{k}'| = |\vec{k}| = 2\pi/\lambda$).
+
+##### Bragg Formulation
+
+<SspConcept
+  diagram="bragg-law"
+  caption="Incoming and reflected rays off parallel crystal planes spaced by d at glancing angle θ."
+>
+  <p>Modeling consecutive $(hkl)$ atomic sheets as weakly reflecting partial mirrors spaced by $d$, the ray penetrating to the second sheet travels extra path $\Delta = d\sin\theta + d\sin\theta = 2d\sin\theta$. Constructive interference occurs whenever that path difference equals an integer number of wavelengths:</p>
+</SspConcept>
 
 $$
 \boxed{2d\sin\theta = n\lambda}, \qquad n = 1, 2, 3, \dots
 $$
 
-##### (b) von Laue's Exact 3D Point-Scatterer Picture
+##### von Laue Formulation
 
-Bragg's shortcut *assumed* flat mirror-like planes. Von Laue treated every Bravais lattice site $\vec{R}$ independently as a point scatterer. Let incident direction $\hat{n}$ have wave vector $\vec{k} = \frac{2\pi}{\lambda}\hat{n}$, and scattered wave vector to a distant detector be $\vec{k}' = \frac{2\pi}{\lambda}\hat{n}'$. Comparing a scatterer at $\vec{r}_1$ with one at $\vec{r}_2 = \vec{r}_1 + \vec{R}$:
-- The incoming wave reaches $\vec{r}_2$ *later* by path $\vec{R}\cdot\hat{n}$.
-- The outgoing wave leaving $\vec{r}_1$ travels extra path $\vec{R}\cdot\hat{n}'$ toward the detector.
-
-Net path difference $\Delta = \vec{R}\cdot(\hat{n} - \hat{n}')$, corresponding to phase shift $\Delta\phi = \frac{2\pi}{\lambda}\Delta = \vec{R}\cdot(\vec{k} - \vec{k}')$. Summing amplitudes $\sum_{\vec{R}} e^{i(\vec{k}-\vec{k}')\cdot\vec{R}}$ over $10^{23}$ atoms gives zero unless every phase is an integer multiple of $2\pi$:
-
-<div class="ssp-box is-key">
-
-**von Laue Condition:** Setting $\Delta\vec{k} = \vec{k} - \vec{k}'$ (or $\vec{K} = \vec{k}' - \vec{k}$), constructive interference occurs if and only if:
+Treating each Bravais site $\vec{R}$ as an individual point scatterer without assuming mirror planes compares a ray scattered at $\vec{r}_2 = \vec{r}_1 + \vec{R}$ to one scattered at $\vec{r}_1$. With incident unit direction $\hat{n}$ ($\vec{k} = \frac{2\pi}{\lambda}\hat{n}$) and scattered direction $\hat{n}'$ ($\vec{k}' = \frac{2\pi}{\lambda}\hat{n}'$), the total path difference is $\Delta = \vec{R}\cdot(\hat{n} - \hat{n}')$, producing phase shift $\Delta\phi = \vec{R}\cdot(\vec{k} - \vec{k}')$. Summing $\sum_{\vec{R}} e^{i(\vec{k}-\vec{k}')\cdot\vec{R}}$ over $10^{23}$ sites cancels to zero unless every term adds in phase ($\Delta\phi = 2\pi m$):
 
 $$
-\vec{R}\cdot\Delta\vec{k} = 2\pi m \quad (m \in \mathbb{Z}) \qquad \Longleftrightarrow \qquad \boxed{e^{i(\vec{k} - \vec{k}')\cdot\vec{R}} = 1} \qquad \forall \vec{R}
+\boxed{e^{i(\vec{k} - \vec{k}')\cdot\vec{R}} = 1} \qquad \forall \vec{R}
 $$
-
-</div>
 
 ---
 
-#### 1.7 Deriving the Reciprocal Lattice &amp; Unifying Bragg with von Laue
+#### Reciprocal Lattice
 
-Notice the natural next question: *Which exact vectors $\vec{K}$ satisfy $e^{i\vec{K}\cdot\vec{R}} = 1$ for every Bravais lattice vector $\vec{R} = n_1\vec{a}_1 + n_2\vec{a}_2 + n_3\vec{a}_3$?* Let us **derive** this dual lattice (the **Reciprocal Lattice**, introduced conceptually in wave-space crystallography around Ewald 1913) straight from $e^{i\vec{K}\cdot\vec{R}} = 1$.
-
-Expand $\vec{K} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$ in an unknown basis $\{\vec{b}_1, \vec{b}_2, \vec{b}_3\}$. Requiring $\vec{K}\cdot\vec{R} = \sum_{i,j} k_i n_j (\vec{b}_i\cdot\vec{a}_j) \in 2\pi\mathbb{Z}$ for *all* integers $(n_1, n_2, n_3)$ and $(h, k, l)$ forces:
+To find every scattering vector $\vec{K} = \vec{k} - \vec{k}'$ satisfying $e^{i\vec{K}\cdot\vec{R}} = 1$ for all integer lattice coordinates $\vec{R} = n_1\vec{a}_1 + n_2\vec{a}_2 + n_3\vec{a}_3$, expand $\vec{K} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$. Requiring $\vec{K}\cdot\vec{R} \in 2\pi\mathbb{Z}$ for arbitrary integers $(n_1,n_2,n_3)$ forces the dual basis condition $\vec{b}_i \cdot \vec{a}_j = 2\pi\delta_{ij}$. Since $\vec{b}_1$ must be perpendicular to both $\vec{a}_2$ and $\vec{a}_3$, vector geometry requires $\vec{b}_1 = \alpha(\vec{a}_2 \times \vec{a}_3)$, and enforcing $\vec{b}_1\cdot\vec{a}_1 = 2\pi$ sets $\alpha = \frac{2\pi}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}$:
 
 $$
-\boxed{\vec{b}_i \cdot \vec{a}_j = 2\pi\delta_{ij}}
+\boxed{\vec{b}_1 = 2\pi\frac{\vec{a}_2 \times \vec{a}_3}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad \vec{b}_2 = 2\pi\frac{\vec{a}_3 \times \vec{a}_1}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad \vec{b}_3 = 2\pi\frac{\vec{a}_1 \times \vec{a}_2}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}}
 $$
 
-How do we solve this? Since $\vec{b}_1 \perp \vec{a}_2$ and $\vec{b}_1 \perp \vec{a}_3$, vector algebra forces $\vec{b}_1 = \alpha(\vec{a}_2 \times \vec{a}_3)$. Enforcing $\vec{b}_1\cdot\vec{a}_1 = 2\pi$ pins $\alpha = \frac{2\pi}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}$. Cycling indices yields the primitive reciprocal vectors:
+Taking the reciprocal of the reciprocal lattice recovers the original direct lattice ($\text{SC} \leftrightarrow \text{SC}$ of side $2\pi/a$; $\text{FCC} \leftrightarrow \text{BCC}$ of side $4\pi/a$), with reciprocal cell volume $v^* = (2\pi)^3/v$.
 
-<div class="ssp-box is-key">
+Every reciprocal vector $\vec{K}_{hkl} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$ (coprime $h,k,l$) is perpendicular to the $(hkl)$ real-space planes because its dot product with the in-plane edge vectors $\frac{\vec{a}_2}{k} - \frac{\vec{a}_1}{h}$ and $\frac{\vec{a}_3}{l} - \frac{\vec{a}_1}{h}$ vanishes via $\vec{b}_i\cdot\vec{a}_j = 2\pi\delta_{ij}$. Projecting intercept $\frac{\vec{a}_1}{h}$ along unit normal $\hat{n} = \vec{K}_{hkl}/|\vec{K}_{hkl}|$ gives $d_{hkl} = \frac{2\pi}{|\vec{K}_{hkl}|}$.
 
-$$
-\vec{b}_1 = 2\pi\frac{\vec{a}_2 \times \vec{a}_3}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad
-\vec{b}_2 = 2\pi\frac{\vec{a}_3 \times \vec{a}_1}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad
-\vec{b}_3 = 2\pi\frac{\vec{a}_1 \times \vec{a}_2}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}
-$$
+##### Equivalence Between Diffraction Views
 
-Note the direct–reciprocal duality: $\text{SC} \leftrightarrow \text{SC}$ (side $2\pi/a$), $\text{FCC} \leftrightarrow \text{BCC}$ (side $4\pi/a$), and reciprocal primitive cell volume $v^* = \frac{(2\pi)^3}{v}$.
-
-</div>
-
-##### Geometric Proof: Why Reciprocal Points Represent Families of Crystal Planes
-
-Take any reciprocal vector $\vec{K}_{hkl} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$ with coprime $(h,k,l)$:
-1. **$\vec{K}_{hkl}$ is perpendicular to the $(hkl)$ plane:** Two vectors spanning the $(hkl)$ plane are $\frac{\vec{a}_2}{k} - \frac{\vec{a}_1}{h}$ and $\frac{\vec{a}_3}{l} - \frac{\vec{a}_1}{h}$. Taking dot products with $\vec{K}_{hkl}$ via $\vec{b}_i\cdot\vec{a}_j = 2\pi\delta_{ij}$ gives $\frac{k}{k}(2\pi) - \frac{h}{h}(2\pi) = 0$ identically!
-2. **Exact length $|\vec{K}_{hkl}| = \frac{2\pi}{d_{hkl}}$:** Projecting intercept $\vec{r}_1 = \frac{\vec{a}_1}{h}$ onto unit normal $\hat{n} = \frac{\vec{K}_{hkl}}{|\vec{K}_{hkl}|}$ gives the interplanar spacing:
-   $$
-   d_{hkl} = \frac{\vec{a}_1}{h}\cdot\frac{\vec{K}_{hkl}}{|\vec{K}_{hkl}|} = \frac{2\pi}{|\vec{K}_{hkl}|} \implies \boxed{|\vec{K}_{hkl}| = \frac{2\pi}{d_{hkl}}}
-   $$
-
-##### Exact Proof That von Laue $\Longleftrightarrow$ Bragg
-
-<SspDiagram
-  name="bragg-laue-kspace"
-  caption="In reciprocal space, elastic scattering (|k'| = |k|) combined with k' − k = K places the tip of −k (or k) on the perpendicular bisector of K, forming a Bragg plane with glancing angle θ."
-/>
-
-1. By definition of the reciprocal lattice, $e^{i(\vec{k}-\vec{k}')\cdot\vec{R}} = 1 \iff \vec{k} - \vec{k}' = \vec{K}$ for some reciprocal lattice vector $\vec{K}$.
-2. Using elastic scattering ($|\vec{k}'| = |\vec{k}| = k$):
-   $$
-   k^2 = |\vec{k} - \vec{K}|^2 = k^2 - 2\vec{k}\cdot\vec{K} + K^2 \implies \boxed{\vec{k}\cdot\hat{K} = \frac{K}{2}}
-   $$
-   So diffraction occurs precisely when the tip of $\vec{k}$ lies on a **Bragg plane** (the perpendicular bisector of $\vec{K}$).
-3. In the isosceles triangle formed by $\vec{k}$, $\vec{k}'$, and $\vec{K}$ with glancing angle $\theta$, the base has length $K = 2k\sin\theta$. Since any reciprocal vector parallel to $\vec{K}_{hkl}$ is an integer multiple $\vec{K} = n\vec{K}_{hkl}$ of length $K = \frac{2\pi n}{d}$:
-   $$
-   2\left(\frac{2\pi}{\lambda}\right)\sin\theta = \frac{2\pi n}{d} \implies \boxed{2d\sin\theta = n\lambda}
-   $$
-Projecting $\vec{k}'-\vec{k} = \vec{K}$ onto $\vec{a}_1, \vec{a}_2, \vec{a}_3$ produces the equivalent **Three Laue Equations**: $\vec{a}_1\cdot(\vec{k}'-\vec{k}) = 2\pi h$, $\vec{a}_2\cdot(\vec{k}'-\vec{k}) = 2\pi k$, $\vec{a}_3\cdot(\vec{k}'-\vec{k}) = 2\pi l$.
+<SspConcept
+  diagram="bragg-laue-kspace"
+  caption="Elastic scattering |k'| = |k| with k' − k = K places k on the perpendicular bisector of K."
+>
+  <p>Combining $\vec{k} - \vec{k}' = \vec{K}$ with elastic scattering $|\vec{k}'| = |\vec{k}| = k$ yields $k^2 = |\vec{k} - \vec{K}|^2 = k^2 - 2\vec{k}\cdot\vec{K} + K^2$, or $\vec{k}\cdot\hat{K} = K/2$. Wave vectors satisfying diffraction terminate on the perpendicular bisector of $\vec{K}$ (a Bragg plane).</p>
+  <p>From the isosceles triangle of apex angle $2\theta$, the base length is $K = 2k\sin\theta$. Using $K = n K_{hkl} = 2\pi n/d$ and $k = 2\pi/\lambda$ immediately restores $2d\sin\theta = n\lambda$.</p>
+</SspConcept>
 
 ---
 
-#### 1.8 Ewald Sphere, Brillouin Zones &amp; Missing Peaks (The Structure Factor)
+#### Ewald Construction &amp; Structure Factor
 
-<SspDiagram
-  name="ewald-and-brillouin"
-  size="wide"
-  caption="Left: Ewald sphere of radius k = 2π/λ centered at −k and passing through the origin O; diffraction occurs wherever another reciprocal lattice point K lies on the sphere. Right: First Brillouin zone bounded by the innermost Bragg planes."
-/>
+<SspConcept
+  diagram="ewald-and-brillouin"
+  caption="Left: Ewald sphere of radius 2π/λ centered at −k. Right: First Brillouin zone enclosed by innermost Bragg planes."
+>
+  <p>Drawing a sphere of radius $k = 2\pi/\lambda$ centered at $-\vec{k}$ passing through the reciprocal origin $O$ shows that diffraction along $\vec{k}'$ occurs if and only if another reciprocal lattice vector $\vec{K}$ touches the sphere surface (giving rise to Laue polychromatic, rotating-crystal, and powder diffraction methods). The innermost enclosed region around $\vec{K}=\vec{0}$ defines the First Brillouin Zone.</p>
+</SspConcept>
 
-- **Ewald Sphere (1913):** Paul Peter Ewald turned the Laue equations into a visual tool: draw a sphere of radius $k = 2\pi/\lambda$ centered at $-\vec{k}$ passing through the origin $O$ of reciprocal space. A Bragg reflection along $\vec{k}'$ occurs **if and only if** another reciprocal point $\vec{K}$ touches the sphere surface (which is why experiments vary wavelength in the **Laue method**, rotate the crystal in the **rotating-crystal method**, or use all random grain orientations in **Debye–Scherrer powder diffraction**).
-- **First Brillouin Zone:** Léon Brillouin (1930) identified the central Wigner–Seitz cell of the reciprocal lattice bounded by the innermost Bragg planes (the **First Brillouin Zone**)—we will discover in Units 2 and 3 that *all* crystal wave mechanics lives inside this single zone!
-- **Wait—Why Are Some Predicted Bragg Peaks Missing? (Geometrical Structure Factor):**  
-  Real crystals often carry an $m$-atom **basis** inside each cell at offsets $\vec{d}_1, \dots, \vec{d}_m$. Even when all unit cells interfere constructively ($\Delta\vec{k} = \vec{K}$), atoms *within the same cell* can interfere destructively! Summing over the basis yields intensity $I_{\vec{K}} \propto |S_{\vec{K}}|^2$, where:
-  $$
-  S_{\vec{K}} = \sum_{j=1}^{m} f_j(\vec{K})\,e^{-i\vec{K}\cdot\vec{d}_j}, \qquad f_j(\vec{K}) = -\frac{1}{e}\int d^3r\,e^{-i\vec{K}\cdot\vec{r}}\,\rho_j(\vec{r})
-  $$
-  **Worked Check (BCC Extinction Rule):** Index monoatomic BCC (side $a$) as Simple Cubic with a 2-atom basis $\vec{d}_1 = \vec{0}$ and $\vec{d}_2 = \frac{a}{2}(\hat{x}+\hat{y}+\hat{z})$ and SC vectors $\vec{K} = \frac{2\pi}{a}(n_1\hat{x}+n_2\hat{y}+n_3\hat{z})$:
-  $$
-  S_{\vec{K}} = f(\vec{K})\Big(1 + e^{-i\pi(n_1+n_2+n_3)}\Big) = f(\vec{K})\Big[1 + (-1)^{n_1+n_2+n_3}\Big]
-  $$
-  Whenever $n_1 + n_2 + n_3$ is **odd**, $S_{\vec{K}} = 0$: the centered atom plane sits halfway between cube-face planes and cancels the peak completely—leaving only the **FCC reciprocal lattice** points!
+When each cell holds an $m$-atom basis at positions $\vec{d}_1, \dots, \vec{d}_m$, scattered waves from atoms inside the same cell interfere with relative phase $e^{-i\vec{K}\cdot\vec{d}_j}$, modulating diffraction peak intensity $I_{\vec{K}} \propto |S_{\vec{K}}|^2$ by the geometrical structure factor:
 
-<div class="ssp-next">
-  <strong>Where This Model Stops &amp; Next Question → Unit 2:</strong> We now know where atoms sit <em>on average</em> inside the 14 lattices and how X-rays measure them. Yet an immediate limitation jumps out: <strong>atoms are never frozen motionless!</strong> In fact, X-ray spots blur and weaken as a crystal heats up (the Debye–Waller effect). <em>What happens when atoms jiggle around their lattice sites—how do sound waves travel, and how does a crystal store heat?</em>
+$$
+\boxed{S_{\vec{K}} = \sum_{j=1}^{m} f_j(\vec{K})\,e^{-i\vec{K}\cdot\vec{d}_j}}, \qquad f_j(\vec{K}) = -\frac{1}{e}\int d^3r\,e^{-i\vec{K}\cdot\vec{r}}\,\rho_j(\vec{r})
+$$
+
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Systematic Absences in BCC</span>
+  Viewing monoatomic BCC (side $a$) as Simple Cubic with a two-atom basis $\vec{d}_1 = \vec{0}$ and $\vec{d}_2 = \frac{a}{2}(\hat{x}+\hat{y}+\hat{z})$ and SC reciprocal vectors $\vec{K} = \frac{2\pi}{a}(n_1\hat{x}+n_2\hat{y}+n_3\hat{z})$ gives $S_{\vec{K}} = f(\vec{K})[1 + (-1)^{n_1+n_2+n_3}]$. Odd sums cancel cleanly because the body-centered sheet sits halfway between cube-face planes and scatters out of phase by $\pi$, leaving only the FCC reciprocal lattice.
+</div>
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Rigid lattice geometry pins down equilibrium sites only on average. Heating a crystal softens and blurs diffraction peaks because ions oscillate continuously around their equilibrium coordinates, transmitting sound and storing thermal energy. How coupled oscillations organize across $10^{23}$ atoms—and why classical heat capacity fails near absolute zero—requires crystal dynamics.
+
 </div>

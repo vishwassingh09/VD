@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 275" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="drudeArrBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="drudeArrRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="drudeArrSlate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="230" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">
+    Drude Model: Random Collisions + Field-Induced Drift
+  </text>
+
+  <!-- Applied Electric Field arrow -->
+  <line x1="150" y1="46" x2="310" y2="46" stroke="#334155" stroke-width="2" marker-end="url(#drudeArrSlate)"/>
+  <text x="230" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Applied Electric Field E</text>
+
+  <!-- Fixed ion cores (3x4 grid) -->
+  <g fill="#f1f5f9" stroke="#64748b" stroke-width="1.6">
+    <circle cx="80" cy="95" r="10"/><circle cx="180" cy="95" r="10"/><circle cx="280" cy="95" r="10"/><circle cx="380" cy="95" r="10"/>
+    <circle cx="80" cy="155" r="10"/><circle cx="180" cy="155" r="10"/><circle cx="280" cy="155" r="10"/><circle cx="380" cy="155" r="10"/>
+    <circle cx="80" cy="215" r="10"/><circle cx="180" cy="215" r="10"/><circle cx="280" cy="215" r="10"/><circle cx="380" cy="215" r="10"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#475569" text-anchor="middle" dominant-baseline="central">
+    <text x="80" y="95">+</text><text x="180" y="95">+</text><text x="280" y="95">+</text><text x="380" y="95">+</text>
+    <text x="80" y="155">+</text><text x="180" y="155">+</text><text x="280" y="155">+</text><text x="380" y="155">+</text>
+    <text x="80" y="215">+</text><text x="180" y="215">+</text><text x="280" y="215">+</text><text x="380" y="215">+</text>
+  </g>
+
+  <!-- Zero-field trajectory (blue dashed) -->
+  <polyline
+    points="280,95 368,146 280,205 190,155 269,102"
+    fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"
+    marker-end="url(#drudeArrBlue)"/>
+
+  <!-- Field-biased curved trajectory shifting left (opposite to E) -->
+  <path
+    d="M 380,95 Q 325,118 280,145 Q 230,118 180,95 Q 125,148 88,205"
+    fill="none" stroke="#dc2626" stroke-width="2.4"
+    marker-end="url(#drudeArrRed)"/>
+
+  <!-- Drift arrow indicator -->
+  <line x1="255" y1="243" x2="115" y2="243" stroke="#dc2626" stroke-width="2" marker-end="url(#drudeArrRed)"/>
+  <text x="185" y="261" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">
+    Net Electron Drift v_drift = -(e tau / m) E
+  </text>
+
+  <!-- Zero-field label -->
+  <text x="372" y="246" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">
+    E = 0 path (zero net drift)
+  </text>
+</svg>

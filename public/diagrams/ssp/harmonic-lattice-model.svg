@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 235" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="harmArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,1 L5,3 L0,5 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="230" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">
+    Equilibrium Bravais Sites R vs. Displaced Ions r(R) = R + u(R)
+  </text>
+
+  <!-- Vertical dashed equilibrium guides -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="75" y1="56" x2="75" y2="195"/>
+    <line x1="175" y1="56" x2="175" y2="195"/>
+    <line x1="275" y1="56" x2="275" y2="195"/>
+    <line x1="375" y1="56" x2="375" y2="195"/>
+  </g>
+
+  <!-- Top equilibrium row -->
+  <text x="28" y="76" font-size="10.5" font-weight="600" fill="#475569">At rest</text>
+  <line x1="75" y1="72" x2="375" y2="72" stroke="#cbd5e1" stroke-width="2"/>
+  <g fill="#e2e8f0" stroke="#64748b" stroke-width="1.5">
+    <circle cx="75" cy="72" r="9"/><circle cx="175" cy="72" r="9"/>
+    <circle cx="275" cy="72" r="9"/><circle cx="375" cy="72" r="9"/>
+  </g>
+  <text x="125" y="60" text-anchor="middle" font-size="10.5" fill="#64748b">a</text>
+
+  <!-- Harmonic springs in displaced row (zig-zag polylines) -->
+  <polyline points="96,154 106,147 115,161 124,147 133,161 142,147 148,154" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <polyline points="168,154 182,147 196,161 210,147 224,161 238,147 252,161 266,147 279,154" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <polyline points="299,154 310,147 320,161 330,147 340,161 350,147 356,154" fill="none" stroke="#475569" stroke-width="1.6"/>
+
+  <!-- Vibrating ions r = R + u(R) -->
+  <text x="28" y="158" font-size="10.5" font-weight="600" fill="#1d4ed8">Vibrating</text>
+  <g fill="#dbeafe" stroke="#1d4ed8" stroke-width="2">
+    <circle cx="88" cy="154" r="10"/>
+    <circle cx="158" cy="154" r="10"/>
+    <circle cx="289" cy="154" r="10"/>
+    <circle cx="366" cy="154" r="10"/>
+  </g>
+  <g font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle" dominant-baseline="central">
+    <text x="88" y="154">M</text><text x="158" y="154">M</text>
+    <text x="289" y="154">M</text><text x="366" y="154">M</text>
+  </g>
+
+  <!-- Displacement arrows u(R) -->
+  <line x1="75" y1="130" x2="87" y2="130" stroke="#dc2626" stroke-width="1.8" marker-end="url(#harmArr)"/>
+  <line x1="175" y1="130" x2="159" y2="130" stroke="#dc2626" stroke-width="1.8" marker-end="url(#harmArr)"/>
+  <line x1="275" y1="130" x2="288" y2="130" stroke="#dc2626" stroke-width="1.8" marker-end="url(#harmArr)"/>
+  <line x1="375" y1="130" x2="367" y2="130" stroke="#dc2626" stroke-width="1.8" marker-end="url(#harmArr)"/>
+
+  <text x="83" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">u₁</text>
+  <text x="166" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">u₂</text>
+  <text x="282" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">u₃</text>
+  <text x="371" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">u₄</text>
+
+  <!-- Lattice coordinates bottom -->
+  <g font-size="10.5" fill="#475569" text-anchor="middle">
+    <text x="75" y="210">R₁</text><text x="175" y="210">R₂</text>
+    <text x="275" y="210">R₃</text><text x="375" y="210">R₄</text>
+  </g>
+</svg>

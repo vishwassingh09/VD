@@ -1,0 +1,83 @@
+---
+title: "Quantum Mechanics"
+tab: "journey"
+sectionId: "journey-qm"
+group: "IV. Relativity & Quantum Mechanics"
+order: 9
+---
+import ResearchMilestone from '../../../components/ResearchMilestone.astro';
+
+## Matrix &amp; Wave Quantum Mechanics
+
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Question</span>
+  If an electron travels as a wave of wavelength $\lambda = h/p$, what differential equation tells that wave how to evolve inside atoms, reflect off walls, or tunnel through barriers—and why cannot position and momentum be sharp at once?
+</div>
+
+<ResearchMilestone
+  year="1925"
+  researcher="Werner Heisenberg"
+  paperTitle="Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen"
+  paperUrl="https://doi.org/10.1007/BF01328377"
+  knownBefore="Classical electron orbits inside atoms had never been observed directly and repeatedly failed on multi-electron spectra."
+  breakthrough="Discarding classical trajectories altogether, Heisenberg organized observable transition frequencies and amplitudes into non-commuting matrices obeying xp − px = iℏ."
+/>
+
+<ResearchMilestone
+  year="1926"
+  researcher="Erwin Schrödinger"
+  photo="/images/researchers/schrodinger.jpg"
+  paperTitle="Quantisierung als Eigenwertproblem"
+  paperUrl="https://doi.org/10.1002/andp.19263840404"
+  knownBefore="De Broglie's phase waves had no general partial differential equation governing arbitrary potential wells or time evolution."
+  breakthrough="Schrödinger formulated the linear matter-wave eigenvalue equation governing bound states and time evolution, matching hydrogen orbitals identically while Born interpreted |ψ|² as probability density."
+/>
+
+---
+
+### Symmetry Generators as Operators
+
+Time translation generates energy and space translation generates momentum via Noether's theorem. Acting on a complex plane wave $\psi(x, t) = e^{i(kx - \omega t)}$ using de Broglie relations $p = \hbar k$ and $E = \hbar\omega$:
+
+$$
+i\hbar\frac{\partial}{\partial t}\psi = (\hbar\omega)\psi = E\psi, \qquad -i\hbar\nabla\psi = (\hbar\vec{k})\psi = \vec{p}\psi
+$$
+
+Promoting classical observables to linear operators $E \to i\hbar\partial_t$ and $\hat{\mathbf{p}} \to -i\hbar\nabla$ generates fundamental canonical non-commutativity:
+
+$$
+\boxed{[\hat{x}, \hat{p}_x] = i\hbar}, \qquad \Delta x\,\Delta p_x \ge \frac{\hbar}{2}
+$$
+
+Sharp spatial localization requires superposing a broad Fourier spectrum of wave numbers $k = p/\hbar$, making uncertainty an intrinsic property of wave mechanics rather than measurement clumsiness.
+
+---
+
+### Wave Evolution &amp; Probability Conservation
+
+Substituting quantum energy and momentum operators into classical non-relativistic energy $E = \frac{p^2}{2m} + V(\mathbf{r})$ yields the time-dependent Schrödinger equation and its complex conjugate (for real potentials $V$):
+
+$$
+\boxed{i\hbar \frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m} \nabla^2 \psi + V(\mathbf{r})\psi}
+$$
+
+Evaluating the time derivative of Born probability density $\rho = \psi^*\psi \ge 0$ yields exact local probability conservation:
+
+$$
+\frac{\partial \rho}{\partial t} = \psi^*\frac{\partial\psi}{\partial t} + \frac{\partial\psi^*}{\partial t}\psi = \frac{i\hbar}{2m}\nabla\cdot\big(\psi^*\nabla\psi - \psi\nabla\psi^*\big) \implies \boxed{\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{j} = 0}
+$$
+
+where probability current density $\mathbf{j} = -\frac{i\hbar}{2m}(\psi^*\nabla\psi - \psi\nabla\psi^*)$ keeps total probability strictly positive and conserved.
+
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Particle Confined in a Width-L Infinite Well</span>
+  Enforcing $\psi(0) = \psi(L) = 0$ inside zero potential quantizes standing waves via $k_n L = n\pi$ ($n = 1, 2, 3, \dots$), locking energy levels to $E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{n^2 \pi^2 \hbar^2}{2mL^2}$ and guaranteeing a non-zero zero-point ground energy $E_1 &gt; 0$.
+</div>
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Non-relativistic wave mechanics ignores two vast regimes: macroscopic aggregates of $10^{23}$ interacting electrons and ions inside solids, and relativistic particle speeds ($v \to c$) where energy-momentum satisfies $E^2 = p^2c^2 + m^2c^4$ instead of $p^2/2m$.
+
+</div>

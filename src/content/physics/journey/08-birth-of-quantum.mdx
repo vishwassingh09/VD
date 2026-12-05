@@ -1,0 +1,115 @@
+---
+title: "Photons, Nuclei & Matter Waves"
+tab: "journey"
+sectionId: "journey-quantum-birth"
+group: "IV. Relativity & Quantum Mechanics"
+order: 8
+---
+import SspConcept from '../../../components/SspConcept.astro';
+import ResearchMilestone from '../../../components/ResearchMilestone.astro';
+
+## Photons, Atomic Nuclei &amp; Matter Waves
+
+<div class="ssp-question">
+  <span class="ssp-question-kicker">Question</span>
+  Why does a glowing oven shift from red to white without pouring out infinite ultraviolet radiation—and why do excited atoms emit razor-sharp colored lines instead of a smooth rainbow?
+</div>
+
+<ResearchMilestone
+  year="1901"
+  researcher="Max Planck"
+  photo="/images/researchers/planck.jpg"
+  paperTitle="Ueber das Gesetz der Energieverteilung im Normalspectrum"
+  paperUrl="https://doi.org/10.1002/andp.19013090310"
+  knownBefore="Classical equipartition assigned k_B T to infinitely many short-wavelength cavity modes, predicting diverging ultraviolet glow."
+  breakthrough="Restricting cavity wall oscillators to exchange radiant energy only in integer packets E = nhν suppressed high-frequency modes exponentially and matched blackbody measurements cleanly."
+/>
+
+<ResearchMilestone
+  year="1905"
+  researcher="Albert Einstein"
+  photo="/images/researchers/einstein.png"
+  paperTitle="Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt"
+  paperUrl="https://doi.org/10.1002/andp.19053220607"
+  knownBefore="Maxwell's wave theory predicted intense red light should eject electrons from metal surfaces just as readily as dim ultraviolet light."
+  breakthrough="Einstein proposed electromagnetic radiation itself consists of localized energy quanta (photons) of energy hν, explaining the frequency threshold for photoemission."
+/>
+
+<ResearchMilestone
+  year="1911"
+  researcher="Ernest Rutherford"
+  photo="/images/researchers/rutherford.jpg"
+  paperTitle="The Scattering of α and β Particles by Matter and the Structure of the Atom"
+  paperUrl="https://doi.org/10.1080/14786440508637080"
+  knownBefore="Atoms were pictured as diffuse positively charged spheres with embedded electrons (the plum-pudding model)."
+  breakthrough="Wide-angle deflection of alpha particles off gold foil proved nearly all atomic mass and positive charge sit inside a tiny nucleus (~10⁻¹⁵ m)."
+/>
+
+<ResearchMilestone
+  year="1913"
+  researcher="Niels Bohr"
+  photo="/images/researchers/bohr.jpg"
+  paperTitle="On the Constitution of Atoms and Molecules"
+  paperUrl="https://doi.org/10.1080/14786441308634955"
+  knownBefore="Classical electrodynamics predicted an orbiting nuclear electron would spiral into the nucleus and radiate away its energy in ~10⁻¹¹ s."
+  breakthrough="Quantizing electron orbital angular momentum to L = nℏ reproduced hydrogen's discrete spectral lines and atomic radius from fundamental constants."
+/>
+
+<ResearchMilestone
+  year="1924"
+  researcher="Louis de Broglie"
+  photo="/images/researchers/broglie.jpg"
+  paperTitle="Recherches sur la théorie des quanta"
+  paperUrl="https://doi.org/10.1051/anphys/192510030022"
+  knownBefore="Photons showed particle momentum p = h/λ, while electrons were treated exclusively as point particles with no explanation for Bohr's integer orbits."
+  breakthrough="De Broglie proposed every massive particle carries matter wavelength λ = h/p so stationary Bohr orbits correspond to integer standing waves 2πr = nλ—confirmed by Davisson–Germer nickel diffraction (1927)."
+/>
+
+---
+
+### Quantized Light &amp; the Photoelectric Threshold
+
+Bright light increases photon count without increasing single-photon energy. Only radiation exceeding cutoff work function $\phi$ ejects bound electrons cleanly, giving maximum kinetic energy:
+
+$$
+\boxed{K_{\max} = h\nu - \phi}, \qquad h \approx 6.626 \times 10^{-34}\text{ J}\cdot\text{s}
+$$
+
+Each photon delivers quantum energy $h\nu$ and linear momentum $p = h/\lambda = \hbar k$ in an instantaneous single interaction.
+
+---
+
+### Nuclear Atoms &amp; Stationary Spectra
+
+Scattering experiments confined atomic positive charge inside a femtometer core, where classical radiation damping failed immediately. Quantizing circular angular momentum via $m v r = n\hbar$ ($n = 1, 2, 3, \dots$) restricted hydrogen electrons to discrete energy rungs:
+
+$$
+E_n = -\frac{13.6\text{ eV}}{n^2}, \qquad h\nu = E_i - E_f
+$$
+
+---
+
+### Matter Waves &amp; Crystal Diffraction
+
+<SspConcept
+  diagram="/diagrams/ssp/bragg-law.svg"
+  caption="Glancing-angle wave reflection off atomic crystal planes—used by Davisson and Germer in 1927 to prove electrons diffract exactly like waves."
+>
+
+Assigning every moving mass $m$ with momentum $p$ an associated matter wavelength:
+
+$$
+\boxed{\lambda = \frac{h}{p}}
+$$
+
+explained quantization naturally as wave closure around circular paths ($2\pi r = n\lambda$). When Clinton Davisson and Lester Germer directed $54\text{ eV}$ electrons onto single-crystal nickel in 1927, the electron de Broglie wavelength $\lambda \approx 1.67\text{ Å}$ matched crystal lattice plane spacings and produced crisp Bragg interference maxima.
+
+</SspConcept>
+
+<div class="ssp-limitations">
+
+#### Limitations
+
+Bohr quantization and standing wave counting captured hydrogen's energy levels, yet broke down for multi-electron atoms, covalent bonds, and tunneling barriers because physics still lacked a true dynamical wave equation for matter waves.
+
+</div>

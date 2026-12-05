@@ -41,8 +41,8 @@ import { MATERIALS_ARCHIVE } from '../../data/materialsArchive';
         <div class="ssp-material-body">
           <div class="ssp-material-kicker">{item.category}</div>
           <h6 class="ssp-material-name">{item.name}</h6>
-          <p class="ssp-material-examples"><strong>Examples:</strong> {item.examples}</p>
-          <p class="ssp-material-bonding"><strong>Bonding:</strong> {item.bonding}</p>
+          <p class="ssp-material-examples">Examples: {item.examples}</p>
+          <p class="ssp-material-bonding">Bonding: {item.bonding}</p>
 
           <ul class="ssp-material-props">
             {item.properties.map((prop) => (
@@ -51,9 +51,9 @@ import { MATERIALS_ARCHIVE } from '../../data/materialsArchive';
           </ul>
 
           <div class="ssp-material-meta">
-            <p><strong>Earth Origin:</strong> {item.earthOrigin}</p>
-            <p><strong>Early Chemical Clues:</strong> {item.earlyIdentification}</p>
-            <p class="ssp-material-predict"><strong>Predictability:</strong> {item.predictability}</p>
+            <p>Earth Origin: {item.earthOrigin}</p>
+            <p>Early Chemical Clues: {item.earlyIdentification}</p>
+            <p class="ssp-material-predict">Predictability: {item.predictability}</p>
           </div>
         </div>
       </article>
@@ -81,8 +81,9 @@ import { MATERIALS_ARCHIVE } from '../../data/materialsArchive';
 
 .ssp-archive-title {
   margin: 0 0 4px;
-  font-family: var(--vd-serif, Georgia, serif);
+  font-family: var(--vd-sans, sans-serif);
   font-size: 1.12em;
+  font-weight: 700;
   color: var(--vd-ink, #0f172a);
 }
 
@@ -201,8 +202,9 @@ import { MATERIALS_ARCHIVE } from '../../data/materialsArchive';
 
 .ssp-material-name {
   margin: 0;
-  font-family: var(--vd-serif, Georgia, serif);
-  font-size: 1.12em;
+  font-family: var(--vd-sans, sans-serif);
+  font-size: 1.08em;
+  font-weight: 700;
   color: var(--vd-ink, #0f172a);
 }
 

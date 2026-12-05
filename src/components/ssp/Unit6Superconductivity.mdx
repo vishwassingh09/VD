@@ -1,136 +1,146 @@
-import SspDiagram from '../SspDiagram.astro';
+import SspConcept from '../SspConcept.astro';
+import McqCard from '../McqCard.astro';
+import ResearchMilestone from '../ResearchMilestone.astro';
 
-### Unit 6: Superconductivity
+### Superconductivity &amp; Magnetic Screening
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Guiding Question (Beyond Ordinary Resistance)</span>
-  <strong>"According to Drude theory and phonon scattering, real metals always contain lattice defects and impurities, so electrical resistance should level off at a small constant value as $T \to 0$. What actually happens in the lab near absolute zero—could resistance ever plunge suddenly to zero?"</strong>
+  <span class="ssp-question-kicker">Question</span>
+  Real metals always hold lattice impurities, so Drude resistance should settle onto a small constant floor as $T \to 0$. What actually happens in the laboratory near liquid-helium temperatures—can electrical resistance ever vanish abruptly to zero?
 </div>
-
-<div class="ssp-history">
-  <strong>Experimental Milestones (1911–1957):</strong> In <strong>1908</strong>, Dutch physicist <strong>Heike Kamerlingh Onnes</strong> became the first person in history to liquefy helium ($4.2\text{ K}$), opening the ultra-cold frontier. Testing ultra-pure mercury in <strong>1911</strong> to see whether resistance gently froze out or dipped to a constant impurity plateau, Onnes watched the resistance vanish abruptly below $T_c \approx 4.2\text{ K}$! For two decades people thought superconductors were simply metals with $\rho = 0$—until <strong>1933</strong>, when <strong>Walther Meissner</strong> and <strong>Robert Ochsenfeld</strong> proved superconductors actively <em>expel</em> pre-existing magnetic fields. In <strong>1935</strong>, <strong>Fritz</strong> and <strong>Heinz London</strong> formulated the magnetic screening depth $\lambda_L$, and in <strong>1957</strong> <strong>Alexei Abrikosov</strong> predicted quantized flux vortices defining Type II superconductors (the same year Bardeen, Cooper, and Schrieffer unveiled the microscopic BCS electron-pairing theory).
-</div>
-
-Below, we trace which elements and pressurized insulators enter this phase, prove mathematically why a superconductor differs fundamentally from a hypothetical $\rho = 0$ perfect conductor, derive the London screening law $\nabla^2\vec{B} = \vec{B}/\lambda_L^2$, and classify Type I versus Type II critical fields.
 
 ---
 
-#### 6.1 Occurrence, Material Trends &amp; Metallization Under Pressure
+#### Elements, Pressure &amp; Experimental Thresholds
 
-Superconductivity is surprisingly widespread across the periodic table—once the right electronic conditions are met:
-
-- **Pure Elements at Ambient Pressure:** At atmospheric pressure, **$33$ pure chemical elements** become superconducting below material-specific critical temperatures $T_c$ (with niobium $\text{Nb}$ having the highest elemental ambient value at $T_c \approx 9.3\text{ K}$, alongside classic early examples $\text{Hg}, \text{Pb}, \text{Sn}, \text{Al}, \text{In}, \text{Ta}, \text{V}$).
-- **The Paradox of Noble Metals ($\text{Cu}, \text{Ag}, \text{Au}$):** Paradoxically, the best normal room-temperature conductors—gold, silver, and copper—do **not** become superconducting down to microkelvin temperatures! Why? In normal metals, strong electron–phonon coupling raises room-temperature resistance; in the BCS quantum mechanism, that same electron–phonon interaction mediates an effective attraction binding electrons into **Cooper pairs**. Metals with extremely weak electron–phonon coupling conduct wonderfully at room temperature yet lack the pairing glue needed for superconductivity.
-- **Magnetic Elements ($\text{Fe}, \text{Co}, \text{Ni}, \text{Cr}, \text{Mn}$):** Ferromagnetic and antiferromagnetic transition metals also avoid conventional superconductivity at ambient pressure because strong magnetic exchange fields tend to align spins parallel and break spin-singlet Cooper pairs apart.
-- **Metallization Under High Pressure:** Many elements that are semiconductors ($\text{Si}, \text{Ge}, \text{Se}, \text{Te}$) or even insulators at ambient pressure compress under extreme hydrostatic pressure so that neighboring electron orbitals overlap, band gaps close, the crystal metallizes, and superconductivity emerges.
-
----
-
-#### 6.2 Three Defining Features &amp; Perfect Conductor vs. Superconductor
-
-<div class="ssp-box is-key">
-
-Every true superconductor exhibits **three fundamental properties** (the third in standard conventional materials):
-
-1. **Zero DC Resistivity:** Persistent electrical currents induced in a closed superconducting ring circulate for years with zero measurable decay ($\rho &lt; 10^{-25}\ \Omega\cdot\text{m}$).
-2. **Perfect Diamagnetism (The Meissner–Ochsenfeld Effect):** Inside the bulk of a superconductor below $T_c$, the magnetic induction vanishes identically ($\vec{B} = \vec{0}$), *regardless* of whether the magnetic field was applied before or after cooling through $T_c$.
-3. **Superconducting Energy Gap $2\Delta$:** An energy gap of full width $2\Delta(T)$ opens symmetrically around the Fermi energy $E_F$, preventing low-energy single-particle scattering and rising smoothly as $T \to 0$ (except in rare magnetic-impurity *gapless* regimes).
-
-</div>
-
-##### Why Zero Resistance Alone Does NOT Imply the Meissner Effect
-
-Consider a hypothetical classical **"perfect conductor"** defined solely by having $\rho = 0$ ($\sigma = \infty$). In Ohm's law $\vec{E} = \rho\vec{J}$, letting $\rho \to 0$ at finite current forces the electric field inside the bulk to vanish ($\vec{E} = \vec{0}$). Substituting $\vec{E} = \vec{0}$ into Faraday's law of induction immediately locks the magnetic field in time:
-
-$$
-\vec{\nabla}\times\vec{E} = -\frac{1}{c}\frac{\partial\vec{B}}{\partial t} \implies \frac{\partial\vec{B}}{\partial t} = \vec{0} \qquad (\text{perfect conductor})
-$$
-
-Think about what $\partial\vec{B}/\partial t = \vec{0}$ implies if you take that hypothetical perfect conductor above $T_c$, place it in an external field $\vec{H}_0$, and *cool* it below $T_c$ (**field-cooled protocol**):
-- Because the field $\vec{B}_{\text{inside}} = \vec{H}_0$ was already present before $\rho$ hit zero, $\partial\vec{B}/\partial t = \vec{0}$ **traps the magnetic flux permanently inside**! If you later switch off $\vec{H}_0$, induced eddy currents *maintain* $\vec{B} = \vec{H}_0$ forever. Thus a mere $\rho = 0$ metal would be path-dependent (its state at $T &lt; T_c, H$ depends on whether you cooled first or applied the field first).
-- A **real superconductor** behaves completely differently: whether you cool in zero field and then switch on $\vec{H}_0$, OR place it in $\vec{H}_0$ while normal and *then* cool below $T_c$, the superconductor spontaneously generates surface screening currents that cancel $\vec{B}_{\text{inside}}$ completely ($\vec{B} = \vec{0}$ inside the bulk!). Because the final state depends *only* on $(T, H)$ and never on history, **the superconducting phase is a reversible thermodynamic state of matter**.
-
-<SspDiagram
-  name="sc-gap-and-phase"
-  size="wide"
-  caption="Left: Opening of the superconducting energy gap 2Δ centered at E_F. Right: Magnetic H–T phase diagram comparing Type I (single H_c) and Type II (H_c1, H_c2 enclosing the Abrikosov vortex state)."
+<ResearchMilestone
+  year="1911"
+  researcher="Heike Kamerlingh Onnes"
+  photo="/images/researchers/onnes.jpg"
+  paperTitle="Further Experiments with Liquid Helium: On the Change of Electrical Resistance of Pure Metals at Very Low Temperatures"
+  knownBefore="Cryogenic physicists debated whether metal resistivity near 0 K plateaus at an impurity floor or climbs infinitely as electrons freeze onto ions."
+  breakthrough="Measuring purified mercury in liquid helium, Onnes watched electrical resistance plunge to immeasurably zero below T_c ≈ 4.2 K—discovering superconductivity."
 />
 
-**Experimental Destabilizers &amp; Thermal Transport:** Superconductivity is destroyed by exceeding any of three thresholds: (1) temperature $T &gt; T_c$, (2) magnetic field above the critical field, or (3) electrical current exceeding a critical current $I_c$ whose self-generated magnetic field reaches the critical field (**Silsbee's rule**). High-frequency electromagnetic waves with photon energy $\hbar\omega &gt; 2\Delta$ also break Cooper pairs directly. Furthermore, superconductors are poor thermal conductors at low $T$ and exhibit **zero Peltier heat transport**, confirming experimentally that the supercurrent condensate carries **zero entropy**.
+<ResearchMilestone
+  year="1933"
+  researcher="Walther Meissner &amp; Robert Ochsenfeld"
+  photo="/images/researchers/meissner.jpg"
+  paperTitle="Ein neuer Effekt bei Eintritt der Supraleitfähigkeit (Naturwissenschaften)"
+  paperUrl="https://doi.org/10.1007/BF01504252"
+  knownBefore="For twenty years, superconductors were assumed to be merely ordinary perfect conductors with ρ = 0 obeying Lenz's law."
+  breakthrough="Cooling tin and lead cylinders inside an applied magnetic field, Meissner and Ochsenfeld observed the field expelled completely from the interior—proving superconductivity is a reversible thermodynamic phase."
+/>
+
+<ResearchMilestone
+  year="1935"
+  researcher="Fritz London &amp; Heinz London"
+  photo="/images/researchers/london.jpg"
+  paperTitle="The Electromagnetic Equations of the Supraconductor"
+  paperUrl="https://doi.org/10.1098/rspa.1935.0048"
+  knownBefore="No classical electrodynamic equation allowed a static zero-resistance medium to expel pre-existing magnetic flux."
+  breakthrough="Replacing the curl-free time-derivative gauge freedom of perfect conductors with curl(J_s) = -(n_s e_s² / m_s c) B yielded exponential surface magnetic screening over depth λ_L."
+/>
+
+<ResearchMilestone
+  year="1957"
+  researcher="John Bardeen, Leon Cooper &amp; Robert Schrieffer"
+  photo="/images/researchers/bardeen.jpg"
+  paperTitle="Theory of Superconductivity"
+  paperUrl="https://doi.org/10.1103/PhysRev.108.1175"
+  knownBefore="Phenomenological London and Ginzburg–Landau laws lacked a microscopic explanation of why repulsive electrons condense into a frictionless phase."
+  breakthrough="BCS theory demonstrated that weak lattice-phonon attraction binds opposite-spin, opposite-momentum electrons into macroscopically coherent Cooper pairs separated by an energy gap 2Δ."
+/>
+
+At ambient pressure, $33$ pure elements turn superconducting below material-specific transition temperatures $T_c$ (led by niobium at $T_c \approx 9.3\text{ K}$). Paradoxically, the best room-temperature conductors—copper, silver, and gold—stay normal down to microkelvin temperatures because their weak electron–phonon coupling neither scatters electrons efficiently at room temperature nor binds electrons into Cooper pairs at low temperature. Ferromagnetic elements ($\text{Fe}, \text{Co}, \text{Ni}$) suppress singlet pairing via strong exchange fields, while semiconductors such as silicon metallize and superconduct once extreme hydrostatic pressure closes their energy gaps. Superconductivity collapses above critical temperature $T_c$, above a critical magnetic field, or above critical current $I_c$ (Silsbee's rule).
 
 ---
 
-#### 6.3 Deriving the London Equations &amp; Magnetic Screening Depth $\lambda_L$
+#### Zero Resistance Versus True Flux Expulsion
 
-How does a superconductor expel $\vec{B}$ mathematically without violating Maxwell's equations? In 1935, Fritz and Heinz London introduced two clean phenomenological equations capturing nondissipative acceleration and Meissner flux expulsion.
+<SspConcept
+  diagram="sc-gap-and-phase"
+  caption="Left: Opening of the symmetric superconducting gap 2Δ around E_F preventing low-energy scattering. Right: H–T phase boundaries comparing Type I (single H_c) against Type II (H_c1 to H_c2)."
+>
 
-Let $n_s$ be the number density of superconducting charge carriers (charge $e_s$, mass $m_s$; in BCS theory $e_s = 2e$, $m_s = 2m_e$, and $n_s = n/2$), moving without friction at velocity $\vec{v}_s$:
+A true superconductor exhibits three connected hallmarks: persistent zero DC resistivity ($\rho &lt; 10^{-25}\ \Omega\cdot\text{m}$), perfect diamagnetism inside the bulk ($\vec{B} = \vec{0}$, the Meissner–Ochsenfeld effect), and a symmetric energy gap $2\Delta(T)$ about the Fermi level $E_F$ suppressing thermal excitations and Peltier entropy transport.
 
-1. **First London Equation (Zero Resistance):** Without scattering damping, Newton's second law gives $m_s\frac{\partial \vec{v}_s}{\partial t} = e_s\vec{E}$. Multiplying both sides by $\frac{n_s e_s}{m_s}$ for supercurrent density $\vec{J}_s = n_s e_s \vec{v}_s$ yields:
-   $$
-   \frac{\partial \vec{J}_s}{\partial t} = \frac{n_s e_s^2}{m_s}\vec{E}
-   $$
-2. **Connecting to Faraday's Law &amp; the Second London Equation:** Take the curl of the First London Equation and substitute $\vec{\nabla}\times\vec{E} = -\frac{1}{c}\frac{\partial\vec{B}}{\partial t}$:
-   $$
-   \frac{\partial}{\partial t}\left(\vec{\nabla}\times\vec{J}_s + \frac{n_s e_s^2}{m_s c}\vec{B}\right) = \vec{0}
-   $$
-   Notice that a mere perfect conductor allows $\vec{\nabla}\times\vec{J}_s + \frac{n_s e_s^2}{m_s c}\vec{B}$ to equal any frozen constant. To enforce the Meissner effect ($\vec{B} = \vec{0}$ deep inside regardless of history), London replaced the time derivative zero by setting the bracket itself **identically to zero**:
-   $$
-   \boxed{\vec{\nabla}\times\vec{J}_s = -\frac{n_s e_s^2}{m_s c}\vec{B}} \qquad (\text{Second London Equation})
-   $$
+Crucially, zero resistance alone does not produce flux expulsion. Setting $\rho \to 0$ in Ohm's law $\vec{E} = \rho\vec{J}$ forces $\vec{E} = \vec{0}$ inside the bulk, turning Faraday's law into $\partial\vec{B}/\partial t = \vec{0}$: cooling a hypothetical $\rho = 0$ perfect conductor inside an external field traps that magnetic flux permanently, making its final state dependent on cooling history. A real superconductor actively expels magnetic flux whether cooled before or after switching on the field, establishing a unique reversible thermodynamic state.
 
-##### Exponential Screening Inside a Superconducting Surface
+</SspConcept>
 
-Now combine the Second London Equation with magnetostatic Ampère's law $\vec{\nabla}\times\vec{B} = \frac{4\pi}{c}\vec{J}_s$. Taking the curl of Ampère's law:
+---
 
-$$
-\vec{\nabla}\times(\vec{\nabla}\times\vec{B}) = \frac{4\pi}{c}(\vec{\nabla}\times\vec{J}_s)
-$$
+#### Screening Current Electrodynamics
 
-Use the vector calculus identity $\vec{\nabla}\times(\vec{\nabla}\times\vec{B}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{B}) - \nabla^2\vec{B}$ together with $\vec{\nabla}\cdot\vec{B} = 0$, and substitute the Second London Equation on the right-hand side:
+<SspConcept
+  diagram="london-screening-meissner"
+  caption="External magnetic induction B₀ enters a thin boundary sheath of thickness λ_L carrying dissipationless screening current J_s while vanishing exponentially inside the bulk."
+>
 
-<div class="ssp-box is-key">
+Model frictionless superconducting carriers of density $n_s$, charge $e_s$, and mass $m_s$ (Cooper pairs give $e_s = 2e, m_s = 2m_e, n_s = n/2$) moving at velocity $\vec{v}_s$. Without scattering drag, Newton's second law yields the First London Equation for supercurrent $\vec{J}_s = n_s e_s \vec{v}_s$:
 
 $$
--\nabla^2\vec{B} = -\frac{4\pi n_s e_s^2}{m_s c^2}\vec{B} \implies \boxed{\nabla^2\vec{B} = \frac{1}{\lambda_L^2}\vec{B}}, \qquad \lambda_L \equiv \sqrt{\frac{m_s c^2}{4\pi n_s e_s^2}}
+\frac{\partial \vec{J}_s}{\partial t} = \frac{n_s e_s^2}{m_s}\vec{E}
 $$
 
-Consider a flat superconducting half-space $x \ge 0$ with an external magnetic field $B_0\hat{z}$ parallel to the surface ($x = 0$). Solving $\frac{d^2 B_z}{dx^2} = \frac{B_z}{\lambda_L^2}$ and keeping the non-diverging root as $x \to \infty$ gives:
+Taking the curl and substituting Faraday's law ($\vec{\nabla}\times\vec{E} = -\frac{1}{c}\frac{\partial\vec{B}}{\partial t}$) yields $\frac{\partial}{\partial t}\big(\vec{\nabla}\times\vec{J}_s + \frac{n_s e_s^2}{m_s c}\vec{B}\big) = \vec{0}$. Setting the bracket strictly to zero enforces history-independent Meissner expulsion (the Second London Equation):
+
+</SspConcept>
+
+$$
+\boxed{\vec{\nabla}\times\vec{J}_s = -\frac{n_s e_s^2}{m_s c}\vec{B}}
+$$
+
+Taking the curl of magnetostatic Ampère's law $\vec{\nabla}\times\vec{B} = \frac{4\pi}{c}\vec{J}_s$, applying $\vec{\nabla}\times(\vec{\nabla}\times\vec{B}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{B}) - \nabla^2\vec{B}$ with $\vec{\nabla}\cdot\vec{B} = 0$, and inserting the Second London Equation yields the exponential screening equation:
+
+$$
+\boxed{\nabla^2\vec{B} = \frac{1}{\lambda_L^2}\vec{B}}, \qquad \lambda_L \equiv \sqrt{\frac{m_s c^2}{4\pi n_s e_s^2}}
+$$
+
+Inside a flat half-space $x \ge 0$ under parallel surface field $B_0\hat{z}$, keeping the non-diverging root as $x \to \infty$ gives:
 
 $$
 \boxed{B_z(x) = B_0\,e^{-x/\lambda_L}}
 $$
 
-The magnetic field is **not expelled across zero thickness**, nor does it penetrate uniformly: instead, dissipationless surface screening currents within the **London penetration depth $\lambda_L$** (typically $20\text{–}100\text{ nm}$) decay the magnetic field exponentially to zero inside the bulk!
+Dissipationless screening currents inside a surface sheath of London penetration depth $\lambda_L$ ($\sim 20\text{–}100\text{ nm}$) cancel the magnetic field deep within the bulk.
 
+<div class="ssp-example">
+  <span class="ssp-example-title">Example — Surface Penetration Estimate</span>
+  For tin with $\lambda_L \approx 50\text{ nm}$ inside an external magnetic field $B_0 = 0.02\text{ T}$, at depth $x = 200\text{ nm} = 4\lambda_L$ beneath the crystal surface the field drops to $B_z = 0.02\,e^{-4} \approx 3.7 \times 10^{-4}\text{ T}$—already suppressed below two percent of its surface strength.
 </div>
 
 ---
 
-#### 6.4 Thermodynamics, Type I vs. Type II Critical Fields
+#### Interface Energy &amp; Critical Fields
 
-Expelling an applied magnetic field $\vec{H}$ does not happen for free: sustaining the surface supercurrents raises the magnetic free energy of the superconducting state by $\frac{H^2}{8\pi}$ per unit volume (or $\frac{1}{2}\mu_0 H^2$ in SI). Once that magnetic energy cost exceeds the **condensation energy** gained by pairing electrons below $T_c$, the sample returns to its normal metallic state:
+<SspConcept
+  diagram="sc-magnetization-curves"
+  caption="Internal induction B(H) and diamagnetic response −4πM(H) contrasting abrupt Type I breakdown at H_c against Type II Abrikosov vortices between H_c1 and H_c2."
+>
 
-$$
-f_n(T) - f_s(T) = \frac{H_c(T)^2}{8\pi}
-$$
+Expelling external field $\vec{H}$ costs magnetic energy density $H^2/(8\pi)$, returning the sample to normal once it exceeds condensation gain $f_n - f_s = H_c^2/(8\pi)$. The dimensionless Ginzburg–Landau parameter $\kappa = \lambda_L/\xi$ (comparing penetration depth $\lambda_L$ to pair coherence length $\xi$) determines normal–superconducting wall energy:
 
-Depending on the sign of the **normal–superconducting interface energy** (set by the dimensionless Ginzburg–Landau ratio $\kappa = \lambda_L / \xi$ between London penetration depth $\lambda_L$ and Cooper-pair coherence length $\xi$), superconductors divide sharply into two classes:
+- Type I materials ($\kappa &lt; 1/\sqrt{2}$, e.g. pure $\text{Pb}, \text{Hg}, \text{Al}$): positive interface energy forbids mixing, maintaining $B = 0$ cleanly up to a single abrupt critical field $H_c$.
+- Type II materials ($\kappa &gt; 1/\sqrt{2}$, e.g. $\text{Nb–Ti}, \text{Nb}_3\text{Sn}$, cuprates): negative interface energy stabilizes a mixed Abrikosov vortex phase between $H_{c1}$ and huge upper critical field $H_{c2}$, threading discrete flux quanta $\Phi_0 = \frac{hc}{2e}$ through normal vortex cores inside a superconducting host.
 
-<SspDiagram
-  name="sc-magnetization-curves"
-  size="wide"
-  caption="Internal induction B(H) and diamagnetic magnetization −4πM(H) comparing an abrupt Type I transition at H_c with the extended Type II Abrikosov vortex state between H_c1 and H_c2."
+</SspConcept>
+
+<McqCard
+  questionText={String.raw`Suppose a cylindrical lead sample is cooled below $T_c$ while sitting inside a uniform external magnetic field $H_0 < H_c$, and then compared with an identical sample cooled in zero field before switching on $H_0$. How do their final internal magnetic fields $B_{\text{inside}}$ compare?`}
+  optA="Both reach B_inside = 0 by surface screening, whereas a hypothetical ρ = 0 perfect conductor would trap H_0 inside the field-cooled cylinder"
+  optB="Both trap B_inside = H_0 permanently"
+  optC="Only the zero-field-cooled superconductor expels magnetic flux"
+  optD="The field-cooled cylinder reverses flux to B_inside = -H_0"
+  correctOpt="A"
+  explanation={String.raw`True superconductors actively expel existing magnetic flux via the Meissner effect regardless of cooling path, reaching $B = 0$ in both protocols—demonstrating a reversible thermodynamic state.`}
 />
 
-- **Type I Superconductors ($\kappa &lt; 1/\sqrt{2}$; e.g., pure $\text{Pb}, \text{Hg}, \text{Al}, \text{Sn}$):**  
-  Here creating a boundary wall between normal and superconducting zones costs *positive* surface energy. Consequently, the crystal refuses to fragment into alternating normal/superconducting domains: it expels flux completely ($B = 0$, magnetization $-4\pi M = H$) all the way up to a **single thermodynamic critical field $H_c(T)$**, and then undergoes an abrupt, "all-or-nothing" first-order transition to the normal state ($B = H$, $M = 0$). Because elemental $H_c$ values are tiny ($\lesssim 0.1\text{ T}$), Type I metals cannot sustain high-field electromagnets.
-- **Type II Superconductors ($\kappa &gt; 1/\sqrt{2}$; e.g., $\text{Nb–Ti}, \text{Nb}_3\text{Sn}$, high-$T_c$ cuprates):**  
-  When $\lambda_L$ exceeds $\xi$, creating a normal/superconducting interface has **negative surface energy**—allowing the system to lower its free energy by letting magnetic flux thread through selectively rather than paying the full volume penalty $\frac{H^2}{8\pi}$! Type II materials therefore exhibit **two critical fields**, $H_{c1}(T) &lt; H_c(T) &lt; H_{c2}(T)$:
-  1. **$H &lt; H_{c1}$ (Complete Meissner State):** Perfect flux expulsion ($B = 0$), identical to Type I.
-  2. **$H_{c1} &lt; H &lt; H_{c2}$ (Mixed / Abrikosov Vortex State):** Magnetic flux enters in the form of discrete quantized magnetic flux tubes called **Abrikosov vortices**, each carrying exactly one superconducting flux quantum $\Phi_0 = \frac{hc}{2e}$ ($= \frac{h}{2e}$ in SI) through a narrow normal core surrounded by circulating supercurrents, while the surrounding matrix stays superconducting.
-  3. **$H &gt; H_{c2}$ (Normal State):** Vortex cores overlap completely and bulk superconductivity disappears. Because $H_{c2}$ can reach $20\text{–}100+\text{ T}$, Type II superconductors power MRI magnets, particle accelerators, and fusion coils.
+<div class="ssp-limitations">
 
-<div class="ssp-next">
-  <strong>Looking Across the 6-Unit Arc:</strong> We began with a child-like geometric question—<em>"What does a crystal look like?"</em> (14 Bravais lattices &amp; X-ray diffraction)—followed how those atoms vibrate and quantize into phonons (specific heat $T^3$), saw what happens when valence electrons roam freely (Drude metals) or stay bound (Lorentz dielectrics), and closed with electrons coupling back with lattice phonons to condense into frictionless zero-entropy Cooper pairs!
+#### Limitations
+
+London electrodynamics treats superconducting carrier density $n_s$ as fixed and spatially uniform, missing both spatial order-parameter variation near vortex cores and the microscopic phonon-mediated attraction binding Cooper pairs across high-$\kappa$ and strongly correlated materials.
+
 </div>

@@ -2700,12 +2700,75 @@ body.dark-mode .vd-epaper-page-status {
 
 .vd-editorial-body .tab-content#introduction h2,
 .vd-editorial-body .tab-content#introduction h3,
-.vd-editorial-body .school-main-content h2,
-.vd-editorial-body .school-main-content h3,
 .vd-editorial-body .main-content h2,
 .vd-editorial-body .main-content h3 {
     font-family: var(--vd-serif);
     color: var(--vd-ink);
+}
+
+.vd-editorial-body .school-main-content,
+.vd-editorial-body .school-main-content h2,
+.vd-editorial-body .school-main-content h3,
+.vd-editorial-body .school-main-content h4,
+.vd-editorial-body .school-main-content h5,
+.vd-editorial-body .school-main-content h6 {
+    font-family: var(--vd-sans) !important;
+    color: var(--vd-ink);
+}
+
+.vd-editorial-body .school-main-content h2 {
+    font-size: 1.72em;
+    font-weight: 700;
+    margin: 0 0 14px;
+    line-height: 1.25;
+}
+
+.vd-editorial-body .school-main-content h3 {
+    font-size: 1.44em;
+    font-weight: 700;
+    margin: 26px 0 12px;
+    line-height: 1.3;
+}
+
+.vd-editorial-body .school-main-content h4 {
+    font-size: 1.22em;
+    font-weight: 700;
+    margin: 26px 0 10px;
+    line-height: 1.32;
+}
+
+.vd-editorial-body .school-main-content h5 {
+    font-size: 1.09em;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    line-height: 1.35;
+}
+
+.vd-editorial-body .school-main-content h6 {
+    font-size: 1.02em;
+    font-weight: 700;
+    margin: 16px 0 6px;
+}
+
+.vd-editorial-body .school-main-content p,
+.vd-editorial-body .school-main-content li {
+    font-weight: 400;
+    line-height: 1.78;
+}
+
+/* Keep prose free of bold clutter; only headings and final boxed formulas carry bold weight */
+.vd-editorial-body .school-main-content p strong,
+.vd-editorial-body .school-main-content li strong {
+    font-weight: 400;
+}
+
+.vd-editorial-body .school-main-content .ssp-example-title,
+.vd-editorial-body .school-main-content mjx-menclose[notation="box"] * {
+    font-weight: 700 !important;
+}
+
+.vd-editorial-body .school-main-content mjx-menclose[notation="box"] {
+    padding: 0.35em 0.55em;
 }
 
 .vd-editorial-body .school-layout-container {
@@ -2989,67 +3052,242 @@ body.vd-focus-mode .vd-page-shell {
     }
 }
 
-/* Shared Physics Story Flow, Derivation Callouts, Tables & Optional Proofs */
-.ssp-box {
-    background: var(--vd-surface, #f8fafc);
+/* Worked Examples Only — textbook-style colored box */
+.ssp-example {
+    background: rgba(37, 99, 235, 0.045);
     border: 1px solid var(--vd-border, #e2e8f0);
-    border-left: 3px solid var(--vd-accent, #1d4ed8);
+    border-left: 4px solid var(--vd-accent, #1d4ed8);
     border-radius: 10px;
     padding: 15px 19px;
-    margin: 16px 0;
+    margin: 18px 0;
 }
 
-.ssp-box.is-key {
-    border-left-color: #16a34a;
-    background: rgba(34, 197, 94, 0.04);
+.ssp-example-title {
+    display: block;
+    font-size: 1.02em;
+    font-weight: 700;
+    color: var(--vd-accent, #1d4ed8);
+    margin-bottom: 8px;
 }
 
-.ssp-box.is-note {
-    border-left-color: #d97706;
-    background: rgba(245, 158, 11, 0.05);
-}
-
+/* Neutral unboxed fallback if any legacy container uses .ssp-box */
+.ssp-box,
+.ssp-box.is-key,
+.ssp-box.is-note,
 .ssp-box.is-intuition {
-    border-left-color: #7c3aed;
-    background: rgba(124, 58, 237, 0.04);
+    background: transparent;
+    border: none;
+    border-left: none;
+    padding: 4px 0;
+    margin: 12px 0;
 }
 
+/* Clean Question prompt (no colored box distraction) */
 .ssp-question {
-    background: var(--vd-surface, #f8fafc);
-    border: 1px solid var(--vd-border, #e2e8f0);
-    border-left: 4px solid #0f766e;
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin: 14px 0 18px;
+    padding: 10px 0 12px;
+    margin: 10px 0 18px;
+    border-bottom: 1px solid var(--vd-border, #e2e8f0);
 }
 
 .ssp-question-kicker {
     display: block;
-    font-size: 0.72em;
+    font-size: 0.78em;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #0f766e;
+    color: var(--vd-muted, #64748b);
     margin-bottom: 4px;
 }
 
-.ssp-history {
-    background: rgba(180, 83, 9, 0.04);
-    border: 1px solid var(--vd-border, #e2e8f0);
-    border-left: 3px solid #b45309;
-    border-radius: 10px;
-    padding: 13px 17px;
-    margin: 14px 0;
-    font-size: 0.95em;
+/* Plain unboxed Limitations section at the end */
+.ssp-limitations {
+    margin: 26px 0 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--vd-border, #e2e8f0);
 }
 
-.ssp-next {
-    background: rgba(37, 99, 235, 0.04);
+/* Diagram FIRST on left, explanatory text BESIDE it on right */
+.vd-concept-split {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.95fr) 1.25fr;
+    gap: 22px;
+    align-items: center;
+    margin: 18px 0 22px;
+}
+
+.vd-concept-figure {
+    margin: 0;
+    padding: 10px;
     border: 1px solid var(--vd-border, #e2e8f0);
-    border-left: 3px solid var(--vd-accent, #1d4ed8);
+    border-radius: 12px;
+    background: var(--vd-surface, #f8fafc);
+    text-align: center;
+}
+
+.vd-concept-figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.vd-concept-text > :first-child {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 860px) {
+    .vd-concept-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Optional Historical Milestone Cards (Chronological downward timeline in Physics & Science) */
+.vd-milestone {
+    margin: 12px 0 18px;
+    border-left: 2px solid var(--vd-border, #cbd5e1);
+    padding-left: 12px;
+}
+
+.vd-milestone-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border, #cbd5e1);
+    background: var(--vd-surface, #f8fafc);
+    color: var(--vd-muted, #475569);
+    font-size: 0.84em;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+}
+
+.vd-milestone-summary::-webkit-details-marker {
+    display: none;
+}
+
+.vd-milestone-summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    margin-left: 2px;
+}
+
+.vd-milestone[open] .vd-milestone-summary::after {
+    content: "▾";
+}
+
+.vd-milestone-tag {
+    font-weight: 700;
+    color: var(--vd-accent, #1d4ed8);
+}
+
+.vd-milestone-year {
+    font-weight: 700;
+    color: var(--vd-ink, #0f172a);
+}
+
+.vd-milestone-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--vd-border, #e2e8f0);
+    background: var(--vd-surface, #f8fafc);
+}
+
+.vd-milestone-portrait {
+    flex: 0 0 76px;
+}
+
+.vd-milestone-portrait img,
+.vd-milestone-avatar {
+    width: 76px;
+    height: 92px;
     border-radius: 10px;
-    padding: 14px 18px;
-    margin: 22px 0 6px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--vd-border, #cbd5e1);
+}
+
+.vd-milestone-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25em;
+    color: var(--vd-accent, #1d4ed8);
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.vd-milestone-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.92em;
+}
+
+.vd-milestone-meta {
+    font-weight: 700;
+    font-size: 1.02em;
+    color: var(--vd-ink, #0f172a);
+    margin-bottom: 3px;
+}
+
+.vd-milestone-paper {
+    margin-bottom: 8px;
+}
+
+.vd-milestone-paper a {
+    color: var(--vd-accent, #1d4ed8);
+    text-decoration: none;
+}
+
+.vd-milestone-paper a:hover {
+    text-decoration: underline;
+}
+
+.vd-milestone-note {
+    margin: 4px 0 !important;
+    line-height: 1.62 !important;
+    color: var(--vd-ink, #1e293b);
+}
+
+@media (max-width: 560px) {
+    .vd-milestone-card {
+        flex-direction: column;
+    }
+}
+
+/* News Reverse-Chronological Timeline Spine */
+.vd-news-timeline {
+    position: relative;
+    padding-left: 24px;
+    border-left: 2px solid var(--vd-border, #cbd5e1);
+}
+
+.vd-news-timeline .news-container {
+    position: relative;
+}
+
+.vd-news-timeline .news-container::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 28px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--vd-accent, #1d4ed8);
+    border: 2px solid var(--vd-card, #ffffff);
+}
+
+.ssp-history,
+.ssp-next {
+    padding: 8px 0;
+    margin: 12px 0;
+    font-size: 0.96em;
 }
 
 .ssp-details {
@@ -3113,37 +3351,22 @@ body.vd-focus-mode .vd-page-shell {
     font-weight: 700;
 }
 
-body.dark-mode .ssp-box,
-body.dark-mode .ssp-question,
-body.dark-mode .ssp-details {
+body.dark-mode .ssp-details,
+body.dark-mode .vd-concept-figure,
+body.dark-mode .vd-milestone-summary,
+body.dark-mode .vd-milestone-card {
     background: #0f172a;
     border-color: #334155;
 }
 
-body.dark-mode .ssp-box.is-key {
-    background: rgba(34, 197, 94, 0.08);
-}
-
-body.dark-mode .ssp-box.is-note {
-    background: rgba(245, 158, 11, 0.08);
-}
-
-body.dark-mode .ssp-box.is-intuition {
-    background: rgba(139, 92, 246, 0.1);
-}
-
-body.dark-mode .ssp-question-kicker {
-    color: #2dd4bf;
-}
-
-body.dark-mode .ssp-history {
-    background: rgba(245, 158, 11, 0.08);
+body.dark-mode .ssp-example {
+    background: rgba(59, 130, 246, 0.08);
     border-color: #334155;
 }
 
-body.dark-mode .ssp-next {
-    background: rgba(59, 130, 246, 0.09);
-    border-color: #334155;
+body.dark-mode .ssp-example-title,
+body.dark-mode .vd-milestone-tag {
+    color: #60a5fa;
 }
 
 body.dark-mode .ssp-table th {

@@ -3,7 +3,7 @@ const { questionNum, year, questionText, optA, optB, optC, optD, correctOpt, exp
 ---
 <div class="mcq-card">
     <div class="mcq-question">
-        <span class="q-number">Q{questionNum}{year ? ` (${year})` : ''}.</span> <Fragment set:html={questionText} />
+        <span class="q-number">{questionNum ? `Q${questionNum}` : 'Question'}{year ? ` (${year})` : ''}:</span> <Fragment set:html={questionText} />
     </div>
     <div class="mcq-options" data-correct={correctOpt}>
         <button class="mcq-opt" data-opt="A" onclick="checkAnswer(this)"><span>A</span> <Fragment set:html={optA} /></button>

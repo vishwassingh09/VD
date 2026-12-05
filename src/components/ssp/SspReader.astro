@@ -32,7 +32,6 @@ const { units } = Astro.props;
 
     <div class="ssp-unit-pager">
         <button type="button" id="ssp-prev-unit" class="ssp-pager-btn" onclick="stepSspUnit(-1)" disabled>&larr; Previous</button>
-        <span id="ssp-pager-status" class="ssp-pager-status">Unit 1 of {units.length}</span>
         <button type="button" id="ssp-next-unit" class="ssp-pager-btn" onclick="stepSspUnit(1)">Next &rarr;</button>
     </div>
 </div>
@@ -111,18 +110,27 @@ body.warm-mode .ssp-unit-btn.is-active {
 }
 
 .ssp-unit-panel h3 {
-    font-family: var(--vd-serif, Georgia, serif);
-    font-size: 1.48em;
-    margin: 0 0 12px;
+    font-family: var(--vd-sans, sans-serif);
+    font-size: 1.56em;
+    font-weight: 700;
+    margin: 0 0 14px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--vd-border, #e2e8f0);
 }
 
 .ssp-unit-panel h4 {
-    font-family: var(--vd-serif, Georgia, serif);
-    font-size: 1.18em;
+    font-family: var(--vd-sans, sans-serif);
+    font-size: 1.24em;
+    font-weight: 700;
     margin: 26px 0 10px;
     color: var(--vd-ink, #0f172a);
+}
+
+.ssp-unit-panel h5 {
+    font-family: var(--vd-sans, sans-serif);
+    font-size: 1.09em;
+    font-weight: 700;
+    margin: 20px 0 8px;
 }
 
 .ssp-unit-panel p,
@@ -212,10 +220,8 @@ body.warm-mode .ssp-unit-btn.is-active {
 
         var prevBtn = document.getElementById('ssp-prev-unit');
         var nextBtn = document.getElementById('ssp-next-unit');
-        var statusEl = document.getElementById('ssp-pager-status');
         if (prevBtn) prevBtn.disabled = activeIdx === 0;
         if (nextBtn) nextBtn.disabled = activeIdx === ids.length - 1;
-        if (statusEl) statusEl.textContent = 'Unit ' + (activeIdx + 1) + ' of ' + ids.length;
 
         if (shouldScroll) {
             var navEl = document.querySelector('.ssp-unit-nav');

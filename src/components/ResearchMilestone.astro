@@ -1,0 +1,55 @@
+---
+interface Props {
+  year: string;
+  researcher: string;
+  photo?: string;
+  paperTitle: string;
+  paperUrl?: string;
+  knownBefore: string;
+  breakthrough: string;
+}
+
+const { year, researcher, photo, paperTitle, paperUrl, knownBefore, breakthrough } = Astro.props;
+const initials = researcher
+  .split(/[\s,&]+/)
+  .filter((w) => w.length > 0 && /^[A-Za-z]/.test(w))
+  .slice(0, 2)
+  .map((w) => w[0].toUpperCase())
+  .join('');
+---
+<details class="vd-milestone">
+  <summary class="vd-milestone-summary">
+    <span class="vd-milestone-tag">History</span>
+    <span class="vd-milestone-year">{year}</span>
+    <span class="vd-milestone-person">{researcher}</span>
+  </summary>
+  <div class="vd-milestone-card">
+    <div class="vd-milestone-portrait">
+      {photo ? (
+        <>
+          <img
+            src={photo}
+            alt={researcher}
+            loading="lazy"
+            onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+          />
+          <div class="vd-milestone-avatar" style="display: none;" aria-hidden="true">{initials}</div>
+        </>
+      ) : (
+        <div class="vd-milestone-avatar" aria-hidden="true">{initials}</div>
+      )}
+    </div>
+    <div class="vd-milestone-body">
+      <div class="vd-milestone-meta">{researcher} ({year})</div>
+      <div class="vd-milestone-paper">
+        {paperUrl ? (
+          <a href={paperUrl} target="_blank" rel="noopener noreferrer">{paperTitle} &#8599;</a>
+        ) : (
+          <span>{paperTitle}</span>
+        )}
+      </div>
+      <p class="vd-milestone-note">Prior understanding: {knownBefore}</p>
+      <p class="vd-milestone-note">Breakthrough: {breakthrough}</p>
+    </div>
+  </div>
+</details>
