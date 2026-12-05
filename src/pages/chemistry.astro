@@ -2,6 +2,15 @@
 import ScienceLayout from '../components/ScienceLayout.astro';
 ---
 <ScienceLayout title="Chemistry" activeScience="chemistry" includeMathJax={true} description="Interactive Periodic Table and Physical, Organic, and Inorganic Chemistry study notes on Vishwa Darpan.">
+    <button
+        slot="floating-actions"
+        type="button"
+        class="vd-float-icon-btn vd-float-topics-btn is-visible"
+        aria-label="Open chemistry topics"
+        title="Topics"
+        onclick="toggleSidebar()"
+    >&#9776;</button>
+
     <div class="vd-section-hero">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
             <div>
@@ -422,7 +431,7 @@ import ScienceLayout from '../components/ScienceLayout.astro';
         }
 
         function closeSidebarOnMobile() {
-            if (window.innerWidth <= 768) {
+            if (window.innerWidth <= 1280) {
                 document.getElementById("sidebar").classList.remove("open");
             }
         }

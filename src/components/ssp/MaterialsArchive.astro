@@ -1,0 +1,299 @@
+---
+import { MATERIALS_ARCHIVE } from '../../data/materialsArchive';
+---
+<div class="ssp-archive-root">
+  <div class="ssp-archive-header">
+    <div>
+      <h5 class="ssp-archive-title">Archive of Materials of Different Kinds</h5>
+      <p class="ssp-archive-subtitle">
+        A living visual catalog of everyday solids—comparing how their atoms pack, how they behave, and how Earth formed them.
+      </p>
+    </div>
+    <div class="ssp-archive-filters" role="group" aria-label="Filter materials by internal order">
+      <button type="button" class="ssp-filter-btn is-active" data-mat-filter="all" onclick="filterMaterialsArchive('all', this)">
+        All ({MATERIALS_ARCHIVE.length})
+      </button>
+      <button type="button" class="ssp-filter-btn" data-mat-filter="crystalline" onclick="filterMaterialsArchive('crystalline', this)">
+        Periodic Crystals
+      </button>
+      <button type="button" class="ssp-filter-btn" data-mat-filter="disordered" onclick="filterMaterialsArchive('disordered', this)">
+        Disordered / Soft
+      </button>
+      <button type="button" class="ssp-filter-btn" data-mat-filter="composite" onclick="filterMaterialsArchive('composite', this)">
+        Composites
+      </button>
+    </div>
+  </div>
+
+  <div class="ssp-archive-grid">
+    {MATERIALS_ARCHIVE.map((item) => (
+      <article class="ssp-material-card" data-order-filter={item.orderFilter}>
+        <div class="ssp-material-photo-wrap">
+          <img
+            src={item.photo}
+            alt={item.photoAlt}
+            class="ssp-material-photo"
+            loading="lazy"
+          />
+          <span class={`ssp-order-badge is-${item.orderFilter}`}>{item.orderBadge}</span>
+        </div>
+
+        <div class="ssp-material-body">
+          <div class="ssp-material-kicker">{item.category}</div>
+          <h6 class="ssp-material-name">{item.name}</h6>
+          <p class="ssp-material-examples"><strong>Examples:</strong> {item.examples}</p>
+          <p class="ssp-material-bonding"><strong>Bonding:</strong> {item.bonding}</p>
+
+          <ul class="ssp-material-props">
+            {item.properties.map((prop) => (
+              <li>{prop}</li>
+            ))}
+          </ul>
+
+          <div class="ssp-material-meta">
+            <p><strong>Earth Origin:</strong> {item.earthOrigin}</p>
+            <p><strong>Early Chemical Clues:</strong> {item.earlyIdentification}</p>
+            <p class="ssp-material-predict"><strong>Predictability:</strong> {item.predictability}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+.ssp-archive-root {
+  margin: 18px 0 24px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--vd-surface, #f8fafc);
+  border: 1px solid var(--vd-border, #e2e8f0);
+}
+
+.ssp-archive-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ssp-archive-title {
+  margin: 0 0 4px;
+  font-family: var(--vd-serif, Georgia, serif);
+  font-size: 1.12em;
+  color: var(--vd-ink, #0f172a);
+}
+
+.ssp-archive-subtitle {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--vd-muted, #64748b);
+  max-width: 560px;
+}
+
+.ssp-archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ssp-filter-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vd-border, #cbd5e1);
+  background: var(--vd-card, #ffffff);
+  color: var(--vd-muted, #475569);
+  font-family: var(--vd-sans, inherit);
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ssp-filter-btn:hover {
+  border-color: var(--vd-accent, #1d4ed8);
+  color: var(--vd-accent, #1d4ed8);
+}
+
+.ssp-filter-btn.is-active {
+  background: var(--vd-accent, #1d4ed8);
+  border-color: var(--vd-accent, #1d4ed8);
+  color: #ffffff;
+}
+
+.ssp-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 16px;
+}
+
+.ssp-material-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--vd-card, #ffffff);
+  border: 1px solid var(--vd-border, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.ssp-material-card.is-hidden {
+  display: none;
+}
+
+.ssp-material-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.ssp-material-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ssp-order-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.ssp-order-badge.is-crystalline {
+  border: 1px solid rgba(52, 211, 153, 0.65);
+}
+
+.ssp-order-badge.is-disordered {
+  border: 1px solid rgba(251, 191, 36, 0.65);
+}
+
+.ssp-order-badge.is-composite {
+  border: 1px solid rgba(167, 139, 250, 0.65);
+}
+
+.ssp-material-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.87em;
+}
+
+.ssp-material-kicker {
+  font-size: 0.76em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vd-accent, #1d4ed8);
+}
+
+.ssp-material-name {
+  margin: 0;
+  font-family: var(--vd-serif, Georgia, serif);
+  font-size: 1.12em;
+  color: var(--vd-ink, #0f172a);
+}
+
+.ssp-material-examples,
+.ssp-material-bonding {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--vd-ink, #1e293b);
+}
+
+.ssp-material-props {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.ssp-material-props li {
+  line-height: 1.48;
+  margin-bottom: 3px;
+}
+
+.ssp-material-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--vd-border, #cbd5e1);
+  font-size: 0.92em;
+  color: var(--vd-muted, #475569);
+}
+
+.ssp-material-meta p {
+  margin: 0 0 5px;
+  line-height: 1.45;
+}
+
+.ssp-material-meta p:last-child {
+  margin-bottom: 0;
+}
+
+.ssp-material-predict {
+  color: var(--vd-ink, #0f172a);
+}
+
+body.dark-mode .ssp-archive-root {
+  background: #0b1120;
+  border-color: #1e293b;
+}
+
+body.dark-mode .ssp-material-card {
+  background: #111827;
+  border-color: #334155;
+}
+
+body.dark-mode .ssp-filter-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark-mode .ssp-filter-btn.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+body.warm-mode .ssp-archive-root {
+  background: #f4ebd6;
+  border-color: #dfd0b0;
+}
+
+body.warm-mode .ssp-material-card {
+  background: #fcf6e8;
+  border-color: #dfd0b0;
+}
+</style>
+
+<script is:inline>
+if (!window.filterMaterialsArchive) {
+  window.filterMaterialsArchive = function(filterValue, btn) {
+    var root = btn.closest('.ssp-archive-root');
+    if (!root) return;
+
+    var buttons = root.querySelectorAll('.ssp-filter-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle('is-active', buttons[i] === btn);
+    }
+
+    var cards = root.querySelectorAll('.ssp-material-card');
+    for (var j = 0; j < cards.length; j++) {
+      var cardFilter = cards[j].getAttribute('data-order-filter');
+      var show = filterValue === 'all' || cardFilter === filterValue;
+      cards[j].classList.toggle('is-hidden', !show);
+    }
+  };
+}
+</script>

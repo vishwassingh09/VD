@@ -120,6 +120,18 @@ const introEntries = renderedByTab.get('introduction') ?? [];
         <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" is:inline></script>
     </Fragment>
 
+    <button
+        slot="floating-actions"
+        type="button"
+        id="vd-float-topics-btn"
+        class="vd-float-icon-btn vd-float-topics-btn is-visible"
+        aria-label="Open physics topics"
+        title="Topics"
+        onclick="togglePhysicsTopicsDrawer()"
+    >&#9776;</button>
+
+    <div id="vd-topics-backdrop" class="vd-topics-backdrop" onclick="closePhysicsTopicsDrawer()"></div>
+
     <div class="vd-section-hero">
         <span class="vd-section-kicker">
             <span class="lang-en">Science &middot; Theoretical &amp; Mathematical Physics</span>
@@ -141,6 +153,23 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             <button class="tab-btn" data-i18n="physPath" onclick="openTab(event, 'physics-path')">Physics Path</button>
             <button class="tab-btn" data-i18n="physMscNotes" onclick="openTab(event, 'msc-notes')">MSc Notes</button>
             <button class="tab-btn" data-i18n="physExercises" onclick="openTab(event, 'exercises')">Exercises</button>
+            <div class="vd-physics-tab-actions">
+                <button
+                    type="button"
+                    id="vd-physics-topics-btn"
+                    class="vd-topics-drawer-btn is-hidden"
+                    onclick="togglePhysicsTopicsDrawer()"
+                    aria-label="Open topics menu"
+                >&#9776; Topics</button>
+                <button
+                    type="button"
+                    id="vd-focus-read-btn"
+                    class="vd-focus-toggle-btn"
+                    onclick="toggleFocusReadingMode()"
+                    title="Distraction-free reading mode"
+                    aria-pressed="false"
+                >&#9974; Reader</button>
+            </div>
         </div>
 
         <section id="introduction" class="tab-content" style="display: block;">
@@ -153,7 +182,11 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                 return (
                     <section id={domId} class="tab-content">
                         <div class="school-layout-container">
-                            <nav class="school-sidebar">
+                            <nav class="school-sidebar" aria-label="Section Topics">
+                                <div class="vd-drawer-head">
+                                    <span>Topics</span>
+                                    <button type="button" class="vd-drawer-close" onclick="closePhysicsTopicsDrawer()" aria-label="Close topics">&times;</button>
+                                </div>
                                 <ul>
                                     {intro && (
                                         <li>
@@ -219,6 +252,13 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                 if (targetBtn) {
                     targetBtn.classList.add("active");
                 }
+
+                var hasTopics = sectionName !== 'introduction';
+                var topTopicsBtn = document.getElementById('vd-physics-topics-btn');
+                var floatTopicsBtn = document.getElementById('vd-float-topics-btn');
+                if (topTopicsBtn) topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                if (floatTopicsBtn) floatTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                if (window.closePhysicsTopicsDrawer) window.closePhysicsTopicsDrawer();
 
                 var activeSub = targetContent.querySelector('.active-school-section');
                 if (!activeSub) {
@@ -322,8 +362,77 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             handleHashRouting();
             var activeSec = document.querySelector('.tab-content[style*="block"] .school-note-section.active-school-section');
             if (activeSec) window.syncPhysicsSidebarHighlight(activeSec.id);
+
+            var activeTab = document.querySelector('.tab-content[style*="block"]');
+            var hasTopics = activeTab && activeTab.id !== 'introduction';
+            var topTopicsBtn = document.getElementById('vd-physics-topics-btn');
+            var floatTopicsBtn = document.getElementById('vd-float-topics-btn');
+            if (topTopicsBtn) topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+            if (floatTopicsBtn) floatTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+
+            try {
+                if (localStorage.getItem('vd_focus_mode') === '1') {
+                    document.body.classList.add('vd-focus-mode');
+                    var fBtn = document.getElementById('vd-focus-read-btn');
+                    if (fBtn) {
+                        fBtn.classList.add('is-active');
+                        fBtn.setAttribute('aria-pressed', 'true');
+                    }
+                }
+            } catch (e) {}
         });
         window.addEventListener('hashchange', handleHashRouting);
+
+        window.closePhysicsTopicsDrawer = function() {
+            var sidebars = document.querySelectorAll('.school-sidebar.is-drawer-open');
+            for (var i = 0; i < sidebars.length; i++) {
+                sidebars[i].classList.remove('is-drawer-open');
+            }
+            var backdrop = document.getElementById('vd-topics-backdrop');
+            if (backdrop) backdrop.classList.remove('is-open');
+            document.body.classList.remove('vd-drawer-open');
+        };
+
+        window.togglePhysicsTopicsDrawer = function() {
+            var tabs = document.getElementsByClassName('tab-content');
+            var activeTab = null;
+            for (var i = 0; i < tabs.length; i++) {
+                if (tabs[i].style.display === 'block') {
+                    activeTab = tabs[i];
+                    break;
+                }
+            }
+            if (!activeTab) return;
+            var sidebar = activeTab.querySelector('.school-sidebar');
+            if (!sidebar) return;
+
+            var willOpen = !sidebar.classList.contains('is-drawer-open');
+            window.closePhysicsTopicsDrawer();
+            if (willOpen) {
+                sidebar.classList.add('is-drawer-open');
+                var backdrop = document.getElementById('vd-topics-backdrop');
+                if (backdrop) backdrop.classList.add('is-open');
+                document.body.classList.add('vd-drawer-open');
+            }
+        };
+
+        window.toggleFocusReadingMode = function() {
+            var active = document.body.classList.toggle('vd-focus-mode');
+            var btn = document.getElementById('vd-focus-read-btn');
+            if (btn) {
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+            try {
+                localStorage.setItem('vd_focus_mode', active ? '1' : '0');
+            } catch (e) {}
+        };
+
+        document.addEventListener('keydown', function(evt) {
+            if (evt.key === 'Escape') {
+                window.closePhysicsTopicsDrawer();
+            }
+        });
 
         function showSchoolSection(sectionId, updateHash = true) {
             var sections = document.getElementsByClassName("school-note-section");
@@ -334,9 +443,14 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             if (target) {
                 target.classList.add("active-school-section");
                 window.syncPhysicsSidebarHighlight(sectionId);
+                window.closePhysicsTopicsDrawer();
                 var scrollHost = target.closest('.school-main-content');
                 if (scrollHost) {
                     scrollHost.scrollTop = 0;
+                    var rect = scrollHost.getBoundingClientRect();
+                    if (rect.top < 0 || rect.top > window.innerHeight * 0.65) {
+                        scrollHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 }
                 var parentTab = target.closest('.tab-content');
                 if (parentTab && parentTab.style.display === 'block' && window.typesetActivePhysicsView) {

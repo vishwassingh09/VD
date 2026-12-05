@@ -1405,7 +1405,7 @@ body.dark-mode {
 }
 
 /* Notes PDF Viewer & Reader */
-#msc-notes .school-layout-container {
+body:not(.vd-editorial-body) #msc-notes .school-layout-container {
     height: auto !important;
     min-height: 85vh;
     overflow: visible !important;
@@ -1414,7 +1414,7 @@ body.dark-mode {
     align-items: flex-start;
 }
 
-#msc-notes .school-sidebar {
+body:not(.vd-editorial-body) #msc-notes .school-sidebar {
     height: auto !important;
     max-height: calc(100vh - 60px);
     position: sticky;
@@ -1422,7 +1422,7 @@ body.dark-mode {
     overflow-y: auto;
 }
 
-#msc-notes .school-main-content {
+body:not(.vd-editorial-body) #msc-notes .school-main-content {
     height: auto !important;
     max-height: none !important;
     overflow-y: visible !important;
@@ -1472,11 +1472,11 @@ body.dark-mode {
 }
 
 @media (max-width: 768px) {
-    #msc-notes .school-layout-container {
+    body:not(.vd-editorial-body) #msc-notes .school-layout-container {
         flex-direction: column !important;
         flex-wrap: wrap !important;
     }
-    #msc-notes .school-sidebar {
+    body:not(.vd-editorial-body) #msc-notes .school-sidebar {
         width: 100% !important;
         flex: 1 1 100% !important;
         position: static !important;
@@ -1484,7 +1484,7 @@ body.dark-mode {
         border-right: none !important;
         border-bottom: 1px solid var(--sidebar-border, #e2e8f0);
     }
-    #msc-notes .school-main-content {
+    body:not(.vd-editorial-body) #msc-notes .school-main-content {
         padding: 10px 0 !important;
         width: 100% !important;
     }
@@ -1839,7 +1839,7 @@ body.vd-editorial-body {
     color: var(--vd-ink);
 }
 
-/* Sticky Frosted-Glass Navbar */
+/* Sticky Frosted-Glass Navbar (Auto-hides on scroll down) */
 .vd-navbar {
     position: sticky;
     top: 0;
@@ -1851,6 +1851,13 @@ body.vd-editorial-body {
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     padding: 0;
     margin-bottom: 28px;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+body.vd-nav-hidden .vd-navbar {
+    transform: translateY(-108%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 html.dark-mode-root .vd-navbar,
@@ -2035,7 +2042,7 @@ body.dark-mode .vd-navbar {
     font-family: var(--vd-serif);
 }
 
-/* Main Editorial Page Shell & Science Hub Sidebar */
+/* Main Editorial Page Shell & Unified Science Navigation */
 .vd-page-shell {
     max-width: 980px;
     margin: 0 auto 48px;
@@ -2043,78 +2050,133 @@ body.dark-mode .vd-navbar {
 }
 
 .vd-page-shell.is-wide {
-    max-width: 1320px;
+    max-width: 960px;
 }
 
 .vd-science-hub {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
+    display: block;
+    width: 100%;
 }
 
-.vd-science-sidebar {
-    width: 230px;
-    flex: 0 0 230px;
-    position: sticky;
-    top: 76px;
+.vd-science-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
     background: var(--vd-card);
     border: 1px solid var(--vd-border);
     border-radius: 14px;
-    padding: 12px 0;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
-.vd-science-sidebar-title {
+.vd-science-subnav-label {
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     color: var(--vd-muted);
-    padding: 6px 18px 10px;
+    padding-left: 4px;
 }
 
 .vd-science-nav-list {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .vd-science-nav-list li a {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 11px 18px;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
     text-decoration: none;
-    color: var(--vd-ink);
-    font-size: 0.94rem;
+    color: var(--vd-muted);
+    font-size: 0.88rem;
     font-weight: 600;
-    border-left: 4px solid transparent;
-    border-bottom: 1px solid var(--vd-border);
-    transition: all 0.22s ease;
-}
-
-.vd-science-nav-list li:last-child a {
-    border-bottom: none;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
 }
 
 .vd-science-nav-list li a:hover {
-    background-color: rgba(37, 99, 235, 0.06);
+    background-color: rgba(37, 99, 235, 0.08);
     color: var(--vd-accent);
-    padding-left: 24px;
-    border-left: 4px solid var(--vd-accent);
 }
 
 .vd-science-nav-list li a.is-active-sidebar {
-    background-color: rgba(37, 99, 235, 0.1) !important;
+    background-color: rgba(37, 99, 235, 0.12) !important;
     color: var(--vd-accent) !important;
-    padding-left: 24px !important;
-    border-left: 4px solid var(--vd-accent) !important;
+    border-color: rgba(37, 99, 235, 0.25);
     font-weight: 700 !important;
 }
 
 .vd-science-main {
-    flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
+}
+
+/* Floating Icon-Only Quick Dock (Zero extra text while reading) */
+.vd-floating-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.vd-float-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border);
+    background: var(--vd-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--vd-ink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.vd-float-icon-btn.is-visible {
+    opacity: 0.72;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.vd-float-icon-btn.is-visible:hover {
+    opacity: 1;
+    border-color: var(--vd-accent);
+    color: var(--vd-accent);
+}
+
+.vd-float-icon-btn.is-hidden {
+    display: none !important;
+}
+
+body.vd-nav-hidden .vd-float-icon-btn.is-visible {
+    opacity: 0.38;
+}
+
+body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
+    opacity: 1;
 }
 
 .vd-editorial-body .container {
@@ -2160,30 +2222,16 @@ body.dark-mode .vd-navbar {
     border-color: var(--vd-accent);
 }
 
-@media (max-width: 960px) {
-    .vd-science-hub {
-        flex-direction: column;
+@media (max-width: 768px) {
+    .vd-science-subnav-label {
+        display: none;
     }
-    .vd-science-sidebar {
-        width: 100%;
-        flex: none;
-        position: static;
-    }
-    .vd-science-nav-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 0 12px 6px;
+    .vd-science-subnav {
+        padding: 8px 10px;
     }
     .vd-science-nav-list li a {
-        border-bottom: none;
-        border-radius: 999px;
-        padding: 7px 14px;
-        border-left: 3px solid transparent;
-    }
-    .vd-science-nav-list li a:hover,
-    .vd-science-nav-list li a.is-active-sidebar {
-        padding-left: 16px !important;
+        padding: 5px 10px;
+        font-size: 0.83rem;
     }
 }
 
@@ -2664,16 +2712,117 @@ body.dark-mode .vd-epaper-page-status {
     background: var(--vd-card);
     border: 1px solid var(--vd-border);
     border-radius: 16px;
-    overflow: hidden;
+    overflow: visible;
     margin-top: 0;
-    height: 74vh;
-    min-height: 520px;
+    height: auto !important;
+    min-height: 0;
+    display: block;
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
+.vd-physics-tab-actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vd-topics-drawer-btn,
+.vd-focus-toggle-btn {
+    border: 1px solid var(--vd-border);
+    background: var(--vd-surface);
+    color: var(--vd-ink);
+    font-family: var(--vd-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.vd-topics-drawer-btn:hover,
+.vd-focus-toggle-btn:hover,
+.vd-focus-toggle-btn.is-active {
+    border-color: var(--vd-accent);
+    color: var(--vd-accent);
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.vd-topics-drawer-btn.is-hidden {
+    display: none;
+}
+
+.vd-topics-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 115;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.vd-topics-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.vd-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--vd-border);
+    font-family: var(--vd-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vd-muted);
+}
+
+.vd-drawer-close {
+    border: none;
+    background: transparent;
+    color: var(--vd-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.vd-drawer-close:hover {
+    color: var(--vd-ink);
+    background: rgba(148, 163, 184, 0.18);
+}
+
+/* Slide-over Topics Drawer (default on mobile & laptop; zero permanent sidebar squeeze) */
 .vd-editorial-body .school-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 290px !important;
+    max-width: 85vw;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    z-index: 120;
     background-color: var(--vd-card);
     border-right: 1px solid var(--vd-border);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.24);
+    overflow-y: auto;
+    transform: translateX(-106%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.vd-editorial-body .school-sidebar.is-drawer-open {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
 }
 
 .vd-editorial-body .school-sidebar li a {
@@ -2683,9 +2832,68 @@ body.dark-mode .vd-epaper-page-status {
 }
 
 .vd-editorial-body .school-main-content {
-    max-height: 74vh;
-    padding: 24px 32px;
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 28px 38px;
     background: var(--vd-card);
+    border-radius: 16px;
+}
+
+/* Wide Desktop (>= 1460px): show clean floating topic rail in the wide left margin at top of page,
+   and smoothly fade it away when scrolling down or in Reader Focus mode with zero text shift */
+@media (min-width: 1460px) {
+    body.vd-editorial-body:not(.vd-focus-mode) .school-sidebar:not(.is-drawer-open) {
+        top: 92px !important;
+        left: 18px !important;
+        bottom: auto !important;
+        width: 228px !important;
+        height: auto !important;
+        max-height: calc(100vh - 116px) !important;
+        border: 1px solid var(--vd-border);
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        transform: translateX(0);
+        z-index: 40;
+    }
+
+    body.vd-editorial-body:not(.vd-focus-mode) .school-sidebar .vd-drawer-head {
+        display: none;
+    }
+
+    body.vd-editorial-body:not(.vd-focus-mode) .vd-topics-drawer-btn {
+        display: none;
+    }
+
+    body.vd-editorial-body:not(.vd-focus-mode) .vd-float-topics-btn {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    body.vd-editorial-body.vd-scrolled-reading:not(.vd-focus-mode) .school-sidebar:not(.is-drawer-open) {
+        opacity: 0;
+        transform: translateX(-18px);
+        pointer-events: none;
+    }
+
+    body.vd-editorial-body.vd-scrolled-reading:not(.vd-focus-mode) .vd-float-topics-btn.is-visible,
+    body.vd-editorial-body.vd-focus-mode .vd-float-topics-btn.is-visible {
+        opacity: 0.72;
+        pointer-events: auto;
+    }
+}
+
+/* Focus Reading Mode: hide page hero & masthead clutter while reading */
+body.vd-focus-mode .vd-utility-bar,
+body.vd-focus-mode .vd-masthead,
+body.vd-focus-mode .vd-science-subnav,
+body.vd-focus-mode .vd-section-hero {
+    display: none;
+}
+
+body.vd-focus-mode .vd-page-shell {
+    margin-top: 14px;
 }
 
 .vd-editorial-body .layout-container {
@@ -2693,9 +2901,9 @@ body.dark-mode .vd-epaper-page-status {
     background: var(--vd-card);
     border: 1px solid var(--vd-border);
     border-radius: 16px;
-    height: 74vh;
+    height: auto !important;
     min-height: 540px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
@@ -2723,7 +2931,7 @@ body.dark-mode .vd-epaper-page-status {
 }
 
 .vd-chem-mobile-toggle {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 7px 14px;
@@ -2737,31 +2945,47 @@ body.dark-mode .vd-epaper-page-status {
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
-    .vd-chem-mobile-toggle {
-        display: inline-flex;
+@media (max-width: 1280px) {
+    .vd-editorial-body .layout-container {
+        display: block;
     }
     .vd-editorial-body .sidebar {
+        position: fixed;
         top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        height: 100vh;
+        z-index: 120;
+        transform: translateX(-105%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-y: auto;
+        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.24);
     }
-    .vd-editorial-body .school-layout-container {
-        flex-direction: column !important;
-        height: auto;
+    .vd-editorial-body .sidebar.open {
+        transform: translateX(0);
     }
-    .vd-editorial-body .school-sidebar {
+    .vd-editorial-body .main-content {
         width: 100%;
-        flex: none;
-        max-height: 240px;
-        border-right: none;
-        border-bottom: 1px solid var(--vd-border);
-    }
-    .vd-editorial-body .school-main-content {
+        height: auto;
         max-height: none;
+        overflow: visible;
+        padding: 20px 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vd-editorial-body .school-main-content {
         padding: 18px 16px;
     }
     .vd-editorial-card,
     .vd-editorial-body .tab-content#introduction {
         padding: 20px 16px;
+    }
+    .vd-physics-tab-actions {
+        width: 100%;
+        justify-content: flex-end;
     }
 }
 

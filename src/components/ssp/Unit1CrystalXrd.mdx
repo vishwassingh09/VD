@@ -1,4 +1,6 @@
 import SspDiagram from '../SspDiagram.astro';
+import MaterialsArchive from './MaterialsArchive.astro';
+import McqCard from '../McqCard.astro';
 
 ### Unit 1: Crystal Structure, Bravais Lattices &amp; X-Ray Diffraction
 
@@ -14,7 +16,50 @@ import SspDiagram from '../SspDiagram.astro';
 
 ---
 
-#### 1.1 Separating Geometry from Chemistry: Lattice + Basis
+#### 1.1 Know Your Materials: Why Crystals Are Hard to Spot in What We Hold
+
+Pick up any everyday object in your hand—a granite pebble, a copper spoon, a pane of window glass, a plastic ruler, or a lump of table salt—and ask: *can you see a crystal lattice?* Almost always, the answer is **no**.
+
+Two obstacles hid the atomic world for thousands of years:
+1. **Scale Barrier:** Neighboring atoms sit only $\sim 1\text{–}3\text{ \AA}$ ($10^{-10}\text{ m}$) apart—roughly **ten thousand times smaller** than the wavelength of visible light ($\sim 4000\text{–}7000\text{ \AA}$), so even the finest optical microscope blurs right past them.
+2. **Everyday Messiness:** Most solids we hold are *not* clean single crystals. Window glass freezes atoms in complete disorder (**amorphous**); rocks like granite mash multiple mineral species together (**composites**); and ordinary metal bars consist of trillions of microscopic grains rotated randomly (**polycrystalline**), hiding flat crystal facets from the naked eye. Only rare, slowly grown minerals (like halite cubes or quartz prisms) give away external geometric clues.
+
+Before zooming into ideal crystal grids, let us step back and survey the real zoo of materials on Earth—what kinds exist, how Earth forged them over billions of years, and how humans figured out what each substance was chemically long before X-rays or electron microscopes.
+
+<MaterialsArchive />
+
+##### How Did People Know What Material Was What Chemically? (Before Modern Probes)
+
+Long before X-ray crystallography (1912) or mass spectrometers, miners, metallurgists, and early chemists identified an unknown solid in hand through four increasingly sharp detective toolkits:
+
+1. **Physical &amp; Field Tests (Antiquity – 1700s):** Archimedes used water displacement to measure **specific gravity** (telling pure gold from copper-alloyed fakes by density). Mineralogists tested **Mohs scratch hardness** (quartz scratches steel and glass; diamond scratches everything), **streak color** on unglazed porcelain, **magnetism** (lodestone/magnetite), **solubility/taste** (halite vs. calcite), and **cleavage angles** (Steno 1669; Haüy 1784).
+2. **Fire, Blowpipes &amp; Wet Chemistry (1700s – early 1800s):** Heating a pinch of mineral in a **flame** gave telltale colors (bright yellow for sodium, blue-green for copper, lilac for potassium). Focusing a **charcoal blowpipe** reduced ores into tiny metallic beads (tin, lead, copper); dropping **acid** fizzed carbonates ($\text{CO}_2$ gas); and **Lavoisier, Proust, and Dalton** weighed exact reactant/product masses to prove constant stoichiometric formulas—famously burning a diamond with a giant magnifying lens (1772) to prove it produced pure $\text{CO}_2$, chemically identical to charcoal and graphite!
+3. **Optical Polarimetry &amp; Atomic Spectroscopy (1859–1900):** **Robert Bunsen and Gustav Kirchhoff (1859)** passed heated vapor light through a prism and discovered that every chemical element emits a unique barcode of sharp spectral lines (even spotting helium in sunlight before finding it on Earth). Meanwhile, **polarizing petrographic microscopes** identified transparent minerals by refractive index and double refraction (birefringence).
+4. **X-Rays Unite Chemistry &amp; Geometry (1912–1913):** **Henry Moseley** showed that characteristic X-ray frequencies pin down an element's exact atomic number $Z$, while **von Laue and the Braggs** mapped where those atoms sit in 3D space.
+
+##### How Earth Formed These Materials Over 4.5 Billion Years
+
+<div class="ssp-history">
+
+**From Stardust to Rocks &amp; Crystals (Geological Timeline):**
+
+- **Stellar Forging &amp; Core Separation (~4.6–4.5 Ga):** Elements heavier than helium ($\text{C, O, Si, Fe, Cu}$) were cooked inside ancient stars and supernovae. As the young molten Earth differentiated, dense metallic iron and nickel sank to the core while lighter silicates rose to build the mantle and crust.
+- **Cooling Speed Decides Order vs. Disorder:** When magma cools *slowly* kilometers underground over thousands of years, atoms have time to diffuse onto regular lattice sites, growing large crystals (quartz, feldspar, granite). When silica-rich lava erupts into cool air or water and quenches *instantaneously*, atoms freeze mid-motion into amorphous volcanic glass (**obsidian**).
+- **Evaporation, Oceans &amp; Life:** Arid inland seas evaporating over millions of years left thick crystalline beds of **halite ($\text{NaCl}$)** and **gypsum**. Living organisms precipitated ordered shells (**calcite, nacre**) and left organic resins and biomass that compressed into **amber**, coal, and hydrocarbon feedstocks for polymers.
+- **Tectonic Pressure &amp; Metamorphism:** Deep crustal burial and plate collisions recrystallized rocks in the solid state—squeezing shallow carbon into layered **graphite** and deep-mantle carbon ($> 4.5\text{ GPa}$) into rigid tetrahedral **diamond**.
+
+</div>
+
+<div class="ssp-box is-intuition">
+
+**Why Focus on What Is Predictable?**  
+Out of all the material classes in the archive above—tangled polymers, disordered glasses, and mixed-grain rocks—**periodic crystals** occupy a privileged place in physics. Once atoms repeat on a regular grid, symmetry forces $10^{23}$ interacting particles to obey the **same laws across every unit cell**, making mechanical cleavage, sound waves, X-ray spots, and electronic conductivity mathematically predictable from just a single repeating box!
+
+</div>
+
+---
+
+#### 1.2 Separating Geometry from Chemistry: Lattice + Basis
 
 Instead of trying to catalog all $10^{23}$ atomic coordinates one by one, solid state physics begins with a single clean factorization: separate **where symmetry repeats points in space** from **what group of atoms sits at each point**.
 
@@ -50,7 +95,7 @@ Why bother with this distinction? Because translational periodicity turns differ
 
 ---
 
-#### 1.2 Answer to Question 1: The 7 Crystal Systems &amp; 14 Bravais Lattices
+#### 1.3 Answer to Question 1: The 7 Crystal Systems &amp; 14 Bravais Lattices
 
 If you stretch, tilt, or add centered points to a unit cell box, how many genuinely distinct periodic lattices can exist in 3D? The answer is **7 crystal systems** (classified by point symmetry / cell edge lengths $a, b, c$ and angles $\alpha, \beta, \gamma$) subdividing into **14 Bravais lattices** (classified by centering type: **P**rimitive, **I**nnenzentriert / Body-centered, **F**ace-centered, **C** / Base-centered, and **R**hombohedral).
 
@@ -125,7 +170,7 @@ If you stretch, tilt, or add centered points to a unit cell box, how many genuin
   </table>
 </div>
 
-Wait—why are $5$-fold crystals absent from that list, and why doesn't multiplying $7$ crystal systems $\times 4$ centerings give $28$ lattices instead of $14$? That is purely a consequence of **Discrete Group Theory**! You can inspect the complete proof below or jump directly to packing fractions in §1.3.
+Wait—why are $5$-fold crystals absent from that list, and why doesn't multiplying $7$ crystal systems $\times 4$ centerings give $28$ lattices instead of $14$? That is purely a consequence of **Discrete Group Theory**! You can inspect the complete proof below or jump directly to packing fractions in §1.4.
 
 <SspDiagram
   name="crystallographic-restriction"
@@ -189,7 +234,7 @@ Adding them up: $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ **Bravais lattices**.
 
 ---
 
-#### 1.3 Packing Fractions &amp; How Dense Real Crystals Pack
+#### 1.4 Packing Fractions &amp; How Dense Real Crystals Pack
 
 Given those $14$ geometric scaffolds, how tightly do real metallic atoms pack inside SC, BCC, and FCC cells if we model atoms as identical rigid spheres of radius $r$ touching their nearest neighbors?
 
@@ -214,19 +259,109 @@ $$
 
 ---
 
-#### 1.4 Crystal Directions $[uvw]$, Miller Planes $(hkl)$ &amp; Spacing $d_{hkl}$
+#### 1.5 Numbering the Crystals: Directions $[uvw]$, Miller Planes $(hkl)$ &amp; Spacing $d_{hkl}$
 
-Because crystals are **anisotropic**—sound speed, cleavage, and magnetization depend strongly on crystal orientation—we need a scale-invariant language expressed in units of $(a, b, c)$.
+Because crystals are **anisotropic**—sound speed, electrical conduction, and cleavage planes depend strongly on direction—physicists need a universal, scale-free coordinate language measured in units of the lattice parameters $(a, b, c)$ rather than meters. Here is the exact step-by-step procedure to number any crystal **direction**, **plane**, or **interplanar spacing**, followed by worked examples and a quick self-check quiz.
+
+##### Part A: Step-by-Step Procedure for Crystallographic Directions $[uvw]$
 
 <div class="ssp-box">
 
-- **Crystallographic Directions $[uvw]$:** Write any lattice vector $\vec{V} = x\vec{a} + y\vec{b} + z\vec{c}$, clear fractions to the smallest integers $(u,v,w)$, and enclose in square brackets $[uvw]$ (overbars for negatives, e.g. $[\bar{1}\,1\,0]$; $\langle uvw \rangle$ for symmetry-equivalent families). For cubic cells, the angle between $[hkl]$ and $[h'k'l']$ is:
-  $$
-  \cos\theta = \frac{hh' + kk' + ll'}{\sqrt{h^2 + k^2 + l^2}\sqrt{h'^2 + k'^2 + l'^2}}
-  $$
-- **Miller Indices $(hkl)$ of Planes:** To avoid infinities when a plane runs parallel to an axis, find its axis intercepts $(x_0, y_0, z_0)$ in units of $(a, b, c)$, take **reciprocals** $(1/x_0, 1/y_0, 1/z_0)$, clear fractions to smallest integers $(h,k,l)$, and enclose in parentheses $(hkl)$ ($\{hkl\}$ for equivalent families).
+1. **Choose the vector tail and head:** Place a convenient lattice point as the origin $(0,0,0)$. Read the coordinates of the vector's **tail** $(x_1, y_1, z_1)$ and **head** $(x_2, y_2, z_2)$ in fractional multiples of $(a, b, c)$. *(If the vector already starts at the origin, the tail is simply $(0,0,0)$.)*
+2. **Subtract tail from head:** Compute the vector components $(\Delta x, \Delta y, \Delta z) = (x_2 - x_1,\; y_2 - y_1,\; z_2 - z_1)$. Because directions depend only on orientation, any shifted parallel vector has the same direction indices.
+3. **Clear fractions &amp; reduce:** Multiply or divide $(\Delta x, \Delta y, \Delta z)$ by a common positive factor until you obtain the **smallest set of integers** $(u, v, w)$.
+4. **Enclose in square brackets $[uvw]$:** Write the integers without commas. Indicate negative components with an **overbar** (e.g. $[\bar{1}\,1\,0]$ instead of $[-1\,1\,0]$). Use angle brackets $\langle uvw \rangle$ for the entire symmetry-equivalent family (e.g. $\langle 100 \rangle = \{[100], [\bar{1}00], [010], [0\bar{1}0], [001], [00\bar{1}]\}$ in a cube).
+
+**Angle Formula (Cubic Crystals):** The angle $\theta$ between two directions $[uvw]$ and $[u'v'w']$ in a cubic lattice follows directly from the Euclidean dot product:
+$$
+\cos\theta = \frac{uu' + vv' + ww'}{\sqrt{u^2 + v^2 + w^2}\sqrt{u'^2 + v'^2 + w'^2}}
+$$
 
 </div>
+
+**Worked Examples — Directions $[uvw]$:**
+- **Example 1 (Fractional Vector from Origin):** A vector runs from $(0,0,0)$ to $(\frac{1}{2}, 1, 0)$ in units of $(a,b,c)$.
+  - Step 1–2: $\Delta = (\frac{1}{2}, 1, 0)$.
+  - Step 3: Multiply by $2$ to clear the fraction $\implies (1, 2, 0)$.
+  - Step 4: Direction is **$[1\,2\,0]$**.
+- **Example 2 (Non-Origin Tail &amp; Negative Component):** Find the direction pointing from $(1, 0, \frac{1}{2})$ to $(0, \frac{1}{2}, 1)$.
+  - Step 1–2: Subtract tail from head: $(0 - 1,\; \frac{1}{2} - 0,\; 1 - \frac{1}{2}) = (-1, \frac{1}{2}, \frac{1}{2})$.
+  - Step 3: Multiply by $2$ to clear fractions $\implies (-2, 1, 1)$.
+  - Step 4: Replace $-2$ with $\bar{2} \implies$ **$[\bar{2}\,1\,1]$**.
+- **Example 3 (Angle Between Cube Edge and Body Diagonal):** Find the angle between $[100]$ and $[111]$ in a cubic crystal:
+  $$
+  \cos\theta = \frac{1(1) + 0(1) + 0(1)}{\sqrt{1^2+0^2+0^2}\sqrt{1^2+1^2+1^2}} = \frac{1}{\sqrt{3}} \implies \theta = \arccos\!\left(\frac{1}{\sqrt{3}}\right) \approx 54.74^\circ
+  $$
+
+---
+
+##### Part B: Step-by-Step Procedure for Miller Indices $(hkl)$ of Planes
+
+<div class="ssp-box">
+
+1. **Check the origin:** Make sure the plane **does not pass through $(0,0,0)$**. If it does, shift the origin by one lattice translation (e.g. to $(1,0,0)$) or pick the next parallel plane in the stack.
+2. **Find axis intercepts:** Record where the plane cuts the $a, b, c$ axes as multiples $(x_0, y_0, z_0)$ of the lattice parameters $(a, b, c)$. If a plane runs **parallel** to an axis (never meeting it), its intercept is $\infty$.
+3. **Take reciprocals:** Invert each intercept to form $(1/x_0,\, 1/y_0,\, 1/z_0)$, using $\frac{1}{\infty} = 0$. *(Why reciprocals? To turn awkward infinities into clean zeros!)*
+4. **Clear fractions:** Multiply by the least common denominator to obtain integers $(h, k, l)$. *(Reduce to smallest integers for a lattice plane family; in X-ray diffraction, unreduced multiples like $(200)$ label harmonic sub-planes at half the spacing of $(100)$.)*
+5. **Enclose in parentheses $(hkl)$:** Write without commas, using overbars for negative intercepts (e.g. $(1\,\bar{1}\,0)$). Curly braces $\{hkl\}$ denote the symmetry-equivalent family of planes.
+
+</div>
+
+<SspDiagram
+  name="crystal-directions-examples"
+  size="wide"
+  caption="Left: Common crystallographic directions [100], [110], [111], and [120] inside a unit cube. Right: Key cubic Miller planes (100), (110), and (111) with their axis intercepts."
+/>
+
+**Worked Examples — Miller Planes $(hkl)$:**
+- **Example 4 (Parallel to Two Axes):** A cube's front face cuts the $a$-axis at $1a$ and runs parallel to both the $b$- and $c$-axes.
+  - Intercepts: $(1, \infty, \infty) \xrightarrow{\text{reciprocals}} (1/1, 1/\infty, 1/\infty) = (1, 0, 0) \implies$ **$(100)$**.
+- **Example 5 (Fractional Intercepts):** A plane cuts the axes at $x_0 = \frac{1}{2}a$, $y_0 = 1b$, and $z_0 = \frac{3}{4}c$.
+  - Intercepts: $(\frac{1}{2}, 1, \frac{3}{4})$.
+  - Reciprocals: $(2, 1, \frac{4}{3})$.
+  - Multiply by $3$ to clear fractions: $(6, 3, 4) \implies$ **$(6\,3\,4)$**.
+- **Example 6 (Plane Passing Through the Origin):** Find the Miller indices of the diagonal plane containing $(0,0,0)$, $(1,1,0)$, and $(0,0,1)$.
+  - Its equation in the original frame is $x - y = 0$. Because it passes through $(0,0,0)$, shift the origin to $(1,0,0)$ by setting $x' = x - 1$, $y' = y$, $z' = z$.
+  - The plane equation becomes $(x' + 1) - y' = 0 \implies y' - x' = 1$, giving intercepts $x'_0 = -1$, $y'_0 = +1$, and $z'_0 = \infty$ (parallel to the $z$-axis).
+  - Reciprocals: $(-1, 1, 0) \implies$ **$({\bar{1}}\,1\,0)$** (equivalent by flipping all signs to $(1\,\bar{1}\,0)$).
+
+<div class="ssp-table-wrap">
+  <table class="ssp-table">
+    <thead>
+      <tr>
+        <th>Notation</th>
+        <th>Meaning</th>
+        <th>Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>$[uvw]$</strong></td>
+        <td>One specific crystal <strong>direction</strong> vector</td>
+        <td>$[111]$ (one cube body diagonal)</td>
+      </tr>
+      <tr>
+        <td><strong>$\langle uvw \rangle$</strong></td>
+        <td>Symmetry-equivalent <strong>family of directions</strong></td>
+        <td>$\langle 111 \rangle$ (all 4 cube body diagonals &amp; opposites)</td>
+      </tr>
+      <tr>
+        <td><strong>$(hkl)$</strong></td>
+        <td>One set of parallel <strong>Miller planes</strong></td>
+        <td>$(110)$ (one diagonal plane stack)</td>
+      </tr>
+      <tr>
+        <td><strong>$\{hkl\}$</strong></td>
+        <td>Symmetry-equivalent <strong>family of planes</strong></td>
+        <td>$\{100\}$ (all 6 faces of a cube)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+---
+
+##### Part C: Step-by-Step Procedure &amp; Derivation for Interplanar Spacing $d_{hkl}$
 
 <SspDiagram
   name="miller-plane-intercepts"
@@ -234,7 +369,7 @@ Because crystals are **anisotropic**—sound speed, cleavage, and magnetization 
   caption="First non-zero plane from the origin with intercepts (a/h, b/k, c/l) and normal distance d_hkl."
 />
 
-##### Step-by-Step Derivation of $d_{hkl}$ (Orthogonal Axes $\alpha=\beta=\gamma=90^\circ$)
+###### Geometric Derivation of $d_{hkl}$ (Orthogonal Axes $\alpha=\beta=\gamma=90^\circ$)
 
 Place the origin $O(0,0,0)$ on one plane of the $(hkl)$ stack. The adjacent parallel plane has intercepts $\frac{a}{h}, \frac{b}{k}, \frac{c}{l}$, so its Cartesian equation is:
 
@@ -248,11 +383,72 @@ $$
 d_{hkl} = \vec{r}_A \cdot \hat{n} = \frac{a}{h}\cdot\frac{h/a}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}} = \boxed{\frac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}}
 $$
 
-For a cubic crystal ($a = b = c$), this simplifies to $d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$ ($d_{100}=a$, $d_{110}=a/\sqrt{2}$, $d_{111}=a/\sqrt{3}$).
+###### How to Calculate $d_{hkl}$ in 4 Practical Steps
+
+<div class="ssp-box is-key">
+
+1. **Read off $(a, b, c)$ and $(h, k, l)$:** Identify the unit cell dimensions and the plane's Miller indices.
+2. **Select the crystal system formula:**
+   - **Cubic ($a=b=c$, $90^\circ$):** $d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$
+   - **Tetragonal ($a=b\neq c$, $90^\circ$):** $d_{hkl} = \dfrac{1}{\sqrt{\frac{h^2 + k^2}{a^2} + \frac{l^2}{c^2}}}$
+   - **Orthorhombic ($a\neq b\neq c$, $90^\circ$):** $d_{hkl} = \dfrac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}$
+   - *(Hexagonal note: $\frac{1}{d_{hkl}^2} = \frac{4}{3}\frac{h^2+hk+k^2}{a^2} + \frac{l^2}{c^2}$.)*
+3. **Substitute and simplify:** Evaluate the square root before dividing to keep units consistent (usually $\text{\AA}$ or $\text{nm}$).
+4. **Sanity check:** Higher Miller indices mean more planes sliced per unit cell, so $d_{hkl}$ must **shrink** as $h^2+k^2+l^2$ grows ($d_{100} > d_{110} > d_{111}$).
+
+</div>
+
+**Worked Examples — Interplanar Spacing $d_{hkl}$:**
+- **Example 7 (Cubic Copper, FCC):** Copper has lattice constant $a = 3.61\text{ \AA}$. Calculate $d_{111}$ and $d_{220}$:
+  $$
+  d_{111} = \frac{3.61\text{ \AA}}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{3.61}{\sqrt{3}} \approx 2.08\text{ \AA}, \qquad
+  d_{220} = \frac{3.61\text{ \AA}}{\sqrt{2^2 + 2^2 + 0^2}} = \frac{3.61}{\sqrt{8}} \approx 1.28\text{ \AA}
+  $$
+- **Example 8 (Orthorhombic Crystal):** An orthorhombic crystal has $a = 3.0\text{ \AA}$, $b = 4.0\text{ \AA}$, $c = 6.0\text{ \AA}$. Find $d_{110}$:
+  $$
+  \frac{1}{d_{110}^2} = \frac{1^2}{(3.0)^2} + \frac{1^2}{(4.0)^2} + \frac{0^2}{(6.0)^2} = \frac{1}{9} + \frac{1}{16} = \frac{25}{144}\text{ \AA}^{-2} \implies d_{110} = \frac{12}{5} = 2.40\text{ \AA}
+  $$
 
 ---
 
-#### 1.5 Next Question: How Can Anyone Prove Atoms Sit in These 14 Lattices? (X-Ray Diffraction)
+##### Quick Check: Test Your Crystal Numbering
+
+<McqCard
+  questionNum="1"
+  questionText={String.raw`A crystallographic vector in a cubic unit cell starts at tail $(1,\; \tfrac{1}{2},\; 0)$ and ends at head $(\tfrac{1}{2},\; 1,\; \tfrac{1}{2})$ in units of $(a, b, c)$. What are its direction indices?`}
+  optA={String.raw`$[1\,1\,1]$`}
+  optB={String.raw`$[\bar{1}\,1\,1]$`}
+  optC={String.raw`$[\bar{1}\,2\,1]$`}
+  optD={String.raw`$[1\,\bar{1}\,1]$`}
+  correctOpt="B"
+  explanation={String.raw`Subtract tail from head: $(\frac{1}{2} - 1,\; 1 - \frac{1}{2},\; \frac{1}{2} - 0) = (-\frac{1}{2},\; \frac{1}{2},\; \frac{1}{2})$. Multiplying by $2$ clears fractions to $(-1, 1, 1)$, written in square brackets with an overbar as $[\bar{1}\,1\,1]$.`}
+/>
+
+<McqCard
+  questionNum="2"
+  questionText={String.raw`A crystal plane intercepts the axes at $x_0 = \tfrac{1}{2}a$, $y_0 = -\tfrac{1}{3}b$, and runs parallel to the $c$-axis. What are its Miller indices $(hkl)$?`}
+  optA={String.raw`$(2\,\bar{3}\,0)$`}
+  optB={String.raw`$(3\,\bar{2}\,0)$`}
+  optC={String.raw`$(2\,\bar{3}\,1)$`}
+  optD={String.raw`$(\tfrac{1}{2},\; -\tfrac{1}{3},\; 0)$`}
+  correctOpt="A"
+  explanation={String.raw`Write intercepts in units of $(a,b,c)$: $(\frac{1}{2},\; -\frac{1}{3},\; \infty)$. Taking reciprocals gives $(2,\; -3,\; 0)$ because $1/\infty = 0$. All three values are already integers, so the plane is $(2\,\bar{3}\,0)$.`}
+/>
+
+<McqCard
+  questionNum="3"
+  questionText={String.raw`A simple cubic crystal has lattice parameter $a = 4.20\text{ \AA}$. What is the interplanar spacing $d_{221}$?`}
+  optA={String.raw`$0.47\text{ \AA}$`}
+  optB={String.raw`$1.40\text{ \AA}$`}
+  optC={String.raw`$2.10\text{ \AA}$`}
+  optD={String.raw`$4.20\text{ \AA}$`}
+  correctOpt="B"
+  explanation={String.raw`For a cubic crystal, $d_{hkl} = \dfrac{a}{\sqrt{h^2 + k^2 + l^2}}$. Substituting $(h,k,l) = (2,2,1)$ gives $\sqrt{2^2 + 2^2 + 1^2} = \sqrt{9} = 3$, so $d_{221} = \dfrac{4.20\text{ \AA}}{3} = 1.40\text{ \AA}$.`}
+/>
+
+---
+
+#### 1.6 Next Question: How Can Anyone Prove Atoms Sit in These 14 Lattices? (X-Ray Diffraction)
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Experimental Question (1912)</span>
@@ -298,7 +494,7 @@ $$
 
 ---
 
-#### 1.6 Deriving the Reciprocal Lattice &amp; Unifying Bragg with von Laue
+#### 1.7 Deriving the Reciprocal Lattice &amp; Unifying Bragg with von Laue
 
 Notice the natural next question: *Which exact vectors $\vec{K}$ satisfy $e^{i\vec{K}\cdot\vec{R}} = 1$ for every Bravais lattice vector $\vec{R} = n_1\vec{a}_1 + n_2\vec{a}_2 + n_3\vec{a}_3$?* Let us **derive** this dual lattice (the **Reciprocal Lattice**, introduced conceptually in wave-space crystallography around Ewald 1913) straight from $e^{i\vec{K}\cdot\vec{R}} = 1$.
 
@@ -352,7 +548,7 @@ Projecting $\vec{k}'-\vec{k} = \vec{K}$ onto $\vec{a}_1, \vec{a}_2, \vec{a}_3$ p
 
 ---
 
-#### 1.7 Ewald Sphere, Brillouin Zones &amp; Missing Peaks (The Structure Factor)
+#### 1.8 Ewald Sphere, Brillouin Zones &amp; Missing Peaks (The Structure Factor)
 
 <SspDiagram
   name="ewald-and-brillouin"

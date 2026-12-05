@@ -26,10 +26,11 @@ const scienceNav = [
   description={description}
 >
   <slot name="head" slot="head" />
+  <slot name="floating-actions" slot="floating-actions" />
 
   <div class="vd-science-hub">
-    <aside class="vd-science-sidebar" aria-label="Science Sections">
-      <div class="vd-science-sidebar-title" data-i18n="sciHubTitle">Science Sections</div>
+    <nav class="vd-science-subnav" aria-label="Science Sections">
+      <span class="vd-science-subnav-label" data-i18n="sciHubTitle">Science Sections</span>
       <ul class="vd-science-nav-list">
         {scienceNav.map((item) => (
           <li>
@@ -43,8 +44,7 @@ const scienceNav = [
           </li>
         ))}
       </ul>
-      <slot name="sidebar-extra" />
-    </aside>
+    </nav>
 
     <div class="vd-science-main">
       <slot />

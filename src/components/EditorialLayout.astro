@@ -147,6 +147,58 @@ const navItems = [
       <p class="vd-footer-copy" data-i18n="footerCopy">&copy; 2026 Vishwa Darpan. All rights reserved.</p>
     </footer>
 
+    <div class="vd-floating-dock" aria-label="Quick reading navigation">
+      <slot name="floating-actions" />
+      <button
+        type="button"
+        id="vd-scroll-top-btn"
+        class="vd-float-icon-btn"
+        aria-label="Back to top"
+        title="Back to top"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >&#8593;</button>
+    </div>
+
+    <script is:inline>
+      (function initVdScrollChrome() {
+        var lastY = window.scrollY || 0;
+        var ticking = false;
+        var topBtn = document.getElementById('vd-scroll-top-btn');
+
+        function updateScrollState() {
+          ticking = false;
+          var curY = window.scrollY || window.pageYOffset || 0;
+          var delta = curY - lastY;
+          var body = document.body;
+          if (!body) return;
+
+          if (curY > 110 && delta > 6) {
+            body.classList.add('vd-nav-hidden');
+          } else if (delta < -6 || curY <= 80) {
+            body.classList.remove('vd-nav-hidden');
+          }
+
+          body.classList.toggle('vd-scrolled-reading', curY > 160);
+
+          if (topBtn) {
+            var showTop = curY > 340 && delta <= 6;
+            topBtn.classList.toggle('is-visible', showTop);
+          }
+
+          lastY = curY < 0 ? 0 : curY;
+        }
+
+        window.addEventListener('scroll', function() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateScrollState);
+          }
+        }, { passive: true });
+
+        updateScrollState();
+      })();
+    </script>
+
     <script is:inline>
       (function initWeatherBar() {
         var latestTemp = null;

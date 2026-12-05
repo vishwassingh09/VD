@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 255" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="dir-ax" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,1 L5,3 L0,5 Z" fill="#64748b"/>
+    </marker>
+    <marker id="dir-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="dir-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="dir-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="dir-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: Crystal Directions [uvw] -->
+  <g>
+    <text x="122" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Common Crystal Directions [uvw]</text>
+
+    <!-- Origin O=(88,168), x=(-36,+30), y=(+82,0), z=(0,-82) -->
+    <!-- Back edges (dashed) -->
+    <line x1="88" y1="168" x2="52" y2="198" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="88" y1="168" x2="170" y2="168" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="88" y1="168" x2="88" y2="86" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <!-- Outer visible cube edges -->
+    <polygon points="52,198 134,198 134,116 52,116" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+    <polygon points="88,86 170,86 170,168 134,198 134,116 170,86" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+    <line x1="52" y1="116" x2="88" y2="86" stroke="#cbd5e1" stroke-width="1.3"/>
+    <line x1="134" y1="198" x2="170" y2="168" stroke="#cbd5e1" stroke-width="1.3"/>
+
+    <!-- Extended Coordinate Axes -->
+    <line x1="52" y1="198" x2="34" y2="213" stroke="#64748b" stroke-width="1.3" marker-end="url(#dir-ax)"/>
+    <line x1="170" y1="168" x2="198" y2="168" stroke="#64748b" stroke-width="1.3" marker-end="url(#dir-ax)"/>
+    <line x1="88" y1="86" x2="88" y2="56" stroke="#64748b" stroke-width="1.3" marker-end="url(#dir-ax)"/>
+
+    <!-- [100] along x -->
+    <line x1="88" y1="168" x2="53" y2="197" stroke="#0f766e" stroke-width="2.4" marker-end="url(#dir-teal)"/>
+    <!-- [110] face diagonal on bottom -->
+    <line x1="88" y1="168" x2="133" y2="197" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#dir-blue)"/>
+    <!-- [111] body diagonal -->
+    <line x1="88" y1="168" x2="133" y2="117" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#dir-red)"/>
+    <!-- [120] = (1/2, 1, 0) -> (88-18+82, 168+15) = (152, 183) -->
+    <line x1="88" y1="168" x2="150" y2="182" stroke="#b45309" stroke-width="2.2" marker-end="url(#dir-amber)"/>
+
+    <circle cx="88" cy="168" r="3.4" fill="#0f172a"/>
+
+    <!-- Labels -->
+    <text x="24" y="220" font-size="11" font-weight="700" fill="#475569">x</text>
+    <text x="204" y="172" font-size="11" font-weight="700" fill="#475569">y</text>
+    <text x="88" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">z</text>
+    <text x="74" y="164" font-size="10.5" font-weight="700" fill="#0f172a">O</text>
+
+    <text x="46" y="183" font-size="10.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">[100]</text>
+    <text x="118" y="213" font-size="10.5" font-weight="700" fill="#1d4ed8">[110]</text>
+    <text x="137" y="112" font-size="10.5" font-weight="700" fill="#b91c1c">[111]</text>
+    <text x="157" y="191" font-size="10.5" font-weight="700" fill="#b45309">[120]</text>
+    <text x="122" y="238" text-anchor="middle" font-size="10" fill="#475569">Note: (½, 1, 0) × 2 clears fractions → [120]</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="238" y1="20" x2="238" y2="238" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- RIGHT PANEL: Three Key Cubic Miller Planes -->
+  <g>
+    <text x="438" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Key Cubic Miller Planes (hkl)</text>
+
+    <!-- CUBE 1: (100) Plane | O=(292,155), x=(-22,+19), y=(+56,0), z=(0,-56) -->
+    <!-- O=(292,155), X=(270,174), Y=(348,155), Z=(292,99), XY=(326,174), XZ=(270,118), YZ=(348,99), XYZ=(326,118) -->
+    <g>
+      <line x1="292" y1="155" x2="270" y2="174" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="292" y1="155" x2="348" y2="155" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="292" y1="155" x2="292" y2="99" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="292" y1="99" x2="348" y2="99" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="348" y1="99" x2="348" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="348" y1="155" x2="326" y2="174" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="292" y1="99" x2="270" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="348" y1="99" x2="326" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Shaded (100) front face -->
+      <polygon points="270,174 326,174 326,118 270,118" fill="#0f766e" fill-opacity="0.25" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="292" cy="155" r="2.6" fill="#0f172a"/>
+      <text x="304" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">(100)</text>
+      <text x="304" y="212" text-anchor="middle" font-size="9.5" fill="#475569">Intercepts: (1, ∞, ∞)</text>
+    </g>
+
+    <!-- CUBE 2: (110) Plane | O=(416,155) -->
+    <!-- O=(416,155), X=(394,174), Y=(472,155), Z=(416,99), XY=(450,174), XZ=(394,118), YZ=(472,99), XYZ=(450,118) -->
+    <g>
+      <line x1="416" y1="155" x2="394" y2="174" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="416" y1="155" x2="472" y2="155" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="416" y1="155" x2="416" y2="99" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <polygon points="394,174 450,174 450,118 394,118" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="416" y1="99" x2="472" y2="99" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="472" y1="99" x2="472" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="472" y1="155" x2="450" y2="174" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="416" y1="99" x2="394" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="472" y1="99" x2="450" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Shaded (110) diagonal plane: X=(394,174), Y=(472,155), YZ=(472,99), XZ=(394,118) -->
+      <polygon points="394,174 472,155 472,99 394,118" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="416" cy="155" r="2.6" fill="#0f172a"/>
+      <text x="433" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">(110)</text>
+      <text x="433" y="212" text-anchor="middle" font-size="9.5" fill="#475569">Intercepts: (1, 1, ∞)</text>
+    </g>
+
+    <!-- CUBE 3: (111) Plane | O=(540,155) -->
+    <!-- O=(540,155), X=(518,174), Y=(596,155), Z=(540,99), XY=(574,174), XZ=(518,118), YZ=(596,99), XYZ=(574,118) -->
+    <g>
+      <line x1="540" y1="155" x2="518" y2="174" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="540" y1="155" x2="596" y2="155" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <line x1="540" y1="155" x2="540" y2="99" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+      <polygon points="518,174 574,174 574,118 518,118" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="540" y1="99" x2="596" y2="99" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="596" y1="99" x2="596" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="596" y1="155" x2="574" y2="174" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="540" y1="99" x2="518" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="596" y1="99" x2="574" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Shaded (111) triangle: X=(518,174), Y=(596,155), Z=(540,99) -->
+      <polygon points="518,174 596,155 540,99" fill="#b91c1c" fill-opacity="0.22" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="540" cy="155" r="2.6" fill="#0f172a"/>
+      <text x="557" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">(111)</text>
+      <text x="557" y="212" text-anchor="middle" font-size="9.5" fill="#475569">Intercepts: (1, 1, 1)</text>
+    </g>
+
+    <text x="438" y="238" text-anchor="middle" font-size="10" fill="#475569">In cubic crystals only, the [hkl] direction is strictly perpendicular to the (hkl) plane.</text>
+  </g>
+</svg>
