@@ -1,5 +1,6 @@
 ---
 import SiteControls from './SiteControls.astro';
+import DevStudio from './DevStudio.astro';
 
 interface Props {
   title: string;
@@ -88,8 +89,8 @@ const navItems = [
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=4" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css?v=5" />
   </head>
 
   <body class="vd-editorial-body">
@@ -158,6 +159,8 @@ const navItems = [
         onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
       >&#8593;</button>
     </div>
+
+    {import.meta.env.DEV && <DevStudio />}
 
     <script is:inline>
       (function initVdScrollChrome() {

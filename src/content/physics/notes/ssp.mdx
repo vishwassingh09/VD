@@ -26,27 +26,27 @@ import Unit6Superconductivity from '../../../components/ssp/Unit6Superconductivi
     { id: 'ssp-u6', label: 'Superconductivity' },
   ]}
 >
-  <div id="ssp-u1" class="ssp-unit-panel active-ssp-unit">
+  <div id="ssp-u1" class="ssp-unit-panel active-ssp-unit" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit1CrystalXrd.mdx' : undefined}>
     <Unit1CrystalXrd />
   </div>
 
-  <div id="ssp-u2" class="ssp-unit-panel">
+  <div id="ssp-u2" class="ssp-unit-panel" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit2LatticeDynamics.mdx' : undefined}>
     <Unit2LatticeDynamics />
   </div>
 
-  <div id="ssp-u3" class="ssp-unit-panel">
+  <div id="ssp-u3" class="ssp-unit-panel" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit3QuantumHeat.mdx' : undefined}>
     <Unit3QuantumHeat />
   </div>
 
-  <div id="ssp-u4" class="ssp-unit-panel">
+  <div id="ssp-u4" class="ssp-unit-panel" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit4DrudeTheory.mdx' : undefined}>
     <Unit4DrudeTheory />
   </div>
 
-  <div id="ssp-u5" class="ssp-unit-panel">
+  <div id="ssp-u5" class="ssp-unit-panel" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit5Dielectrics.mdx' : undefined}>
     <Unit5Dielectrics />
   </div>
 
-  <div id="ssp-u6" class="ssp-unit-panel">
+  <div id="ssp-u6" class="ssp-unit-panel" data-vd-source={import.meta.env.DEV ? 'src/components/ssp/Unit6Superconductivity.mdx' : undefined}>
     <Unit6Superconductivity />
   </div>
 </SspReader>

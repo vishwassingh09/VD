@@ -176,6 +176,7 @@ $$
 
 <SspConcept
   diagram="crystal-directions-only"
+  layout="side"
   caption="Lattice vectors along cube edges, face diagonals, and body diagonals expressed in units of (a, b, c)."
 >
   <p>Crystals behave differently along different directions—sound travels faster and faces cleave cleanly along densely packed rows. To label directions independently of sample size, measure the vector connecting a tail $(x_1, y_1, z_1)$ to a head $(x_2, y_2, z_2)$ in fractional multiples of $(a, b, c)$. Subtract tail from head to obtain $(\Delta x, \Delta y, \Delta z)$, scale by the smallest positive common factor to clear fractions into minimal integers $(u, v, w)$, and write without commas in square brackets as $[uvw]$ (with overbars such as $[\bar{1}\,1\,0]$ for negatives, and $\langle uvw \rangle$ for symmetry-equivalent families).</p>
@@ -194,6 +195,7 @@ $$
 
 <SspConcept
   diagram="miller-planes-cubic"
+  layout="side"
   caption="Primary cubic planes (100), (110), and (111) cutting the unit cell axes."
 >
   <p>A crystal plane parallel to an axis would have an infinite intercept, so planes are indexed by reciprocals. Choose a plane not passing through the origin $(0,0,0)$ (or shift the origin by one lattice translation), read its intercepts $(x_0, y_0, z_0)$ in units of $(a, b, c)$, take reciprocals $(1/x_0, 1/y_0, 1/z_0)$ with $1/\infty = 0$, clear fractions to integers $(h, k, l)$, and enclose in parentheses as $(hkl)$ (overbars for negative intercepts; curly braces $\{hkl\}$ for equivalent families).</p>
@@ -221,9 +223,13 @@ $$
 
 Because $\vec{N}\cdot\vec{r} = 1$ holds everywhere on the plane, $\vec{N}$ is perpendicular to it, giving unit normal $\hat{n} = \vec{N}/|\vec{N}|$. Projecting any point on the plane, such as $\vec{r}_A = (a/h, 0, 0)$, onto $\hat{n}$ yields the perpendicular interplanar spacing $d_{hkl} = \vec{r}_A \cdot \hat{n}$:
 
+<div class="vd-prb-wide">
+
 $$
 \boxed{d_{hkl} = \frac{1}{\sqrt{\frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2}}}} \qquad \xrightarrow{a=b=c} \qquad \boxed{d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}}
 $$
+
+</div>
 
 <div class="ssp-example">
   <span class="ssp-example-title">Example — Interplanar Spacing in Copper and Orthorhombic Lattices</span>
@@ -321,9 +327,13 @@ $$
 
 To find every scattering vector $\vec{K} = \vec{k} - \vec{k}'$ satisfying $e^{i\vec{K}\cdot\vec{R}} = 1$ for all integer lattice coordinates $\vec{R} = n_1\vec{a}_1 + n_2\vec{a}_2 + n_3\vec{a}_3$, expand $\vec{K} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$. Requiring $\vec{K}\cdot\vec{R} \in 2\pi\mathbb{Z}$ for arbitrary integers $(n_1,n_2,n_3)$ forces the dual basis condition $\vec{b}_i \cdot \vec{a}_j = 2\pi\delta_{ij}$. Since $\vec{b}_1$ must be perpendicular to both $\vec{a}_2$ and $\vec{a}_3$, vector geometry requires $\vec{b}_1 = \alpha(\vec{a}_2 \times \vec{a}_3)$, and enforcing $\vec{b}_1\cdot\vec{a}_1 = 2\pi$ sets $\alpha = \frac{2\pi}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}$:
 
+<div class="vd-prb-wide">
+
 $$
 \boxed{\vec{b}_1 = 2\pi\frac{\vec{a}_2 \times \vec{a}_3}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad \vec{b}_2 = 2\pi\frac{\vec{a}_3 \times \vec{a}_1}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}, \qquad \vec{b}_3 = 2\pi\frac{\vec{a}_1 \times \vec{a}_2}{\vec{a}_1\cdot(\vec{a}_2\times\vec{a}_3)}}
 $$
+
+</div>
 
 Taking the reciprocal of the reciprocal lattice recovers the original direct lattice ($\text{SC} \leftrightarrow \text{SC}$ of side $2\pi/a$; $\text{FCC} \leftrightarrow \text{BCC}$ of side $4\pi/a$), with reciprocal cell volume $v^* = (2\pi)^3/v$.
 
@@ -352,9 +362,13 @@ Every reciprocal vector $\vec{K}_{hkl} = h\vec{b}_1 + k\vec{b}_2 + l\vec{b}_3$ (
 
 When each cell holds an $m$-atom basis at positions $\vec{d}_1, \dots, \vec{d}_m$, scattered waves from atoms inside the same cell interfere with relative phase $e^{-i\vec{K}\cdot\vec{d}_j}$, modulating diffraction peak intensity $I_{\vec{K}} \propto |S_{\vec{K}}|^2$ by the geometrical structure factor:
 
+<div class="vd-prb-wide">
+
 $$
 \boxed{S_{\vec{K}} = \sum_{j=1}^{m} f_j(\vec{K})\,e^{-i\vec{K}\cdot\vec{d}_j}}, \qquad f_j(\vec{K}) = -\frac{1}{e}\int d^3r\,e^{-i\vec{K}\cdot\vec{r}}\,\rho_j(\vec{r})
 $$
+
+</div>
 
 <div class="ssp-example">
   <span class="ssp-example-title">Example — Systematic Absences in BCC</span>

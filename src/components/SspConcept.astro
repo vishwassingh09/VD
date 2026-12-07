@@ -3,18 +3,63 @@ interface Props {
   diagram: string;
   caption?: string;
   alt?: string;
+  layout?: 'auto' | 'wide' | 'column' | 'side';
+  width?: string;
 }
 
-const { diagram, caption, alt } = Astro.props;
+const { diagram, caption, alt, layout = 'auto', width } = Astro.props;
 const src = diagram.startsWith('/') ? diagram : `/diagrams/ssp/${diagram}.svg`;
 const label = alt ?? caption ?? diagram;
+
+const WIDE_DIAGRAMS = new Set([
+  'bravais-lattices',
+  'unit-cell-axes',
+  'crystallographic-restriction',
+  'miller-plane-intercepts',
+  'ewald-and-brillouin',
+  'bragg-laue-kspace',
+  '1d-diatomic-chain-dispersion',
+  'debye-vs-einstein',
+  'lorentz-local-field',
+  'sc-gap-and-phase',
+  'sc-magnetization-curves',
+  '/images/Nagaoka.png',
+  '/images/VQE.png',
+]);
+
+const resolvedLayout =
+  layout !== 'auto'
+    ? layout
+    : WIDE_DIAGRAMS.has(diagram)
+      ? 'wide'
+      : 'column';
+
+const figureStyle = width ? `max-width: ${width}; margin-left: auto; margin-right: auto;` : undefined;
 ---
-<div class="vd-concept-split">
-  <figure class="vd-concept-figure">
-    <img src={src} alt={label} class="physics-diagram-img" loading="lazy" />
-    {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
-  </figure>
-  <div class="vd-concept-text">
-    <slot />
+{resolvedLayout === 'side' ? (
+  <div class="vd-concept-split" data-vd-diagram={diagram} data-vd-layout="side" data-vd-width={width ?? ''}>
+    <figure class="vd-concept-figure is-side" style={figureStyle}>
+      <img src={src} alt={label} class="physics-diagram-img" loading="lazy" />
+      {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
+    </figure>
+    <div class="vd-concept-text">
+      <slot />
+    </div>
   </div>
-</div>
+) : resolvedLayout === 'wide' ? (
+  <>
+    <figure class="vd-concept-figure is-wide" style={figureStyle} data-vd-diagram={diagram} data-vd-layout="wide" data-vd-width={width ?? ''}>
+      <img src={src} alt={label} class="physics-diagram-img" loading="lazy" />
+      {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
+    </figure>
+    <slot />
+  </>
+) : (
+  <>
+    <figure class="vd-concept-figure is-column" style={figureStyle} data-vd-diagram={diagram} data-vd-layout="column" data-vd-width={width ?? ''}>
+      <img src={src} alt={label} class="physics-diagram-img" loading="lazy" />
+      {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
+    </figure>
+    <slot />
+  </>
+)}

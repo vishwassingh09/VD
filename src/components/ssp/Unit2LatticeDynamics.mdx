@@ -24,9 +24,13 @@ Writing instantaneous positions as $\vec{r}(\vec{R}) = \vec{R} + \vec{u}(\vec{R}
 
 </SspConcept>
 
+<div class="vd-prb-wide">
+
 $$
 U = \frac{1}{2}\sum_{\vec{R}\neq\vec{R}'}\phi(\vec{d}) + \sum_{\vec{R}}\vec{u}(\vec{R})\cdot\left[\sum_{\vec{R}'\neq\vec{R}}\vec{\nabla}\phi(\vec{R}-\vec{R}')\right] + \frac{1}{4}\sum_{\vec{R},\vec{R}'}\sum_{\mu,\nu}\big[u_\mu(\vec{R}) - u_\mu(\vec{R}')\big]\,\phi_{\mu\nu}(\vec{R}-\vec{R}')\,\big[u_\nu(\vec{R}) - u_\nu(\vec{R}')\big]
 $$
+
+</div>
 
 where $\phi_{\mu\nu}(\vec{r}) \equiv \frac{\partial^2\phi}{\partial r_\mu \partial r_\nu}$. The zeroth-order sum $U^{\text{eq}}$ is the static cohesive energy. Inside the first-order bracket sits minus the net force acting on ion $\vec{R}$ when all atoms rest at equilibrium—which vanishes identically ($U^{(1)} = 0$). Expanding $[u_\mu(\vec{R}) - u_\mu(\vec{R}')][u_\nu(\vec{R}) - u_\nu(\vec{R}')]$ and swapping dummy indices $\vec{R} \leftrightarrow \vec{R}'$ pairs the diagonal terms and cross terms symmetrically, reducing $\frac{1}{4}$ to $\frac{1}{2}$:
 
@@ -139,9 +143,13 @@ $$
 
 Requiring the determinant to vanish yields $\big[M\omega^2 - (K+G)\big]^2 = (K + Ge^{-ika})(K + Ge^{ika}) = K^2 + G^2 + 2KG\cos(ka)$, splitting every wave vector into two dispersion branches ($2N$ modes in total):
 
+<div class="vd-prb-wide">
+
 $$
 \boxed{\omega_\pm^2(k) = \frac{K+G}{M} \pm \frac{\sqrt{K^2 + G^2 + 2KG\cos(ka)}}{M}}, \qquad \frac{\epsilon_2}{\epsilon_1} = \mp \frac{K + Ge^{ika}}{|K + Ge^{-ika}|}
 $$
+
+</div>
 
 - As $k \to 0$ ($\cos ka \approx 1 - \frac{1}{2}(ka)^2$), the lower minus branch becomes linear sound $\omega_- \approx a\sqrt{\frac{KG}{2M(K+G)}}\,|k|$ with $\epsilon_2/\epsilon_1 = +1$ (both atoms inside each cell translate rigidly together like an acoustic wave).
 - At $k \to 0$, the upper plus branch approaches finite frequency $\omega_+ \approx \sqrt{2(K+G)/M}$ with $\epsilon_2/\epsilon_1 = -1$ (the two basis ions swing oppositely, directly coupling an ionic charge dipole to electromagnetic light—the optical branch).

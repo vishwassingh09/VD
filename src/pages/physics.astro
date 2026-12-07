@@ -221,6 +221,7 @@ const introEntries = renderedByTab.get('introduction') ?? [];
                                     <div
                                         id={entry.data.sectionId}
                                         class={`school-note-section${entry.data.isIntro ? ' active-school-section' : ''}`}
+                                        data-vd-source={import.meta.env.DEV && entry.filePath ? entry.filePath : undefined}
                                     >
                                         <Content />
                                     </div>

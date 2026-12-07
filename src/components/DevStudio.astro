@@ -1,0 +1,791 @@
+<div id="vd-studio-root" class="vd-studio-root">
+  <div class="vd-studio-dock">
+    <button type="button" id="vd-studio-toggle" class="vd-studio-pill" title="Toggle local visual LaTeX & figure editor (dev only)">
+      &#9998; Studio
+    </button>
+    <span id="vd-studio-hint" class="vd-studio-hint" hidden>
+      Double-click any text/math to edit &middot; Click any diagram to stretch/move &middot; Drop an image file to insert
+    </span>
+  </div>
+
+  <!-- Figure Selection Overlay Bar & Handles -->
+  <div id="vd-fig-bar" class="vd-fig-bar" hidden>
+    <span id="vd-fig-label" class="vd-fig-label">Figure</span>
+    <button type="button" data-fig-layout="column" title="Fit inside one PRB column">1-Col</button>
+    <button type="button" data-fig-layout="wide" title="Span full two-column width">Wide</button>
+    <button type="button" data-fig-layout="side" title="Compact figure beside text">Side</button>
+    <span class="vd-fig-sep">|</span>
+    <button type="button" id="vd-fig-move-up" title="Move block up">&uarr;</button>
+    <button type="button" id="vd-fig-move-down" title="Move block down">&darr;</button>
+    <span class="vd-fig-sep">|</span>
+    <span id="vd-fig-size" class="vd-fig-size">Auto</span>
+    <button type="button" id="vd-fig-save-width" class="is-primary" hidden>Save Width</button>
+    <button type="button" id="vd-fig-close" aria-label="Deselect figure">&times;</button>
+  </div>
+
+  <!-- Live LaTeX & Source Modal Drawer -->
+  <div id="vd-editor-drawer" class="vd-editor-drawer" hidden>
+    <div class="vd-editor-head">
+      <div>
+        <strong id="vd-ed-title">Edit Section</strong>
+        <span id="vd-ed-meta" class="vd-ed-meta"></span>
+      </div>
+      <div class="vd-editor-head-actions">
+        <button type="button" id="vd-ed-full-btn">Full File</button>
+        <button type="button" id="vd-ed-close-btn" aria-label="Close editor">&times;</button>
+      </div>
+    </div>
+    <div class="vd-editor-split">
+      <textarea id="vd-ed-textarea" spellcheck="false"></textarea>
+      <div class="vd-editor-preview-wrap">
+        <div class="vd-editor-preview-label">Live MathJax Preview</div>
+        <div id="vd-ed-preview" class="vd-editor-preview"></div>
+      </div>
+    </div>
+    <div class="vd-editor-foot">
+      <span id="vd-ed-status" class="vd-ed-status"></span>
+      <div class="vd-editor-foot-actions">
+        <button type="button" id="vd-ed-cancel-btn">Cancel</button>
+        <button type="button" id="vd-ed-save-btn" class="is-primary">Save to File (Ctrl+Enter)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+.vd-studio-dock {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+}
+
+.vd-studio-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--vd-sans, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+}
+
+body.vd-studio-on .vd-studio-pill {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.vd-studio-hint {
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--vd-sans, sans-serif);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.vd-studio-on [data-vd-source] p:hover,
+body.vd-studio-on [data-vd-source] h2:hover,
+body.vd-studio-on [data-vd-source] h3:hover,
+body.vd-studio-on [data-vd-source] h4:hover,
+body.vd-studio-on [data-vd-source] h5:hover,
+body.vd-studio-on [data-vd-source] li:hover,
+body.vd-studio-on [data-vd-source] mjx-container[display="true"]:hover {
+  outline: 1.5px dashed rgba(37, 99, 235, 0.55);
+  outline-offset: 3px;
+  border-radius: 4px;
+  cursor: text;
+}
+
+body.vd-studio-on figure[data-vd-diagram],
+body.vd-studio-on .vd-concept-split[data-vd-diagram],
+body.vd-studio-on [data-vd-source] img.article-image {
+  position: relative;
+  cursor: pointer;
+}
+
+body.vd-studio-on figure[data-vd-diagram]:hover,
+body.vd-studio-on .vd-concept-split[data-vd-diagram]:hover,
+body.vd-studio-on [data-vd-source] img.article-image:hover {
+  outline: 2px dashed rgba(37, 99, 235, 0.7);
+}
+
+.vd-studio-selected-fig {
+  outline: 2.5px solid #2563eb !important;
+  outline-offset: 2px;
+  position: relative;
+}
+
+.vd-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: nwse-resize;
+  z-index: 9992;
+}
+
+.vd-studio-drop-hover {
+  outline: 2.5px solid #16a34a !important;
+  background: rgba(22, 163, 74, 0.08) !important;
+}
+
+.vd-fig-bar {
+  position: fixed;
+  z-index: 9993;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+  font-family: var(--vd-sans, sans-serif);
+  font-size: 12px;
+}
+
+.vd-fig-bar button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vd-fig-bar button:hover,
+.vd-fig-bar button.is-active {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.vd-fig-bar button.is-primary {
+  background: #16a34a;
+  border-color: #22c55e;
+}
+
+.vd-fig-label {
+  font-weight: 700;
+  color: #93c5fd;
+  margin-right: 4px;
+}
+
+.vd-fig-size {
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+  padding: 0 4px;
+}
+
+.vd-fig-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.vd-editor-drawer {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: min(760px, calc(100vw - 36px));
+  max-height: 76vh;
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  font-family: var(--vd-sans, sans-serif);
+  overflow: hidden;
+}
+
+.vd-editor-drawer[hidden],
+.vd-fig-bar[hidden],
+.vd-studio-hint[hidden] {
+  display: none !important;
+}
+
+.vd-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.vd-ed-meta {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.vd-editor-head-actions,
+.vd-editor-foot-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.vd-editor-head-actions button,
+.vd-editor-foot-actions button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vd-editor-foot-actions button.is-primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.vd-editor-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 240px;
+  max-height: 52vh;
+}
+
+@media (max-width: 720px) {
+  .vd-editor-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+#vd-ed-textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border: none;
+  border-right: 1px solid #e2e8f0;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: none;
+  outline: none;
+  background: #fdfdfd;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.vd-editor-preview-wrap {
+  padding: 12px 14px;
+  overflow-y: auto;
+  background: #ffffff;
+}
+
+.vd-editor-preview-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.vd-editor-preview {
+  font-family: var(--vd-prb-serif, Georgia, serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.vd-editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.vd-ed-status {
+  font-size: 12px;
+  color: #475569;
+}
+</style>
+
+<script is:inline>
+(function initVdDevStudio() {
+  if (window.__vdStudioInit) return;
+  window.__vdStudioInit = true;
+
+  var toggleBtn = document.getElementById('vd-studio-toggle');
+  var hintEl = document.getElementById('vd-studio-hint');
+  var drawer = document.getElementById('vd-editor-drawer');
+  var textarea = document.getElementById('vd-ed-textarea');
+  var preview = document.getElementById('vd-ed-preview');
+  var titleEl = document.getElementById('vd-ed-title');
+  var metaEl = document.getElementById('vd-ed-meta');
+  var statusEl = document.getElementById('vd-ed-status');
+  var figBar = document.getElementById('vd-fig-bar');
+  var figLabel = document.getElementById('vd-fig-label');
+  var figSizeEl = document.getElementById('vd-fig-size');
+  var figSaveWidthBtn = document.getElementById('vd-fig-save-width');
+
+  var state = {
+    active: sessionStorage.getItem('vd_dev_studio') === '1',
+    file: '',
+    fullContent: '',
+    findSnippet: '',
+    fullMode: false,
+    selectedFig: null,
+    selectedDiagram: '',
+    selectedWidth: '',
+    previewTimer: null,
+  };
+
+  function setActive(on) {
+    state.active = on;
+    sessionStorage.setItem('vd_dev_studio', on ? '1' : '0');
+    document.body.classList.toggle('vd-studio-on', on);
+    if (hintEl) hintEl.hidden = !on;
+    if (!on) clearFigSelection();
+  }
+
+  setActive(state.active);
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      setActive(!state.active);
+    });
+  }
+
+  function extractPlainTextTokens(el) {
+    var clone = el.cloneNode(true);
+    var mjx = clone.querySelectorAll('mjx-container');
+    for (var i = 0; i < mjx.length; i++) mjx[i].remove();
+    return (clone.textContent || '')
+      .replace(/[^\w\s-]/g, ' ')
+      .split(/\s+/)
+      .filter(function (w) { return w.length >= 4; });
+  }
+
+  function extractMathStrings(el) {
+    var out = [];
+    try {
+      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.document) {
+        var items = window.MathJax.startup.document.getMathItemsWithin(el);
+        for (var i = 0; i < items.length; i++) {
+          if (items[i] && items[i].math) out.push(items[i].math.trim());
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function splitBlocks(src) {
+    var lines = src.replace(/\r\n/g, '\n').split('\n');
+    var blocks = [];
+    var cur = [];
+    var start = 0;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim() === '') {
+        if (cur.length) {
+          blocks.push({ start: start + 1, end: i, text: cur.join('\n') });
+          cur = [];
+        }
+        start = i + 1;
+      } else {
+        if (!cur.length) start = i;
+        cur.push(lines[i]);
+      }
+    }
+    if (cur.length) blocks.push({ start: start + 1, end: lines.length, text: cur.join('\n') });
+    return blocks;
+  }
+
+  function findBestBlock(src, el) {
+    var blocks = splitBlocks(src);
+    var tokens = extractPlainTextTokens(el);
+    var maths = extractMathStrings(el);
+    var best = null;
+    var bestScore = -1;
+
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (b.text.indexOf('import ') === 0 || b.text === '---') continue;
+      var score = 0;
+      for (var m = 0; m < maths.length; m++) {
+        if (maths[m].length >= 4 && b.text.indexOf(maths[m]) !== -1) score += 25;
+      }
+      var lower = b.text.toLowerCase();
+      for (var t = 0; t < tokens.length; t++) {
+        if (lower.indexOf(tokens[t].toLowerCase()) !== -1) score += 2;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = b;
+      }
+    }
+    return bestScore > 0 ? best : (blocks[0] || { start: 1, end: 1, text: src });
+  }
+
+  function renderPreview() {
+    if (!preview || !textarea) return;
+    var raw = textarea.value;
+    var html = raw
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n\n+/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+    preview.innerHTML = '<p>' + html + '</p>';
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([preview]).catch(function () {});
+    }
+  }
+
+  textarea.addEventListener('input', function () {
+    clearTimeout(state.previewTimer);
+    state.previewTimer = setTimeout(renderPreview, 140);
+  });
+
+  function openDrawer(file, block, fullContent) {
+    state.file = file;
+    state.fullContent = fullContent;
+    state.findSnippet = block.text;
+    state.fullMode = false;
+    titleEl.textContent = 'Edit Block';
+    metaEl.textContent = file + ' · L' + block.start + '–' + block.end;
+    statusEl.textContent = '';
+    textarea.value = block.text;
+    drawer.hidden = false;
+    renderPreview();
+    textarea.focus();
+  }
+
+  document.getElementById('vd-ed-full-btn').addEventListener('click', function () {
+    state.fullMode = !state.fullMode;
+    if (state.fullMode) {
+      titleEl.textContent = 'Full File Source';
+      textarea.value = state.fullContent;
+    } else {
+      titleEl.textContent = 'Edit Block';
+      textarea.value = state.findSnippet;
+    }
+    renderPreview();
+  });
+
+  function closeDrawer() {
+    drawer.hidden = true;
+  }
+  document.getElementById('vd-ed-close-btn').addEventListener('click', closeDrawer);
+  document.getElementById('vd-ed-cancel-btn').addEventListener('click', closeDrawer);
+
+  async function saveDrawer() {
+    statusEl.textContent = 'Saving...';
+    var payload = state.fullMode
+      ? { file: state.file, fullContent: textarea.value }
+      : { file: state.file, find: state.findSnippet, replace: textarea.value };
+    var resp = await fetch('/__vd_studio/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    var data = await resp.json();
+    if (data.ok) {
+      statusEl.textContent = 'Saved cleanly to disk.';
+      closeDrawer();
+    } else {
+      statusEl.textContent = data.error || 'Could not save automatically; try Full File mode.';
+    }
+  }
+
+  document.getElementById('vd-ed-save-btn').addEventListener('click', saveDrawer);
+  textarea.addEventListener('keydown', function (evt) {
+    if (evt.ctrlKey && evt.key === 'Enter') {
+      evt.preventDefault();
+      saveDrawer();
+    } else if (evt.key === 'Escape') {
+      closeDrawer();
+    }
+  });
+
+  document.addEventListener('dblclick', async function (evt) {
+    if (!state.active) return;
+    if (evt.target.closest('#vd-studio-root')) return;
+    var srcHost = evt.target.closest('[data-vd-source]');
+    if (!srcHost) return;
+    var targetEl = evt.target.closest('p, h2, h3, h4, h5, li, figcaption, mjx-container[display="true"]');
+    if (!targetEl) return;
+
+    evt.preventDefault();
+    var file = srcHost.getAttribute('data-vd-source');
+    var resp = await fetch('/__vd_studio/read?file=' + encodeURIComponent(file));
+    var data = await resp.json();
+    if (!data.ok) return;
+    var block = findBestBlock(data.content, targetEl);
+    openDrawer(file, block, data.content);
+  });
+
+  function clearFigSelection() {
+    if (state.selectedFig) {
+      state.selectedFig.classList.remove('vd-studio-selected-fig');
+      var oldHandle = state.selectedFig.querySelector('.vd-resize-handle');
+      if (oldHandle) oldHandle.remove();
+    }
+    state.selectedFig = null;
+    state.selectedDiagram = '';
+    if (figBar) figBar.hidden = true;
+    if (figSaveWidthBtn) figSaveWidthBtn.hidden = true;
+  }
+
+  function positionFigBar(el) {
+    if (!figBar || !el) return;
+    var r = el.getBoundingClientRect();
+    figBar.style.left = Math.max(12, Math.min(window.innerWidth - 360, r.left)) + 'px';
+    figBar.style.top = Math.max(12, r.top - 42) + 'px';
+  }
+
+  function findSspConceptTag(src, diagramName) {
+    var norm = src.replace(/\r\n/g, '\n');
+    var escaped = diagramName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('<SspConcept[\\s\\S]*?diagram="' + escaped + '"[\\s\\S]*?(?:\\/>|>[\\s\\S]*?<\\/SspConcept>)');
+    var m = norm.match(re);
+    return m ? m[0] : null;
+  }
+
+  async function patchSspConceptAttrs(file, diagramName, attrUpdates) {
+    var resp = await fetch('/__vd_studio/read?file=' + encodeURIComponent(file));
+    var data = await resp.json();
+    if (!data.ok) return;
+    var fullTag = findSspConceptTag(data.content, diagramName);
+    if (!fullTag) return;
+
+    var openEnd = fullTag.indexOf('>');
+    var openTag = fullTag.slice(0, openEnd + 1);
+    var nextOpen = openTag;
+
+    Object.keys(attrUpdates).forEach(function (k) {
+      var val = attrUpdates[k];
+      var attrRe = new RegExp('\\s+' + k + '="[^"]*"');
+      if (attrRe.test(nextOpen)) {
+        nextOpen = nextOpen.replace(attrRe, val ? ' ' + k + '="' + val + '"' : '');
+      } else if (val) {
+        nextOpen = nextOpen.replace(/\s*(\/?)>$/, '\n  ' + k + '="' + val + '"\n$1>');
+      }
+    });
+
+    var updatedTag = nextOpen + fullTag.slice(openEnd + 1);
+    await fetch('/__vd_studio/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file: file, find: fullTag, replace: updatedTag }),
+    });
+  }
+
+  async function moveSspConcept(file, diagramName, dir) {
+    var resp = await fetch('/__vd_studio/read?file=' + encodeURIComponent(file));
+    var data = await resp.json();
+    if (!data.ok) return;
+    var norm = data.content.replace(/\r\n/g, '\n');
+    var tag = findSspConceptTag(norm, diagramName);
+    if (!tag) return;
+
+    var idx = norm.indexOf(tag);
+    var before = norm.slice(0, idx).replace(/\s+$/, '');
+    var after = norm.slice(idx + tag.length).replace(/^\s+/, '');
+
+    if (dir < 0) {
+      var parts = before.split(/\n\n+/);
+      if (parts.length < 2) return;
+      var prevBlock = parts.pop();
+      var rebuilt = (parts.length ? parts.join('\n\n') + '\n\n' : '') + tag + '\n\n' + prevBlock + (after ? '\n\n' + after : '\n');
+      await fetch('/__vd_studio/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file: file, fullContent: rebuilt }),
+      });
+    } else {
+      var nextParts = after.split(/\n\n+/);
+      if (!nextParts.length || !nextParts[0]) return;
+      var nextBlock = nextParts.shift();
+      var rebuiltDown = (before ? before + '\n\n' : '') + nextBlock + '\n\n' + tag + (nextParts.length ? '\n\n' + nextParts.join('\n\n') : '') + '\n';
+      await fetch('/__vd_studio/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file: file, fullContent: rebuiltDown }),
+      });
+    }
+  }
+
+  document.addEventListener('click', function (evt) {
+    if (!state.active) return;
+    if (evt.target.closest('#vd-studio-root')) return;
+
+    var fig = evt.target.closest('figure[data-vd-diagram], .vd-concept-split[data-vd-diagram]');
+    if (!fig) {
+      clearFigSelection();
+      return;
+    }
+
+    var srcHost = fig.closest('[data-vd-source]');
+    if (!srcHost) return;
+
+    clearFigSelection();
+    state.selectedFig = fig;
+    state.selectedDiagram = fig.getAttribute('data-vd-diagram') || '';
+    state.file = srcHost.getAttribute('data-vd-source') || '';
+    fig.classList.add('vd-studio-selected-fig');
+
+    var handle = document.createElement('div');
+    handle.className = 'vd-resize-handle';
+    handle.title = 'Drag to resize figure width';
+    fig.appendChild(handle);
+
+    handle.addEventListener('mousedown', function (downEvt) {
+      downEvt.preventDefault();
+      downEvt.stopPropagation();
+      var startX = downEvt.clientX;
+      var targetBox = fig.classList.contains('vd-concept-split') ? fig.querySelector('figure') : fig;
+      var startW = targetBox.getBoundingClientRect().width;
+      var parentW = targetBox.parentElement ? targetBox.parentElement.getBoundingClientRect().width : startW;
+
+      function onMove(moveEvt) {
+        var newW = Math.max(180, Math.min(parentW, startW + (moveEvt.clientX - startX)));
+        var pct = Math.round((newW / Math.max(1, parentW)) * 100);
+        targetBox.style.maxWidth = pct + '%';
+        targetBox.style.marginLeft = 'auto';
+        targetBox.style.marginRight = 'auto';
+        state.selectedWidth = pct + '%';
+        figSizeEl.textContent = pct + '% (' + Math.round(newW) + 'px)';
+        figSaveWidthBtn.hidden = false;
+        positionFigBar(fig);
+      }
+
+      function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      }
+
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+
+    figLabel.textContent = state.selectedDiagram.split('/').pop();
+    var curLayout = fig.getAttribute('data-vd-layout') || 'column';
+    var btns = figBar.querySelectorAll('button[data-fig-layout]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('is-active', btns[i].getAttribute('data-fig-layout') === curLayout);
+    }
+    figSizeEl.textContent = fig.getAttribute('data-vd-width') || 'Auto';
+    figBar.hidden = false;
+    positionFigBar(fig);
+  });
+
+  figBar.querySelectorAll('button[data-fig-layout]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!state.file || !state.selectedDiagram) return;
+      patchSspConceptAttrs(state.file, state.selectedDiagram, {
+        layout: btn.getAttribute('data-fig-layout'),
+      });
+    });
+  });
+
+  figSaveWidthBtn.addEventListener('click', function () {
+    if (!state.file || !state.selectedDiagram || !state.selectedWidth) return;
+    patchSspConceptAttrs(state.file, state.selectedDiagram, {
+      width: state.selectedWidth,
+    });
+  });
+
+  document.getElementById('vd-fig-move-up').addEventListener('click', function () {
+    if (state.file && state.selectedDiagram) moveSspConcept(state.file, state.selectedDiagram, -1);
+  });
+  document.getElementById('vd-fig-move-down').addEventListener('click', function () {
+    if (state.file && state.selectedDiagram) moveSspConcept(state.file, state.selectedDiagram, 1);
+  });
+  document.getElementById('vd-fig-close').addEventListener('click', clearFigSelection);
+
+  window.addEventListener('scroll', function () {
+    if (state.selectedFig) positionFigBar(state.selectedFig);
+  }, { passive: true });
+
+  // Drop image files directly from Windows Explorer onto any paragraph
+  document.addEventListener('dragover', function (evt) {
+    if (!state.active) return;
+    var p = evt.target.closest('[data-vd-source] p');
+    if (p && evt.dataTransfer && evt.dataTransfer.types && Array.from(evt.dataTransfer.types).indexOf('Files') !== -1) {
+      evt.preventDefault();
+      p.classList.add('vd-studio-drop-hover');
+    }
+  });
+
+  document.addEventListener('dragleave', function (evt) {
+    var p = evt.target.closest('.vd-studio-drop-hover');
+    if (p) p.classList.remove('vd-studio-drop-hover');
+  });
+
+  document.addEventListener('drop', async function (evt) {
+    if (!state.active) return;
+    var p = evt.target.closest('[data-vd-source] p');
+    if (p) p.classList.remove('vd-studio-drop-hover');
+    if (!evt.dataTransfer || !evt.dataTransfer.files || !evt.dataTransfer.files.length) return;
+    var imgFile = evt.dataTransfer.files[0];
+    if (!/^image\//.test(imgFile.type)) return;
+    var srcHost = evt.target.closest('[data-vd-source]');
+    if (!srcHost) return;
+
+    evt.preventDefault();
+    var filePath = srcHost.getAttribute('data-vd-source');
+    var reader = new FileReader();
+    reader.onload = async function () {
+      var upResp = await fetch('/__vd_studio/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: imgFile.name, dataUrl: reader.result }),
+      });
+      var upData = await upResp.json();
+      if (!upData.ok) return;
+
+      var srcResp = await fetch('/__vd_studio/read?file=' + encodeURIComponent(filePath));
+      var srcData = await srcResp.json();
+      if (!srcData.ok) return;
+
+      var hasSspConcept = srcData.content.indexOf('import SspConcept') !== -1;
+      var capText = imgFile.name.replace(/\.[^.]+$/, '');
+      var figTag = hasSspConcept
+        ? '\n<SspConcept\n  diagram="' + upData.url + '"\n  layout="wide"\n  caption="' + capText + '"\n>\n\n</SspConcept>\n'
+        : '\n<figure class="vd-concept-figure is-wide" data-vd-diagram="' + upData.url + '" data-vd-layout="wide">\n  <img src="' + upData.url + '" alt="' + capText + '" class="physics-diagram-img" loading="lazy" />\n  <figcaption class="physics-diagram-caption">' + capText + '</figcaption>\n</figure>\n';
+      if (p) {
+        var block = findBestBlock(srcData.content, p);
+        await fetch('/__vd_studio/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            file: filePath,
+            find: block.text,
+            replace: block.text + '\n' + figTag,
+          }),
+        });
+      }
+    };
+    reader.readAsDataURL(imgFile);
+  });
+})();
+</script>
