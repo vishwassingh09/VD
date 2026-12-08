@@ -50,11 +50,45 @@ $$
   - At $\rho = 0.9\,\rho_0$, $r = R - 2.3a$.
   - At $\rho = 0.1\,\rho_0$, $r = R + 4.4a$.
 - Experimentally, $a \approx 0.5\text{ fm}$ and $R = R_0 A^{1/3}$ where $A = Z + N$:
+  - **Origin of $R = R_0 A^{1/3}$:** Because nuclear matter is nearly incompressible (constant nucleon density $\rho_0$), the nuclear volume scales linearly with the total number of nucleons $A$:
+    $$
+    V = \frac{4}{3}\pi R^3 \propto A \implies R^3 \propto A \implies R = R_0 A^{1/3}
+    $$
+    where $R_0 \approx 1.2\text{ fm}$ is a constant independent of $A$.
   - $A = 1 \implies R \approx 1.2\text{ fm}$
   - $A = 280 \implies R \approx 7.8\text{ fm}$
   - Typical nuclear size: **$2\text{–}8\text{ fm}$**.
 
 Another method to determine nuclear size is calculating the shift in atomic ground-state energy using first-order perturbation theory.
+
+<details>
+<summary><strong>Optional Calculation: Nuclear Size from First-Order Perturbation Theory</strong></summary>
+
+For a point nucleus, the Coulomb potential is $V_0(r) = -\frac{Z e^2}{4\pi\varepsilon_0 r}$. Modeling the nucleus as a uniformly charged sphere of radius $R$ gives:
+
+$$
+V(r) = \begin{cases} -\dfrac{Z e^2}{4\pi\varepsilon_0 R}\left(\dfrac{3}{2} - \dfrac{r^2}{2R^2}\right), & r < R \\ -\dfrac{Z e^2}{4\pi\varepsilon_0 r}, & r \ge R \end{cases}
+$$
+
+The perturbation $\Delta V(r) = V(r) - V_0(r)$ is non-zero only inside the nucleus ($r < R$):
+
+$$
+\Delta V(r) = \frac{Z e^2}{4\pi\varepsilon_0}\left(\frac{1}{r} - \frac{3}{2R} + \frac{r^2}{2R^3}\right)
+$$
+
+Using the hydrogenic ground-state wavefunction $\psi_{100}(r) = \frac{1}{\sqrt{\pi a^3}} e^{-r/a}$ (where $a = a_0/Z$ and $R \ll a$, so $\psi_{100}(r) \approx \psi_{100}(0)$ for $r < R$), the first-order energy shift is:
+
+$$
+\Delta E^{(1)} = \int_0^R |\psi_{100}(0)|^2 \Delta V(r)\, 4\pi r^2\, dr = \frac{4}{a^3}\frac{Z e^2}{4\pi\varepsilon_0}\int_0^R \left(r - \frac{3r^2}{2R} + \frac{r^4}{2R^3}\right) dr
+$$
+
+$$
+\Delta E^{(1)} = \frac{4}{a^3}\frac{Z e^2}{4\pi\varepsilon_0}\left(\frac{R^2}{2} - \frac{R^2}{2} + \frac{R^2}{10}\right) = \frac{2}{5}\frac{Z e^2}{4\pi\varepsilon_0 a}\left(\frac{R}{a}\right)^2
+$$
+
+Measuring $\Delta E^{(1)}$ (for instance via isotope shifts or muonic atoms, where the smaller Bohr radius $a_\mu \approx a_0/207$ amplifies the shift) determines $R$.
+
+</details>
 
 ---
 
@@ -98,7 +132,15 @@ $$
 $$
 
 ### 2. Surface Term
-The volume term overestimates $\text{B.E.}$ because nucleons on the surface do not have the same number of neighbors as interior nucleons. We subtract a term proportional to the surface area ($R^2 \propto A^{2/3}$):
+The volume term overestimates $\text{B.E.}$ because nucleons on the surface do not have the same number of neighbors as interior nucleons.
+
+*(Where does $A^{2/3}$ come from?)* Since $R = R_0 A^{1/3}$, the surface area of a spherical nucleus is:
+
+$$
+S = 4\pi R^2 = 4\pi R_0^2 A^{2/3} \propto A^{2/3}
+$$
+
+The number of nucleons in a thin surface shell of thickness $\Delta r$ is $N_{\text{surf}} \approx \rho_0 (4\pi R^2 \Delta r) \propto A^{2/3}$. Because each surface nucleon has fewer neighbors than an interior nucleon, the missing binding energy is proportional to $A^{2/3}$, so we subtract $-a_s A^{2/3}$:
 
 $$
 \text{B.E.} = a_v A - a_s A^{2/3}

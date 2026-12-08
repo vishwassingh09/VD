@@ -3371,6 +3371,17 @@ body.vd-focus-mode .vd-page-shell {
     margin: 0.58em 0 !important;
 }
 
+.vd-science-hub,
+.vd-science-main,
+.vd-editorial-body #msc-notes .school-layout-container,
+.vd-editorial-body #msc-notes .school-main-content,
+.vd-editorial-body #msc-notes .ssp-unit-panel {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
 .vd-prb-wide {
     margin: 12px 0;
     padding: 4px 0;
