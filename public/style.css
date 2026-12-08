@@ -1697,8 +1697,8 @@ body.dark-mode .problem-tag {
    ========================================================= */
 :root {
     --vd-font-scale: 1;
-    --vd-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    --vd-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --vd-sans: 'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --vd-serif: 'Newsreader', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
     --vd-prb-serif: 'STIX Two Text', 'Times New Roman', Times, Georgia, serif;
     --vd-surface: #f8fafc;
     --vd-card: #ffffff;
@@ -1792,7 +1792,7 @@ body.vd-editorial-body {
 }
 
 .vd-utility-inner {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 7px 24px;
     display: flex;
@@ -1802,42 +1802,81 @@ body.vd-editorial-body {
     flex-wrap: wrap;
 }
 
+.vd-utility-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vd-utility-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
 .vd-utility-links {
     display: flex;
-    gap: 16px;
+    gap: 14px;
+    align-items: center;
 }
 
 .vd-utility-links a {
     color: var(--vd-muted);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .vd-utility-links a:hover {
-    color: var(--vd-ink);
+    color: var(--vd-accent);
 }
 
-/* Masthead (Sleek Modern Minimalist) */
+/* Broadsheet Masthead with Animated Globe & Fountain Pen Emblem */
 .vd-masthead {
     background: var(--vd-card);
-    padding: 24px 24px 18px;
+    padding: 20px 24px 0;
     text-align: center;
-    border-bottom: 1px solid var(--vd-border);
+}
+
+.vd-masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-bottom: 16px;
 }
 
 .vd-brand-link {
     text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: inherit;
+    transition: opacity 0.18s ease;
+}
+
+.vd-brand-link:hover {
+    opacity: 0.92;
 }
 
 .vd-masthead h1 {
     font-family: var(--vd-serif);
-    font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-    font-weight: 700;
+    font-size: clamp(1.75rem, 4.8vw, 3.3rem);
+    font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 1.08;
+    line-height: 1.06;
     margin: 0;
     color: var(--vd-ink);
+    white-space: nowrap;
+}
+
+.vd-masthead-rule {
+    max-width: 1180px;
+    margin: 0 auto;
+    height: 4px;
+    border-top: 2px solid var(--vd-ink);
+    border-bottom: 1px solid var(--vd-border);
 }
 
 /* Sticky Frosted-Glass Navbar (Auto-hides on scroll down) */
@@ -1849,9 +1888,9 @@ body.vd-editorial-body {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--vd-border);
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
     padding: 0;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
@@ -1868,32 +1907,45 @@ body.dark-mode .vd-navbar {
 }
 
 .vd-navbar-inner {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 10px 24px;
+    padding: 8px 20px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
 }
 
 .vd-navbar .vd-nav-links {
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 4px 6px;
     flex-wrap: wrap;
+    width: 100%;
+}
+
+.vd-nav-row-secondary {
+    padding-top: 6px;
+    border-top: 1px solid var(--vd-border);
 }
 
 .vd-navbar .vd-nav-links a {
     color: var(--vd-muted);
     text-decoration: none;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     font-weight: 600;
-    transition: all 0.22s ease;
-    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.vd-navbar .vd-nav-links a.is-desk-link {
+    color: var(--vd-ink);
+    font-weight: 700;
 }
 
 .vd-navbar .vd-nav-links a:hover {
@@ -1905,8 +1957,8 @@ body.dark-mode .vd-navbar {
 .vd-navbar .vd-nav-links a.is-active {
     background: rgba(37, 99, 235, 0.12);
     color: var(--vd-accent);
-    border-left: 3px solid var(--vd-accent);
-    border-radius: 6px 999px 999px 6px;
+    border-bottom: 2px solid var(--vd-accent);
+    border-radius: 10px;
 }
 
 /* Controls inside Frosted Navbar */
@@ -2279,24 +2331,40 @@ body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
     max-width: 68ch;
 }
 
-/* Refined News & Editorial Article Cards */
+/* Refined News & Broadsheet Article Cards: Centered Heading -> Subheading -> Photo -> Balanced Text */
 .vd-editorial-body .news-container {
     max-width: 100%;
-    margin: 0 0 28px 0;
-    padding: 30px 34px;
+    margin: 0 0 32px 0;
+    padding: 36px 42px;
     background: var(--vd-card);
     border: 1px solid var(--vd-border);
-    border-radius: 16px;
-    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
-    text-align: left;
+    border-top: 3px solid var(--vd-accent);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    text-align: center;
+    transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.vd-editorial-body .news-container:hover {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.vd-story-header {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 0 22px 0;
+    border: none;
+    box-shadow: none;
+    text-align: center;
 }
 
 .vd-article-meta-bar {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     font-size: 0.8em;
     font-weight: 600;
     color: var(--vd-muted);
@@ -2304,60 +2372,100 @@ body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
 
 .vd-category-pill {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     background: rgba(37, 99, 235, 0.1);
     color: var(--vd-accent);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.88em;
+    letter-spacing: 0.07em;
+    font-size: 0.86em;
+    text-decoration: none;
 }
 
 .vd-editorial-body .news-headline {
     font-family: var(--vd-serif);
     color: var(--vd-ink);
-    font-size: 1.85em;
+    font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+    font-weight: 700;
     line-height: 1.24;
-    margin: 0 0 12px 0;
-    text-align: left;
+    margin: 0 auto 14px auto;
+    max-width: 30ch;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.vd-editorial-body .news-headline::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 999px;
+    background: var(--vd-crimson);
+    opacity: 0.85;
 }
 
 .vd-article-deck {
-    font-size: 1.05em;
+    font-size: 1.07em;
     color: var(--vd-muted);
-    line-height: 1.55;
-    margin: 0 0 18px 0;
+    line-height: 1.58;
+    margin: 0 auto 22px auto;
+    max-width: 60ch;
     font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.vd-article-figure {
+    margin: 0 auto 26px auto;
+    text-align: center;
 }
 
 .vd-editorial-body .article-image {
     display: block;
-    width: 100%;
-    max-width: 560px;
-    max-height: 360px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 14px 0 22px 0;
+    width: auto;
+    max-width: min(100%, 740px);
+    max-height: 460px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 0 auto;
     border: 1px solid var(--vd-border);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    background: var(--vd-surface);
+}
+
+.vd-article-caption {
+    margin: 10px auto 0;
+    max-width: 64ch;
+    font-size: 0.84em;
+    color: var(--vd-muted);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
 }
 
 .vd-editorial-body .news-content {
-    max-width: 72ch;
+    max-width: 66ch;
+    margin: 0 auto;
+    text-align: left;
 }
 
 .vd-editorial-body .news-content p {
-    font-size: 1.02em;
-    line-height: 1.78;
+    font-size: 1.04em;
+    line-height: 1.82;
     margin-bottom: 16px;
     text-align: left;
     color: var(--vd-ink);
 }
 
 .vd-editorial-body .news-content h3 {
-    font-size: 1.2em;
+    font-family: var(--vd-serif);
+    font-size: 1.24em;
     margin: 24px 0 10px;
     color: var(--vd-ink);
+    text-align: left;
 }
 
 .vd-editorial-body .news-content ul,
@@ -2370,21 +2478,23 @@ body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
 }
 
 .vd-editorial-body .news-content blockquote {
-    margin: 20px 0;
-    padding: 16px 20px;
-    border-left: 4px solid var(--vd-accent);
-    background: rgba(37, 99, 235, 0.06);
-    border-radius: 0 10px 10px 0;
+    margin: 22px auto;
+    padding: 16px 22px;
+    border-left: 4px solid var(--vd-crimson);
+    background: rgba(196, 22, 28, 0.05);
+    border-radius: 0 12px 12px 0;
     font-style: italic;
+    text-align: left;
 }
 
 .vd-editorial-body .dateline {
-    display: inline-block;
-    font-size: 0.85em;
+    display: block;
+    font-size: 0.88em;
     font-weight: 700;
-    color: var(--vd-accent);
+    letter-spacing: 0.06em;
+    color: var(--vd-crimson);
     margin: 0 0 14px 0;
-    text-align: left;
+    text-align: center !important;
 }
 
 /* Science Sub-Nav & Journal Magazine Layout */
@@ -2475,9 +2585,59 @@ body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
 .vd-footer {
     background: var(--vd-card);
     border-top: 1px solid var(--vd-border);
-    padding: 28px 20px;
+    padding: 32px 20px;
     text-align: center;
-    margin-top: 48px;
+    margin-top: 56px;
+}
+
+.vd-footer-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.vd-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.vd-footer-brand strong {
+    font-family: var(--vd-serif);
+    font-size: 1.25rem;
+    color: var(--vd-ink);
+}
+
+.vd-footer-sub {
+    font-size: 0.78rem;
+    color: var(--vd-muted);
+}
+
+.vd-footer-desks {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.vd-footer-desks a {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border);
+    color: var(--vd-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.16s ease;
+}
+
+.vd-footer-desks a:hover {
+    border-color: var(--vd-accent);
+    color: var(--vd-accent);
 }
 
 .vd-footer-links {
@@ -2485,7 +2645,6 @@ body.vd-nav-hidden .vd-float-icon-btn.is-visible:hover {
     justify-content: center;
     gap: 22px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
 }
 
 .vd-footer-links a {
@@ -3750,6 +3909,405 @@ body.dark-mode .ssp-details summary {
 .vd-editorial-body sup a:hover {
     text-decoration: underline;
 }
+
+/* =========================================================
+   FOUR REGIONAL DESKS, ALIGNMENT TOGGLE & RESPONSIVE SHELL
+   ========================================================= */
+.vd-editorial-body .vd-news-deskbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--vd-card) !important;
+    border: 1px solid var(--vd-border);
+    border-radius: 16px;
+    padding: 10px 14px !important;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.vd-news-deskbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vd-editorial-body .vd-desk-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px !important;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border);
+    background: var(--vd-surface);
+    color: var(--vd-muted);
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.vd-desk-pill:hover {
+    transform: translateY(-1px);
+    color: var(--vd-ink);
+    border-color: var(--vd-accent);
+}
+
+.vd-desk-pill.is-active {
+    background: var(--vd-accent);
+    color: #ffffff !important;
+    border-color: var(--vd-accent);
+}
+
+.vd-desk-pill.vd-desk-international.is-active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.vd-desk-pill.vd-desk-national.is-active {
+    background: #b45309;
+    border-color: #b45309;
+}
+
+.vd-desk-pill.vd-desk-maharashtra.is-active {
+    background: #c4161c;
+    border-color: #c4161c;
+}
+
+.vd-desk-pill.vd-desk-pune.is-active {
+    background: #0f766e;
+    border-color: #0f766e;
+}
+
+.vd-read-align-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--vd-border);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.vd-align-btn {
+    border: none;
+    background: transparent;
+    color: var(--vd-muted);
+    font-family: var(--vd-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.vd-align-btn.is-active {
+    background: var(--vd-card);
+    color: var(--vd-ink);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+}
+
+/* Regional Pill Colors Inside Articles */
+.vd-pill-international {
+    background: rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+}
+.vd-pill-national {
+    background: rgba(180, 83, 9, 0.12);
+    color: #b45309;
+}
+.vd-pill-maharashtra {
+    background: rgba(196, 22, 28, 0.12);
+    color: #c4161c;
+}
+.vd-pill-pune {
+    background: rgba(15, 118, 110, 0.12);
+    color: #0f766e;
+}
+
+html.dark-mode-root .vd-pill-international, body.dark-mode .vd-pill-international { color: #93c5fd; }
+html.dark-mode-root .vd-pill-national, body.dark-mode .vd-pill-national { color: #fbbf24; }
+html.dark-mode-root .vd-pill-maharashtra, body.dark-mode .vd-pill-maharashtra { color: #f87171; }
+html.dark-mode-root .vd-pill-pune, body.dark-mode .vd-pill-pune { color: #5eead4; }
+
+/* Four-Desk Summary Cards Grid (/news top) */
+.vd-desk-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.vd-desk-summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    background: var(--vd-card);
+    border: 1px solid var(--vd-border);
+    border-top: 4px solid var(--vd-accent);
+    text-decoration: none;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+}
+
+.vd-desk-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.vd-desk-summary-card.vd-desk-international { border-top-color: #1d4ed8; }
+.vd-desk-summary-card.vd-desk-national { border-top-color: #b45309; }
+.vd-desk-summary-card.vd-desk-maharashtra { border-top-color: #c4161c; }
+.vd-desk-summary-card.vd-desk-pune { border-top-color: #0f766e; }
+
+.vd-desk-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.vd-desk-summary-name {
+    font-family: var(--vd-serif);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--vd-ink);
+}
+
+.vd-desk-count {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--vd-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vd-desk-summary-desc {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: var(--vd-muted);
+}
+
+.vd-desk-summary-cta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--vd-accent);
+}
+
+/* Individual Regional Section Masthead Header */
+.vd-editorial-body header.vd-desk-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 28px 24px !important;
+    background: var(--vd-card) !important;
+    border: 1px solid var(--vd-border);
+    border-top: 4px solid var(--vd-accent);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.vd-desk-header.vd-desk-international { border-top-color: #1d4ed8; }
+.vd-desk-header.vd-desk-national { border-top-color: #b45309; }
+.vd-desk-header.vd-desk-maharashtra { border-top-color: #c4161c; }
+.vd-desk-header.vd-desk-pune { border-top-color: #0f766e; }
+
+.vd-desk-kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--vd-crimson);
+    margin-bottom: 6px;
+}
+
+.vd-desk-header h1 {
+    font-family: var(--vd-serif);
+    font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+    margin: 0 0 8px;
+    color: var(--vd-ink);
+    line-height: 1.15;
+}
+
+.vd-desk-header p {
+    margin: 0 auto;
+    max-width: 60ch;
+    color: var(--vd-muted);
+    font-size: 1rem;
+}
+
+/* Regional Section Divider Header on /news */
+.vd-regional-section {
+    margin-bottom: 42px;
+}
+
+.vd-regional-divider {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 4px 12px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--vd-ink);
+}
+
+.vd-desk-international .vd-regional-divider { border-bottom-color: #1d4ed8; }
+.vd-desk-national .vd-regional-divider { border-bottom-color: #b45309; }
+.vd-desk-maharashtra .vd-regional-divider { border-bottom-color: #c4161c; }
+.vd-desk-pune .vd-regional-divider { border-bottom-color: #0f766e; }
+
+.vd-regional-title-wrap h2 {
+    font-family: var(--vd-serif);
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    margin: 0 0 4px;
+    color: var(--vd-ink);
+}
+
+.vd-regional-title-wrap p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--vd-muted);
+}
+
+.vd-regional-more {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--vd-accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.vd-regional-more:hover {
+    text-decoration: underline;
+}
+
+/* Home E-Paper Quick Desk Links */
+.vd-editorial-body nav.vd-home-desks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 12px 16px !important;
+    background: var(--vd-card) !important;
+    border: 1px solid var(--vd-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.vd-home-desks-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--vd-muted);
+}
+
+.vd-home-desks-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.epaper-classic-theme .pdf-container {
+    overflow: hidden;
+}
+
+#pdf-render {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Tablet & Mobile Responsive Adaptations */
+@media (max-width: 960px) {
+    .vd-desk-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .vd-navbar-inner {
+        padding: 8px 12px;
+    }
+
+    .vd-navbar .vd-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 6px;
+    }
+
+    .vd-navbar .vd-nav-links a {
+        padding: 6px 10px;
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .vd-utility-inner {
+        padding: 8px 14px;
+        justify-content: center;
+    }
+
+    .vd-utility-right {
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .vd-masthead {
+        padding: 16px 14px 0;
+    }
+
+    .vd-brand-link {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .vd-brand-link .vd-logo-wrap {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .vd-desk-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vd-editorial-body .news-container {
+        padding: 22px 16px;
+        border-radius: 14px;
+    }
+
+    .vd-editorial-body .article-image {
+        max-height: 340px;
+    }
+
+    .vd-news-deskbar {
+        padding: 10px;
+    }
+}
+
 
 
 

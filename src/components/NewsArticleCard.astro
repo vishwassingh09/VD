@@ -1,0 +1,77 @@
+---
+import { NEWS_DESKS, type NewsArticle } from '../data/news';
+
+interface Props {
+  article: NewsArticle;
+}
+
+const { article } = Astro.props;
+const deskMeta = NEWS_DESKS.find((d) => d.key === article.desk);
+---
+<article class={`news-container vd-broadsheet-card${article.featured ? ' is-featured-story' : ''}`} id={article.id}>
+  <header class="vd-story-header">
+    <div class="vd-article-meta-bar">
+      <a href={deskMeta ? deskMeta.href : '/news'} class={`vd-category-pill vd-pill-${article.desk}`}>
+        <span class="lang-en">{deskMeta?.labelEn} • {article.categoryEn}</span>
+        <span class="lang-mr">{deskMeta?.labelMr} • {article.categoryMr}</span>
+      </a>
+      <span class="vd-meta-sep" aria-hidden="true">•</span>
+      <span class="vd-meta-loc">
+        <span class="lang-en">{article.locationEn}</span>
+        <span class="lang-mr">{article.locationMr}</span>
+      </span>
+      <span class="vd-meta-sep" aria-hidden="true">•</span>
+      <time class="vd-article-date">
+        <span class="lang-en">{article.dateEn}</span>
+        <span class="lang-mr">{article.dateMr}</span>
+      </time>
+    </div>
+
+    <!-- 1. HEADING -->
+    <h2 class="news-headline">
+      <span class="lang-en">{article.headingEn}</span>
+      <span class="lang-mr">{article.headingMr}</span>
+    </h2>
+
+    <!-- 2. SUBHEADING -->
+    <p class="vd-article-deck">
+      <span class="lang-en">{article.subheadingEn}</span>
+      <span class="lang-mr">{article.subheadingMr}</span>
+    </p>
+  </header>
+
+  <!-- 3. PHOTO -->
+  {article.photo && (
+    <figure class="vd-article-figure">
+      <img
+        src={article.photo}
+        alt={article.photoAltEn || article.headingEn}
+        class="article-image"
+        loading="lazy"
+      />
+      {(article.photoCaptionEn || article.photoCaptionMr) && (
+        <figcaption class="vd-article-caption">
+          <span class="lang-en">{article.photoCaptionEn}</span>
+          <span class="lang-mr">{article.photoCaptionMr || article.photoCaptionEn}</span>
+        </figcaption>
+      )}
+    </figure>
+  )}
+
+  <!-- 4. TEXT -->
+  <div class="news-content">
+    <div class="lang-en">
+      <p class="dateline">• {article.locationEn} •</p>
+      {article.bodyEn.map((para) => (
+        <p>{para}</p>
+      ))}
+    </div>
+
+    <div class="lang-mr">
+      <p class="dateline">• {article.locationMr} •</p>
+      {article.bodyMr.map((para) => (
+        <p>{para}</p>
+      ))}
+    </div>
+  </div>
+</article>

@@ -1,10 +1,25 @@
 ---
 import SiteControls from './SiteControls.astro';
 import DevStudio from './DevStudio.astro';
+import VdLogo from './VdLogo.astro';
 
 interface Props {
   title: string;
-  activeNav?: 'epaper' | 'news' | 'science' | 'sports' | 'health' | 'business' | 'about' | 'contact' | 'privacy';
+  activeNav?:
+    | 'epaper'
+    | 'news'
+    | 'international'
+    | 'national'
+    | 'maharashtra'
+    | 'pune'
+    | 'science'
+    | 'education'
+    | 'sports'
+    | 'health'
+    | 'business'
+    | 'about'
+    | 'contact'
+    | 'privacy';
   includeMathJax?: boolean;
   includePdfJs?: boolean;
   wideShell?: boolean;
@@ -20,9 +35,17 @@ const {
   description,
 } = Astro.props;
 
-const navItems = [
-  { key: 'epaper', href: '/', labelEn: 'E-Paper (Marathi)', i18n: 'navEpaper' },
+const primaryNav = [
+  { key: 'epaper', href: '/', labelEn: 'E-Paper', i18n: 'navEpaper' },
   { key: 'news', href: '/news', labelEn: 'News', i18n: 'navNews' },
+  { key: 'international', href: '/international', labelEn: 'International', i18n: 'navInternational', desk: true },
+  { key: 'national', href: '/national', labelEn: 'National', i18n: 'navNational', desk: true },
+  { key: 'maharashtra', href: '/maharashtra', labelEn: 'Maharashtra', i18n: 'navMaharashtra', desk: true },
+  { key: 'pune', href: '/pune', labelEn: 'Pune', i18n: 'navPune', desk: true },
+] as const;
+
+const secondaryNav = [
+  { key: 'education', href: '/education', labelEn: 'Education', i18n: 'navEducation' },
   { key: 'science', href: '/science', labelEn: 'Science', i18n: 'navScience' },
   { key: 'sports', href: '/sports', labelEn: 'Sports', i18n: 'navSports' },
   { key: 'health', href: '/health', labelEn: 'Health', i18n: 'navHealth' },
@@ -36,6 +59,7 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} | Vishwa Darpan</title>
     {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <script is:inline>
       (function () {
@@ -89,8 +113,8 @@ const navItems = [
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=5" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css?v=6" />
   </head>
 
   <body class="vd-editorial-body">
@@ -104,24 +128,44 @@ const navItems = [
 
     <div class="vd-utility-bar">
       <div class="vd-utility-inner">
-        <div id="date-temp" class="vd-date-temp">Loading weather...</div>
-        <div class="vd-utility-links">
-          <a href="/about" data-i18n="footerAbout">About Us</a>
-          <a href="/contact" data-i18n="footerContact">Contact</a>
+        <div class="vd-utility-left">
+          <div id="date-temp" class="vd-date-temp">Loading weather...</div>
+        </div>
+        <div class="vd-utility-right">
+          <div class="vd-utility-links">
+            <a href="/about" data-i18n="footerAbout">About Us</a>
+            <a href="/contact" data-i18n="footerContact">Contact</a>
+          </div>
+          <SiteControls compact={true} />
         </div>
       </div>
     </div>
 
     <header class="vd-masthead">
-      <a href="/news" class="vd-brand-link">
-        <h1 data-i18n="brand">Vishwa Darpan</h1>
-      </a>
+      <div class="vd-masthead-inner">
+        <a href="/news" class="vd-brand-link" aria-label="Vishwa Darpan Home">
+          <VdLogo size={64} decorative={true} />
+          <h1 data-i18n="brand">Vishwa Darpan</h1>
+        </a>
+      </div>
+      <div class="vd-masthead-rule" aria-hidden="true"></div>
     </header>
 
     <nav class="vd-navbar" aria-label="Main Navigation">
       <div class="vd-navbar-inner">
-        <div class="vd-nav-links">
-          {navItems.map((item) => (
+        <div class="vd-nav-links vd-nav-row-primary" role="navigation" aria-label="E-Paper and News Desks">
+          {primaryNav.map((item) => (
+            <a
+              href={item.href}
+              class={`${activeNav === item.key ? 'is-active' : ''}${'desk' in item && item.desk ? ' is-desk-link' : ''}`.trim() || undefined}
+              data-i18n={item.i18n}
+            >
+              {item.labelEn}
+            </a>
+          ))}
+        </div>
+        <div class="vd-nav-links vd-nav-row-secondary" role="navigation" aria-label="Topics and Features">
+          {secondaryNav.map((item) => (
             <a
               href={item.href}
               class={activeNav === item.key ? 'is-active' : undefined}
@@ -131,7 +175,6 @@ const navItems = [
             </a>
           ))}
         </div>
-        <SiteControls />
       </div>
     </nav>
 
@@ -140,12 +183,22 @@ const navItems = [
     </div>
 
     <footer class="vd-footer">
-      <div class="vd-footer-links">
-        <a href="/about" data-i18n="footerAbout">About Us</a>
-        <a href="/contact" data-i18n="footerContact">Contact</a>
-        <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+      <div class="vd-footer-inner">
+        <div class="vd-footer-desks">
+          <a href="/international" data-i18n="navInternational">International</a>
+          <a href="/national" data-i18n="navNational">National</a>
+          <a href="/maharashtra" data-i18n="navMaharashtra">Maharashtra</a>
+          <a href="/pune" data-i18n="navPune">Pune</a>
+          <a href="/" data-i18n="navEpaper">E-Paper</a>
+          <a href="/science" data-i18n="navScience">Science</a>
+        </div>
+        <div class="vd-footer-links">
+          <a href="/about" data-i18n="footerAbout">About Us</a>
+          <a href="/contact" data-i18n="footerContact">Contact</a>
+          <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+        </div>
+        <p class="vd-footer-copy" data-i18n="footerCopy">&copy; 2026 Vishwa Darpan. All rights reserved.</p>
       </div>
-      <p class="vd-footer-copy" data-i18n="footerCopy">&copy; 2026 Vishwa Darpan. All rights reserved.</p>
     </footer>
 
     <div class="vd-floating-dock" aria-label="Quick reading navigation">
@@ -175,13 +228,13 @@ const navItems = [
           var body = document.body;
           if (!body) return;
 
-          if (curY > 110 && delta > 6) {
+          if (curY > 140 && delta > 8) {
             body.classList.add('vd-nav-hidden');
           } else if (delta < -6 || curY <= 80) {
             body.classList.remove('vd-nav-hidden');
           }
 
-          body.classList.toggle('vd-scrolled-reading', curY > 160);
+          body.classList.toggle('vd-scrolled-reading', curY > 180);
 
           if (topBtn) {
             var showTop = curY > 340 && delta <= 6;

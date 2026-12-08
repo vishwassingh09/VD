@@ -1,0 +1,18 @@
+---
+import EditorialLayout from './EditorialLayout.astro';
+import { type NewsDesk } from '../data/news';
+
+interface Props {
+  title: string;
+  activeDesk: 'all' | NewsDesk;
+  description?: string;
+}
+
+const { title, activeDesk, description } = Astro.props;
+const activeNavKey = activeDesk === 'all' ? 'news' : activeDesk;
+---
+<EditorialLayout title={title} activeNav={activeNavKey} description={description}>
+  <main class="vd-news-stream">
+    <slot />
+  </main>
+</EditorialLayout>

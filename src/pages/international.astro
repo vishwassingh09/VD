@@ -1,0 +1,30 @@
+---
+import NewsLayout from '../components/NewsLayout.astro';
+import NewsArticleCard from '../components/NewsArticleCard.astro';
+import { getArticlesByDesk, NEWS_DESKS } from '../data/news';
+
+const desk = NEWS_DESKS.find((d) => d.key === 'international')!;
+const articles = getArticlesByDesk('international');
+---
+<NewsLayout title="International" activeDesk="international" description={desk.taglineEn}>
+  <header class="vd-desk-header vd-desk-international">
+    <span class="vd-desk-kicker">
+      <span class="lang-en">Vishwa Darpan • Global Edition</span>
+      <span class="lang-mr">विश्वदर्पण • जागतिक विभाग</span>
+    </span>
+    <h1>
+      <span class="lang-en">{desk.labelEn}</span>
+      <span class="lang-mr">{desk.labelMr}</span>
+    </h1>
+    <p>
+      <span class="lang-en">{desk.taglineEn}</span>
+      <span class="lang-mr">{desk.taglineMr}</span>
+    </p>
+  </header>
+
+  <section class="vd-article-feed" aria-label="International News Articles">
+    {articles.map((article) => (
+      <NewsArticleCard article={article} />
+    ))}
+  </section>
+</NewsLayout>

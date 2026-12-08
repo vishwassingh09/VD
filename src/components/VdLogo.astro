@@ -1,0 +1,147 @@
+---
+interface Props {
+  size?: number;
+  className?: string;
+  decorative?: boolean;
+}
+
+const { size = 62, className = '', decorative = false } = Astro.props;
+const uid = 'vdg_' + Math.random().toString(36).slice(2, 8);
+---
+<span
+  class={`vd-logo-wrap${className ? ' ' + className : ''}`}
+  style={`width:${size}px;height:${size}px;`}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <svg
+    viewBox="0 0 120 120"
+    width={size}
+    height={size}
+    xmlns="http://www.w3.org/2000/svg"
+    role={decorative ? 'presentation' : 'img'}
+    aria-label={decorative ? undefined : 'Vishwa Darpan rotating table globe emblem'}
+  >
+    <defs>
+      <clipPath id={`${uid}-clip`}>
+        <circle cx="58" cy="51" r="33" />
+      </clipPath>
+
+      <radialGradient id={`${uid}-sphere`} cx="35%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#60a5fa" />
+        <stop offset="42%" stop-color="#1d4ed8" />
+        <stop offset="82%" stop-color="#172554" />
+        <stop offset="100%" stop-color="#090f24" />
+      </radialGradient>
+
+      <linearGradient id={`${uid}-brass`} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fcd34d" />
+        <stop offset="45%" stop-color="#d97706" />
+        <stop offset="100%" stop-color="#78350f" />
+      </linearGradient>
+
+      <linearGradient id={`${uid}-base`} x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#b45309" />
+        <stop offset="100%" stop-color="#451a03" />
+      </linearGradient>
+    </defs>
+
+    <!-- Tilted Globe Sphere & Rotating Continents/Meridians (23.4 deg tilt) -->
+    <g transform="rotate(-22 58 51)">
+      <circle cx="58" cy="51" r="33" fill={`url(#${uid}-sphere)`} />
+
+      <g clip-path={`url(#${uid}-clip)`}>
+        <g class="vd-globe-scroll">
+          <!-- Two seamless repeating landmass + meridian tiles -->
+          <g fill="#93c5fd" opacity="0.34">
+            <path d="M22,28 C28,24 34,27 32,35 C30,41 25,43 29,49 C33,55 37,59 33,69 C29,75 24,70 23,62 C22,52 16,42 18,33 Z" />
+            <path d="M51,23 C58,20 65,25 62,32 C58,37 66,41 67,49 C68,58 60,70 54,69 C50,68 49,55 51,48 C52,42 45,35 48,28 Z" />
+            <path d="M71,27 C79,23 90,26 93,34 C96,41 89,47 85,48 C81,55 77,61 74,55 C72,49 67,45 67,37 Z" />
+
+            <!-- Repeat +82px -->
+            <path d="M104,28 C110,24 116,27 114,35 C112,41 107,43 111,49 C115,55 119,59 115,69 C111,75 106,70 105,62 C104,52 98,42 100,33 Z" />
+            <path d="M133,23 C140,20 147,25 144,32 C140,37 148,41 149,49 C150,58 142,70 136,69 C132,68 131,55 133,48 C134,42 127,35 130,28 Z" />
+            <path d="M153,27 C161,23 172,26 175,34 C178,41 171,47 167,48 C163,55 159,61 156,55 C154,49 149,45 149,37 Z" />
+          </g>
+
+          <g fill="none" stroke="#dbeafe" stroke-width="0.9" opacity="0.36">
+            <path d="M16,14 Q29,51 16,88" />
+            <path d="M36,14 Q50,51 36,88" />
+            <path d="M57,14 Q71,51 57,88" />
+            <path d="M77,14 Q91,51 77,88" />
+            <path d="M98,14 Q112,51 98,88" />
+            <path d="M118,14 Q132,51 118,88" />
+            <path d="M139,14 Q153,51 139,88" />
+            <path d="M159,14 Q173,51 159,88" />
+          </g>
+        </g>
+
+        <!-- Static Equator, Tropics & Specular Sheen -->
+        <g fill="none" stroke="#eff6ff" stroke-width="0.9" opacity="0.34">
+          <ellipse cx="58" cy="51" rx="33" ry="10" />
+          <ellipse cx="58" cy="36" rx="29" ry="6" />
+          <ellipse cx="58" cy="66" rx="29" ry="6" />
+        </g>
+        <ellipse cx="45" cy="37" rx="18" ry="13" fill="#ffffff" opacity="0.16" />
+      </g>
+
+      <!-- Clean rim + top/bottom axis pivot pins -->
+      <circle cx="58" cy="51" r="33" fill="none" stroke="#93c5fd" stroke-width="1.3" opacity="0.7" />
+      <line x1="58" y1="12" x2="58" y2="18" stroke={`url(#${uid}-brass)`} stroke-width="2.6" stroke-linecap="round" />
+      <line x1="58" y1="84" x2="58" y2="90" stroke={`url(#${uid}-brass)`} stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    <!-- Classic Brass C-Shaped Meridian Bracket Arm around tilted poles -->
+    <!-- Top pole at (58 + 38*sin(22), 51 - 38*cos(22)) ≈ (72.2, 15.8), Bottom pole ≈ (43.8, 86.2) -->
+    <path
+      d="M72.5,14.8 A39.5,39.5 0 0 1 43.5,87.2"
+      fill="none"
+      stroke={`url(#${uid}-brass)`}
+      stroke-width="3.6"
+      stroke-linecap="round"
+    />
+    <!-- Top & Bottom Axis Caps -->
+    <circle cx="72.5" cy="14.8" r="2.6" fill={`url(#${uid}-brass)`} stroke="#451a03" stroke-width="0.8" />
+    <circle cx="43.5" cy="87.2" r="2.6" fill={`url(#${uid}-brass)`} stroke="#451a03" stroke-width="0.8" />
+
+    <!-- Table Pedestal Neck & Weighted Two-Tier Stand Base -->
+    <path d="M56,90 L60,90 L62,99 L54,99 Z" fill={`url(#${uid}-brass)`} stroke="#451a03" stroke-width="0.8" />
+    <path d="M40,99 Q58,96 76,99 L79,105 L37,105 Z" fill={`url(#${uid}-brass)`} stroke="#451a03" stroke-width="0.9" />
+    <rect x="31" y="105" width="54" height="6" rx="3" fill={`url(#${uid}-base)`} stroke="#451a03" stroke-width="0.9" />
+  </svg>
+</span>
+
+<style>
+  .vd-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .vd-logo-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 3px 10px rgba(15, 23, 42, 0.14));
+  }
+
+  .vd-globe-scroll {
+    animation: vd-globe-spin 16s linear infinite;
+  }
+
+  @keyframes vd-globe-spin {
+    from {
+      transform: translateX(0px);
+    }
+    to {
+      transform: translateX(-82px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vd-globe-scroll {
+      animation: none !important;
+    }
+  }
+</style>

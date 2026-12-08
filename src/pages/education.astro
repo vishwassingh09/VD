@@ -1,0 +1,31 @@
+---
+import EditorialLayout from '../components/EditorialLayout.astro';
+import NewsArticleCard from '../components/NewsArticleCard.astro';
+import { NEWS_ARTICLES } from '../data/news';
+
+const educationArticles = NEWS_ARTICLES.filter((a) =>
+  ['mh-ai-training-teachers', 'nat-utu-paper-leak'].includes(a.id)
+);
+---
+<EditorialLayout title="Education" activeNav="education" description="Education policy, exams, and teacher training coverage on Vishwa Darpan.">
+  <header class="vd-desk-header">
+    <span class="vd-desk-kicker">
+      <span class="lang-en">Vishwa Darpan • Education</span>
+      <span class="lang-mr">विश्वदर्पण • शिक्षण</span>
+    </span>
+    <h1>
+      <span class="lang-en">Education</span>
+      <span class="lang-mr">शिक्षण</span>
+    </h1>
+    <p>
+      <span class="lang-en">School policy, university examinations, teacher training, and student affairs.</span>
+      <span class="lang-mr">शालेय धोरण, विद्यापीठ परीक्षा, शिक्षक प्रशिक्षण आणि विद्यार्थी घडामोडी.</span>
+    </p>
+  </header>
+
+  <section class="vd-article-feed" aria-label="Education News Articles">
+    {educationArticles.map((article) => (
+      <NewsArticleCard article={article} />
+    ))}
+  </section>
+</EditorialLayout>
