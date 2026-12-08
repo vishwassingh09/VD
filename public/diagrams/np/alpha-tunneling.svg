@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="700" height="320" rx="12" fill="#ffffff" fill-opacity="0.65"/>
+
+  <text x="350" y="26" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">
+    Quantum Tunneling in Alpha (α) Decay Through the Coulomb Barrier
+  </text>
+
+  <!-- Potential Well Fill -->
+  <rect x="85" y="185" width="130" height="90" fill="#eff6ff"/>
+
+  <!-- Barrier Fill under 1/r curve from a=215 to b=465 -->
+  <path d="M 215 185 L 215 62 C 250 96, 330 142, 465 154 L 465 185 Z" fill="#fef2f2"/>
+
+  <!-- Axes -->
+  <line x1="85" y1="185" x2="645" y2="185" stroke="#334155" stroke-width="1.8" marker-end="url(#arrA)"/>
+  <line x1="85" y1="290" x2="85" y2="45" stroke="#334155" stroke-width="1.8" marker-end="url(#arrA)"/>
+  <text x="652" y="189" font-size="13" font-style="italic" fill="#0f172a">r</text>
+  <text x="76" y="45" text-anchor="end" font-size="13" font-style="italic" fill="#0f172a">V(r)</text>
+
+  <!-- Potential Curve: well -V0 up to a=215, jump to peak, then 1/r decay -->
+  <path d="M 85 275 L 215 275 L 215 62 C 255 98, 335 142, 465 154 C 525 162, 575 169, 625 174" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="77" y="279" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1e293b">−V₀</text>
+  <text x="225" y="64" font-size="11.5" font-weight="bold" fill="#b91c1c">V(r) ∝ 1/r Barrier</text>
+
+  <!-- Energy Q line at y=154 -->
+  <line x1="85" y1="154" x2="615" y2="154" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="77" y="158" text-anchor="end" font-size="12" font-weight="bold" fill="#1d4ed8">Q</text>
+
+  <!-- Turning points a and b -->
+  <line x1="215" y1="154" x2="215" y2="185" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="215" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">a</text>
+  <line x1="465" y1="154" x2="465" y2="185" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="465" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">b</text>
+
+  <!-- Oscillating -> decaying -> free wave along Q -->
+  <!-- Inside well [85..215] -->
+  <path d="M 90 154 Q 105 126, 120 154 T 150 154 T 180 154 T 215 154" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <!-- Exponentially decaying inside barrier [215..465] -->
+  <path d="M 215 130 C 265 138, 340 148, 465 151" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Emerging small free wave [465..610] -->
+  <path d="M 465 154 Q 478 144, 491 154 T 517 154 T 543 154 T 569 154 T 595 154" fill="none" stroke="#059669" stroke-width="2.2"/>
+
+  <!-- Annotations -->
+  <text x="150" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Preformed α</text>
+  <text x="150" y="247" text-anchor="middle" font-size="10.5" fill="#1e40af">(hits barrier f times/s)</text>
+
+  <text x="340" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">Classically Forbidden</text>
+  <text x="340" y="117" text-anchor="middle" font-size="10.5" fill="#b91c1c">(Tunneling probability P)</text>
+
+  <text x="545" y="133" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Escaped α (λ = f P)</text>
+</svg>

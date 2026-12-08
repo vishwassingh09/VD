@@ -3364,22 +3364,94 @@ body.vd-focus-mode .vd-page-shell {
 
 .vd-prb-paper mjx-container[display="true"],
 .vd-editorial-body #physics-path mjx-container[display="true"],
-.vd-editorial-body #msc-notes .ssp-unit-panel mjx-container[display="true"] {
+.vd-editorial-body #msc-notes .ssp-unit-panel mjx-container[display="true"],
+.vd-editorial-body #msc-notes .school-note-section mjx-container[display="true"] {
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    margin: 0.58em 0 !important;
+    margin: 0.68em 0 !important;
 }
 
 .vd-science-hub,
 .vd-science-main,
 .vd-editorial-body #msc-notes .school-layout-container,
 .vd-editorial-body #msc-notes .school-main-content,
+.vd-editorial-body #msc-notes .school-note-section,
 .vd-editorial-body #msc-notes .ssp-unit-panel {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
     overflow-wrap: break-word;
+}
+
+/* Editorial visual polish across MSc / Physics notes */
+.vd-editorial-body #msc-notes .school-note-section h2 {
+    margin: 1.65em 0 0.75em;
+    padding: 4px 0 6px 12px;
+    border-left: 4px solid var(--vd-accent, #2563eb);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    letter-spacing: -0.01em;
+}
+
+.vd-editorial-body #msc-notes .school-note-section h3 {
+    margin: 1.35em 0 0.5em;
+    color: var(--vd-accent, #1d4ed8);
+    font-weight: 700;
+}
+
+.vd-editorial-body #msc-notes .school-note-section mjx-container[display="true"] {
+    padding: 10px 14px;
+    background: rgba(37, 99, 235, 0.035);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 10px;
+}
+
+.vd-editorial-body #msc-notes .school-note-section details {
+    margin: 16px 0;
+    padding: 11px 16px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--vd-border, #e2e8f0);
+    border-left: 3.5px solid var(--vd-accent, #2563eb);
+    border-radius: 10px;
+}
+
+.vd-editorial-body #msc-notes .school-note-section details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--vd-ink, #0f172a);
+    list-style-position: inside;
+}
+
+.vd-editorial-body #msc-notes .school-note-section details[open] > summary {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.vd-editorial-body #msc-notes .school-note-section blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    border-left: 3.5px solid #d97706;
+    background: rgba(217, 119, 6, 0.06);
+    border-radius: 0 10px 10px 0;
+}
+
+.vd-editorial-body #msc-notes .school-note-section hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
+    margin: 2em 0;
+}
+
+.vd-editorial-body #msc-notes .physics-diagram-figure {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+body.dark-mode .vd-editorial-body #msc-notes .physics-diagram-figure {
+    background: rgba(15, 23, 42, 0.55);
 }
 
 .vd-prb-wide {

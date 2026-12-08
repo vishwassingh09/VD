@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string;
+  caption?: string;
+  alt?: string;
+  size?: 'compact' | 'normal' | 'wide';
+}
+
+const { name, caption, alt, size = 'normal' } = Astro.props;
+const label = alt ?? caption ?? name;
+const sizeClass = size === 'compact' ? 'is-compact' : size === 'wide' ? 'is-wide' : '';
+---
+<figure class={`physics-diagram-figure ${sizeClass}`}>
+    <img
+        src={`/diagrams/np/${name}.svg`}
+        alt={label}
+        class="physics-diagram-img"
+        loading="lazy"
+    />
+    {caption && <figcaption class="physics-diagram-caption">{caption}</figcaption>}
+</figure>

@@ -6,6 +6,7 @@ group: "Applied & Modern Physics"
 order: 8
 ---
 import NotesPdfViewer from '../../../components/NotesPdfViewer.astro';
+import NpDiagram from '../../../components/NpDiagram.astro';
 
 ## Nuclear Physics
 
@@ -58,6 +59,12 @@ $$
   - $A = 1 \implies R \approx 1.2\text{ fm}$
   - $A = 280 \implies R \approx 7.8\text{ fm}$
   - Typical nuclear size: **$2\text{–}8\text{ fm}$**.
+
+<NpDiagram
+  name="woods-saxon-density"
+  size="wide"
+  caption="Woods–Saxon nuclear density profile ρ(r) showing the half-density radius R, skin thickness t ≈ 4.4a, and incompressible volume scaling R = R₀A¹/³."
+/>
 
 Another method to determine nuclear size is calculating the shift in atomic ground-state energy using first-order perturbation theory.
 
@@ -124,6 +131,12 @@ $$
 
 What does Binding Energy depend on?
 
+<NpDiagram
+  name="semf-terms"
+  size="wide"
+  caption="Visual overview of the physical contributions in the Liquid Drop / Semi-Empirical Mass Formula."
+/>
+
 ### 1. Volume Term
 More nucleons occupy more volume, so $\text{B.E.} \propto A$:
 
@@ -184,6 +197,12 @@ With $N = \frac{A}{2} + \nu$ and $Z = \frac{A}{2} - \nu \implies \nu = \frac{N -
 $$
 \Delta E \propto \frac{\delta (N - Z)^2}{8}
 $$
+
+<NpDiagram
+  name="asymmetry-fermi-levels"
+  size="wide"
+  caption="Fermi-level spacing illustration: converting ν protons into neutrons forces them into higher unoccupied levels due to the Pauli exclusion principle, raising total energy by ΔE = δν²/2."
+/>
 
 ### 5. Pairing Term ($\delta$)
 Nuclei with even $Z$ and even $N$ are most stable because nucleons form spin-opposite pairs ($\uparrow\downarrow$):
@@ -288,6 +307,12 @@ $$
 $$
 
 Since $1/\gamma > r_0$, a large fraction of the deuteron wavefunction lies **outside** the potential well, confirming it is a very weakly bound system.
+
+<NpDiagram
+  name="deuteron-wavefunction"
+  size="wide"
+  caption="Deuteron square-well potential V(r) and ground-state radial wavefunction u(r), showing the long exponential tunneling tail outside r₀ ≈ 2.1 fm."
+/>
 
 ### Angular Momentum, Parity, and Spin Dependence
 
@@ -481,3 +506,9 @@ $$
 $$
 
 where $f$ is the frequency with which the $\alpha$-particle strikes the barrier and $P$ is the quantum tunneling transmission probability.
+
+<NpDiagram
+  name="alpha-tunneling"
+  size="wide"
+  caption="One-body potential model of α-decay: the preformed α-particle with energy Q < V_barrier quantum-tunnels from r = a to r = b through the 1/r Coulomb barrier."
+/>
