@@ -1,0 +1,155 @@
+---
+title: "Particle Physics"
+sectionId: "exe-pp"
+tab: "exercises"
+group: "Applied & Modern Physics"
+order: 9
+---
+import McqCard from '../../../components/McqCard.astro';
+
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Quark Content, Strangeness &amp; Flavour Wavefunctions</h3>
+</div>
+
+<McqCard
+    year="GATE 2025"
+    questionText={String.raw`Which one of the following baryons has strangeness quantum number $S = -1$?`}
+    optA={String.raw`$\Sigma^{*0}$`}
+    optB={String.raw`$n$`}
+    optC={String.raw`$\Xi^{*0}$`}
+    optD={String.raw`$\Delta^0$`}
+    correctOpt="A"
+    explanation={String.raw`Strangeness is $S = -N_s + N_{\bar{s}}$. The neutron $n\,(udd)$ and $\Delta^0\,(udd)$ contain no strange quarks ($S = 0$); $\Xi^{*0}\,(uss)$ has $S = -2$; and $\Sigma^{*0}\,(uds)$ contains one strange quark, giving $S = -1$.`}
+/>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`The $\Xi^{0*}$ resonance belongs to the $J^P = \frac{3}{2}^+$ baryon decuplet with isospin $|I, I_3\rangle = |\frac{1}{2}, +\frac{1}{2}\rangle$ and strangeness $S = -2$. What is the flavour part of the $\Xi^{0*}$ quark wavefunction?`}
+    optA={String.raw`$\frac{1}{\sqrt{2}}(uss - ssu)$`}
+    optB={String.raw`$\frac{1}{\sqrt{3}}(uss + sus + ssu)$`}
+    optC={String.raw`$\frac{1}{\sqrt{2}}(uss + ssu)$`}
+    optD={String.raw`$\frac{1}{\sqrt{3}}(uss - sus + ssu)$`}
+    correctOpt="B"
+    explanation={String.raw`With $S = -2$ and charge $0$, $\Xi^{0*}$ has quark composition $uss$. In the ground-state ($L = 0$) spin-$\frac{3}{2}$ decuplet, the space and spin wavefunctions are symmetric while color is totally antisymmetric; Fermi statistics therefore requires a completely symmetric flavour wavefunction: $\frac{1}{\sqrt{3}}(uss + sus + ssu)$.`}
+/>
+
+<McqCard
+    year="GATE 2018"
+    questionText={String.raw`In the weak leptonic decay of a positive muon, $\mu^+ \to e^+ + \nu_e + X$, what particle is $X$?`}
+    optA={String.raw`$\gamma$`}
+    optB={String.raw`$\nu_e$`}
+    optC={String.raw`$\bar{\nu}_\mu$`}
+    optD={String.raw`$\nu_\mu$`}
+    correctOpt="C"
+    explanation={String.raw`Electric charge conservation ($+1 \to +1 + 0 + Q_X$) fixes $Q_X = 0$. Electron lepton number conservation ($0 \to -1 + 1 + L_e(X)$) requires $L_e(X) = 0$, while muon lepton number conservation ($-1 \to 0 + 0 + L_\mu(X)$) fixes $L_\mu(X) = -1$. Thus $X$ must be the muon antineutrino $\bar{\nu}_\mu$.`}
+/>
+
+<McqCard
+    year="GATE 2026"
+    questionText={String.raw`Which one of the following elementary-particle processes is allowed by conservation laws and kinematics?`}
+    optA={String.raw`$\pi^0 \to \gamma + \gamma + \gamma$`}
+    optB={String.raw`$p + \bar{p} \to \Lambda^0 + \Lambda^0$`}
+    optC={String.raw`$p + \bar{p} \to \gamma$`}
+    optD={String.raw`$\pi^- + p \to \pi^0 + n$`}
+    correctOpt="D"
+    explanation={String.raw`In $\pi^- + p \to \pi^0 + n$, charge ($0 \to 0$), baryon number ($1 \to 1$), strangeness ($0 \to 0$), and isospin are all conserved in a strong charge-exchange scattering. By contrast, $\pi^0 \to 3\gamma$ violates $C$-parity ($+1 \to (-1)^3 = -1$), $p+\bar{p}\to \Lambda^0\Lambda^0$ violates baryon number ($0 \to 2$), and $p+\bar{p}\to\gamma$ violates four-momentum conservation.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Relativistic Two-Body Decays &amp; Neutrino Cascades</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`In the rest frame of the $\Delta^{++}$ resonance decaying as $\Delta^{++} \to \pi^+ + p$, take $m_\Delta \approx 1.2\text{ GeV}$, $m_p \approx 1\text{ GeV}$, and $m_\pi \approx 140\text{ MeV}$ (with $c = 1$). What are the approximate energy and momentum $(E_\pi, p_\pi)$ of the emitted pion in $\text{MeV}$?`}
+    optA={String.raw`$210,\; 156$`}
+    optB={String.raw`$230,\; 182$`}
+    optC={String.raw`$175,\; 105$`}
+    optD={String.raw`$190,\; 130$`}
+    correctOpt="D"
+    explanation={String.raw`In the rest frame of $\Delta^{++}$, four-momentum conservation gives $$E_\pi = \frac{m_\Delta^2 + m_\pi^2 - m_p^2}{2 m_\Delta} = \frac{1200^2 + 140^2 - 1000^2}{2400} = \frac{459600}{2400} = 191.5\text{ MeV} \approx 190\text{ MeV}$$ Using $p_\pi = \sqrt{E_\pi^2 - m_\pi^2} = \sqrt{191.5^2 - 140^2} \approx 130.7\text{ MeV} \approx 130\text{ MeV}$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`Atmospheric neutrinos originate from cosmic-ray showers producing equal fluxes of charged pions $\pi^\pm$ that cascade through $\pi^+ \to \mu^+ \nu_\mu$ followed by $\mu^+ \to e^+ \nu_e \bar{\nu}_\mu$ (and charge conjugates). What is the expected ratio of muon-neutrino flux $(\nu_\mu + \bar{\nu}_\mu)$ to electron-neutrino flux $(\nu_e + \bar{\nu}_e)$?`}
+    optA={String.raw`$2 : 3$`}
+    optB={String.raw`$1 : 1$`}
+    optC={String.raw`$2 : 1$`}
+    optD={String.raw`$1 : 2$`}
+    correctOpt="C"
+    explanation={String.raw`Each $\pi^+ \to \mu^+ + \nu_\mu \to e^+ + \nu_e + \bar{\nu}_\mu + \nu_\mu$ chain produces two muon-type neutrinos ($\nu_\mu$ and $\bar{\nu}_\mu$) and only one electron-type neutrino ($\nu_e$), and similarly for $\pi^-$. Neglecting oscillations at production, $(\nu_\mu + \bar{\nu}_\mu) : (\nu_e + \bar{\nu}_e) = 2 : 1$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2019"
+    questionText={String.raw`The mean lifetimes of the decays $\rho^0 \to \pi^+ + \pi^-$, $\pi^0 \to \gamma + \gamma$, and $\mu^- \to e^- + \bar{\nu}_e + \nu_\mu$ are $\tau_\rho$, $\tau_{\pi^0}$, and $\tau_\mu$, respectively. How are these lifetimes ordered?`}
+    optA={String.raw`$\tau_\rho < \tau_{\pi^0} < \tau_\mu$`}
+    optB={String.raw`$\tau_{\pi^0} < \tau_\rho < \tau_\mu$`}
+    optC={String.raw`$\tau_\mu < \tau_\rho < \tau_{\pi^0}$`}
+    optD={String.raw`$\tau_\rho < \tau_\mu < \tau_{\pi^0}$`}
+    correctOpt="A"
+    explanation={String.raw`These three modes typify the strong ($\rho^0 \to \pi^+\pi^-$, $\tau_\rho \sim 4 \times 10^{-24}\text{ s}$), electromagnetic ($\pi^0 \to \gamma\gamma$, $\tau_{\pi^0} \sim 8 \times 10^{-17}\text{ s}$), and weak ($\mu^- \to e^-\bar{\nu}_e\nu_\mu$, $\tau_\mu \approx 2.2 \times 10^{-6}\text{ s}$) interactions, giving $\tau_\rho < \tau_{\pi^0} < \tau_\mu$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`A neutral kaon ($K^0$, mass $495\text{ MeV}/c^2$) decays into two neutral pions ($K^0 \to \pi^0 + \pi^0$, each $\pi^0$ having mass $135\text{ MeV}/c^2$). What is the approximate momentum (in $\text{MeV}/c$) of each $\pi^0$ in the $K^0$ rest frame?`}
+    optA={String.raw`$359$`}
+    optB={String.raw`$207$`}
+    optC={String.raw`$157$`}
+    optD={String.raw`$103$`}
+    correctOpt="B"
+    explanation={String.raw`In the $K^0$ rest frame, the two identical $\pi^0$ daughters recoil back-to-back sharing the energy equally, so each carries $E_\pi = \frac{1}{2} m_K c^2 = 247.5\text{ MeV}$. Thus $p_\pi c = \sqrt{E_\pi^2 - (m_\pi c^2)^2} = \sqrt{247.5^2 - 135^2} = \sqrt{43031.25} \approx 207\text{ MeV}$.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Discrete Symmetries &amp; Identical-Boson Selection Rules</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`A neutral vector meson $\rho^0$ ($J = 1$) can kinematically be considered for two pionic decay channels: $\rho^0 \to \pi^+ + \pi^-$ and $\rho^0 \to \pi^0 + \pi^0$ (where pions have spin $0$). Approximately what fraction of decays proceed via $\rho^0 \to \pi^+ + \pi^-$?`}
+    optA={String.raw`$0$`}
+    optB={String.raw`$1$`}
+    optC={String.raw`$\frac{m_{\pi^0}}{2 m_{\pi^+}}$`}
+    optD={String.raw`$\frac{m_{\pi^+}^2}{m_\rho^2}$`}
+    correctOpt="B"
+    explanation={String.raw`Angular momentum conservation demands that two spin-$0$ pions emerge with orbital angular momentum $L = J_\rho = 1$. Since $\pi^0\pi^0$ consists of two identical spin-$0$ bosons, Bose–Einstein statistics requires their spatial wavefunction to be symmetric ($L$ even), strictly forbidding $\rho^0 \to \pi^0\pi^0$ (C-parity $C(\rho^0)=-1$ vs $C(\pi^0\pi^0)=(+1)^2=+1$ forbids it as well). Hence branching fraction into $\pi^+\pi^-$ is $\approx 1$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2024"
+    questionText={String.raw`Consider an unstable bound state $B$ of a proton ($p$) and antiproton ($\bar{p}$) in the $S$-wave ($\ell = 0$) spin-singlet ($S = 0$) configuration. Which of the following final decay states is strictly forbidden?`}
+    optA={String.raw`$\gamma + \gamma$`}
+    optB={String.raw`$e^+ + e^- + \gamma$`}
+    optC={String.raw`$\mu^+ + \mu^- + \gamma$`}
+    optD={String.raw`$\gamma + \gamma + \gamma$`}
+    correctOpt="D"
+    explanation={String.raw`A fermion–antifermion pair with orbital angular momentum $\ell$ and total spin $S$ has charge-conjugation eigenvalue $C(B) = (-1)^{\ell + S} = (-1)^{0+0} = +1$. Since the electromagnetic interaction conserves $C$ and an $n$-photon state has $C = (-1)^n$, a three-photon final state has $C = (-1)^3 = -1$, making $B \to \gamma + \gamma + \gamma$ strictly forbidden.`}
+/>
+
+<McqCard
+    year="TIFR GS 2016"
+    questionText={String.raw`Consider the hyperon decay chain $(1)\ \Lambda^0 \to n + \pi^0$ followed by $(2)\ \pi^0 \to \gamma + \gamma$. Denoting third component of isospin by $I_z$, baryon number by $B$, and strangeness by $S$, which conservation statement holds?`}
+    optA={String.raw`In $(1)$ $I_z$ is conserved, $B$ is not conserved, $S$ is not conserved; in $(2)$ $I_z, B, S$ are all conserved`}
+    optB={String.raw`In $(1)$ $I_z$ is not conserved, $B$ is conserved, $S$ is not conserved; in $(2)$ $I_z$ is not conserved, $B$ and $S$ are conserved`}
+    optC={String.raw`In $(1)$ $I_z$ is not conserved, $B$ is conserved, $S$ is not conserved; in $(2)$ $I_z, B, S$ are all conserved`}
+    optD={String.raw`In $(1)$ $I_z$ is not conserved, $B$ and $S$ are conserved; in $(2)$ $I_z, B, S$ are all conserved`}
+    correctOpt="C"
+    explanation={String.raw`In the weak decay $\Lambda^0 \to n + \pi^0$: $B$ is conserved ($1 \to 1 + 0$), strangeness changes ($-1 \to 0 + 0$, not conserved), and $I_z$ changes ($0 \to -\frac{1}{2} + 0$, not conserved). In the electromagnetic decay $\pi^0 \to \gamma + \gamma$: $B$ ($0 \to 0$), $S$ ($0 \to 0$), and $I_z$ ($0 \to 0$) are all conserved.`}
+/>
+
+<McqCard
+    year="TIFR GS 2017"
+    questionText={String.raw`A quarkonium resonance $\psi^*$ (mass $3.7\text{ GeV}/c^2$) and its ground state $\psi$ (mass $3.1\text{ GeV}/c^2$) both carry $J = 1$, $P = -1$, $C = -1$, $I = 0$, $Q = 0$, while $\pi^{0*}$ is an excited pion of mass $1.3\text{ GeV}/c^2$. Which decay of $\psi^*$ proceeds via strong/electromagnetic quantum-number conservation?`}
+    optA={String.raw`$\psi^* \to \psi + \pi^+ + \pi^-$`}
+    optB={String.raw`$\psi^* \to \gamma + \gamma$`}
+    optC={String.raw`$\psi^* \to \pi^0 + \pi^0$`}
+    optD={String.raw`$\psi^* \to \psi + \pi^{0*}$`}
+    correctOpt="A"
+    explanation={String.raw`Kinematics eliminates $\psi + \pi^{0*}$ ($3.1 + 1.3 = 4.4 > 3.7\text{ GeV}/c^2$). Both $\gamma\gamma$ and identical $\pi^0\pi^0$ have $C = +1$ (and forbidden $J = 1$ / Bose symmetry combinations), violating $C(\psi^*) = -1$. In contrast, $\psi^* \to \psi + \pi^+ + \pi^-$ is kinematically open ($3.1 + 0.28 = 3.38 < 3.7\text{ GeV}/c^2$) and allows an $S$-wave $I = 0$ $\pi^+\pi^-$ pair ($J^{PC} = 0^{++}$), conserving all quantum numbers.`}
+/>

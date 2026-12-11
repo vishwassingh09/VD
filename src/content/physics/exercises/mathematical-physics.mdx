@@ -1,28 +1,155 @@
 ---
-title: "Mathematical Physics"
-tab: "exercises"
+title: "Mathematical Methods (MMP)"
 sectionId: "exe-math"
-group: "TIFR GS Syllabus"
+tab: "exercises"
+group: "Core Foundations"
 order: 1
 ---
 import McqCard from '../../../components/McqCard.astro';
 
-## Mathematical Physics - TIFR PYQs
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Foundations &amp; Linear Algebra</h3>
+</div>
 
 <McqCard
-  questionNum="1"
-  year="2013"
-  questionText={String.raw`The product $AB$ of two Hermitian matrices $A$ and $B$ is anti-Hermitian. It follows that:`}
-  optA={String.raw`$\{A, B\} = 0$`}
-  optB={String.raw`$[A, B] = 0$`}
-  optC={String.raw`$A^\dagger = B$`}
-  optD={String.raw`$A^\dagger = B^{-1}$`}
-  correctOpt="A"
-  explanation={String.raw`By definition, a matrix is Hermitian if it is equal to its own conjugate transpose. Thus, we are given $A^\dagger = A$ and $B^\dagger = B$.<br><br>
-We are also given that their product $AB$ is anti-Hermitian, which means taking its conjugate transpose yields the negative of the matrix: $(AB)^\dagger = -(AB)$.<br><br>
-Using the matrix property that $(AB)^\dagger = B^\dagger A^\dagger$, we substitute our knowns:<br>
-$$B^\dagger A^\dagger = -(AB)$$
-$$BA = -AB$$
-$$AB + BA = 0$$
-The expression $AB + BA$ is the definition of the anticommutator, denoted as $\{A, B\}$. Therefore, $\{A, B\} = 0$.`}
+    year="GATE 2022"
+    questionText={String.raw`What is the maximum number of free independent real parameters specifying an $n$-dimensional orthogonal matrix?`}
+    optA={String.raw`$n(n - 2)$`}
+    optB={String.raw`$(n - 1)^2$`}
+    optC={String.raw`$\frac{n(n - 1)}{2}$`}
+    optD={String.raw`$\frac{n(n + 1)}{2}$`}
+    correctOpt="C"
+    explanation={String.raw`An $n \times n$ real matrix $M$ initially has $n^2$ real entries. The orthogonality condition $M^T M = I$ imposes symmetric matrix constraints $(M^T M)_{ij} = \delta_{ij}$: $n$ diagonal normalization equations ($i = j$) and $\frac{n(n - 1)}{2}$ off-diagonal orthogonality equations ($i < j$). Thus $\frac{n(n + 1)}{2}$ independent constraints remain, leaving $n^2 - \frac{n(n + 1)}{2} = \frac{n(n - 1)}{2}$ free real parameters.`}
+/>
+
+<McqCard
+    year="GATE 2022"
+    questionText={String.raw`Consider the ordinary differential equation $y'' - 2xy' + 4y = 0$ and its polynomial solution $y(x) = a + bx + cx^2$. Then which relation holds?`}
+    optA={String.raw`$a = 0,\quad c = -2b \neq 0$`}
+    optB={String.raw`$c = -2a \neq 0,\quad b = 0$`}
+    optC={String.raw`$b = -2a \neq 0,\quad c = 0$`}
+    optD={String.raw`$c = 2a \neq 0,\quad b = 0$`}
+    correctOpt="B"
+    explanation={String.raw`Substituting $y(x) = a + bx + cx^2$, $y'(x) = b + 2cx$, and $y''(x) = 2c$ into $y'' - 2xy' + 4y = 0$ gives $(2c + 4a) + 2bx + (-4c + 4c)x^2 = 0$. Matching powers of $x$ requires $b = 0$ and $2c + 4a = 0 \implies c = -2a \neq 0$ (which gives the Hermite polynomial $H_2(x) \propto 1 - 2x^2$).`}
+/>
+
+<McqCard
+    year="GATE 2019"
+    questionText={String.raw`During a 3D rotation, vectors along the axis of rotation remain invariant. For the rotation matrix $$R = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & -1 \\ -1 & 0 & 0 \end{pmatrix}$$ what is a unit vector along the axis of rotation?`}
+    optA={String.raw`$\frac{1}{3}(2\hat{i} - \hat{j} + 2\hat{k})$`}
+    optB={String.raw`$\frac{1}{\sqrt{3}}(\hat{i} + \hat{j} - \hat{k})$`}
+    optC={String.raw`$\frac{1}{\sqrt{3}}(\hat{i} - \hat{j} - \hat{k})$`}
+    optD={String.raw`$\frac{1}{3}(2\hat{i} + 2\hat{j} - \hat{k})$`}
+    correctOpt="B"
+    explanation={String.raw`A vector $\vec{n} = (x, y, z)^T$ along the rotation axis satisfies the eigenvalue equation $R\vec{n} = \vec{n}$ ($\lambda = +1$). Writing the three components gives $y = x$, $-z = y$, and $-x = z$, so $\vec{n} = x(1, 1, -1)^T$. Normalizing yields the unit axis vector $\frac{1}{\sqrt{3}}(\hat{i} + \hat{j} - \hat{k})$.`}
+/>
+
+<McqCard
+    year="GATE 2019"
+    questionText={String.raw`Evaluate the improper real integral $$I = \int_{-\infty}^{\infty} \frac{\cos(kx)}{x^2 + a^2}\,dx$$ where $k > 0$ and $a > 0$ are real constants.`}
+    optA={String.raw`$\frac{\pi}{a}e^{-ka}$`}
+    optB={String.raw`$\frac{2\pi}{a}e^{-ka}$`}
+    optC={String.raw`$\frac{\pi}{2a}e^{-ka}$`}
+    optD={String.raw`$\frac{3\pi}{2a}e^{-ka}$`}
+    correctOpt="A"
+    explanation={String.raw`Notice $I = \operatorname{Re}\int_{-\infty}^{\infty} \frac{e^{ikz}}{z^2 + a^2}\,dz$. Because $k > 0$, $e^{ikz}$ decays exponentially in the upper half-plane, allowing closure along a large semicircle around the simple pole at $z = ia$. By the residue theorem, $I = \operatorname{Re}\left[2\pi i\,\frac{e^{ik(ia)}}{2ia}\right] = \frac{\pi}{a}e^{-ka}$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Operators, Matrix Functions &amp; Group Generators</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`The matrix $A$ is given by $$A = \begin{pmatrix} 1 & 2 & -3 \\ 0 & 3 & 2 \\ 0 & 0 & -2 \end{pmatrix}$$ What are the eigenvalues of $3A^3 + 5A^2 - 6A + 2I$, where $I$ is the identity matrix?`}
+    optA={String.raw`$4,\; 9,\; 27$`}
+    optB={String.raw`$1,\; 9,\; 44$`}
+    optC={String.raw`$1,\; 110,\; 8$`}
+    optD={String.raw`$4,\; 110,\; 10$`}
+    correctOpt="D"
+    explanation={String.raw`Because $A$ is upper triangular, its eigenvalues equal its diagonal entries: $\lambda \in \{1, 3, -2\}$. Any polynomial function $p(A)$ has eigenvalues $p(\lambda)$: evaluating $p(\lambda) = 3\lambda^3 + 5\lambda^2 - 6\lambda + 2$ yields $p(1) = 4$, $p(3) = 81 + 45 - 18 + 2 = 110$, and $p(-2) = -24 + 20 + 12 + 2 = 10$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`Let $M$ be a $3 \times 3$ real matrix such that $$e^{M\theta} = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ -\sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}$$ where $\theta$ is a real parameter. What is the generator matrix $M$?`}
+    optA={String.raw`$\begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$`}
+    optB={String.raw`$\begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$`}
+    optC={String.raw`$\begin{pmatrix} 0 & 0 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$`}
+    optD={String.raw`$\begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$`}
+    correctOpt="B"
+    explanation={String.raw`Differentiating $R(\theta) = e^{M\theta}$ with respect to $\theta$ and evaluating at $\theta = 0$ directly yields $M = \left.\frac{d}{d\theta} e^{M\theta}\right|_{\theta=0} = \begin{pmatrix} -\sin 0 & \cos 0 & 0 \\ -\cos 0 & -\sin 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2018"
+    questionText={String.raw`For what real value of $\alpha$ is the complex-valued function $$f(x, y) = 2x + 3(x^2 - y^2) + 2i(3xy + \alpha y)$$ analytic everywhere in the complex plane $z = x + iy$?`}
+    optA={String.raw`$0$`}
+    optB={String.raw`$2$`}
+    optC={String.raw`$1$`}
+    optD={String.raw`$3$`}
+    correctOpt="C"
+    explanation={String.raw`Writing $f = u + iv$ with $u = 2x + 3(x^2 - y^2)$ and $v = 6xy + 2\alpha y$, analyticity requires the Cauchy–Riemann conditions $\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$ and $\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$. Computing $\frac{\partial u}{\partial x} = 2 + 6x$ and $\frac{\partial v}{\partial y} = 6x + 2\alpha$ enforces $2\alpha = 2 \implies \alpha = 1$, while $\frac{\partial u}{\partial y} = -6y = -\frac{\partial v}{\partial x}$ is already identically satisfied.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`In a $4$-dimensional vector space $V_4$, three linearly independent vectors are $e_1 = (1, 1, 0, 0)$, $e_2 = (0, 1, 1, 0)$, and $e_3 = (0, 0, 1, 1)$. Which candidate vector $e_4$ completes $\{e_1, e_2, e_3, e_4\}$ to a basis of $V_4$?`}
+    optA={String.raw`$(1, 1, 1, 0)$`}
+    optB={String.raw`$(1, 1, 1, 1)$`}
+    optC={String.raw`$(1, 0, -1, 0)$`}
+    optD={String.raw`$(0, 1, 1, 0)$`}
+    correctOpt="A"
+    explanation={String.raw`Any vector in $\operatorname{span}\{e_1, e_2, e_3\}$ has the form $v = ae_1 + be_2 + ce_3 = (a, a+b, b+c, c)$, whose components obey $v_1 - v_2 + v_3 - v_4 = 0$. Checking the options: $(1,1,1,1) = e_1 + e_3$, $(1,0,-1,0) = e_1 - e_2$, and $(0,1,1,0) = e_2$ all satisfy this constraint and lie in the $3$-D subspace, whereas $(1, 1, 1, 0)$ gives $1 - 1 + 1 - 0 = 1 \neq 0$, making it linearly independent.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Transformations &amp; Inner-Product Spaces</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`Consider three 3-dimensional vectors $A = (1, 0, 0)^T$, $B = (0, 1, 0)^T$, and $C = (1, 1, 2)^T$. They undergo the linear transformation $A' = \mathbb{M}A$, $B' = \mathbb{M}B$, $C' = \mathbb{M}C$ with $$\mathbb{M} = \begin{pmatrix} 1 & 1 & 4 \\ 1 & 0 & 1 \\ 2 & 1 & 1 \end{pmatrix}$$ What is the volume of the parallelepiped whose edges are $A'$, $B'$, and $C'$?`}
+    optA={String.raw`$8$`}
+    optB={String.raw`$4$`}
+    optC={String.raw`$2$`}
+    optD={String.raw`$16$`}
+    correctOpt="A"
+    explanation={String.raw`The initial parallelepiped volume is $V_0 = |\det(A, B, C)| = \left|\det \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}\right| = 2$. Computing $\det(\mathbb{M}) = 1(0 - 1) - 1(1 - 2) + 4(1 - 0) = -1 + 1 + 4 = 4$, the transformed volume is $V' = |\det(\mathbb{M})|\, V_0 = 4 \times 2 = 8$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`Define the weighted inner product on functions over $[-1, 1]$ by $$\langle f \mid g \rangle = \int_{-1}^{1} (1 + x^2) f(x) g(x)\,dx$$ What is the orthogonal projection of the function $1$ along $x^2$?`}
+    optA={String.raw`$\frac{16}{15}x^2$`}
+    optB={String.raw`$\frac{16}{15}\sqrt{\frac{35}{24}}\,x^2$`}
+    optC={String.raw`$\sqrt{\frac{35}{24}}\,x^2$`}
+    optD={String.raw`$\frac{14}{9}x^2$`}
+    correctOpt="D"
+    explanation={String.raw`The projection of $|1\rangle$ along $|x^2\rangle$ is $\frac{\langle x^2 \mid 1 \rangle}{\langle x^2 \mid x^2 \rangle} x^2$. Evaluating the even integrals: $\langle x^2 \mid 1 \rangle = \int_{-1}^{1} (x^2 + x^4)\,dx = 2\left(\frac{1}{3} + \frac{1}{5}\right) = \frac{16}{15}$, and $\langle x^2 \mid x^2 \rangle = \int_{-1}^{1} (x^4 + x^6)\,dx = 2\left(\frac{1}{5} + \frac{1}{7}\right) = \frac{24}{35}$. Their ratio is $\frac{16/15}{24/35} = \frac{16}{15} \cdot \frac{35}{24} = \frac{14}{9}$, giving $\frac{14}{9}x^2$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2016"
+    questionText={String.raw`If $x$ is a continuous random variable distributed over $0 \le x < \infty$ with probability density proportional to $f(x) = \exp(-4x)$, what is the expectation value $\langle \cos 4x \rangle$?`}
+    optA={String.raw`$0$`}
+    optB={String.raw`$\frac{1}{2}$`}
+    optC={String.raw`$\frac{1}{4}$`}
+    optD={String.raw`$\frac{1}{16}$`}
+    correctOpt="B"
+    explanation={String.raw`Since $\int_0^\infty e^{-4x}\,dx = \frac{1}{4}$, the normalized density is $p(x) = 4e^{-4x}$. Using $\int_0^\infty e^{-ax}\cos(bx)\,dx = \frac{a}{a^2 + b^2}$ with $a = b = 4$, we obtain $\langle \cos 4x \rangle = 4 \int_0^\infty e^{-4x}\cos(4x)\,dx = 4 \cdot \frac{4}{4^2 + 4^2} = \frac{16}{32} = \frac{1}{2}$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2018"
+    questionText={String.raw`Given the $2 \times 2$ matrix $$M = \begin{pmatrix} 1 & (1 - i)\sqrt{2} \\ (1 + i)\sqrt{2} & 0 \end{pmatrix}$$ what is $\det(\exp M)$?`}
+    optA={String.raw`$e^2$`}
+    optB={String.raw`$2i\sin 2$`}
+    optC={String.raw`$e$`}
+    optD={String.raw`$\exp(-2\sqrt{2})$`}
+    correctOpt="C"
+    explanation={String.raw`By Jacobi's determinant identity for matrix exponentials, $\det(\exp M) = \exp(\operatorname{Tr} M)$ (since $\prod_k e^{\lambda_k} = e^{\sum_k \lambda_k}$). Computing $\operatorname{Tr} M = 1 + 0 = 1$ yields $\det(\exp M) = e^1 = e$.`}
 />

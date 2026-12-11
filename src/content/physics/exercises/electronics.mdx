@@ -1,0 +1,157 @@
+---
+title: "Electronics & Instrumentation"
+sectionId: "exe-elec"
+tab: "exercises"
+group: "Applied & Modern Physics"
+order: 6
+---
+import McqCard from '../../../components/McqCard.astro';
+
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Semiconductor Devices &amp; Amplifier Frequency Response</h3>
+</div>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`Match each semiconductor device in Column 1 with its primary circuit application in Column 2:
+(i) PIN diode, (ii) Tunnel diode, (iii) Zener diode, (iv) Photodiode.
+Applications: P. Voltage regulation, Q. Radio frequency and microwave devices, R. Optoelectronic detection, S. Oscillator.`}
+    optA={String.raw`(i)–Q; (ii)–S; (iii)–P; (iv)–R`}
+    optB={String.raw`(i)–R; (ii)–Q; (iii)–P; (iv)–S`}
+    optC={String.raw`(i)–R; (ii)–S; (iii)–P; (iv)–Q`}
+    optD={String.raw`(i)–P; (ii)–Q; (iii)–R; (iv)–S`}
+    correctOpt="A"
+    explanation={String.raw`A PIN diode's wide intrinsic region provides low junction capacitance and fast switching for RF/microwave switches and attenuators (Q). A tunnel diode exhibits negative differential resistance suitable for high-frequency oscillators (S). A Zener diode maintains constant reverse breakdown voltage for regulation (P). A photodiode converts incident photons into photocurrent (R).`}
+/>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`For a transistor amplifier, the midband voltage gain is $200$ and the lower and upper $3\text{ dB}$ cutoff frequencies are $f_L = 20\text{ Hz}$ and $f_H = 20\text{ kHz}$, respectively. What is the ratio of the voltage gain magnitude at $10\text{ Hz}$ to that at $100\text{ kHz}$?`}
+    optA={String.raw`$0.44$`}
+    optB={String.raw`$1.41$`}
+    optC={String.raw`$2.28$`}
+    optD={String.raw`$5.20$`}
+    correctOpt="C"
+    explanation={String.raw`In the low-frequency roll-off regime ($f = 10\text{ Hz} \ll f_H$), the gain magnitude is $$|A_1| \approx \frac{A_{\text{mid}}}{\sqrt{1 + (f_L / f)^2}} = \frac{200}{\sqrt{1 + (20/10)^2}} = \frac{200}{\sqrt{5}}$$ In the high-frequency roll-off regime ($f = 100\text{ kHz} \gg f_L$), $$|A_2| \approx \frac{A_{\text{mid}}}{\sqrt{1 + (f / f_H)^2}} = \frac{200}{\sqrt{1 + (100/20)^2}} = \frac{200}{\sqrt{26}}$$ Their ratio is $\frac{|A_1|}{|A_2|} = \sqrt{\frac{26}{5}} = \sqrt{5.2} \approx 2.28$.`}
+/>
+
+<McqCard
+    year="GATE 2019"
+    questionText={String.raw`A $3$-bit analog-to-digital converter (ADC) digitizes analog signals ranging from $0\text{ V}$ to $10\text{ V}$, mapping the full-scale span across states $\text{000}$ ($0\text{ V}$) through $\text{111}$ ($10\text{ V}$). What binary output corresponds to an analog input of $6\text{ V}$?`}
+    optA={String.raw`$\text{011}$`}
+    optB={String.raw`$\text{100}$`}
+    optC={String.raw`$\text{101}$`}
+    optD={String.raw`$\text{010}$`}
+    correctOpt="B"
+    explanation={String.raw`With $2^3 - 1 = 7$ equal quantization intervals over $10\text{ V}$, each LSB step equals $\Delta V = \frac{10}{7}\text{ V} \approx 1.43\text{ V}$. Dividing $6\text{ V} / 1.43\text{ V} = 4.2$ places $6\text{ V}$ in level $4$ ($4 \times 1.43 = 5.71\text{ V}$, closest to $6\text{ V}$ before level $5$ at $7.14\text{ V}$), whose $3$-bit binary representation is $4_{10} = \text{100}_2$.`}
+/>
+
+<McqCard
+    year="GATE 2020"
+    questionText={String.raw`Which $12$-bit binary number is equivalent to the hexadecimal literal $\text{F6C}$?`}
+    optA={String.raw`$0110\;1111\;1100$`}
+    optB={String.raw`$1100\;0110\;1111$`}
+    optC={String.raw`$0110\;1100\;0111$`}
+    optD={String.raw`$1111\;0110\;1100$`}
+    correctOpt="D"
+    explanation={String.raw`Convert each hexadecimal nibble independently to $4$ binary bits: $\text{F}_{16} = 15_{10} = 1111_2$, $6_{16} = 0110_2$, and $\text{C}_{16} = 12_{10} = 1100_2$. Concatenating the nibbles gives $1111\;0110\;1100_2$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Network Analysis &amp; Transducers</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`A battery with an open-circuit voltage of $10\text{ V}$ is connected to a load resistor of $485\ \Omega$. The terminal voltage measured across the battery with an ideal voltmeter is $9.7\text{ V}$. What is the internal resistance of the battery?`}
+    optA={String.raw`$30\ \Omega$`}
+    optB={String.raw`$15\ \Omega$`}
+    optC={String.raw`$20\ \Omega$`}
+    optD={String.raw`$40\ \Omega$`}
+    correctOpt="B"
+    explanation={String.raw`The load current is $I = \frac{V_{\text{load}}}{R_L} = \frac{9.7\text{ V}}{485\ \Omega} = 0.02\text{ A} = 20\text{ mA}$. Since the voltage drop across the internal resistance $r$ is $\mathcal{E} - V_{\text{load}} = 10 - 9.7 = 0.3\text{ V}$, we obtain $r = \frac{0.3\text{ V}}{0.02\text{ A}} = 15\ \Omega$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`A metallic strain gauge has gauge factor $G = \frac{\Delta R / R}{\Delta L / L} = 2$ and unstrained resistance $R = 100\ \Omega$. It is bonded to an aluminium foil of Young's modulus $Y = 70\text{ GN/m}^2$ within its elastic limit and subjected to a uniaxial stress of $0.2\text{ GN/m}^2$. What is the resulting change $\Delta R$ in gauge resistance?`}
+    optA={String.raw`$0.14\ \Omega$`}
+    optB={String.raw`$1.23\ \Omega$`}
+    optC={String.raw`$0.28\ \Omega$`}
+    optD={String.raw`$0.57\ \Omega$`}
+    correctOpt="D"
+    explanation={String.raw`The axial strain in the foil is $\varepsilon = \frac{\text{stress}}{Y} = \frac{0.2\text{ GN/m}^2}{70\text{ GN/m}^2} = \frac{1}{350} \approx 2.857 \times 10^{-3}$. Using $\Delta R = G R \varepsilon$, we find $\Delta R = 2 \times 100 \times 2.857 \times 10^{-3} \approx 0.57\ \Omega$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2025"
+    questionText={String.raw`An ideal inverting operational-amplifier differentiator uses an input capacitance $C = 100\ \mu\text{F}$ and a feedback resistor $R_F = 10\ \text{k}\Omega$. If the input signal is $V_{\text{in}}(t) = 0.3\sin(50t)\text{ V}$, what is the output voltage $V_{\text{out}}(t)$?`}
+    optA={String.raw`$+15\cos(50t)\text{ V}$`}
+    optB={String.raw`$-0.3\cos(50t)\text{ V}$`}
+    optC={String.raw`$-15\cos(50t)\text{ V}$`}
+    optD={String.raw`$-150\cos(50t)\text{ V}$`}
+    correctOpt="C"
+    explanation={String.raw`For an ideal inverting op-amp differentiator, $V_{\text{out}}(t) = -R_F C\,\frac{dV_{\text{in}}}{dt}$. Computing the time constant $R_F C = (10^4\ \Omega)(10^{-4}\text{ F}) = 1\text{ s}$ and differentiating $\frac{d}{dt}[0.3\sin(50t)] = 15\cos(50t)\text{ V/s}$ yields $V_{\text{out}}(t) = -15\cos(50t)\text{ V}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`An ADC monitors a battery voltage in uniform $0.5\text{ V}$ steps and outputs a $3$-bit binary number $ABC$ ($A$ MSB: $\text{000} \to 0\text{ V}$, $\text{111} \to 3.5\text{ V}$). This output drives a combinational logic circuit that goes HIGH whenever the battery voltage strictly exceeds $2\text{ V}$. What is the simplified Boolean expression?`}
+    optA={String.raw`$Y = AB + AC$`}
+    optB={String.raw`$Y = AB + BC + AC$`}
+    optC={String.raw`$Y = ABC$`}
+    optD={String.raw`$Y = AC$`}
+    correctOpt="A"
+    explanation={String.raw`The encoded voltage is $0.5(4A + 2B + C)\text{ V}$, which exceeds $2\text{ V}$ when $4A + 2B + C > 4$—namely for minterms $\text{101}\ (2.5\text{ V})$, $\text{110}\ (3.0\text{ V})$, and $\text{111}\ (3.5\text{ V})$ (note $\text{100} = 2.0\text{ V}$ does not strictly exceed $2\text{ V}$). Simplifying $Y = A\overline{B}C + AB\overline{C} + ABC = A(B + C) = AB + AC$.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Measurement Uncertainty &amp; Minimal Digital Logic</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`Two students A and B measure the period $T$ of a simple pendulum using the same stopwatch (same timing error $\sigma_t$ per start–stop operation). Student A measures $1$ oscillation and repeats this $N_A$ times to average. Student B times $N_B$ continuous oscillations once and divides by $N_B$. For $N_A, N_B \gg 1$, to achieve equal uncertainty in $T$, how must $N_A$ and $N_B$ be related?`}
+    optA={String.raw`$N_A = \sqrt{N_B}$`}
+    optB={String.raw`$N_A = N_B$`}
+    optC={String.raw`$N_A = N_B^2$`}
+    optD={String.raw`$N_A = N_B \ln 2$`}
+    correctOpt="C"
+    explanation={String.raw`Repeating $N_A$ independent single-period measurements reduces Student A's standard error of the mean to $\sigma_A = \frac{\sigma_t}{\sqrt{N_A}}$. Timing $N_B$ swings continuously incurs only a single stopwatch reaction uncertainty $\sigma_t$ spread over $N_B$ periods, giving $\sigma_B = \frac{\sigma_t}{N_B}$. Equating $\sigma_A = \sigma_B$ requires $\sqrt{N_A} = N_B \implies N_A = N_B^2$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2025"
+    questionText={String.raw`What is the minimum number of 2-input NAND gates required to implement the Boolean expression $Y = \overline{A}B + \overline{C}$ from the three uncomplemented inputs $A$, $B$, and $C$?`}
+    optA={String.raw`$2$`}
+    optB={String.raw`$3$`}
+    optC={String.raw`$4$`}
+    optD={String.raw`$6$`}
+    correctOpt="B"
+    explanation={String.raw`Using three 2-input NAND gates: first form $G_1 = \overline{AB}$; next feed $G_1$ and $B$ into a second NAND to get $G_2 = \overline{\overline{AB}\cdot B} = \overline{(\overline{A} + \overline{B})B} = \overline{\overline{A}B}$; finally combine $G_2$ and $C$ in the third NAND gate: $$Y = \overline{G_2 \cdot C} = \overline{\overline{\overline{A}B}\cdot C} = \overline{A}B + \overline{C}$$`}
+/>
+
+<McqCard
+    year="TIFR GS 2017"
+    questionText={String.raw`For exact binary arithmetic with minimum circuit complexity, what combination of adders adds two arbitrary $4$-bit binary numbers?`}
+    optA={String.raw`$4$ full adders`}
+    optB={String.raw`$2$ full adders and $2$ half-adders`}
+    optC={String.raw`$1$ full adder and $3$ half-adders`}
+    optD={String.raw`$3$ full adders and $1$ half-adder`}
+    correctOpt="D"
+    explanation={String.raw`The least significant bit ($i = 0$) has only two inputs ($A_0, B_0$) with no incoming carry, so a single half-adder suffices. Each of the remaining three more significant bits ($i = 1, 2, 3$) must combine two operand bits with the ripple carry-out from the preceding bit, requiring $3$ full adders.`}
+/>
+
+<McqCard
+    year="TIFR GS 2021"
+    questionText={String.raw`A non-paralyzable charged-particle detector exhibits a fixed dead time $\tau$ after every recorded count. When a radioactive source emits $20{,}000\text{ counts/s}$ at random Poisson intervals, the detector registers an average of $19{,}000\text{ counts/s}$. What is the counter's dead time $\tau$?`}
+    optA={String.raw`$2.63\ \mu\text{s}$`}
+    optB={String.raw`$2.63\text{ ns}$`}
+    optC={String.raw`$50.0\text{ ms}$`}
+    optD={String.raw`$2.63\text{ s}$`}
+    correctOpt="A"
+    explanation={String.raw`During $1\text{ s}$, the detector records $m = 19{,}000$ events and therefore spends total fractional time $m\tau$ insensitive. The fraction of missed counts from the true rate $n = 20{,}000\text{ s}^{-1}$ is $\frac{n - m}{n} = m\tau$, so $\tau = \frac{n - m}{mn} = \frac{1{,}000}{19{,}000 \times 20{,}000} = \frac{1}{3.8 \times 10^5}\text{ s} \approx 2.63\ \mu\text{s}$.`}
+/>

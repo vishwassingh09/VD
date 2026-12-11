@@ -1,23 +1,155 @@
 ---
-title: "Solid State / Condensed"
-tab: "exercises"
+title: "Solid State Physics"
 sectionId: "exe-ssp"
-group: "TIFR GS Syllabus"
-order: 5
+tab: "exercises"
+group: "Applied & Modern Physics"
+order: 7
 ---
 import McqCard from '../../../components/McqCard.astro';
 
-## Solid State & Condensed Matter - TIFR PYQs
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Crystal Packing, Interstitial Voids &amp; Diffraction</h3>
+</div>
 
 <McqCard
-  questionNum="1"
-  year="2015"
-  questionText={String.raw`In the basic band structure theory of crystalline solids, which of the following leads to energy gaps in the allowed electronic energy values?`}
-  optA="Electron spin"
-  optB="Bragg reflection"
-  optC="Electron-electron interaction"
-  optD="Electron-phonon interaction"
-  correctOpt="B"
-  explanation={String.raw`In the nearly-free electron model, electrons moving through a periodic crystal lattice behave mostly as free waves. However, when the electron's wave vector $k$ approaches the Brillouin zone boundaries (i.e., $k \approx \pm \pi/a$), the Bragg reflection condition is satisfied.<br><br>
-The forward-moving and backward-reflected waves interfere to produce standing waves, splitting the continuous energy parabolic dispersion into two distinct states (one with probability peaks at the ion cores, and one peaking between them). The difference in potential energy between these two standing wave states creates the forbidden energy band gaps.`}
+    year="GATE 2024"
+    questionText={String.raw`A monatomic cubic crystal of rigid spherical atoms of radius $1.56\ \text{\AA}$ exhibits Bragg reflections whose lowest-$2\theta$ peak comes from the $(111)$ plane. For X-ray wavelength $\lambda = 0.78\ \text{\AA}$, what are the Bragg angle $2\theta$ (to one decimal place) and the Bravais lattice type?`}
+    optA={String.raw`$21.6^\circ$ and body-centered cubic`}
+    optB={String.raw`$17.6^\circ$ and face-centered cubic`}
+    optC={String.raw`$10.8^\circ$ and body-centered cubic`}
+    optD={String.raw`$8.8^\circ$ and face-centered cubic`}
+    correctOpt="B"
+    explanation={String.raw`In BCC, $(110)$ is allowed and appears at smaller $2\theta$ than $(111)$ (in fact $(111)$ is systematically absent in BCC because $h+k+l = 3$ is odd). In FCC, all-odd $(111)$ is the first allowed reflection. Using $a = 2\sqrt{2}\,R = 2\sqrt{2}(1.56)\ \text{\AA} \approx 4.412\ \text{\AA}$, $d_{111} = \frac{a}{\sqrt{3}} \approx 2.547\ \text{\AA}$. Bragg's law gives $\sin\theta = \frac{\lambda}{2d_{111}} = \frac{0.78}{5.095} \approx 0.1531 \implies \theta \approx 8.81^\circ \implies 2\theta \approx 17.6^\circ$.`}
+/>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`A compound consists of three ions $X$, $Y$, and $Z$. The $Z$ ions form an FCC lattice, $X$ ions occupy $\frac{1}{6}$ of the tetrahedral voids, and $Y$ ions occupy $\frac{1}{3}$ of the octahedral voids. What is the chemical formula of the compound?`}
+    optA={String.raw`$X Y_2 Z_4$`}
+    optB={String.raw`$X Y Z_2$`}
+    optC={String.raw`$X Y Z_3$`}
+    optD={String.raw`$X Y Z_4$`}
+    correctOpt="C"
+    explanation={String.raw`An FCC conventional unit cell contains $N_Z = 4$ host ions, $4$ octahedral voids, and $8$ tetrahedral voids. Thus $N_X = \frac{1}{6}(8) = \frac{4}{3}$ and $N_Y = \frac{1}{3}(4) = \frac{4}{3}$. Taking lowest integer stoichiometry $X : Y : Z = \frac{4}{3} : \frac{4}{3} : 4 = 1 : 1 : 3$ yields $X Y Z_3$.`}
+/>
+
+<McqCard
+    year="GATE 2018"
+    questionText={String.raw`The energy dispersion of electrons in a $1$-D crystal of lattice parameter $a$ is given by $$E(k) = E_0 - \frac{1}{2}W\cos(ka)$$ where $E_0$ and $W$ are positive constants. What is the effective mass $m^*$ of an electron near the bottom of this energy band?`}
+    optA={String.raw`$\frac{2\hbar^2}{W a^2}$`}
+    optB={String.raw`$\frac{\hbar^2}{W a^2}$`}
+    optC={String.raw`$\frac{\hbar^2}{2 W a^2}$`}
+    optD={String.raw`$\frac{\hbar^2}{4 W a^2}$`}
+    correctOpt="A"
+    explanation={String.raw`The bottom of the band lies at $k = 0$ where $-\cos(ka)$ is minimum. Differentiating twice gives $\frac{dE}{dk} = \frac{Wa}{2}\sin(ka)$ and $\left.\frac{d^2E}{dk^2}\right|_{k=0} = \frac{W a^2}{2}$. Therefore $m^* = \frac{\hbar^2}{\left(d^2 E / dk^2\right)_{k=0}} = \frac{2\hbar^2}{W a^2}$.`}
+/>
+
+<McqCard
+    year="GATE 2020"
+    questionText={String.raw`Consider a two-dimensional crystal with $3$ atoms in its primitive basis. How many optical branches ($n$) and acoustic branches ($m$) appear in its phonon dispersion spectrum?`}
+    optA={String.raw`$(n, m) = (2, 4)$`}
+    optB={String.raw`$(n, m) = (3, 3)$`}
+    optC={String.raw`$(n, m) = (1, 5)$`}
+    optD={String.raw`$(n, m) = (4, 2)$`}
+    correctOpt="D"
+    explanation={String.raw`A $d$-dimensional crystal with $p$ atoms per primitive cell has $d \cdot p$ vibrational branches in total: $m = d$ acoustic branches (corresponding to uniform translations in each spatial dimension) and $n = d(p - 1)$ optical branches. For $d = 2$ and $p = 3$, this gives $m = 2$ acoustic and $n = 2(3 - 1) = 4$ optical branches, so $(n, m) = (4, 2)$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Bravais Classification &amp; Coordination Shells</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`Consider a body-centered tetragonal (BCT) lattice with conventional cell edges $a = b$ and $c = \frac{a}{2}$. What are the number of nearest neighbours, nearest-neighbour distance, number of next-nearest neighbours, and next-nearest-neighbour distance, respectively?`}
+    optA={String.raw`$6,\; a,\; 8,\; \frac{\sqrt{3}}{2}a$`}
+    optB={String.raw`$8,\; \frac{\sqrt{3}}{2}a,\; 6,\; a$`}
+    optC={String.raw`$2,\; \frac{a}{2},\; 8,\; \frac{3}{4}a$`}
+    optD={String.raw`$8,\; \frac{3}{4}a,\; 6,\; a$`}
+    correctOpt="C"
+    explanation={String.raw`Relative to a corner atom at $(0,0,0)$: the two adjacent vertical lattice points $(0, 0, \pm c)$ lie at distance $c = \frac{a}{2}$ ($2$ nearest neighbours). The $8$ body-center sites $(\pm\frac{a}{2}, \pm\frac{a}{2}, \pm\frac{c}{2})$ sit at distance $$\sqrt{\left(\frac{a}{2}\right)^2 + \left(\frac{a}{2}\right)^2 + \left(\frac{a}{4}\right)^2} = a\sqrt{\frac{1}{4} + \frac{1}{4} + \frac{1}{16}} = \frac{3}{4}a$$ while horizontal edges sit farther away at $a$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2023"
+    questionText={String.raw`Lattice $A$ consists of all points $(n_x, n_y, n_z)$ in 3D space where $n_x, n_y, n_z$ are integers with $n_x + n_y + n_z$ odd. Lattice $B$ consists of all integer points $(n_x, n_y, n_z)$ with $n_x + n_y + n_z$ even. What Bravais lattice types are $A$ and $B$?`}
+    optA={String.raw`Both BCC`}
+    optB={String.raw`BCC and FCC respectively`}
+    optC={String.raw`FCC and BCC respectively`}
+    optD={String.raw`Both FCC`}
+    correctOpt="D"
+    explanation={String.raw`Points with integer coordinates whose sum $n_x + n_y + n_z$ is even form an FCC lattice (shifted along cubic axes by half conventional edges $a = 2$: $(0,0,0)$, $(1,1,0)$, $(1,0,1)$, $(0,1,1)$). Shifting every point in lattice $B$ by $(1, 0, 0)$ maps even sums to odd sums, so lattice $A$ is merely a displaced copy of the exact same FCC Bravais lattice.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2018"
+    questionText={String.raw`A sodium chloride ($\text{NaCl}$) crystal has an FCC Bravais lattice with a two-ion basis ($\text{Na}^+$ and $\text{Cl}^-$ separated by half a body diagonal). For which set of Miller indices $(hkl)$ will X-ray Bragg reflection be systematically absent?`}
+    optA={String.raw`$(220)$`}
+    optB={String.raw`$(221)$`}
+    optC={String.raw`$(242)$`}
+    optD={String.raw`$(311)$`}
+    correctOpt="B"
+    explanation={String.raw`The geometric structure factor of an FCC lattice is $S_{\text{FCC}} = 1 + e^{i\pi(h+k)} + e^{i\pi(k+l)} + e^{i\pi(l+h)}$, which vanishes whenever the indices $(hkl)$ have mixed parity (not all even and not all odd). Planes $(220)$ and $(242)$ are all even, and $(311)$ is all odd, whereas $(221)$ mixes even and odd indices and gives zero Bragg intensity.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`In a superconductor, the supercurrent density $\vec{j}$ (carrier density $n$, electron charge $e$, mass $m_e$) is governed in magnetostatics by London's second equation. Which relation holds between $\vec{j}$ and the magnetic field $\vec{B}$?`}
+    optA={String.raw`$\vec{\nabla} \times \vec{j} + \frac{n e^2}{m_e}\vec{B} = 0$`}
+    optB={String.raw`$\frac{\partial}{\partial t}(\vec{\nabla} \times \vec{j}) - \frac{n e^2}{m_e}\vec{B} = 0$`}
+    optC={String.raw`$\nabla^2 \vec{B} - \mu_0 \vec{\nabla} \times \vec{j} = 0$`}
+    optD={String.raw`$\nabla^2 \vec{j} - \mu_0 \vec{\nabla} \times \vec{B} = 0$`}
+    correctOpt="A"
+    explanation={String.raw`London's second equation $\vec{\nabla} \times \vec{j} = -\frac{n e^2}{m_e}\vec{B}$—equivalently $\vec{\nabla} \times \vec{j} + \frac{n e^2}{m_e}\vec{B} = 0$—combines with Ampère's law $\vec{\nabla}\times\vec{B} = \mu_0\vec{j}$ to produce $\nabla^2\vec{B} = \vec{B}/\lambda_L^2$, explaining exponential flux expulsion (the Meissner effect) rather than mere perfect conductivity.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Electron Transport Breakdown &amp; Phonon Specific Heat</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`Which observed property of real metals is the classical free-electron (Drude) model fundamentally unable to explain?`}
+    optA={String.raw`Positive value of the Hall coefficient`}
+    optB={String.raw`Order-of-magnitude Wiedemann–Franz thermal/electrical conductivity ratio`}
+    optC={String.raw`DC Ohm's law ($J = \sigma E$)`}
+    optD={String.raw`Frequency-dependent optical reflectivity`}
+    correctOpt="A"
+    explanation={String.raw`In the Drude model, conduction is carried solely by negatively charged electrons of mass $m_e > 0$, forcing the Hall coefficient $R_H = -\frac{1}{ne}$ to be strictly negative. Explaining $R_H > 0$ (e.g., in Be, Zn, Cd, Al) requires Bloch band theory and hole-like curvature ($\partial^2 E/\partial k^2 < 0$) near Brillouin zone boundaries.`}
+/>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`Acoustic phonons in a two-dimensional crystal obey dispersion $\omega = c k$ up to a Debye cutoff frequency $\omega_D$. How does the low-temperature specific heat of this 2D sample depend on temperature $T$ and $\omega_D$?`}
+    optA={String.raw`$(T / \omega_D)$`}
+    optB={String.raw`$(T / \omega_D)^2$`}
+    optC={String.raw`$(T / \omega_D)^{3/2}$`}
+    optD={String.raw`$(T / \omega_D)^3$`}
+    correctOpt="B"
+    explanation={String.raw`In $d = 2$ dimensions with linear dispersion $\omega = c k$, the phonon density of states scales as $g(\omega) \propto k \frac{dk}{d\omega} \propto \omega$. At $k_B T \ll \hbar\omega_D$, the internal energy integral is $U(T) \propto \int_0^\infty \frac{\omega \cdot \hbar\omega}{e^{\hbar\omega / k_B T} - 1}\,d\omega \propto T^3$, so differentiating with respect to $T$ yields $C_V \propto (T/\omega_D)^2$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2017"
+    questionText={String.raw`For a $2$-D square crystal lattice of lattice spacing $a$, what is the ratio $\frac{E_c}{E_m}$ of the free-electron kinetic energy at a corner of the first Brillouin zone ($E_c$) to that at the midpoint of a zone boundary edge ($E_m$)?`}
+    optA={String.raw`$\frac{1}{2}$`}
+    optB={String.raw`$\sqrt{2}$`}
+    optC={String.raw`$2$`}
+    optD={String.raw`$1$`}
+    correctOpt="C"
+    explanation={String.raw`The first Brillouin zone of a square lattice spans $k_x, k_y \in [-\pi/a, \pi/a]$. A zone edge midpoint lies at $\vec{k}_m = \left(\frac{\pi}{a}, 0\right)$ with $E_m = \frac{\hbar^2}{2m}\left(\frac{\pi}{a}\right)^2$, whereas a corner lies at $\vec{k}_c = \left(\frac{\pi}{a}, \frac{\pi}{a}\right)$ with $E_c = \frac{\hbar^2}{2m}\left(\frac{2\pi^2}{a^2}\right)$, yielding $\frac{E_c}{E_m} = 2$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2019"
+    questionText={String.raw`In a pure germanium sample at $77\text{ K}$, optical excitation yields an electron–hole plasma whose carrier mobility is $\mu = 0.5 \times 10^4\ \text{cm}^2\,\text{V}^{-1}\,\text{s}^{-1}$. Estimate the Einstein diffusion coefficient $D$ of the charge carriers at this temperature.`}
+    optA={String.raw`$3.3 \times 10^{-2}\ \text{m}^2\,\text{s}^{-1}$`}
+    optB={String.raw`$1.65 \times 10^{-3}\ \text{m}^2\,\text{s}^{-1}$`}
+    optC={String.raw`$6.6 \times 10^{-3}\ \text{m}^2\,\text{s}^{-1}$`}
+    optD={String.raw`$3.3 \times 10^{-3}\ \text{m}^2\,\text{s}^{-1}$`}
+    correctOpt="D"
+    explanation={String.raw`Converting the mobility to SI units gives $\mu = 0.5 \times 10^4 \times 10^{-4}\ \text{m}^2\,\text{V}^{-1}\,\text{s}^{-1} = 0.5\ \text{m}^2\,\text{V}^{-1}\,\text{s}^{-1}$. Applying the Einstein relation $D = \mu \frac{k_B T}{e}$ with $T = 77\text{ K}$ gives $D = 0.5 \times \frac{1.38 \times 10^{-23} \times 77}{1.60 \times 10^{-19}} \approx 3.3 \times 10^{-3}\ \text{m}^2\,\text{s}^{-1}$.`}
 />

@@ -1,0 +1,155 @@
+---
+title: "Nuclear Physics"
+sectionId: "exe-np"
+tab: "exercises"
+group: "Applied & Modern Physics"
+order: 8
+---
+import McqCard from '../../../components/McqCard.astro';
+
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Nuclear Magic Numbers &amp; Gamma Multipole Transitions</h3>
+</div>
+
+<McqCard
+    year="GATE 2022"
+    questionText={String.raw`If nucleons inside an atomic nucleus are modelled as non-interacting spin-$1/2$ particles confined inside a three-dimensional cubical infinite potential box, what are the first four magic numbers?`}
+    optA={String.raw`$2,\; 8,\; 20,\; 28$`}
+    optB={String.raw`$2,\; 8,\; 16,\; 24$`}
+    optC={String.raw`$2,\; 8,\; 14,\; 20$`}
+    optD={String.raw`$2,\; 10,\; 16,\; 28$`}
+    correctOpt="C"
+    explanation={String.raw`Energy levels of a cubical box are proportional to $N^2 = n_x^2 + n_y^2 + n_z^2$ ($n_i \ge 1$), each spatial orbital accommodating $2$ nucleons (spin $\uparrow, \downarrow$). Counting shell closures in increasing order: $(1,1,1) \to N^2 = 3$ ($1 \times 2 = 2$ states, total $2$); perms of $(2,1,1) \to N^2 = 6$ ($3 \times 2 = 6$, cumulative $8$); perms of $(2,2,1) \to N^2 = 9$ ($3 \times 2 = 6$, cumulative $14$); perms of $(3,1,1) \to N^2 = 11$ ($3 \times 2 = 6$, cumulative $20$).`}
+/>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`A $^{60}\text{Co}$ nucleus undergoes $\beta$-decay to an excited state $^{60}\text{Ni}^*$ ($J^P = 4^+$), which then decays to the $^{60}\text{Ni}$ ground state ($J^P = 0^+$) via a cascade of two gamma transitions: $4^+ \to 2^+ \to 0^+$. Which statement is correct?`}
+    optA={String.raw`$4^+ \to 2^+$ is strictly an electric octupole (E3) transition`}
+    optB={String.raw`$4^+ \to 2^+$ is strictly a magnetic quadrupole (M2) transition`}
+    optC={String.raw`$2^+ \to 0^+$ is a magnetic quadrupole (M2) transition`}
+    optD={String.raw`$2^+ \to 0^+$ is an electric quadrupole (E2) transition`}
+    correctOpt="D"
+    explanation={String.raw`For $2^+ \to 0^+$, angular momentum selection $|J_i - J_f| \le L \le J_i + J_f$ fixes $L = 2$ uniquely. Because initial and final parities are identical ($\Delta \pi = +1$), electric multipoles require $(-1)^L = +1$ (true for $L = 2$, E2) while magnetic multipoles require $(-1)^{L+1} = +1$ (impossible for $L = 2$, excluding M2).`}
+/>
+
+<McqCard
+    year="GATE 2020"
+    questionText={String.raw`In the Fermi gas model of a nucleus, nucleons move inside a spherical volume of radius $R = R_0 A^{1/3}$, where $A$ is the mass number and $R_0$ is an empirical constant length. How does the nuclear Fermi energy $E_F$ depend on $R_0$?`}
+    optA={String.raw`$E_F \propto \frac{1}{R_0^2}$`}
+    optB={String.raw`$E_F \propto R_0^2$`}
+    optC={String.raw`$E_F \propto \frac{1}{R_0}$`}
+    optD={String.raw`$E_F \propto \frac{1}{R_0^3}$`}
+    correctOpt="A"
+    explanation={String.raw`With nuclear volume $V = \frac{4}{3}\pi R_0^3 A$, the nucleon number density $n \propto \frac{A}{R_0^3 A} = R_0^{-3}$ is independent of $A$. In $3$D, the Fermi energy scales with density as $E_F = \frac{\hbar^2}{2m}\left(3\pi^2 n\right)^{2/3} \propto (R_0^{-3})^{2/3} = \frac{1}{R_0^2}$.`}
+/>
+
+<McqCard
+    year="GATE 2021"
+    questionText={String.raw`An electric-dipole ($E1$) gamma transition connects an initial nuclear state of spin-parity $J_i^\pi = 2^+$ to a final state $J_f^\pi$. What is the complete set of allowed spin-parity assignments $J_f^\pi$?`}
+    optA={String.raw`$1^+, 2^+, 3^+$`}
+    optB={String.raw`$1^-, 2^-, 3^-$`}
+    optC={String.raw`$1^+, 2^+$`}
+    optD={String.raw`$1^-, 2^-$`}
+    correctOpt="B"
+    explanation={String.raw`An electric dipole ($E1$) photon carries total angular momentum $L = 1$ and parity $(-1)^L = -1$. Triangle addition rules $|J_i - 1| \le J_f \le J_i + 1$ allow $J_f \in \{1, 2, 3\}$, while parity inversion changes $+$ to $-$, restricting allowed final states to $1^-, 2^-, 3^-$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Nuclear Binding Energy &amp; Electron Diffraction Radii</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2025"
+    questionText={String.raw`If the binding energies per nucleon of nuclei $X$ ($A = 240$) and $Y$ ($A = 120$) are $7.6\text{ MeV}$ and $8.5\text{ MeV}$ respectively, what is the total energy released in the symmetric fission process $X \to Y + Y$?`}
+    optA={String.raw`$216\text{ MeV}$`}
+    optB={String.raw`$108\text{ MeV}$`}
+    optC={String.raw`$94\text{ MeV}$`}
+    optD={String.raw`$9.4\text{ MeV}$`}
+    correctOpt="A"
+    explanation={String.raw`Since mass defect reduction equals binding energy gain, the $Q$-value of $X \to 2Y$ is $Q = 2 \cdot BE(Y) - BE(X) = 2(120 \times 8.5) - (240 \times 7.6) = 240 \times (8.5 - 7.6) = 240 \times 0.9 = 216\text{ MeV}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`In an elastic electron-nucleus scattering experiment, a $420\text{ MeV}$ electron beam produces its first diffraction minimum at a scattering angle $\theta = 45^\circ$. Estimate the radius $R$ of the target nucleus in femtometers ($\text{fm}$).`}
+    optA={String.raw`$0.4\text{ fm}$`}
+    optB={String.raw`$0.8\text{ fm}$`}
+    optC={String.raw`$2.5\text{ fm}$`}
+    optD={String.raw`$8.0\text{ fm}$`}
+    correctOpt="C"
+    explanation={String.raw`For ultra-relativistic electrons ($E \gg m_e c^2$), the de Broglie wavelength is $\lambda = \frac{hc}{E} \approx \frac{1240\text{ MeV}\cdot\text{fm}}{420\text{ MeV}} \approx 2.95\text{ fm}$. Using the circular-aperture diffraction condition $\sin\theta \approx \frac{1.22\lambda}{2R}$ gives $R \approx \frac{1.22 \times 2.95}{2\sin 45^\circ} \approx \frac{3.60}{1.414} \approx 2.54\text{ fm} \approx 2.5\text{ fm}$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2017"
+    questionText={String.raw`The first excited state ($J^P = 2^+$) in the collective rotational band of the even–even nucleus $^{238}_{92}\text{U}$ lies $45\text{ keV}$ above its $0^+$ ground state. What is the excitation energy of its second excited rotational state ($J^P = 4^+$)?`}
+    optA={String.raw`$120\text{ keV}$`}
+    optB={String.raw`$150\text{ keV}$`}
+    optC={String.raw`$90\text{ keV}$`}
+    optD={String.raw`$60\text{ keV}$`}
+    correctOpt="B"
+    explanation={String.raw`For an axially symmetric even–even deformed nucleus, the rotational band energies follow $E(J) = \frac{\hbar^2}{2\mathcal{I}} J(J + 1)$ for even $J = 0, 2, 4, \dots$. Since $E(2) = 6\frac{\hbar^2}{2\mathcal{I}} = 45\text{ keV}$, the $J = 4$ state lies at $E(4) = 20\frac{\hbar^2}{2\mathcal{I}} = \frac{20}{6} \times 45\text{ keV} = 150\text{ keV}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`Using the nucleon $g$-factors $g_l = 0$ and $g_s = -3.82$ for a neutron, what is the magnetic dipole moment (in nuclear magnetons $\mu_N$) predicted by the extreme single-particle shell model for the ground state of $^{17}_8\text{O}$?`}
+    optA={String.raw`$0.55$`}
+    optB={String.raw`$4.79$`}
+    optC={String.raw`$-3.82$`}
+    optD={String.raw`$-1.91$`}
+    correctOpt="D"
+    explanation={String.raw`With $Z = 8$ protons and $N = 9$ neutrons, $^{17}_8\text{O}$ consists of a doubly-magic $^{16}_8\text{O}$ core plus one valence neutron in the $1d_{5/2}$ orbital ($l = 2$, $j = l + \frac{1}{2} = \frac{5}{2}$). Along the upper Schmidt line $j = l + \frac{1}{2}$, $\mu = \left(g_l l + \frac{1}{2} g_s\right)\mu_N = \left(0 - \frac{3.82}{2}\right)\mu_N = -1.91\,\mu_N$.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Nuclear Shell Model Coupling &amp; Separation Energies</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`In the nuclear shell model (filling order $1s_{1/2}, 1p_{3/2}, 1p_{1/2}, 1d_{5/2}, 2s_{1/2}, 1d_{3/2}$), the $^{18}_8\text{O}$ nucleus has two identical valence neutrons in the same orbital outside the doubly magic $^{16}_8\text{O}$ core. Which of the following spin-parity assignments $J^P$ is allowed for $^{18}_8\text{O}$?`}
+    optA={String.raw`$5^+$`}
+    optB={String.raw`$4^+$`}
+    optC={String.raw`$2^-$`}
+    optD={String.raw`$3^+$`}
+    correctOpt="B"
+    explanation={String.raw`Outside $^{16}_8\text{O}$ ($8$ neutrons fill up through $1p_{1/2}$), the $9\text{th}$ and $10\text{th}$ neutrons enter $1d_{5/2}$ ($l = 2$, $j = \frac{5}{2}$). Parity is $P = (-1)^{l_1 + l_2} = (-1)^4 = +1$. Because the two neutrons are identical in the same $j$-shell ($T = 1$, symmetric isospin), total wavefunction antisymmetry restricts coupled $J$ to even integers ($J = 0, 2, 4$), ruling out odd $J = 3, 5$ and leaving $4^+$ allowed.`}
+/>
+
+<McqCard
+    year="TIFR GS 2024"
+    questionText={String.raw`Given the nuclear binding energies $BE(^{15}_8\text{O}) = 111.96\text{ MeV}$, $BE(^{16}_8\text{O}) = 127.62\text{ MeV}$, and $BE(^{17}_8\text{O}) = 131.76\text{ MeV}$, what is the energy gap between the $1p_{1/2}$ and $1d_{5/2}$ neutron shell-model orbitals?`}
+    optA={String.raw`$4.14\text{ MeV}$`}
+    optB={String.raw`$15.66\text{ MeV}$`}
+    optC={String.raw`$19.81\text{ MeV}$`}
+    optD={String.raw`$11.52\text{ MeV}$`}
+    correctOpt="D"
+    explanation={String.raw`The $8\text{th}$ neutron of $^{16}\text{O}$ sits at the top of $1p_{1/2}$ with separation energy $S_n(^{16}\text{O}) = BE(^{16}\text{O}) - BE(^{15}\text{O}) = 127.62 - 111.96 = 15.66\text{ MeV}$. The $9\text{th}$ neutron in $^{17}\text{O}$ occupies $1d_{5/2}$ with separation energy $S_n(^{17}\text{O}) = BE(^{17}\text{O}) - BE(^{16}\text{O}) = 131.76 - 127.62 = 4.14\text{ MeV}$. Hence the orbital splitting is $15.66 - 4.14 = 11.52\text{ MeV}$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2016"
+    questionText={String.raw`Atoms of Actinium-$226$ ($^{226}_{89}\text{Ac}$) spontaneously convert to Radium-$226$ ($^{226}_{88}\text{Ra}$) with an energy release of $0.64\text{ MeV}$ per atom (difference in neutral atomic rest energies). Which weak process(es) drive this transformation?`}
+    optA={String.raw`Only electron capture: $p + e^- \to n + \nu_e$`}
+    optB={String.raw`Both $p \to n + e^+ + \nu_e$ and $p + e^- \to n + \nu_e$`}
+    optC={String.raw`Both $p \to n + e^+ + \nu_e$ and $n \to p + e^- + \bar{\nu}_e$`}
+    optD={String.raw`Only $\beta^+$ emission: $p \to n + e^+ + \nu_e$`}
+    correctOpt="A"
+    explanation={String.raw`Positron ($\beta^+$) emission between neutral atoms requires an atomic mass-energy difference exceeding $2 m_e c^2 = 1.022\text{ MeV}$ to create the positron–electron pair. Because the atomic $Q$-value here is only $0.64\text{ MeV} < 1.022\text{ MeV}$, $\beta^+$ decay is energetically forbidden and the transition proceeds exclusively via orbital electron capture ($p + e^- \to n + \nu_e$).`}
+/>
+
+<McqCard
+    year="TIFR GS 2017"
+    questionText={String.raw`A deuteron of rest mass $M$ and binding energy $B$ ($B \ll M c^2$) is struck by a gamma-ray photon of energy $E_\gamma$ and dissociates into a free proton and neutron: $\gamma + d \to p + n$. Accounting for nuclear recoil, what is the minimum photon threshold energy $E_\gamma$?`}
+    optA={String.raw`$2B + \frac{B^2}{2 M c^2}$`}
+    optB={String.raw`$\frac{1}{2}\left(3B + \frac{B^2}{M c^2}\right)$`}
+    optC={String.raw`$\frac{1}{2}\left(2B + \frac{B^2}{M c^2}\right)$`}
+    optD={String.raw`$B + \frac{B^2}{M c^2}$`}
+    correctOpt="C"
+    explanation={String.raw`Equating the relativistic four-momentum invariant squared $s = (P_\gamma + P_d)^2 = M^2 c^2 + 2 E_\gamma M$ before collision to the threshold final invariant $s = (m_p + m_n)^2 c^2 = \left(Mc + \frac{B}{c}\right)^2 = M^2 c^2 + 2MB + \frac{B^2}{c^2}$ cancels $M^2 c^2$ and yields $2 E_\gamma M = 2MB + \frac{B^2}{c^2} \implies E_\gamma = B + \frac{B^2}{2 M c^2} = \frac{1}{2}\left(2B + \frac{B^2}{M c^2}\right)$.`}
+/>

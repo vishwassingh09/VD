@@ -1,0 +1,155 @@
+---
+title: "Electrodynamics"
+sectionId: "exe-ed"
+tab: "exercises"
+group: "Core Foundations"
+order: 5
+---
+import McqCard from '../../../components/McqCard.astro';
+
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Electrostatics &amp; Dipole Radiation</h3>
+</div>
+
+<McqCard
+    year="GATE 2024"
+    questionText={String.raw`In a parallel-plate capacitor, the plate at $x = 0$ is grounded and the plate at $x = d$ is held at potential $V_0$. The region $0 \le x \le d$ is filled with an inhomogeneous linear dielectric of permittivity $\epsilon(x) = \epsilon_0\left(1 + \frac{x}{d}\right)$. Neglecting edge effects, what is the electric field $\vec{E}(x)$ inside the capacitor?`}
+    optA={String.raw`$-\frac{V_0}{(d + x)\ln 2}\hat{x}$`}
+    optB={String.raw`$-\frac{V_0}{d}\hat{x}$`}
+    optC={String.raw`$-\frac{V_0}{(d + x)}\hat{x}$`}
+    optD={String.raw`$-\frac{V_0 d}{(d + x)x}\hat{x}$`}
+    correctOpt="A"
+    explanation={String.raw`Because there is no free volume charge ($\vec{\nabla}\cdot\vec{D} = 0$) and symmetry restricts $\vec{D} = D_0\hat{x}$ with $D_0$ constant, $E_x(x) = \frac{D_0}{\epsilon_0(1 + x/d)} = \frac{C}{d + x}$. Enforcing $V_0 = -\int_0^d E_x(x)\,dx = -C \ln 2$ fixes $C = -\frac{V_0}{\ln 2}$, so $\vec{E} = -\frac{V_0}{(d + x)\ln 2}\hat{x}$.`}
+/>
+
+<McqCard
+    year="GATE 2022"
+    questionText={String.raw`A point charge $q$ undergoes simple harmonic motion of amplitude $A$ and angular frequency $\omega$. Using Larmor's formula, the average radiated power is proportional to:`}
+    optA={String.raw`$q\omega^4 A^2$`}
+    optB={String.raw`$q\omega^2 A^2$`}
+    optC={String.raw`$q^2\omega^2 A$`}
+    optD={String.raw`$q^2\omega^4 A^2$`}
+    correctOpt="D"
+    explanation={String.raw`For $x(t) = A\cos(\omega t)$, the instantaneous acceleration is $a(t) = -\omega^2 A\cos(\omega t)$. By Larmor's formula, $P = \frac{q^2 a^2}{6\pi\epsilon_0 c^3}$, so averaging $a^2(t)$ over a cycle gives $\langle P \rangle = \frac{q^2 \omega^4 A^2}{12\pi\epsilon_0 c^3} \propto q^2 \omega^4 A^2$.`}
+/>
+
+<McqCard
+    year="GATE 2018"
+    questionText={String.raw`An infinitely long solenoid of radius $R$ has $N$ turns per unit length and carries an alternating current $I(t) = \alpha\cos\omega t$. What is the magnitude of the induced electric field at the surface of the solenoid?`}
+    optA={String.raw`$\frac{1}{2}\mu_0 N R \omega\alpha\cos\omega t$`}
+    optB={String.raw`$\mu_0 N R \omega\alpha\cos\omega t$`}
+    optC={String.raw`$\frac{1}{2}\mu_0 N R \omega\alpha\sin\omega t$`}
+    optD={String.raw`$\mu_0 N R \omega\alpha\sin\omega t$`}
+    correctOpt="C"
+    explanation={String.raw`Inside the solenoid ($r \le R$), the uniform axial magnetic field is $B(t) = \mu_0 N I(t) = \mu_0 N\alpha\cos\omega t$. Applying Faraday's law $\oint \vec{E}\cdot d\vec{\ell} = -\frac{d\Phi_B}{dt}$ around the circular perimeter of radius $R$ gives $E(2\pi R) = -\pi R^2 \frac{d}{dt}(\mu_0 N\alpha\cos\omega t) = \pi R^2 \mu_0 N \alpha \omega \sin\omega t$, yielding magnitude $E = \frac{1}{2}\mu_0 N R\omega\alpha\sin\omega t$.`}
+/>
+
+<McqCard
+    year="GATE 2026"
+    questionText={String.raw`A positive point charge $q$ is fixed at the origin. A point electric dipole $\vec{p} = p\,\hat{y}$ is placed at distance $d$ along the $+x$ axis. In which direction does the net force on the dipole point?`}
+    optA={String.raw`Zero net force`}
+    optB={String.raw`Along the $+y$ direction`}
+    optC={String.raw`Along the $-y$ direction`}
+    optD={String.raw`Along the $+x$ direction`}
+    correctOpt="B"
+    explanation={String.raw`The electric field of the point charge is $\vec{E}(\vec{r}) = \frac{kq}{r^3}(x\hat{x} + y\hat{y} + z\hat{z})$. On the dipole, $\vec{F} = (\vec{p}\cdot\vec{\nabla})\vec{E} = p\left.\frac{\partial\vec{E}}{\partial y}\right|_{(d,0,0)}$. Evaluating derivatives at $(d, 0, 0)$ gives $\partial_y E_x = -\frac{3kqxy}{r^5}\big|_{y=0} = 0$, $\partial_y E_z = 0$, and $\partial_y E_y = kq\left(\frac{1}{r^3} - \frac{3y^2}{r^5}\right)\big|_{y=0} = \frac{kq}{d^3}$. Thus $\vec{F} = +\frac{kqp}{d^3}\hat{y}$, along $+y$ (balancing the $-y$ push of the dipole field on the origin charge).`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Field Vector Algebra &amp; Multipole Selection Rules</h3>
+</div>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`The vorticity of a magnetic field $\vec{B}$ is defined as $\vec{V} = \vec{\nabla} \times \vec{B}$. Given $\vec{B} = kxyz\,\hat{r}$ in spherical coordinates where $k$ is a nonzero constant, which statement is correct?`}
+    optA={String.raw`Vorticity is a null vector for all finite $(x, y, z)$`}
+    optB={String.raw`Vorticity is parallel to $\vec{B}$ everywhere`}
+    optC={String.raw`The angle between vorticity and $\vec{B}$ varies with $(x, y, z)$`}
+    optD={String.raw`Vorticity is perpendicular to $\vec{B}$ everywhere`}
+    correctOpt="D"
+    explanation={String.raw`In spherical coordinates, the curl of any purely radial vector field $B_r(r,\theta,\phi)\hat{r}$ has radial component $(\vec{\nabla}\times\vec{B})_r = \frac{1}{r\sin\theta}\left[\frac{\partial(\sin\theta \cdot 0)}{\partial\theta} - \frac{\partial 0}{\partial\phi}\right] = 0$. Therefore $\vec{V}$ lies strictly in the $(\hat{\theta}, \hat{\phi})$ tangent subspace and satisfies $\vec{V}\cdot\vec{B} = 0$ everywhere.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`The radius of a sphere oscillates harmonically in time as $R(t) = R_0 + a\cos\omega t$ ($a < R_0$) while carrying a total charge $Q$ uniformly spread over its surface at all times. What is the time-averaged electromagnetic power $P$ radiated through a sphere of radius $r \gg R_0 + a$ and $r \gg c/\omega$?`}
+    optA={String.raw`$P \propto \frac{Q^2 a^2 \omega^4}{\epsilon_0 c^3}$`}
+    optB={String.raw`$P \propto \frac{Q^2 R_0^2 \omega^4}{\epsilon_0 c^3}$`}
+    optC={String.raw`$P = 0$`}
+    optD={String.raw`$P \propto \frac{Q^2 a^4 \omega^4}{\epsilon_0 R_0^2 c^3}$`}
+    correctOpt="C"
+    explanation={String.raw`By spherical symmetry, the purely radial charge breathing keeps $\vec{E}(\vec{r}, t) = \frac{Q}{4\pi\epsilon_0 r^2}\hat{r}$ strictly static and radial for all $r > R_0 + a$ via Gauss's law, while the radial currents produce zero magnetic field ($\vec{B} = \vec{0}$ by $\vec{\nabla}\times\vec{B} = \mu_0(\vec{J} + \epsilon_0\dot{\vec{E}}) = \vec{0}$). Thus the Poynting vector vanishes and $P = 0$ (no monopole electromagnetic radiation).`}
+/>
+
+<McqCard
+    year="CSIR NET June 2020"
+    questionText={String.raw`Three equal point charges $+q$ are placed at the three vertices of an equilateral triangle, while a charge $-Q$ sits at its centroid. If the net electrostatic force on each corner charge $+q$ vanishes, what is the ratio $Q / q$?`}
+    optA={String.raw`$\sqrt{3}$`}
+    optB={String.raw`$\frac{1}{\sqrt{3}}$`}
+    optC={String.raw`$\frac{1}{3\sqrt{3}}$`}
+    optD={String.raw`$\frac{1}{3}$`}
+    correctOpt="B"
+    explanation={String.raw`Let the triangle side be $a$; the distance from each vertex to the centroid is $r_c = \frac{a}{\sqrt{3}}$. The two neighboring $+q$ charges push outward along the bisector with resultant force $2 \cdot \frac{k q^2}{a^2}\cos 30^\circ = \frac{\sqrt{3} k q^2}{a^2}$. Equating this to the inward attraction $\frac{k q Q}{r_c^2} = \frac{3 k q Q}{a^2}$ yields $\frac{Q}{q} = \frac{\sqrt{3}}{3} = \frac{1}{\sqrt{3}}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`A linearly polarized electromagnetic wave is incident normally on a chiral medium having refractive index $n_R$ for right circular polarization and $n_L$ for left circular polarization, with $n_R \neq n_L$. What is the state of polarization of the reflected wave?`}
+    optA={String.raw`Elliptical`}
+    optB={String.raw`Linear`}
+    optC={String.raw`Circular`}
+    optD={String.raw`Unpolarized`}
+    correctOpt="A"
+    explanation={String.raw`An incident linearly polarized wave decomposes into equal-amplitude right-handed and left-handed circular components. Upon normal reflection, the two helicities experience different Fresnel reflection amplitudes $r_R = \frac{1 - n_R}{1 + n_R}$ and $r_L = \frac{1 - n_L}{1 + n_L}$ because $n_R \neq n_L$. Superposing two counter-rotating circular waves of nonzero unequal amplitudes gives elliptical polarization.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Thin-Film Wave Optics &amp; Relativistic Radiation</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`At 12 noon (normal incidence), a thin oil film ($n_{\text{oil}} = 1.475$) of thickness $0.3\ \mu\text{m}$ rests on water ($n_{\text{water}} = 1.333$). Which visible wavelength of light is reflected with maximum intensity?`}
+    optA={String.raw`$407\text{ nm}$`}
+    optB={String.raw`$590\text{ nm}$`}
+    optC={String.raw`$443\text{ nm}$`}
+    optD={String.raw`$640\text{ nm}$`}
+    correctOpt="B"
+    explanation={String.raw`Air $\to$ oil ($1.0 < 1.475$) introduces a $\pi$ reflection phase shift, whereas oil $\to$ water ($1.475 > 1.333$) introduces $0$ phase shift. Therefore constructive reflection requires $2 n_{\text{oil}} d = \left(m + \frac{1}{2}\right)\lambda$. Evaluating $\lambda = \frac{2 \times 1.475 \times 300\text{ nm}}{m + 1/2} = \frac{885\text{ nm}}{m + 1/2}$: $m = 1$ falls directly in the visible spectrum at $\lambda = \frac{885}{1.5} = 590\text{ nm}$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`What is the total electromagnetic power radiated by a point charge $q$ moving rapidly at constant relativistic speed $v$ in a circle of radius $R$?`}
+    optA={String.raw`$\frac{q^4 c^2}{6\pi\epsilon_0 R^2}\left(\frac{v^2}{c^2 - v^2}\right)^2$`}
+    optB={String.raw`$\frac{q^3 c}{6\pi\epsilon_0 R^4}\left(\frac{v^2}{c^2 - v^2}\right)$`}
+    optC={String.raw`$\frac{q^2 c}{6\pi\epsilon_0 R^2}\left(\frac{v^2}{c^2 - v^2}\right)^2$`}
+    optD={String.raw`$\frac{q^2 c^3}{6\pi\epsilon_0 R^3}\left(\frac{v^2}{c^2 - v^2}\right)^2$`}
+    correctOpt="C"
+    explanation={String.raw`For circular motion ($\vec{a} \perp \vec{v}$) with $a = v^2/R$, the relativistic Liénard formula $P = \frac{q^2}{6\pi\epsilon_0 c^3}\gamma^6\left(a^2 - \frac{|\vec{v}\times\vec{a}|^2}{c^2}\right) = \frac{q^2 a^2}{6\pi\epsilon_0 c^3}\gamma^4$ applies because $1 - \beta^2 = \gamma^{-2}$. Substituting $\gamma^2 = \frac{c^2}{c^2 - v^2}$ and $a = \frac{v^2}{R}$ yields $P = \frac{q^2 c}{6\pi\epsilon_0 R^2}\left(\frac{v^2}{c^2 - v^2}\right)^2$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2016"
+    questionText={String.raw`A long solid dielectric cylinder of radius $a$ carries a permanent radial polarization $\vec{P}(r) = \frac{1}{2} P_0 r\,\hat{r}$, where $r$ is the cylindrical radial coordinate. What is the bound volume charge density $\rho_b$ inside the cylinder?`}
+    optA={String.raw`$-P_0$`}
+    optB={String.raw`$+P_0$`}
+    optC={String.raw`$-\frac{P_0}{2}$`}
+    optD={String.raw`$+\frac{P_0}{2}$`}
+    correctOpt="A"
+    explanation={String.raw`In cylindrical coordinates, the bound volume charge density is $\rho_b = -\vec{\nabla}\cdot\vec{P} = -\frac{1}{r}\frac{\partial}{\partial r}(r P_r)$. Substituting $P_r = \frac{1}{2}P_0 r$ gives $\rho_b = -\frac{1}{r}\frac{\partial}{\partial r}\left(\frac{1}{2}P_0 r^2\right) = -\frac{1}{r}(P_0 r) = -P_0$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2018"
+    questionText={String.raw`An atom of atomic number $Z$ is modeled as a point nucleus $+Ze$ surrounded by a rigid uniform negatively charged sphere of radius $R$ and total charge $-Ze$. In a weak uniform external electric field $\vec{E}$, what is the atomic electric polarizability $\alpha = p_E / E$?`}
+    optA={String.raw`$\frac{4\pi\epsilon_0}{R^3}$`}
+    optB={String.raw`$\frac{8\pi\epsilon_0}{R^3}$`}
+    optC={String.raw`$8\pi\epsilon_0 R^3$`}
+    optD={String.raw`$4\pi\epsilon_0 R^3$`}
+    correctOpt="D"
+    explanation={String.raw`When the nucleus shifts by displacement $d \ll R$, Gauss's law gives an internal restoring electric field $E_{\text{int}} = \frac{Ze d}{4\pi\epsilon_0 R^3}$ from the enclosed charge sphere of radius $d$. Equilibrium against the external field requires $E = \frac{Ze d}{4\pi\epsilon_0 R^3}$, so the induced dipole moment is $p_E = (Ze)d = (4\pi\epsilon_0 R^3)E \implies \alpha = 4\pi\epsilon_0 R^3$.`}
+/>

@@ -1,27 +1,155 @@
 ---
-title: "Heat, Thermo & Stat Mech"
-tab: "exercises"
+title: "Statistical Mechanics"
 sectionId: "exe-stat"
-group: "TIFR GS Syllabus"
+tab: "exercises"
+group: "Core Foundations"
 order: 4
 ---
 import McqCard from '../../../components/McqCard.astro';
 
-## Heat & Statistical Mechanics - TIFR PYQs
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Partition Functions &amp; Canonical Susceptibility</h3>
+</div>
 
 <McqCard
-  questionNum="1"
-  year="2012"
-  questionText={String.raw`Consider a sealed but thermally conducting container of total volume $V$, which is in equilibrium with a thermal bath at temperature $T$. The container is divided into two equal chambers by a thin but impermeable partition. One of these chambers contains an ideal gas, while the other half is a vacuum. If the partition is removed and the ideal gas is allowed to expand and fill the entire container, then the entropy per molecule of the system will increase by an amount:`}
-  optA={String.raw`$2k_B$`}
-  optB={String.raw`$k_B \ln(1/2)$`}
-  optC={String.raw`$k_B \ln 2$`}
-  optD={String.raw`$(k_B \ln 2)/2$`}
-  correctOpt="C"
-  explanation={String.raw`This represents a free expansion of an ideal gas. The initial volume occupied by the gas is $V_i = V/2$, and the final volume is $V_f = V$.<br>
-The change in entropy for an ideal gas expanding isothermally into a vacuum is given by:<br>
-$$\Delta S = n R \ln\left(\frac{V_f}{V_i}\right) = N k_B \ln\left(\frac{V}{V/2}\right) = N k_B \ln(2)$$
-where $N$ is the total number of molecules and $k_B$ is the Boltzmann constant.<br>
-The question asks for the entropy increase *per molecule*, so we divide by $N$:<br>
-$$\Delta s = \frac{\Delta S}{N} = k_B \ln 2$$`}
+    year="GATE 2022"
+    questionText={String.raw`Consider a non-interacting gas of spin-$1$ particles, each carrying magnetic moment $\mu$, placed in a weak uniform magnetic field $B$ such that $\frac{\mu B}{k_B T} \ll 1$. What is the average magnetic moment along the field per particle?`}
+    optA={String.raw`$\frac{2}{3}\mu\left(\frac{\mu B}{k_B T}\right)$`}
+    optB={String.raw`$\frac{1}{2}\mu\left(\frac{\mu B}{k_B T}\right)$`}
+    optC={String.raw`$\frac{1}{3}\mu\left(\frac{\mu B}{k_B T}\right)$`}
+    optD={String.raw`$\frac{3}{4}\mu\left(\frac{\mu B}{k_B T}\right)$`}
+    correctOpt="A"
+    explanation={String.raw`For spin-$1$, the energy levels are $-\mu B,\, 0,\, +\mu B$, giving $Z = e^{\beta\mu B} + 1 + e^{-\beta\mu B} = 1 + 2\cosh(\beta\mu B)$. The average moment is $\langle\mu_z\rangle = \frac{1}{\beta}\frac{\partial\ln Z}{\partial B} = \frac{2\mu\sinh(\beta\mu B)}{1 + 2\cosh(\beta\mu B)}$. Expanding for $\beta\mu B \ll 1$ gives $\langle\mu_z\rangle \approx \frac{2\mu(\beta\mu B)}{3} = \frac{2}{3}\mu\left(\frac{\mu B}{k_B T}\right)$.`}
+/>
+
+<McqCard
+    year="GATE 2023"
+    questionText={String.raw`A quantum harmonic oscillator with angular frequency $\omega$ is in thermal equilibrium with a heat reservoir at temperature $T$, such that $\omega = \frac{2k_B T}{\hbar}$. What is the partition function $Z$ of this system?`}
+    optA={String.raw`$\frac{e}{e^2 - 1}$`}
+    optB={String.raw`$\frac{e}{e^2 + 1}$`}
+    optC={String.raw`$\frac{e}{e - 1}$`}
+    optD={String.raw`$\frac{e}{e + 1}$`}
+    correctOpt="A"
+    explanation={String.raw`With $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$ and $\beta\hbar\omega = \frac{\hbar\omega}{k_B T} = 2$, the partition function is $Z = \sum_{n=0}^{\infty} e^{-\beta\hbar\omega(n + 1/2)} = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}} = \frac{e^{-1}}{1 - e^{-2}} = \frac{e}{e^2 - 1}$.`}
+/>
+
+<McqCard
+    year="GATE 2018"
+    questionText={String.raw`Three particles are to be distributed among four non-degenerate energy levels. What are the numbers of possible microstates when the particles are (i) distinguishable, and (ii) identical bosons, respectively?`}
+    optA={String.raw`(i) $24$, (ii) $4$`}
+    optB={String.raw`(i) $24$, (ii) $20$`}
+    optC={String.raw`(i) $64$, (ii) $20$`}
+    optD={String.raw`(i) $64$, (ii) $16$`}
+    correctOpt="C"
+    explanation={String.raw`With $N = 3$ particles and $g = 4$ states: (i) distinguishable particles can each choose any of the $4$ levels independently, giving $w_{\text{dist}} = g^N = 4^3 = 64$; (ii) identical bosons follow Bose–Einstein counting, giving $w_{\text{BE}} = \binom{N + g - 1}{N} = \binom{3 + 4 - 1}{3} = \binom{6}{3} = 20$.`}
+/>
+
+<McqCard
+    year="GATE 2026"
+    questionText={String.raw`The total internal energy of a photon gas in a two-dimensional cavity at temperature $T$ is $$E = \int_0^\infty d\nu\, g_{\text{2d}}(\nu)\,\frac{h\nu}{\exp(h\nu / k_B T) - 1}$$ where $g_{\text{2d}}(\nu)$ is the $2$-D photon density of states. How does its constant-volume specific heat $C_V$ scale with $T$?`}
+    optA={String.raw`$C_V \propto T$`}
+    optB={String.raw`$C_V \propto T^2$`}
+    optC={String.raw`$C_V \propto T^3$`}
+    optD={String.raw`$C_V \propto T^4$`}
+    correctOpt="B"
+    explanation={String.raw`In two spatial dimensions with $\omega = 2\pi\nu = c k$, the number of modes up to frequency $\nu$ scales as $k^2 \propto \nu^2$, so $g_{\text{2d}}(\nu) \propto \nu$. Substituting $x = \frac{h\nu}{k_B T}$ ($d\nu = \frac{k_B T}{h}dx$) turns the integral into $E \propto T^3 \int_0^\infty \frac{x^2\,dx}{e^x - 1} \propto T^3$. Differentiating with respect to $T$ gives $C_V = \left(\frac{\partial E}{\partial T}\right)_V \propto T^2$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Microstates, Fermion Filling &amp; Stochastic Processes</h3>
+</div>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`Each allowed energy level of a system of non-interacting fermions has degeneracy $M$. If there are $N$ fermions in total and $R$ is the remainder upon dividing $N$ by $M$, what is the degeneracy of the ground state of the many-fermion system?`}
+    optA={String.raw`$R$`}
+    optB={String.raw`$1$`}
+    optC={String.raw`$M$`}
+    optD={String.raw`$\binom{M}{R}$`}
+    correctOpt="D"
+    explanation={String.raw`In the ground state, all lower energy levels are completely occupied by groups of $M$ fermions ($q$ full shells with $N = qM + R$), leaving no freedom below the Fermi surface. The remaining $R$ fermions occupy the $M$ degenerate single-particle states of the uppermost partially filled shell, yielding $\binom{M}{R}$ distinct ground-state Slater determinants.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`A discrete random walker takes unit steps right or left on a line. Starting at $x = 0$ at $t = 0$, it steps right to reach $x = 1$ at $t = 1$. For every subsequent step, it repeats the direction taken in its previous step with probability $p$. What is the probability that the walker is again at $x = 1$ at $t = 3$?`}
+    optA={String.raw`$(1 - p)^2$`}
+    optB={String.raw`$1 - p$`}
+    optC={String.raw`$2p(1 - p)$`}
+    optD={String.raw`$4p^2(1 - p)$`}
+    correctOpt="B"
+    explanation={String.raw`From $x(1) = 1$ (having moved $+1$), reaching $x(3) = 1$ requires two opposite steps over $t = 2, 3$: either $(+1, -1)$ with probability $p(1 - p)$ (repeat $+1$, then reverse to $-1$), or $(-1, +1)$ with probability $(1 - p)(1 - p)$ (reverse to $-1$, then reverse back to $+1$). Summing gives $p(1 - p) + (1 - p)^2 = 1 - p$.`}
+/>
+
+<McqCard
+    year="CSIR NET Dec 2017"
+    questionText={String.raw`A two-dimensional gas of non-interacting spin-$\frac{1}{2}$ fermions obeys the linear dispersion relation $E = \hbar v |\vec{k}|$, where $v$ is a constant velocity. If the zero-temperature Fermi energy is $\epsilon_F$, what is the number of fermions per unit area?`}
+    optA={String.raw`$\frac{\epsilon_F^2}{2\pi v^2 \hbar^2}$`}
+    optB={String.raw`$\frac{\epsilon_F^3}{6\pi^2 v^3 \hbar^3}$`}
+    optC={String.raw`$\frac{\pi \epsilon_F^{3/2}}{3 v^3 \hbar^3}$`}
+    optD={String.raw`$\frac{\epsilon_F}{4\pi v\hbar}$`}
+    correctOpt="A"
+    explanation={String.raw`In $2$D $k$-space, the density of states per unit area including spin degeneracy $g_s = 2$ is $n = 2 \int_{k \le k_F} \frac{d^2 k}{(2\pi)^2} = 2 \cdot \frac{\pi k_F^2}{(2\pi)^2} = \frac{k_F^2}{2\pi}$. Setting $\epsilon_F = \hbar v k_F \implies k_F = \frac{\epsilon_F}{\hbar v}$ gives $n = \frac{\epsilon_F^2}{2\pi v^2 \hbar^2}$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`A microcanonical ensemble contains six non-interacting, distinguishable spin-$1$ particles in a uniform magnetic field, so each particle occupies single-particle energies $\{-E_0, 0, +E_0\}$. How many microstates correspond to total energy zero?`}
+    optA={String.raw`$51$`}
+    optB={String.raw`$191$`}
+    optC={String.raw`$141$`}
+    optD={String.raw`$55$`}
+    correctOpt="C"
+    explanation={String.raw`Zero total energy requires an equal number $k$ of particles in $+E_0$ and $-E_0$, with the remaining $6 - 2k$ particles at energy $0$ ($k = 0, 1, 2, 3$). Summing the multinomial counts $\Omega = \sum_{k=0}^3 \frac{6!}{k!\,k!\,(6-2k)!}$ yields $1 + 30 + 90 + 20 = 141$ microstates.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Bounded Ensembles &amp; Quantum Exchange Potentials</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`A vertical cylinder of finite height $H$ is filled with a classical ideal gas of point particles of mass $m$ in thermal equilibrium under uniform gravity at temperature $T$. What is the mean height $\langle z \rangle$ of the gas particles?`}
+    optA={String.raw`$\frac{H}{3}\frac{e^{mgH/(k_B T)}}{e^{mgH/(k_B T)} + 1}$`}
+    optB={String.raw`$\frac{k_B T}{mg}\left(1 - \frac{2mgH/(k_B T)}{e^{mgH/(k_B T)} + 1}\right)$`}
+    optC={String.raw`$\frac{k_B T}{mg}\left(1 - \frac{mgH/(k_B T)}{e^{mgH/(k_B T)} - 1}\right)$`}
+    optD={String.raw`$\frac{H}{3}\frac{e^{mgH/(k_B T)}}{e^{mgH/(k_B T)} - 1}$`}
+    correctOpt="C"
+    explanation={String.raw`With Boltzmann weight $P(z) \propto e^{-\alpha z}$ on $[0, H]$ where $\alpha = \frac{mg}{k_B T}$, the expectation value is $\langle z \rangle = \frac{\int_0^H z e^{-\alpha z}\,dz}{\int_0^H e^{-\alpha z}\,dz} = \frac{\frac{1}{\alpha^2}\left[1 - (1 + \alpha H)e^{-\alpha H}\right]}{\frac{1}{\alpha}\left[1 - e^{-\alpha H}\right]} = \frac{1}{\alpha} - \frac{H e^{-\alpha H}}{1 - e^{-\alpha H}} = \frac{k_B T}{mg}\left(1 - \frac{mgH/(k_B T)}{e^{mgH/(k_B T)} - 1}\right)$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`A classical two-body pseudopotential $V_{12}(r_{12})$ is introduced between pairs of ideal gas particles to reproduce quantum exchange effects for identical bosons at thermal wavelength $\lambda$. What is the exact form of $V_{12}$?`}
+    optA={String.raw`$-k_B T \ln\left(1 - e^{-2\pi r_{12}^2/\lambda^2}\right)$`}
+    optB={String.raw`$-k_B T \ln\left(1 + e^{-2\pi r_{12}^2/\lambda^2}\right)$`}
+    optC={String.raw`$+k_B T \ln\left(1 + e^{-2\pi r_{12}^2/\lambda^2}\right)$`}
+    optD={String.raw`$+k_B T \ln\left(1 - e^{-2\pi r_{12}^2/\lambda^2}\right)$`}
+    correctOpt="B"
+    explanation={String.raw`Symmetrizing the two-particle free-boson density matrix $\langle \mathbf{r}_1, \mathbf{r}_2 | e^{-\beta \hat{H}_0} | \mathbf{r}_1, \mathbf{r}_2 \rangle_+$ yields a spatial Boltzmann factor $1 + \exp\left(-\frac{2\pi r_{12}^2}{\lambda^2}\right) \equiv e^{-\beta V_{12}}$. Taking logarithms gives an effective short-range attraction $V_{12} = -k_B T \ln\left(1 + e^{-2\pi r_{12}^2/\lambda^2}\right)$ (for fermions, the minus sign gives statistical repulsion instead).`}
+/>
+
+<McqCard
+    year="TIFR GS 2023"
+    questionText={String.raw`A two-level quantum system with ground-state energy $0$ and excited energy $\Delta > 0$ is in thermal equilibrium at a finite nonzero temperature $T$. Let $\alpha = \frac{\langle E^2 \rangle}{\langle E \rangle^2}$ denote the ratio of mean squared energy to squared mean energy. Which range holds for $\alpha$?`}
+    optA={String.raw`$\frac{1}{2} < \alpha < 1$`}
+    optB={String.raw`$1 < \alpha \le 2$`}
+    optC={String.raw`$0 < \alpha < \frac{1}{2}$`}
+    optD={String.raw`$2 < \alpha < \infty$`}
+    correctOpt="D"
+    explanation={String.raw`With $Z = 1 + e^{-\beta\Delta}$, the excited-state occupation probability is $p = \frac{e^{-\beta\Delta}}{1 + e^{-\beta\Delta}} = \frac{1}{1 + e^{\beta\Delta}}$. Therefore $\langle E \rangle = p\Delta$ and $\langle E^2 \rangle = p\Delta^2$, giving $\alpha = \frac{\langle E^2 \rangle}{\langle E \rangle^2} = \frac{1}{p} = 1 + e^{\beta\Delta}$. Since $T$ is finite and positive ($\beta\Delta > 0$), $e^{\beta\Delta} \in (1, \infty)$ so $2 < \alpha < \infty$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2026"
+    questionText={String.raw`A system of $N$ classical non-interacting point particles is confined to a box of volume $V$ at temperature $T$. Inside the box, a sub-region of fixed volume $V_0 < V$ has a uniform external potential energy $+U$. What is the equation of state expressed as $\frac{N k_B T}{P}$?`}
+    optA={String.raw`$V - V_0\left(1 - e^{-U / k_B T}\right)$`}
+    optB={String.raw`$V - V_0 e^{-U / k_B T}$`}
+    optC={String.raw`$V_0 e^{-U / k_B T}$`}
+    optD={String.raw`$V - V_0$`}
+    correctOpt="A"
+    explanation={String.raw`The single-particle configurational integral is $Z_1 = \int_V e^{-\beta U(\vec{r})}\,d^3r = (V - V_0) + V_0 e^{-\beta U}$, so the free energy is $F = -N k_B T \ln\left[V - V_0\left(1 - e^{-\beta U}\right)\right] + F_{\text{kin}}(T)$. Computing $P = -\left(\frac{\partial F}{\partial V}\right)_{T, V_0} = \frac{N k_B T}{V - V_0(1 - e^{-\beta U})}$ yields $\frac{N k_B T}{P} = V - V_0\left(1 - e^{-U / k_B T}\right)$.`}
 />

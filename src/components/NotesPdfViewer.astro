@@ -9,9 +9,18 @@ interface Props {
   src?: string;
   viewerTitle?: string;
   lectures?: Lecture[];
+  selectLabel?: string;
+  hint?: string;
 }
 
-const { title, src, viewerTitle, lectures = [] } = Astro.props;
+const {
+  title,
+  src,
+  viewerTitle,
+  lectures = [],
+  selectLabel = 'Select Lecture',
+  hint = 'Open the PDF inline when needed, or download a copy.',
+} = Astro.props;
 const hasLectures = lectures.length > 0;
 const initialSrc = hasLectures ? lectures[0].url : (src ?? '');
 const initialFrameSrc = `${initialSrc}#view=FitH&toolbar=1`;
@@ -21,8 +30,8 @@ const initialFullSrc = `${initialSrc}#view=FitH`;
     <div class="notes-toolbar" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
         {hasLectures ? (
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span class="notes-pdf-title">Select Lecture</span>
-                <select id="mmp-lecture-select" class="notes-lecture-select" onchange="changeMmpLecture(this.value, this)" style="padding: 6px 12px; border-radius: 999px; border: 1px solid var(--vd-border, #cbd5e1); background: var(--vd-surface, #f8fafc); color: var(--vd-ink, #1e293b); font-size: 0.88em; max-width: 330px;">
+                <span class="notes-pdf-title">{selectLabel}</span>
+                <select class="notes-lecture-select" onchange="changeMmpLecture(this.value, this)" style="padding: 6px 12px; border-radius: 999px; border: 1px solid var(--vd-border, #cbd5e1); background: var(--vd-surface, #f8fafc); color: var(--vd-ink, #1e293b); font-size: 0.88em; max-width: 380px;">
                     {lectures.map((lec) => (
                         <option value={lec.url}>{lec.label}</option>
                     ))}
@@ -42,14 +51,13 @@ const initialFullSrc = `${initialSrc}#view=FitH`;
             >
                 View PDF
             </button>
-            <a id={hasLectures ? "mmp-download-btn" : undefined} href={initialSrc} download class="notes-pdf-btn notes-pdf-link">Download</a>
-            <a id={hasLectures ? "mmp-fullscreen-btn" : undefined} href={initialFullSrc} target="_blank" rel="noopener noreferrer" class="notes-pdf-btn notes-pdf-link">Open Full Window</a>
+            <a href={initialSrc} download class="notes-pdf-btn notes-pdf-link">Download</a>
+            <a href={initialFullSrc} target="_blank" rel="noopener noreferrer" class="notes-pdf-btn notes-pdf-link">Open Full Window</a>
         </div>
     </div>
-    <p class="notes-pdf-hint">Open the handwritten PDF inline when needed, or download a copy.</p>
+    <p class="notes-pdf-hint">{hint}</p>
     <div class="notes-iframe-wrapper" style="display: none;">
         <iframe
-            id={hasLectures ? "mmp-iframe" : undefined}
             class="notes-pdf-frame"
             data-pdf-src={initialFrameSrc}
             title={viewerTitle ?? title}

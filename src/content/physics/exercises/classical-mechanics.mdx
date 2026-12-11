@@ -1,31 +1,155 @@
 ---
 title: "Classical Mechanics"
-tab: "exercises"
 sectionId: "exe-cm"
-group: "TIFR GS Syllabus"
+tab: "exercises"
+group: "Core Foundations"
 order: 2
 ---
 import McqCard from '../../../components/McqCard.astro';
 
-## Classical Mechanics - TIFR PYQs
+<div class="vd-exam-tier tier-gate">
+    <span class="vd-exam-tier-pill">Tier 1 · GATE</span>
+    <h3>Lagrangians, Constraints &amp; Conserved Quantities</h3>
+</div>
 
 <McqCard
-  questionNum="1"
-  year="2010"
-  questionText={String.raw`A high-velocity missile, travelling in a horizontal line with a kinetic energy of $3.0 \text{ GigaJoules (GJ)}$, explodes in flight and breaks into two pieces A and B of equal mass. One of these pieces (A) flies off in a straight line perpendicular to the original direction in which the missile was moving and its kinetic energy is found to be $2.0 \text{ GJ}$. If gravity can be neglected for such high-velocity projectiles, it follows that the other piece (B) flew off in a direction at an angle with the original direction of:`}
-  optA={String.raw`$30^\circ$`}
-  optB={String.raw`$33^\circ 24'$`}
-  optC={String.raw`$45^\circ$`}
-  optD={String.raw`$60^\circ$`}
-  correctOpt="A"
-  explanation={String.raw`Let the initial mass of the missile be $2m$. The two pieces A and B each have mass $m$.<br>
-Using $E = \frac{p^2}{2 \times \text{mass}}$, we can relate kinetic energy to momentum:<br>
-Initial momentum (horizontal, say x-axis): $p_0 = \sqrt{2(2m)E_0} = \sqrt{4m(3)} = \sqrt{12m}$.<br>
-Momentum of piece A (perpendicular, say y-axis): $p_A = \sqrt{2m E_A} = \sqrt{2m(2)} = \sqrt{4m}$.<br><br>
-By conservation of linear momentum:<br>
-x-axis: $p_0 = p_{Bx} \implies p_{Bx} = \sqrt{12m}$<br>
-y-axis: $0 = p_A + p_{By} \implies p_{By} = -p_A = -\sqrt{4m}$<br><br>
-The angle $\theta$ that piece B makes with the original horizontal direction is given by:<br>
-$$\tan\theta = \left| \frac{p_{By}}{p_{Bx}} \right| = \frac{\sqrt{4m}}{\sqrt{12m}} = \frac{1}{\sqrt{3}}$$
-Thus, $\theta = 30^\circ$.`}
+    year="GATE 2025"
+    questionText={String.raw`A bead is constrained to move along a long, massless, frictionless horizontal rod parallel to the $x$-axis. The rod itself moves vertically upward along the $+z$ direction against gravity with constant speed $v_0$, starting from $z = 0$ at $t = 0$. Letting $H$ denote the Hamiltonian in the lab coordinate $x$, which statement holds?`}
+    optA={String.raw`$H$ is the total energy of the system and is conserved`}
+    optB={String.raw`$H$ is the total energy of the system and is not conserved`}
+    optC={String.raw`$H$ is not the total energy of the system, but it is conserved`}
+    optD={String.raw`$H$ is not the total energy of the system and is not conserved`}
+    correctOpt="D"
+    explanation={String.raw`With rheonomic constraint $z = v_0 t$, the Lagrangian in the unconstrained coordinate $x$ is $L(x, \dot{x}, t) = \frac{1}{2}m(\dot{x}^2 + v_0^2) - m g v_0 t$. Thus $H = p_x \dot{x} - L = \frac{p_x^2}{2m} - \frac{1}{2}mv_0^2 + m g v_0 t$. The total mechanical energy is $E = T + V = \frac{p_x^2}{2m} + \frac{1}{2}mv_0^2 + m g v_0 t \neq H$ because $T$ is not purely homogeneous quadratic in $\dot{x}$. Moreover $\frac{dH}{dt} = -\frac{\partial L}{\partial t} = m g v_0 \neq 0$, so neither $E$ nor $H$ is conserved.`}
+/>
+
+<McqCard
+    year="GATE 2022"
+    questionText={String.raw`If $(\dot{x}\dot{y} + \alpha x y)$ is a constant of motion for a two-dimensional isotropic harmonic oscillator described by $$L = \frac{m(\dot{x}^2 + \dot{y}^2)}{2} - \frac{k(x^2 + y^2)}{2}$$ what is the value of the constant $\alpha$?`}
+    optA={String.raw`$+\frac{k}{m}$`}
+    optB={String.raw`$-\frac{k}{m}$`}
+    optC={String.raw`$-\frac{2k}{m}$`}
+    optD={String.raw`$0$`}
+    correctOpt="A"
+    explanation={String.raw`From the Euler-Lagrange equations, $\ddot{x} = -\frac{k}{m}x$ and $\ddot{y} = -\frac{k}{m}y$. Differentiating $I = \dot{x}\dot{y} + \alpha x y$ along a trajectory gives $$\frac{dI}{dt} = \ddot{x}\dot{y} + \dot{x}\ddot{y} + \alpha(\dot{x}y + x\dot{y}) = \left(\alpha - \frac{k}{m}\right)(x\dot{y} + \dot{x}y) = 0$$ which holds identically for $\alpha = +\frac{k}{m}$ (a component of the Jauch-Hill-Fradkin symmetry tensor).`}
+/>
+
+<McqCard
+    year="GATE 2019"
+    questionText={String.raw`Consider a transformation from generalized coordinates and momentum $(q, p)$ to new variables $(Q, P)$ given by $$Q = p\, q^s, \qquad P = q^r$$ where $s$ and $r$ are constants. For what values of $s$ and $r$ is this transformation canonical?`}
+    optA={String.raw`$s = 0$ and $r = 1$`}
+    optB={String.raw`$s = 2$ and $r = -1$`}
+    optC={String.raw`$s = 0$ and $r = -1$`}
+    optD={String.raw`$s = 2$ and $r = 1$`}
+    correctOpt="B"
+    explanation={String.raw`A time-independent transformation is canonical if and only if the fundamental Poisson bracket satisfies $\{Q, P\}_{q,p} = 1$. Computing $\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 0 - q^s (r q^{r-1}) = -r q^{r+s-1} = 1$ for all $q$ requires $r = -1$ and $r + s - 1 = 0 \implies s = 2$.`}
+/>
+
+<McqCard
+    year="GATE 2020"
+    questionText={String.raw`A dynamical system has Lagrangian $L = a\dot{x}^2 + b\dot{y}^2 + cxy$, where $a$, $b$, and $c$ are constants and $p_x, p_y$ are the momenta conjugate to $x$ and $y$. What is the corresponding Hamiltonian $H$?`}
+    optA={String.raw`$\frac{p_x^2}{2a} + \frac{p_y^2}{2b} - cxy$`}
+    optB={String.raw`$\frac{p_x^2}{2a} + \frac{p_y^2}{2b} + cxy$`}
+    optC={String.raw`$\frac{p_x^2}{4a} + \frac{p_y^2}{4b} - cxy$`}
+    optD={String.raw`$\frac{p_x^2}{a} + \frac{p_y^2}{b} + cxy$`}
+    correctOpt="C"
+    explanation={String.raw`Finding the canonical momenta gives $p_x = \frac{\partial L}{\partial \dot{x}} = 2a\dot{x} \implies \dot{x} = \frac{p_x}{2a}$ and similarly $\dot{y} = \frac{p_y}{2b}$. Performing the Legendre transform $H = p_x\dot{x} + p_y\dot{y} - L = a\dot{x}^2 + b\dot{y}^2 - cxy = \frac{p_x^2}{4a} + \frac{p_y^2}{4b} - cxy$.`}
+/>
+
+<div class="vd-exam-tier tier-net">
+    <span class="vd-exam-tier-pill">Tier 2 · CSIR NET</span>
+    <h3>Legendre Transformations &amp; Rigid-Body Dynamics</h3>
+</div>
+
+<McqCard
+    year="CSIR NET Dec 2023"
+    questionText={String.raw`The one-dimensional Hamiltonian of a classical particle of mass $m$ is given by $$H(x, p) = \frac{p^2}{2m} e^{-x/a} + V(x)$$ where $a$ is a constant. What is the corresponding Lagrangian $L(x, \dot{x})$?`}
+    optA={String.raw`$\frac{1}{2}m\dot{x}^2 e^{-x/a} - V(x)$`}
+    optB={String.raw`$\frac{1}{2}m\dot{x}^2 e^{x/a} + V(x)$`}
+    optC={String.raw`$\frac{1}{2}m\dot{x}^2 e^{x/a} - V(x)$`}
+    optD={String.raw`$m\dot{x}^2 e^{x/a} - V(x)$`}
+    correctOpt="C"
+    explanation={String.raw`Using Hamilton's equation $\dot{x} = \frac{\partial H}{\partial p} = \frac{p}{m} e^{-x/a}$, we invert to obtain $p = m\dot{x} e^{x/a}$. Performing the Legendre transform yields $L = p\dot{x} - H = m\dot{x}^2 e^{x/a} - \left(\frac{1}{2}m\dot{x}^2 e^{x/a} + V(x)\right) = \frac{1}{2}m\dot{x}^2 e^{x/a} - V(x)$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2024"
+    questionText={String.raw`A uniform plane square sheet of mass $m$ lies centered at the origin in an inertial frame and rotates about an axis through the origin. At the instant its vertices lie along the $x$ and $y$ axes, its angular momentum is $\vec{L} = I_0 \omega_0 (2\hat{i} + \hat{j} + 2\hat{k})$, where $I_0$ is its moment of inertia about the $x$-axis. What is its angular velocity vector $\vec{\omega}$ at this instant?`}
+    optA={String.raw`$(2\hat{i} + \hat{j} + 2\hat{k})\omega_0$`}
+    optB={String.raw`$(2\hat{i} + \hat{j} + \hat{k})\omega_0$`}
+    optC={String.raw`$(2\hat{i} + \hat{j})\omega_0$`}
+    optD={String.raw`$(\hat{i} + \hat{j})\omega_0$`}
+    correctOpt="B"
+    explanation={String.raw`For a planar lamina in the $xy$-plane, $I_{xy} = I_{xz} = I_{yz} = 0$, $I_{xx} = I_{yy} = I_0$, and by the perpendicular-axis theorem $I_{zz} = I_{xx} + I_{yy} = 2I_0$. From $\vec{L} = \mathbf{I}\vec{\omega} = I_0(\omega_x\hat{i} + \omega_y\hat{j} + 2\omega_z\hat{k})$, equating to $I_0\omega_0(2\hat{i} + \hat{j} + 2\hat{k})$ yields $\omega_x = 2\omega_0$, $\omega_y = \omega_0$, and $2\omega_z = 2\omega_0 \implies \omega_z = \omega_0$.`}
+/>
+
+<McqCard
+    year="CSIR NET June 2019"
+    questionText={String.raw`A turntable rotates horizontally with constant angular velocity $\omega_0$. In the rotating frame fixed to the turntable, a particle moves radially outward at constant speed $v_0$. What is its acceleration $\vec{a}$ in polar coordinates $(r, \theta)$ as observed from an inertial frame centered on the turntable?`}
+    optA={String.raw`$-r\omega_0^2\,\hat{r}$`}
+    optB={String.raw`$2r\omega_0^2\,\hat{r} + v_0\omega_0\,\hat{\theta}$`}
+    optC={String.raw`$r\omega_0^2\,\hat{r} + 2v_0\omega_0\,\hat{\theta}$`}
+    optD={String.raw`$-r\omega_0^2\,\hat{r} + 2v_0\omega_0\,\hat{\theta}$`}
+    correctOpt="D"
+    explanation={String.raw`In an inertial frame with plane polar coordinates $(r, \theta)$, $\vec{a} = (\ddot{r} - r\dot{\theta}^2)\hat{r} + (r\ddot{\theta} + 2\dot{r}\dot{\theta})\hat{\theta}$. Because the particle moves radially at uniform speed $v_0$ on a uniformly rotating table, $\dot{r} = v_0$, $\ddot{r} = 0$, $\dot{\theta} = \omega_0$, and $\ddot{\theta} = 0$, leaving $\vec{a} = -r\omega_0^2\,\hat{r} + 2v_0\omega_0\,\hat{\theta}$ (centripetal inward plus Coriolis tangential acceleration).`}
+/>
+
+<McqCard
+    year="CSIR NET June 2026"
+    questionText={String.raw`A particle follows a logarithmic spiral orbit $r = k e^{\alpha\theta}$ ($k > 0$, $\alpha$ real) under a central force $F(r)$. How does the magnitude of $F(r)$ depend on the radial distance $r$?`}
+    optA={String.raw`$F(r) \propto \frac{1}{r^3}$`}
+    optB={String.raw`$F(r) \propto \frac{1}{r}$`}
+    optC={String.raw`$F(r) \propto \frac{1}{r^2}$`}
+    optD={String.raw`$F(r) \propto \frac{1}{r^4}$`}
+    correctOpt="A"
+    explanation={String.raw`Setting $u(\theta) = \frac{1}{r} = k^{-1} e^{-\alpha\theta}$ gives $\frac{d^2 u}{d\theta^2} = \alpha^2 u$. Substituting into Binet's differential orbit equation for central motion yields $F(r) = -\frac{\ell^2 u^2}{m}\left(\frac{d^2 u}{d\theta^2} + u\right) = -\frac{\ell^2(1 + \alpha^2)}{m} u^3 = -\frac{\ell^2(1 + \alpha^2)}{m r^3} \propto \frac{1}{r^3}$.`}
+/>
+
+<div class="vd-exam-tier tier-tifr">
+    <span class="vd-exam-tier-pill">Tier 3 · TIFR GS</span>
+    <h3>Dynamical Symmetries &amp; Coupled Oscillations</h3>
+</div>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`A particle of mass $m$ moves under the attractive central potential $V(r) = -\frac{e^2}{r}$, where $e$ is a constant. Both the angular momentum $\vec{L} = \vec{r} \times \vec{p}$ and the Laplace-Runge-Lenz vector $\vec{K} = \vec{p} \times \vec{L} - m e^2 \hat{r}$ remain conserved. How can the conserved energy $E$ be expressed in terms of $K = |\vec{K}|$ and $L = |\vec{L}|$?`}
+    optA={String.raw`$\frac{m^2 e^4 - K^2}{2m L^2}$`}
+    optB={String.raw`$\frac{2m L^2}{K^2 - m^2 e^4}$`}
+    optC={String.raw`$\frac{K^2 - m^2 e^4}{2m L^2}$`}
+    optD={String.raw`$\frac{2m L^2}{m^2 e^4 - K^2}$`}
+    correctOpt="C"
+    explanation={String.raw`Squaring $\vec{K} = \vec{p}\times\vec{L} - me^2\hat{r}$ with $\vec{p}\times\vec{L} \perp \vec{L}$ gives $K^2 = p^2 L^2 + m^2 e^4 - 2m e^2 (\vec{p}\times\vec{L})\cdot\hat{r}$. Using $(\vec{p}\times(\vec{r}\times\vec{p}))\cdot\frac{\vec{r}}{r} = \frac{L^2}{r}$, we obtain $K^2 = 2m L^2 \left(\frac{p^2}{2m} - \frac{e^2}{r}\right) + m^2 e^4 = 2m L^2 E + m^2 e^4$. Solving for $E$ yields $E = \frac{K^2 - m^2 e^4}{2m L^2}$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2022"
+    questionText={String.raw`A system with two generalized coordinates $(q_1, q_2)$ is governed by the Lagrangian $$L = m\left(\dot{q}_1^2 + 2\dot{q}_1\dot{q}_2 + \frac{3}{2}\dot{q}_2^2\right) - k\left(\frac{3}{2}q_1^2 + 2q_1 q_2 + q_2^2\right)$$ where $m$ and $k$ are positive constants. What are its two normal-mode oscillation time periods?`}
+    optA={String.raw`$T = 2\pi\sqrt{\frac{m}{2k}(5 \pm 2\sqrt{6})}$`}
+    optB={String.raw`$T = 2\pi\sqrt{\frac{2m}{k}} \quad\text{and}\quad T = 2\pi\sqrt{\frac{m}{2k}}$`}
+    optC={String.raw`$T = \pi\sqrt{\frac{m}{k}(1 \pm \sqrt{15})}$`}
+    optD={String.raw`$T = 2\pi\sqrt{\frac{2m}{3k}} \quad\text{and}\quad T = 2\pi\sqrt{\frac{3m}{2k}}$`}
+    correctOpt="B"
+    explanation={String.raw`From $T = \frac{1}{2}\dot{q}^T \mathbf{M}\dot{q}$ and $V = \frac{1}{2}q^T \mathbf{V}q$, the symmetric matrices are $\mathbf{M} = m\begin{pmatrix} 2 & 2 \\ 2 & 3 \end{pmatrix}$ and $\mathbf{V} = k\begin{pmatrix} 3 & 2 \\ 2 & 2 \end{pmatrix}$. Setting $\lambda = \frac{m\omega^2}{k}$, the secular equation $\det(\mathbf{V} - \omega^2\mathbf{M}) = 0$ gives $(3 - 2\lambda)(2 - 3\lambda) - (2 - 2\lambda)^2 = 2\lambda^2 - 5\lambda + 2 = (2\lambda - 1)(\lambda - 2) = 0$. Thus $\omega^2 = \frac{k}{2m}$ and $\frac{2k}{m}$, corresponding to $T = 2\pi\sqrt{\frac{2m}{k}}$ and $T = 2\pi\sqrt{\frac{m}{2k}}$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2021"
+    questionText={String.raw`A body is dropped from rest at height $h$ above Earth's surface at northern latitude $\lambda_N$. Neglecting air drag and higher-order terms in Earth's angular velocity $\omega$, what is the lateral (eastward) Coriolis deflection upon impact?`}
+    optA={String.raw`$\left(\frac{8 h^3 \omega^2}{9 g}\right)^{1/2} \cos\lambda_N$`}
+    optB={String.raw`$\left(\frac{8 h^3 \omega^2}{9 g}\right)^{1/2} \sin\lambda_N$`}
+    optC={String.raw`$\left(\frac{2 h^3 \omega^2}{9 g}\right)^{1/2} \cos\lambda_N$`}
+    optD={String.raw`$\left(\frac{2 h^3 \omega^2}{9 g}\right)^{1/2} \sin\lambda_N$`}
+    correctOpt="A"
+    explanation={String.raw`During vertical free fall with $v_z(t) \approx -gt$, the eastward Coriolis acceleration is $a_E = -2(\vec{\omega}\times\vec{v})_E = 2\omega g t \cos\lambda_N$. Integrating twice from rest gives $x_E(t) = \frac{1}{3}\omega g \cos\lambda_N\, t^3$. Substituting the fall time $t = \sqrt{\frac{2h}{g}}$ yields $x_E = \frac{1}{3}\omega\cos\lambda_N \sqrt{\frac{8h^3}{g}} = \left(\frac{8h^3\omega^2}{9g}\right)^{1/2}\cos\lambda_N$.`}
+/>
+
+<McqCard
+    year="TIFR GS 2023"
+    questionText={String.raw`Consider the $1$-D classical harmonic oscillator Hamiltonian $$H(q, p) = \frac{1}{2m}(p^2 + m^2\omega^2 q^2)$$ If we perform a canonical transformation to new coordinates $(Q, P)$ via the generating function $F_1(q, Q) = \frac{1}{2}m\omega q^2 \cot Q$, what is the transformed Hamiltonian $H(Q, P)$?`}
+    optA={String.raw`$H = P^2 + \omega^2 Q^2$`}
+    optB={String.raw`$H = 2\omega Q$`}
+    optC={String.raw`$H = 2\omega P$`}
+    optD={String.raw`$H = \omega P$`}
+    correctOpt="D"
+    explanation={String.raw`From $p = \frac{\partial F_1}{\partial q} = m\omega q\cot Q$ and $P = -\frac{\partial F_1}{\partial Q} = \frac{1}{2}m\omega q^2 \csc^2 Q$, we have $p^2 + m^2\omega^2 q^2 = m^2\omega^2 q^2(\cot^2 Q + 1) = m^2\omega^2 q^2 \csc^2 Q = 2m\omega P$. Dividing by $2m$ directly gives $H = \omega P$, identifying $(Q, P)$ as angle–action variables.`}
 />

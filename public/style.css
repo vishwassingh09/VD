@@ -2106,12 +2106,9 @@ body.dark-mode .vd-navbar {
     max-width: 1120px;
 }
 
-@media (min-width: 1460px) and (max-width: 1680px) {
+@media (min-width: 1460px) {
     body.vd-editorial-body:not(.vd-focus-mode) .vd-page-shell.is-wide:has(.school-sidebar) {
-        max-width: calc(100vw - 290px);
-        width: min(1120px, calc(100vw - 290px));
-        margin-left: 264px;
-        margin-right: auto;
+        max-width: 1340px;
     }
 }
 
@@ -3073,46 +3070,52 @@ body.dark-mode .vd-epaper-page-status {
     border-radius: 16px;
 }
 
-/* Wide Desktop (>= 1460px): show clean floating topic rail in the wide left margin at top of page,
-   and smoothly fade it away when scrolling down or in Reader Focus mode with zero text shift */
+/* Wide Desktop (>= 1460px): dock topic sidebar cleanly inside layout grid beside main notes
+   with sticky offset safely below the sticky navbar — never overlapping masthead or nav links */
 @media (min-width: 1460px) {
+    body.vd-editorial-body:not(.vd-focus-mode) .school-layout-container {
+        display: grid !important;
+        grid-template-columns: 236px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    body.vd-editorial-body:not(.vd-focus-mode) .school-main-content {
+        border: 1px solid var(--vd-border);
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+
     body.vd-editorial-body:not(.vd-focus-mode) .school-sidebar:not(.is-drawer-open) {
-        top: 92px !important;
-        left: 18px !important;
+        position: sticky !important;
+        top: 116px !important;
+        left: auto !important;
         bottom: auto !important;
-        width: 228px !important;
+        width: 236px !important;
         height: auto !important;
-        max-height: calc(100vh - 116px) !important;
+        max-height: calc(100vh - 134px) !important;
         border: 1px solid var(--vd-border);
         border-radius: 14px;
         box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-        transform: translateX(0);
-        z-index: 40;
+        transform: none !important;
+        transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.24s ease;
+        z-index: 30;
+    }
+
+    body.vd-editorial-body.vd-nav-hidden:not(.vd-focus-mode) .school-sidebar:not(.is-drawer-open) {
+        top: 18px !important;
+        max-height: calc(100vh - 36px) !important;
     }
 
     body.vd-editorial-body:not(.vd-focus-mode) .school-sidebar .vd-drawer-head {
         display: none;
     }
 
-    body.vd-editorial-body:not(.vd-focus-mode) .vd-topics-drawer-btn {
-        display: none;
-    }
-
+    body.vd-editorial-body:not(.vd-focus-mode) .vd-topics-drawer-btn,
     body.vd-editorial-body:not(.vd-focus-mode) .vd-float-topics-btn {
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    body.vd-editorial-body.vd-scrolled-reading:not(.vd-focus-mode) .school-sidebar:not(.is-drawer-open) {
-        opacity: 0;
-        transform: translateX(-18px);
-        pointer-events: none;
-    }
-
-    body.vd-editorial-body.vd-scrolled-reading:not(.vd-focus-mode) .vd-float-topics-btn.is-visible,
-    body.vd-editorial-body.vd-focus-mode .vd-float-topics-btn.is-visible {
-        opacity: 0.72;
-        pointer-events: auto;
+        display: none;
     }
 }
 
@@ -4307,6 +4310,145 @@ html.dark-mode-root .vd-pill-pune, body.dark-mode .vd-pill-pune { color: #5eead4
         padding: 10px;
     }
 }
+
+/* ---------- Exercises: PYQ Difficulty Ladder & Official PDF Archives ---------- */
+.vd-pyq-ladder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+}
+
+.vd-pyq-step {
+    background: var(--vd-surface-2, #f8fafc);
+    border: 1px solid var(--vd-border, #e2e8f0);
+    border-top: 3px solid var(--vd-accent, #1d4ed8);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.vd-pyq-step.tier-gate {
+    border-top-color: #047857;
+}
+
+.vd-pyq-step.tier-net {
+    border-top-color: #1d4ed8;
+}
+
+.vd-pyq-step.tier-tifr {
+    border-top-color: #be123c;
+}
+
+.vd-pyq-step-badge {
+    display: inline-block;
+    font-family: var(--vd-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.vd-pyq-step.tier-gate .vd-pyq-step-badge {
+    color: #047857;
+}
+
+.vd-pyq-step.tier-net .vd-pyq-step-badge {
+    color: #1d4ed8;
+}
+
+.vd-pyq-step.tier-tifr .vd-pyq-step-badge {
+    color: #be123c;
+}
+
+body.dark-mode .vd-pyq-step.tier-gate .vd-pyq-step-badge,
+body.dark-mode .vd-exam-tier.tier-gate .vd-exam-tier-pill {
+    color: #34d399;
+}
+
+body.dark-mode .vd-pyq-step.tier-net .vd-pyq-step-badge,
+body.dark-mode .vd-exam-tier.tier-net .vd-exam-tier-pill {
+    color: #60a5fa;
+}
+
+body.dark-mode .vd-pyq-step.tier-tifr .vd-pyq-step-badge,
+body.dark-mode .vd-exam-tier.tier-tifr .vd-exam-tier-pill {
+    color: #fb7185;
+}
+
+.vd-pyq-step h3 {
+    font-family: var(--vd-sans);
+    font-size: 1rem;
+    margin: 0 0 6px;
+    color: var(--vd-ink);
+}
+
+.vd-pyq-step p {
+    font-family: var(--vd-sans);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--vd-muted);
+}
+
+.vd-pyq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 14px 0 8px;
+}
+
+.vd-exam-tier {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 28px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--vd-border, #e2e8f0);
+}
+
+.vd-exam-tier-pill {
+    font-family: var(--vd-sans);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--vd-surface-2, #f1f5f9);
+    border: 1px solid var(--vd-border, #e2e8f0);
+}
+
+.vd-exam-tier.tier-gate .vd-exam-tier-pill {
+    color: #047857;
+    border-color: rgba(4, 120, 87, 0.3);
+}
+
+.vd-exam-tier.tier-net .vd-exam-tier-pill {
+    color: #1d4ed8;
+    border-color: rgba(29, 78, 216, 0.3);
+}
+
+.vd-exam-tier.tier-tifr .vd-exam-tier-pill {
+    color: #be123c;
+    border-color: rgba(190, 18, 60, 0.3);
+}
+
+.vd-exam-tier h3 {
+    margin: 0;
+    font-family: var(--vd-sans);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--vd-ink);
+}
+
+@media (max-width: 768px) {
+    .vd-pyq-ladder {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 
 
