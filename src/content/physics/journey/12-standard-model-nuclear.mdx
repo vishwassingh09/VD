@@ -6,67 +6,97 @@ group: "V. Many-Body, Fields & Frontiers"
 order: 12
 ---
 
-## Nuclei &amp; the Standard Model (1954–2012)
+<h2>Nuclei &amp; the Standard Model (1954&ndash;2012)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  What gauge symmetries bind quarks inside protons and unify electromagnetism with the weak nuclear force?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1954</span>
-
-### 1. Non-Abelian Gauge Theory (Yang–Mills)
-
-Generalizing $U(1)$ phase invariance to non-commuting Lie groups $SU(N)$ forces self-interacting gauge bosons $A_\mu^a$ with field strength:
-
-$$F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g f^{abc} A_\mu^b A_\nu^c$$
-
+  What forces bind protons inside atomic nuclei, split weak beta decay from light, and generate elementary particle masses from broken gauge symmetries?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1967</span>
+<button type="button" class="vd-tl-year">1954</button>
 
-### 2. Electroweak Unification &amp; QCD
+<h3>Yang&ndash;Mills Non-Abelian Gauge Theory</h3>
 
-Spontaneous symmetry breaking via the **Higgs mechanism** gives mass to $W^\pm, Z^0$ while keeping the photon massless. Together with $SU(3)_c$ **Quantum Chromodynamics** (asymptotic freedom, 1973), this forms the Standard Model:
+Electromagnetism obeys local $U(1)$ phase invariance: shifting $\psi(x) \to e^{i\alpha(x)}\psi(x)$ requires introducing photon connection $A_\mu$ inside covariant derivative $D_\mu = \partial_\mu - ie A_\mu$ so fields compensate $\partial_\mu\alpha$. Asking whether proton–neutron isospin (or general multiplet rotations $\psi(x) \to U(x)\psi(x) = e^{i\alpha^a(x)T^a}\psi(x)$ under non-commuting matrix generators $[T^a, T^b] = i f^{abc} T^c$) can also hold locally at every spacetime point, C. N. Yang and Robert Mills promoted gauge fields to matrix-valued connections $D_\mu = \partial_\mu - ig A_\mu^a T^a$. Evaluating the commutator curvature $[D_\mu, D_\nu] = -ig F_{\mu\nu}^a T^a$ automatically injects quadratic gluon/boson self-couplings into the field-strength tensor:
 
-$$SU(3)_C \times SU(2)_L \times U(1)_Y$$
+<div class="ssp-formula">$$F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g f^{abc} A_\mu^b A_\nu^c$$</div>
 
+Unlike electrically neutral photons that pass right through each other, non-Abelian gauge bosons carry their own charge and interact directly.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1103/PhysRev.96.191" target="_blank" rel="noopener">C. N. Yang &amp; R. L. Mills (1954) &mdash; Conservation of Isotopic Spin and Isotopic Gauge Invariance (Physical Review)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1954 &middot; Non-Abelian Gauge Principle">
+  <p><img class="vd-hist-avatar" src="/images/researchers/yang.jpg" alt="C. N. Yang" style="vertical-align:middle;margin-right:8px;" />Although originally blocked by the puzzle of massless force carriers versus short-range nuclear forces, Yang–Mills geometry eventually became the unified architectural skeleton of both the strong and electroweak forces.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> C. N. Yang &amp; R. L. Mills (1954), <em>Physical Review</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1103/PhysRev.96.191" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Developed at Brookhaven National Laboratory alongside the 3 GeV Cosmotron synchrotron—the first accelerator to produce mesons artificially on Earth—funded by the U.S. Atomic Energy Commission (AEC).
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Compact Lie algebras ($\text{SU}(2)$, $\text{SU}(3)$), structure constants $f^{abc}$, and differential-geometric connections on principal fiber bundles.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1967</button>
+
+<h3>Electroweak Breaking, QCD Asymptotic Freedom, and the Higgs Boson</h3>
+
+Two breakthroughs solved Yang–Mills' massless-boson puzzle by opposite limits. At the 2-mile Stanford Linear Accelerator (SLAC, 1968), $20\text{ GeV}$ electron beams punching deep inside protons scattered sharply off pointlike internal constituents—quarks—moving nearly freely at short distances. In 1973, David Gross, Frank Wilczek, and David Politzer computed the non-Abelian $\text{SU}(3)_C$ renormalization-group beta function $\beta(g) < 0$: Quantum Chromodynamics grows *weaker* at high energies (asymptotic freedom) and *stronger* at low energies, permanently confining quarks inside protons via gluons.
+
+Conversely, Sheldon Glashow, Steven Weinberg, and Abdus Salam unified electromagnetism and weak beta decay into $\text{SU}(2)_L \times \text{U}(1)_Y$ coupled to a scalar Higgs doublet $\phi$ settling into a non-zero vacuum expectation value $v \approx 246\text{ GeV}$. Expanding the covariant kinetic term $|D_\mu\phi|^2$ around vacuum $\phi_0 = (0, v/\sqrt{2})^T$ gives gauge-boson masses $M_W = \frac{1}{2}g v$ and $M_Z = \frac{1}{2}\sqrt{g^2 + g'^2}\,v$ while leaving the orthogonal photon combination massless:
+
+<div class="ssp-formula">$$\mathcal{G}_{\text{SM}} = SU(3)_C \times SU(2)_L \times U(1)_Y$$</div>
+
+Four decades after $W^\pm/Z^0$ discovery at CERN ($1983$), proton–proton collisions at $\sqrt{s} = 7\text{–}8\text{ TeV}$ in CERN's LHC ATLAS and CMS detectors observed the predicted $125\text{ GeV}$ Higgs scalar resonance in July 2012.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Papers</span>
+  <a href="/papers/ATLAS_2012_Higgs_Discovery.pdf" target="_blank" rel="noopener">ATLAS Collaboration (2012) &mdash; Higgs Boson Discovery (Local PDF)</a> &middot; <a href="https://doi.org/10.1103/PhysRevLett.19.1264" target="_blank" rel="noopener">Weinberg (1967)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1967&ndash;2012 &middot; Standard Model &amp; Higgs Observation">
+  <p><img class="vd-hist-avatar" src="/images/researchers/higgs.jpg" alt="Peter Higgs" style="vertical-align:middle;margin-right:8px;" />Validating Higgs, Brout, Englert, Guralnik, Hagen, and Kibble's 1964 mass-generation mechanism, LHC's ATLAS and CMS collaborations isolated the $125\text{ GeV}$ resonance decaying cleanly into $\gamma\gamma$ and $ZZ^* \to 4\ell$.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Papers:</strong> ATLAS Collaboration (2012) &amp; S. Weinberg (1967)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://arxiv.org/abs/1207.7214" target="_blank" rel="noopener">arXiv:1207.7214 &#8599;</a>
+      <button type="button" class="vd-paper-action-btn" data-pdf-url="/papers/ATLAS_2012_Higgs_Discovery.pdf" onclick="toggleVdPdfEmbed(this)">Read Higgs PDF Inline</button>
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1103/PhysRevLett.19.1264" target="_blank" rel="noopener">Weinberg (1967) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    SLAC's 1968 $20\text{ GeV}$ linac ($114\text{ M}$ U.S. AEC budget), followed by CERN's 27 km superconducting LHC ring ($1.9\text{ K}$ helium-cooled NbTi magnets producing $8.3\text{ T}$ fields) built by 20+ CERN member states plus international observers (~€7.5 billion construction and detector capital).
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Spontaneous symmetry breaking ($|\phi|^2 = v^2/2$ Goldstone absorption into longitudinal $W^\pm/Z^0$ polarizations), Faddeev–Popov gauge fixing, and negative $\beta$-function asymptotic freedom.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1954–2012)">
-  <p><strong>C. N. Yang &amp; R. Mills (1954):</strong> Introduced non-Abelian gauge symmetry.</p>
-  <p><strong>Glashow, Weinberg &amp; Salam (1961–1967):</strong> Unified weak and electromagnetic interactions.</p>
-  <p><strong>Gross, Wilczek &amp; Politzer (1973):</strong> Proved asymptotic freedom in $SU(3)_c$ QCD.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1954–2012)">
-  <p><strong>Lie Groups &amp; Fiber Bundles:</strong> Gauge fields act as connections $D_\mu = \partial_\mu - ig A_\mu^a T^a$ on principal bundles.</p>
-  <p><strong>Renormalization Group ($\beta$-function):</strong> Governs how coupling constants run with energy scale $\mu$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1968–2012)">
-  <p><strong>Deep Inelastic Scattering (SLAC, 1968):</strong> $20\text{ GeV}$ electrons scattered off protons revealed point-like partons (quarks).</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>U.S. Atomic Energy Commission (AEC)</strong> ($114\text{ M}$ construction cost for the 2-mile SLAC linac).</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Higgs Boson Discovery (CERN LHC, 2012):</strong> $pp$ collisions at $\sqrt{s} = 7$–$8\text{ TeV}$ in ATLAS &amp; CMS detectors observed a $125\text{ GeV}$ scalar resonance.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by <strong>CERN's 20+ Member States</strong> (~€7.5 billion total LHC construction &amp; detector cost).</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1954–2012)">
-  <ul>
-    <li><strong>C. N. Yang &amp; R. L. Mills (1954):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.96.191" target="_blank" rel="noopener">Conservation of Isotopic Spin and Isotopic Gauge Invariance (Phys. Rev.)</a>.</li>
-    <li><strong>Steven Weinberg (1967):</strong> <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.19.1264" target="_blank" rel="noopener">A Model of Leptons (Phys. Rev. Lett.)</a>.</li>
-    <li><strong>ATLAS Collaboration (2012):</strong> <a href="https://arxiv.org/abs/1207.7214" target="_blank" rel="noopener">Observation of a new particle in the search for the Standard Model Higgs boson (arXiv:1207.7214)</a>.</li>
-  </ul>
-</template>
+</div>

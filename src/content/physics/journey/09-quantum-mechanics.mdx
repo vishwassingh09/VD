@@ -6,62 +6,100 @@ group: "IV. The Quantum Revolution"
 order: 9
 ---
 
-## Quantum Mechanics (1925–1927)
+<h2>Quantum Mechanics (1925&ndash;1927)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  What wave equation and operator algebra govern matter waves, and why can position and momentum never be simultaneously sharp?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1925</span>
-
-### 1. Heisenberg's Matrix Mechanics &amp; Uncertainty
-
-Physical observables are non-commuting Hermitian operators on Hilbert space:
-
-$$[\hat{x}, \hat{p}] = i\hbar \implies \Delta x\,\Delta p \ge \frac{\hbar}{2}$$
-
+  What consistent operator algebra and wave equation govern quantized atomic orbits and matter waves, and why can position and momentum never take exact values simultaneously?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1926</span>
+<button type="button" class="vd-tl-year">1925</button>
 
-### 2. Schrödinger's Wave Equation &amp; Born Rule
+<h3>Heisenberg Matrix Mechanics, Spin Splitting, and Uncertainty</h3>
 
-The state vector $|\psi(t)\rangle$ evolves unitarily under the Hamiltonian $\hat{H}$:
+Bohr's semiclassical orbital rules broke completely when applied to helium or optical line intensities, while Otto Stern and Walther Gerlach (1922) had already shocked physicists by passing neutral silver atoms through an inhomogeneous magnetic field: instead of a continuous classical smear, the silver beam split cleanly into two sharp discrete spots, proving intrinsic two-state spatial quantization (spin-$1/2$). Discarding unobservable classical electron trajectories altogether, Werner Heisenberg, Max Born, and Pascual Jordan encoded spectral transition amplitudes into non-commuting Hermitian matrices whose position and momentum operators obey $[\hat{x}, \hat{p}] = i\hbar$. In coordinate space where $\hat{p} = -i\hbar\frac{d}{dx}$ acts on any smooth state $\psi(x)$:
 
-$$i\hbar\frac{\partial\psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right)\psi$$
+$$[\hat{x}, \hat{p}]\psi(x) = x\left(-i\hbar\frac{d\psi}{dx}\right) - \left(-i\hbar\frac{d}{dx}\big(x\psi(x)\big)\right) = i\hbar\,\psi(x)$$
 
-**Max Born** identified $|\psi(\vec{r}, t)|^2$ as the probability density, turning quantum mechanics into a predictive statistical theory.
+Take shifted operators $\Delta\hat{x} = \hat{x} - \langle\hat{x}\rangle$ and $\Delta\hat{p} = \hat{p} - \langle\hat{p}\rangle$ preserving $[\Delta\hat{x}, \Delta\hat{p}] = i\hbar$. For any real scalar $\lambda$, the squared norm of $|\phi\rangle = (\Delta\hat{x} + i\lambda\Delta\hat{p})|\psi\rangle$ must stay non-negative:
 
+$$\langle\phi|\phi\rangle = \langle(\Delta\hat{x})^2\rangle + \lambda^2\langle(\Delta\hat{p})^2\rangle + i\lambda\langle[\Delta\hat{x}, \Delta\hat{p}]\rangle = (\Delta x)^2 + \lambda^2(\Delta p)^2 - \lambda\hbar \ge 0$$
+
+Since a real quadratic polynomial $A\lambda^2 + B\lambda + C \ge 0$ for all $\lambda$ cannot possess distinct real roots, its discriminant obeys $B^2 - 4AC \le 0$, giving $\hbar^2 - 4(\Delta x)^2(\Delta p)^2 \le 0$:
+
+<div class="ssp-formula">$$[\hat{x}, \hat{p}] = i\hbar \implies \Delta x\,\Delta p \ge \frac{\hbar}{2}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1007/BF01328377" target="_blank" rel="noopener">Werner Heisenberg (1925) &mdash; &Uuml;ber quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen (Z. Phys.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1925 &middot; Matrix Mechanics &amp; Stern&ndash;Gerlach Spin">
+  <p>Recovering in solitude on the rocky island of Helgoland from severe hay fever, Heisenberg kept only directly observable spectral frequencies and transition intensities, discovering non-commuting multiplication laws recognized immediately by Max Born as matrices.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> W. Heisenberg (1925), <em>Zeitschrift für Physik</em> (with Born &amp; Jordan 1925–26)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1007/BF01328377" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+      <a class="vd-paper-action-btn" href="https://archive.org/details/PrinciplesQuantumMechanics4thedDirac1958" target="_blank" rel="noopener">Dirac QM Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Stern and Gerlach fired an atomic silver vapor beam from an electrically heated $1000^\circ\text{C}$ oven through razor-sharp knife-edge electromagnet pole pieces onto cooled glass plates inside high vacuum—funded under German Weimar hyperinflation by the Physikalischer Verein Frankfurt, emergency Notgemeinschaft grants, and Henry Goldman.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Infinite-dimensional non-commuting Hermitian matrices, commutators $[\hat{A}, \hat{B}]$, and the Cauchy–Schwarz variance bound on Hilbert space inner products.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1926</button>
+
+<h3>Schr&ouml;dinger's Wave Equation and the Born Probability Rule</h3>
+
+How do de Broglie's matter-wave phase factors $\psi(\vec{r}, t) = A\,e^{i(\vec{k}\cdot\vec{r} - \omega t)}$ generalize when a particle moves inside a curved atomic potential $V(\vec{r})$? Differentiating the plane wave once in time gives $i\hbar\frac{\partial\psi}{\partial t} = \hbar\omega\,\psi = E\psi$, while differentiating twice in space gives $-\frac{\hbar^2}{2m}\nabla^2\psi = \frac{(\hbar k)^2}{2m}\psi = \frac{p^2}{2m}\psi$. Elevating non-relativistic energy conservation $E = \frac{p^2}{2m} + V(\vec{r})$ into linear differential operators acting on $\psi(\vec{r}, t)$ yields Schrödinger's equation:
+
+<div class="ssp-formula">$$i\hbar\frac{\partial\psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\nabla^2 + V(\vec{r})\right)\psi$$</div>
+
+Unlike classical waves, $\psi$ is complex. Multiplying Schrödinger's equation by $\psi^*$ and subtracting $\psi$ times its complex conjugate cancels all real potential terms $V(\vec{r})|\psi|^2$, leaving exact probability conservation $\frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot\vec{J} = 0$, where Max Born identified $\rho = |\psi(\vec{r},t)|^2$ as spatial probability density and $\vec{J} = \frac{\hbar}{2mi}(\psi^*\vec{\nabla}\psi - \psi\vec{\nabla}\psi^*)$ as probability current. Bound-state energy quantization $E_n$ no longer needed ad-hoc Bohr rules: imposing square-integrability ($\int |\psi|^2 d^3 r = 1$) automatically selects discrete eigenvalues of $\hat{H}\psi = E\psi$.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1103/PhysRev.28.1049" target="_blank" rel="noopener">Erwin Schr&ouml;dinger (1926) &mdash; An Undulatory Theory of the Mechanics of Atoms and Molecules (Physical Review)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1926 &middot; Wave Mechanics &amp; Born's Statistical Interpretation">
+  <p><img class="vd-hist-avatar" src="/images/researchers/schrodinger.jpg" alt="Erwin Schrödinger" style="vertical-align:middle;margin-right:8px;" />Over four landmark papers in early 1926 (and summarized in English in Physical Review), Schrödinger replaced ad-hoc integer assumptions with Sturm–Liouville eigenvalue boundary conditions and proved mathematical equivalence to Heisenberg's matrices.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Erwin Schrödinger (1926), <em>Physical Review</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1103/PhysRev.28.1049" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Driven directly by optical fine-structure hydrogen doublets, Stark electric-field splittings, and molecular band spectra cataloged in Zurich, Göttingen, and Munich spectrographs. Funded by the University of Zurich during Switzerland's post-war academic neutrality.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Self-adjoint Sturm–Liouville differential operators on $L^2(\mathbb{R}^3)$, spherical harmonics $Y_{\ell m}(\theta, \phi)$, Laguerre polynomial radial eigenfunctions, and Hermitian inner-product unitarity.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1925–1927)">
-  <p><strong>Werner Heisenberg, Max Born &amp; Pascual Jordan (1925):</strong> Formulated matrix mechanics from atomic transition amplitudes.</p>
-  <p><strong>Erwin Schrödinger (1926):</strong> Derived the wave equation and proved its equivalence to matrix mechanics.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1925–1927)">
-  <p><strong>Hilbert Spaces &amp; Linear Operators:</strong> Self-adjoint operators guarantee real eigenvalues and orthogonal eigenstates.</p>
-  <p><strong>Sturm–Liouville &amp; Eigenvalue PDEs:</strong> Boundary conditions on $\psi$ automatically quantize bound-state energies $E_n$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1922–1927)">
-  <p><strong>Stern–Gerlach Experiment (1922):</strong> A beam of neutral silver atoms passed through an inhomogeneous magnetic field split into **two discrete spots**—proving space quantization of spin-$\frac{1}{2}$.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>Physikalischer Verein Frankfurt</strong> and emergency German inflation-era grants (Notgemeinschaft der Deutschen Wissenschaft).</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1925–1927)">
-  <ul>
-    <li><strong>W. Heisenberg (1925):</strong> <em>Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen (Z. Phys.)</em>.</li>
-    <li><strong>E. Schrödinger (1926):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.28.1049" target="_blank" rel="noopener">An Undulatory Theory of the Mechanics of Atoms and Molecules (Phys. Rev.)</a>.</li>
-  </ul>
-</template>
+</div>

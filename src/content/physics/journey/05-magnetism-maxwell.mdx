@@ -6,92 +6,191 @@ group: "II. Light, Electricity & Magnetism"
 order: 5
 ---
 
-## Magnetism, Induction &amp; Maxwell's Equations (1820–1887)
+<h2>Magnetism, Induction &amp; Maxwell's Equations (1820&ndash;1887)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  How do electric currents create magnetic fields, how do changing magnetic fields induce currents, and why does their unification predict light itself?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1820</span>
-
-### 1. Currents Create Magnetic Fields (Oersted &amp; Ampère)
-
-A steady current $I$ deflects a compass needle, obeying Ampère's circuital law:
-
-$$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{enc}} \iff \vec{\nabla}\times\vec{B} = \mu_0\vec{J}$$
-
+  How do electric currents generate magnetic circulation, how do changing magnetic fields drive currents, and why does consistency alone force their unification into electromagnetic light waves?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1831</span>
+<button type="button" class="vd-tl-year">1820</button>
 
-### 2. Faraday's Law of Electromagnetic Induction
+<h3>Steady Currents Create Magnetic Circulation (Oersted &amp; Amp&egrave;re)</h3>
 
-A time-varying magnetic flux $\Phi_B = \int \vec{B}\cdot d\vec{A}$ induces an electromotive force:
+Prior to 1820, static electricity and lodestone magnetism appeared wholly separate phenomena. During a lecture demonstration in Copenhagen, Hans Christian Oersted placed a compass directly beneath a wire closing a voltaic battery and watched the needle swing sharply perpendicular to the current. Within months, André-Marie Ampère measured attraction and repulsion between parallel current-carrying conductors, distilling the magnetostatic circulation law around any closed loop enclosing net steady current $I_{\text{enc}} = \int \vec{J}\cdot d\vec{A}$:
 
-$$\mathcal{E} = \oint \vec{E}\cdot d\vec{\ell} = -\frac{d\Phi_B}{dt} \iff \vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
+$$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{enc}}$$
 
+Since isolated magnetic monopoles have never been observed in any magnet ($Q_m = 0$), magnetic flux through any closed surface vanishes, $\oint \vec{B}\cdot d\vec{A} = 0$, giving the twin magnetostatic PDEs via Stokes' and Gauss's theorems:
+
+<div class="ssp-formula">$$\vec{\nabla}\cdot\vec{B} = 0, \qquad \vec{\nabla}\times\vec{B} = \mu_0\vec{J}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1865.0008" target="_blank" rel="noopener">James Clerk Maxwell (1865) &mdash; Dynamical Synthesis of Amp&egrave;re &amp; Faraday Laws (Phil. Trans. R. Soc.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1820 &middot; Oersted &amp; Amp&egrave;re: Electrodynamic Forces">
+  <p>Oersted broke the wall between electricity and magnetism, and Ampère quickly reduced magnetic bar forces to microscopic circular electric currents.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise Synthesis:</strong> J. C. Maxwell (1865), <em>A Dynamical Theory of the Electromagnetic Field</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/dynamicaltheoryo0000maxw" target="_blank" rel="noopener">Open Treatise (Archive) &#8599;</a>
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1865.0008" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    High-current low-resistance zinc–copper trough cells coupled to pivoted astatic wire frames eliminating Earth's background magnetic torque. Funded through University of Copenhagen and École Polytechnique teaching laboratories.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Stokes' curl theorem $\oint_{\partial S}\vec{B}\cdot d\vec{\ell} = \int_S (\vec{\nabla}\times\vec{B})\cdot d\vec{A}$ turning circulation integrals around wires into local curl equations.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1865</span>
+<button type="button" class="vd-tl-year">1831</button>
 
-### 3. Displacement Current &amp; Electromagnetic Waves
+<h3>Faraday's Law of Electromagnetic Induction</h3>
 
-Ampère's law $\vec{\nabla}\times\vec{B} = \mu_0\vec{J}$ violates charge conservation ($\vec{\nabla}\cdot\vec{J} + \partial_t\rho = 0$) when fields vary in time. **James Clerk Maxwell** added the displacement current $\mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t}$, completing the four Maxwell equations in vacuum ($\rho = 0, \vec{J} = 0$):
+If electricity produces magnetism, could a stationary magnet make current flow in a wire? Winding two insulated coils on opposite sides of a soft iron ring, Michael Faraday connected one coil to a battery and watched a galvanometer on the second coil: steady current produced zero response, yet at the exact instant of closing or breaking the battery switch—or plunging a bar magnet rapidly into a solenoid—the galvanometer needle kicked briskly. Only a changing magnetic flux $\Phi_B = \int_S \vec{B}\cdot d\vec{A}$ generates a non-conservative electric circulation:
 
-$$\vec{\nabla}\cdot\vec{E} = 0, \quad \vec{\nabla}\cdot\vec{B} = 0, \quad \vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}, \quad \vec{\nabla}\times\vec{B} = \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t}$$
+$$\mathcal{E} = \oint_{\partial S} \vec{E}\cdot d\vec{\ell} = -\frac{d\Phi_B}{dt}$$
 
-Taking $\vec{\nabla}\times(\vec{\nabla}\times\vec{E}) = -\nabla^2\vec{E}$ yields the wave equation with speed $c = \frac{1}{\sqrt{\mu_0\epsilon_0}} \approx 3.0 \times 10^8\text{ m/s}$:
+Applying Stokes' theorem on a fixed surface turns Faraday's law into the differential relation linking electric curl to time-varying magnetic fields:
 
-$$\nabla^2\vec{E} = \mu_0\epsilon_0\frac{\partial^2\vec{E}}{\partial t^2}$$
+<div class="ssp-formula">$$\vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$</div>
 
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1832.0006" target="_blank" rel="noopener">Michael Faraday (1832) &mdash; Experimental Researches in Electricity (Phil. Trans. R. Soc.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1831 &middot; Faraday's Induction &amp; Physical Field Lines">
+  <p><img class="vd-hist-avatar" src="/images/researchers/faraday.jpg" alt="Michael Faraday" style="vertical-align:middle;margin-right:8px;" />Without formal algebra, Faraday visualized space itself filled with elastic magnetic and electric lines of force—inventing both electric generators and the physical concept of fields.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Michael Faraday (1832), <em>Philosophical Transactions of the Royal Society</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1832.0006" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Soft wrought-iron torus wound with twine-separated insulated copper wire coils ($203\text{ ft}$ secondary winding) connected to a sensitive magnetized needle galvanometer. Conducted in the basement of London's Royal Institution funded by public Friday-evening lecture subscriptions.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Oriented surface flux integrals $\Phi_B = \int \vec{B}\cdot d\vec{A}$ and Leibniz time differentiation under Stokes' boundary circulation.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1887</span>
+<button type="button" class="vd-tl-year">1865</button>
 
-### 4. Hertz's Experimental Confirmation of Radio Waves
+<h3>Displacement Current Unifies Light with Electromagnetism</h3>
 
-**Heinrich Hertz** generated and detected oscillating electromagnetic waves in the laboratory using a spark-gap dipole transmitter and a resonant loop receiver, measuring $\lambda$ and $f$ to confirm $v = f\lambda = c$.
+Taking the divergence of Ampère's static law $\vec{\nabla}\times\vec{B} = \mu_0\vec{J}$ yields identically zero on the left ($\vec{\nabla}\cdot(\vec{\nabla}\times\vec{B}) \equiv 0$), forcing $\vec{\nabla}\cdot\vec{J} = 0$. Yet whenever charge piles up on a charging capacitor plate, local charge conservation demands $\vec{\nabla}\cdot\vec{J} = -\frac{\partial\rho}{\partial t} \ne 0$. Substituting Gauss's law $\rho = \epsilon_0\vec{\nabla}\cdot\vec{E}$ gives:
 
+$$\vec{\nabla}\cdot\left(\vec{J} + \epsilon_0\frac{\partial\vec{E}}{\partial t}\right) = 0$$
+
+Adding this missing displacement current $\epsilon_0\frac{\partial\vec{E}}{\partial t}$ restores mathematical consistency across all time-varying fields. Setting $\rho = 0$ and $\vec{J} = 0$ in empty space gives four symmetric coupled field laws:
+
+$$\vec{\nabla}\cdot\vec{E} = 0, \qquad \vec{\nabla}\cdot\vec{B} = 0, \qquad \vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}, \qquad \vec{\nabla}\times\vec{B} = \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t}$$
+
+Taking the curl of Faraday's equation and applying the vector identity $\vec{\nabla}\times(\vec{\nabla}\times\vec{E}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{E}) - \nabla^2\vec{E}$:
+
+$$-\nabla^2\vec{E} = \vec{\nabla}\times\left(-\frac{\partial\vec{B}}{\partial t}\right) = -\frac{\partial}{\partial t}(\vec{\nabla}\times\vec{B}) = -\mu_0\epsilon_0\frac{\partial^2\vec{E}}{\partial t^2}$$
+
+Every component obeys the wave equation with wave speed fixed solely by laboratory electric and magnetic force constants measured on tabletop balances:
+
+<div class="ssp-formula">$$\nabla^2\vec{E} = \mu_0\epsilon_0\frac{\partial^2\vec{E}}{\partial t^2}, \qquad c = \frac{1}{\sqrt{\mu_0\epsilon_0}} \approx 3.00 \times 10^8\text{ m/s}$$</div>
+
+Because $1/\sqrt{\mu_0\epsilon_0}$ matched Fizeau's and Foucault's measured speed of light, optics fused immediately into electromagnetism.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/dynamicaltheoryo0000maxw" target="_blank" rel="noopener">James Clerk Maxwell (1865) &mdash; A Dynamical Theory of the Electromagnetic Field</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1865 &middot; Maxwell's Equations &amp; Electromagnetic Waves">
+  <p><img class="vd-hist-avatar" src="/images/researchers/maxwell.jpg" alt="James Clerk Maxwell" style="vertical-align:middle;margin-right:8px;" />By insisting that charge conservation never fail between capacitor plates, James Clerk Maxwell deduced self-sustaining transverse waves of $\vec{E}$ and $\vec{B}$ moving at the speed of light.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> J. C. Maxwell (1865), <em>Philosophical Transactions of the Royal Society</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/dynamicaltheoryo0000maxw" target="_blank" rel="noopener">Open Paper (Archive) &#8599;</a>
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1865.0008" target="_blank" rel="noopener">Open Journal (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Wilhelm Weber and Rudolf Kohlrausch's 1856 electrostatic-vs-electrodynamic charge-ratio capacitor discharge ($1/\sqrt{\mu_0\epsilon_0}$) provided the key numerical benchmark; Maxwell worked at King's College London during Britain's transatlantic telegraph engineering boom.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Vector differential operators (divergence, curl, and the vector Laplacian identity $\vec{\nabla}\times(\vec{\nabla}\times\vec{E}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{E}) - \nabla^2\vec{E}$), later streamlined into four compact equations by Oliver Heaviside.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1887</button>
+
+<h3>Hertz Creates and Detects Electromagnetic Waves in Air</h3>
+
+Could displacement current really propagate free waves across empty air? By discharging a high-voltage induction coil across two brass spheres connected to symmetric rod arms (a dipole oscillator), Heinrich Hertz radiated invisible meter-scale waves across a darkened Karlsruhe lecture hall and reflected them off a zinc wall to form standing waves. Walking an open wire ring fitted with a micrometer spark gap across the hall mapped crisp electric nodes separated by half-wavelengths ($\lambda/2 \approx 4.8\text{ m}$), confirming standing interference, polarization, refraction through pitch prisms, and wave speed $f\lambda = c$.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/electricwavesbe00hertgoog" target="_blank" rel="noopener">Heinrich Hertz (1893) &mdash; Electric Waves (Researches on the Propagation of Electric Action)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1887 &middot; Hertz's Radio Spark-Gap Proof">
+  <p>Before Hertz's standing-wave reflections proved Maxwell right, Continental European action-at-a-distance electrodynamics still rivaled Faraday–Maxwell field theory.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Heinrich Hertz (1887–1893), <em>Electric Waves</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/electricwavesbe00hertgoog" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Ruhmkorff high-voltage induction coil, $30\text{ cm}$ brass sphere capacitive loading, $1.5\text{ t}$ cast-pitch prism, and micrometer spark-gap loop receiver observed under black drapes in an otherwise unlit room. Funded by Technische Hochschule Karlsruhe laboratory endowments.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Exact Hertzian oscillating dipole potential solutions $\vec{A}(\vec{r}, t)$ in radiation zone ($1/r$ transverse decay) and resonant LC tank frequency $f = (2\pi\sqrt{LC})^{-1}$.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1820–1887)">
-  <p><strong>Hans Christian Oersted &amp; André-Marie Ampère (1820):</strong> Discovered that electric currents deflect magnets and exert forces on each other.</p>
-  <p><strong>Michael Faraday (1831):</strong> Discovered electromagnetic induction and introduced the physical concept of field lines.</p>
-  <p><strong>James Clerk Maxwell (1865):</strong> Unified electricity, magnetism, and optics into a single field theory (<a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1865.0008" target="_blank" rel="noopener">A Dynamical Theory of the Electromagnetic Field</a>).</p>
-  <p><strong>Heinrich Hertz (1887):</strong> Produced and detected radio waves, proving Maxwell's electromagnetic waves exist.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1820–1887)">
-  <p><strong>Vector Calculus (Stokes' Theorem):</strong> $\oint \vec{F}\cdot d\vec{\ell} = \int (\vec{\nabla}\times\vec{F})\cdot d\vec{A}$ converts line integrals into curl PDEs.</p>
-  <p><strong>Vector Laplacian Identity:</strong> $\vec{\nabla}\times(\vec{\nabla}\times\vec{E}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{E}) - \nabla^2\vec{E}$ decouples $\vec{E}$ and $\vec{B}$ into wave equations.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1820–1887)">
-  <p><strong>Faraday's Iron Ring (1831):</strong> Two insulated copper coils wound on opposite sides of an iron ring; closing the primary battery circuit kicked a galvanometer in the secondary coil.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Conducted at the <strong>Royal Institution</strong> (London), funded by public lecture subscriptions and institution endowments.</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Hertz's Spark-Gap Oscillator (1887):</strong> An induction coil driving brass sphere electrodes produced sparks across a dark room in a tuned copper wire loop.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>Technische Hochschule Karlsruhe</strong> laboratory budget.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1820–1887)">
-  <ul>
-    <li><strong>Michael Faraday (1831):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1832.0006" target="_blank" rel="noopener">Experimental Researches in Electricity (Phil. Trans. R. Soc.)</a> — electromagnetic induction.</li>
-    <li><strong>James Clerk Maxwell (1865):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1865.0008" target="_blank" rel="noopener">A Dynamical Theory of the Electromagnetic Field (Phil. Trans. R. Soc.)</a> — Maxwell's equations &amp; light as EM waves.</li>
-    <li><strong>Heinrich Hertz (1887):</strong> <em>Über sehr schnelle electrische Schwingungen (Annalen der Physik)</em> — radio wave generation &amp; detection.</li>
-  </ul>
-</template>
+</div>

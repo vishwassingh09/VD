@@ -4745,13 +4745,17 @@ body.dark-mode .vd-exam-tier.tier-tifr .vd-exam-tier-pill {
    LEFT TOPICS BUTTON + RIGHT-HAND REFERENCE DRAWER
    ========================================================= */
 #vd-float-topics-btn {
+    position: fixed !important;
     left: 20px !important;
     right: auto !important;
+    bottom: 20px !important;
+    z-index: 950 !important;
 }
 
 .vd-help-modal {
     justify-content: flex-end !important;
     padding: 0 !important;
+    pointer-events: auto !important;
 }
 
 .vd-help-card {
@@ -4793,4 +4797,201 @@ body.dark-mode .vd-exam-tier.tier-tifr .vd-exam-tier-pill {
 .vd-tl-year:hover {
     background: #2b5b84;
     color: #fff;
+}
+
+/* =========================================================
+   UNIFIED PHYSICS TIMELINE (NO STICKY SIDEBAR, CLICKABLE YEARS,
+   INTEGRATED EXPERIMENT/THEORY/MATH, SINGLE PAPERS & CONTEXT DRAWER)
+   ========================================================= */
+.vd-unified-layout {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+body.vd-editorial-body.vd-on-physics-tab .vd-float-topics-btn,
+body.vd-editorial-body.vd-on-physics-tab .vd-topics-drawer-btn {
+    display: inline-flex !important;
+}
+
+.vd-float-context-btn {
+    opacity: 0.72;
+    pointer-events: auto !important;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.vd-float-context-btn:hover {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.vd-float-context-btn.is-hidden {
+    display: none !important;
+}
+
+.vd-physics-unified-main {
+    border: 1px solid var(--vd-border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.vd-unified-header {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--vd-border);
+}
+
+.vd-unified-era {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--vd-border);
+}
+
+.vd-unified-era:last-child {
+    border-bottom: none;
+}
+
+/* Override timeline spacing & solid year-badge halo so track never cuts text */
+.vd-tl-stream {
+    padding-left: 3.2rem !important;
+    margin-left: 1.9rem !important;
+    border-left: 2px solid var(--vd-border) !important;
+}
+
+.vd-tl-year {
+    left: -3.2rem !important;
+    transform: translateX(-50%) !important;
+    top: 0.15rem !important;
+    z-index: 2 !important;
+    background: var(--vd-card) !important;
+    box-shadow: 0 0 0 4px var(--vd-card) !important;
+    font-family: var(--vd-sans) !important;
+}
+
+.vd-tl-year:hover,
+.vd-tl-year:focus-visible {
+    background: #2b5b84 !important;
+    color: #fff !important;
+}
+
+.vd-tl-node h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--vd-ink);
+}
+
+.vd-unified-era > h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--vd-ink);
+}
+
+.vd-paper-focus {
+    margin: 0.75rem 0 0;
+    padding: 0.55rem 0.85rem;
+    border-left: 3px solid #8b2635;
+    background: rgba(139, 38, 53, 0.04);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+}
+
+.vd-paper-focus-label {
+    font-family: var(--vd-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8b2635;
+    margin-right: 0.35rem;
+}
+
+.vd-paper-focus a {
+    font-weight: 600;
+    color: #8b2635;
+    text-decoration: underline;
+}
+
+.vd-help-body strong,
+.vd-paper-box strong {
+    font-weight: 600;
+}
+
+@media (min-width: 1460px) {
+    body.vd-editorial-body:not(.vd-focus-mode) .vd-timeline-drawer:not(.is-drawer-open) {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 290px !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        z-index: 120 !important;
+        transform: translateX(-106%) !important;
+        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.24) !important;
+    }
+
+    body.vd-editorial-body:not(.vd-focus-mode) .vd-timeline-drawer .vd-drawer-head {
+        display: flex !important;
+    }
+}
+
+.vd-node-extra[hidden] {
+    display: none !important;
+}
+
+.vd-paper-box {
+    margin: 0.5rem 0 0.85rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--vd-border);
+    border-radius: 8px;
+    background: rgba(139, 38, 53, 0.04);
+}
+
+.vd-paper-box-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+}
+
+.vd-paper-action-btn {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid #8b2635;
+    background: transparent;
+    color: #8b2635;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.vd-paper-action-btn:hover {
+    background: #8b2635;
+    color: #fff;
+}
+
+.vd-drawer-pdf-wrap iframe {
+    width: 100%;
+    height: 460px;
+    border: 1px solid var(--vd-border);
+    border-radius: 6px;
+    margin-top: 0.65rem;
+}
+
+.vd-ctx-subblock {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--vd-border);
+}
+
+.vd-ctx-subblock h5 {
+    margin: 0 0 0.35rem;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #2b5b84;
 }

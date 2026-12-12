@@ -45,10 +45,11 @@ function buildSidebar(tab: string) {
 }
 
 const tabbedSections = [
-  { tabKey: 'journey', domId: 'physics-path' },
   { tabKey: 'notes', domId: 'msc-notes' },
   { tabKey: 'exercises', domId: 'exercises' },
 ] as const;
+
+const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !item.entry.data.isIntro);
 ---
 <ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="From Galileo and Newton's Laws to String Theory: an unbroken experiment-to-theory Physics Path with primary paper links, MSc Notes, and Exercises.">
     <Fragment slot="head">
@@ -118,15 +119,37 @@ const tabbedSections = [
         <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" is:inline></script>
     </Fragment>
 
-    <button
-        slot="floating-actions"
-        type="button"
-        id="vd-float-topics-btn"
-        class="vd-float-icon-btn vd-float-topics-btn is-visible"
-        aria-label="Open physics topics"
-        title="Topics"
-        onclick="togglePhysicsTopicsDrawer()"
-    >&#9776;</button>
+    <Fragment slot="floating-actions">
+        <button
+            type="button"
+            id="vd-float-context-btn"
+            class="vd-float-icon-btn vd-float-context-btn is-visible"
+            aria-label="Open primary papers and era context"
+            title="Primary Papers & Era Context"
+            onclick="openActiveNodeContext()"
+        >&#128220;</button>
+    </Fragment>
+
+    <Fragment slot="body-end">
+        <button
+            type="button"
+            id="vd-float-topics-btn"
+            class="vd-float-icon-btn vd-float-topics-btn is-visible"
+            aria-label="Jump to timeline milestone"
+            title="Timeline Jump"
+            onclick="togglePhysicsTopicsDrawer()"
+        >&#9776;</button>
+
+        <div id="vd-help-modal" class="vd-help-modal" hidden onclick="if (event.target === this) closeVdHelpPopup();">
+            <div class="vd-help-card" role="dialog" aria-modal="true" aria-labelledby="vd-help-title">
+                <div class="vd-help-head">
+                    <h4 id="vd-help-title">Primary Papers &amp; Era Context</h4>
+                    <button type="button" class="vd-help-close" onclick="closeVdHelpPopup()" aria-label="Close">&times;</button>
+                </div>
+                <div id="vd-help-body" class="vd-help-body"></div>
+            </div>
+        </div>
+    </Fragment>
 
     <div id="vd-topics-backdrop" class="vd-topics-backdrop" onclick="closePhysicsTopicsDrawer()"></div>
 
@@ -169,11 +192,51 @@ const tabbedSections = [
             </div>
         </div>
 
-            {tabbedSections.map(({ tabKey, domId }) => {
+            <section id="physics-path" class="tab-content" style="display: block;">
+            <div class="vd-unified-layout">
+                <nav class="school-sidebar vd-timeline-drawer" aria-label="Timeline Jump">
+                    <div class="vd-drawer-head">
+                        <span>Timeline Jump</span>
+                        <button type="button" class="vd-drawer-close" onclick="closePhysicsTopicsDrawer()" aria-label="Close timeline">&times;</button>
+                    </div>
+                    <ul>
+                        <li class="section-header">Chronological Path</li>
+                        {journeyEntries.map(({ entry }) => (
+                            <li>
+                                <a onclick={`jumpToTimelineAnchor('${entry.data.sectionId}')`}>
+                                    {entry.data.sidebarLabel ?? entry.data.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <main class="school-main-content vd-physics-unified-main">
+                    <div class="vd-unified-header">
+                        <h2>Physics: Experiment &harr; Theory (1572&ndash;Present)</h2>
+                        <p>Scroll straight down to trace physics evolving as one unbroken subject—pairing each experimental measurement with the theoretical derivation and primary paper it forced. Click any year pill on the timeline (or the <strong>&#128220;</strong> button on the right) to open primary papers and historical context.</p>
+                    </div>
+
+                    <div id="vd-unified-timeline" class="vd-tl-stream">
+                        {journeyEntries.map(({ entry, Content }) => (
+                            <div
+                                id={entry.data.sectionId}
+                                class="vd-unified-era"
+                                data-vd-source={import.meta.env.DEV && entry.filePath ? entry.filePath : undefined}
+                            >
+                                <Content />
+                            </div>
+                        ))}
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        {tabbedSections.map(({ tabKey, domId }) => {
                 const { intro, groups } = buildSidebar(tabKey);
                 const entries = renderedByTab.get(tabKey) ?? [];
                 return (
-                    <section id={domId} class="tab-content" style={domId === 'physics-path' ? 'display: block;' : undefined}>
+                    <section id={domId} class="tab-content">
                         <div class="school-layout-container">
                             <nav class="school-sidebar" aria-label="Section Topics">
                                 <div class="vd-drawer-head">
@@ -247,11 +310,17 @@ const tabbedSections = [
                     targetBtn.classList.add("active");
                 }
 
+                document.body.classList.toggle('vd-on-physics-tab', sectionName === 'physics-path');
                 var hasTopics = sectionName !== 'introduction';
                 var topTopicsBtn = document.getElementById('vd-physics-topics-btn');
                 var floatTopicsBtn = document.getElementById('vd-float-topics-btn');
-                if (topTopicsBtn) topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                var floatContextBtn = document.getElementById('vd-float-context-btn');
+                if (topTopicsBtn) {
+                    topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                    topTopicsBtn.innerHTML = sectionName === 'physics-path' ? '&#9776; Timeline' : '&#9776; Topics';
+                }
                 if (floatTopicsBtn) floatTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                if (floatContextBtn) floatContextBtn.classList.toggle('is-hidden', sectionName !== 'physics-path');
                 if (window.closePhysicsTopicsDrawer) window.closePhysicsTopicsDrawer();
 
                 var activeSub = targetContent.querySelector('.active-school-section');
@@ -334,12 +403,26 @@ const tabbedSections = [
 
             if (targetEl.classList.contains('tab-content')) {
                 activateTabByName(mapped);
+            } else if (targetEl.classList.contains('vd-unified-era') || targetEl.classList.contains('vd-tl-node')) {
+                activateTabByName('physics-path');
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else if (targetEl.classList.contains('school-note-section')) {
                 var parentTab = targetEl.closest('.tab-content');
                 if (parentTab) {
                     activateTabByName(parentTab.id);
                 }
                 showSchoolSection(mapped, false);
+            }
+        }
+
+        function jumpToTimelineAnchor(sectionId) {
+            window.closePhysicsTopicsDrawer();
+            var el = document.getElementById(sectionId);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (history.replaceState) {
+                    history.replaceState(null, '', '#' + sectionId);
+                }
             }
         }
 
@@ -358,11 +441,18 @@ const tabbedSections = [
             if (activeSec) window.syncPhysicsSidebarHighlight(activeSec.id);
 
             var activeTab = document.querySelector('.tab-content[style*="block"]');
-            var hasTopics = activeTab && activeTab.id !== 'introduction';
+            var activeId = activeTab ? activeTab.id : 'physics-path';
+            document.body.classList.toggle('vd-on-physics-tab', activeId === 'physics-path');
+            var hasTopics = activeId !== 'introduction';
             var topTopicsBtn = document.getElementById('vd-physics-topics-btn');
             var floatTopicsBtn = document.getElementById('vd-float-topics-btn');
-            if (topTopicsBtn) topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+            var floatContextBtn = document.getElementById('vd-float-context-btn');
+            if (topTopicsBtn) {
+                topTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+                topTopicsBtn.innerHTML = activeId === 'physics-path' ? '&#9776; Timeline' : '&#9776; Topics';
+            }
             if (floatTopicsBtn) floatTopicsBtn.classList.toggle('is-hidden', !hasTopics);
+            if (floatContextBtn) floatContextBtn.classList.toggle('is-hidden', activeId !== 'physics-path');
 
             try {
                 if (localStorage.getItem('vd_focus_mode') === '1') {
@@ -458,45 +548,78 @@ const tabbedSections = [
 
         </script>
 
-        <div id="vd-float-help-dock" class="vd-float-help-dock" aria-label="Section reference tools">
-            <button type="button" class="vd-float-help-btn" title="Historical Development" onclick="openVdSectionPopup('history', 'Historical Development')">H</button>
-            <button type="button" class="vd-float-help-btn is-math" title="Mathematical Development" onclick="openVdSectionPopup('math', 'Mathematical Development')">&sum;</button>
-            <button type="button" class="vd-float-help-btn is-exp" title="Experimental Tech, Cost &amp; Funding" onclick="openVdSectionPopup('experiment', 'Experimental Discovery & Apparatus')">E</button>
-            <button type="button" class="vd-float-help-btn is-papers" title="Primary Research Papers" onclick="openVdSectionPopup('papers', 'Primary Papers & Treatises')">P</button>
-        </div>
-
-        <div id="vd-help-modal" class="vd-help-modal" hidden onclick="if (event.target === this) closeVdHelpPopup();">
-            <div class="vd-help-card" role="dialog" aria-modal="true" aria-labelledby="vd-help-title">
-                <div class="vd-help-head">
-                    <h4 id="vd-help-title">Reference</h4>
-                    <button type="button" class="vd-help-close" onclick="closeVdHelpPopup()" aria-label="Close">&times;</button>
-                </div>
-                <div id="vd-help-body" class="vd-help-body"></div>
-            </div>
-        </div>
-
         <script is:inline>
-        function openVdSectionPopup(kind, defaultTitle) {
-            var activeSec = document.querySelector('#physics-path .school-note-section.active-school-section');
-            if (!activeSec) return;
-            var tpl = activeSec.querySelector('template[data-vd-popup="' + kind + '"]');
+        window.openVdNodeContext = function(node) {
+            if (!node) return;
+            var extra = node.querySelector('.vd-node-extra');
             var modal = document.getElementById('vd-help-modal');
             var titleEl = document.getElementById('vd-help-title');
             var bodyEl = document.getElementById('vd-help-body');
-            if (!modal || !titleEl || !bodyEl || !tpl) return;
-            titleEl.textContent = tpl.getAttribute('data-title') || defaultTitle;
-            bodyEl.innerHTML = tpl.innerHTML;
+            if (!extra || !modal || !titleEl || !bodyEl) return;
+
+            titleEl.textContent = extra.getAttribute('data-title') || 'Primary Papers & Era Context';
+            bodyEl.innerHTML = extra.innerHTML;
             modal.hidden = false;
+
             if (window.MathJax && window.MathJax.typesetPromise) {
                 window.MathJax.typesetPromise([bodyEl]).catch(function() {});
             }
-        }
-        function closeVdHelpPopup() {
+        };
+
+        window.openActiveNodeContext = function() {
+            var nodes = document.querySelectorAll('#vd-unified-timeline .vd-tl-node');
+            if (!nodes.length) return;
+            var chosen = nodes[0];
+            var bestDist = Infinity;
+            for (var i = 0; i < nodes.length; i++) {
+                var r = nodes[i].getBoundingClientRect();
+                if (r.bottom < 90) continue;
+                var d = Math.abs(r.top - 130);
+                if (d < bestDist) {
+                    bestDist = d;
+                    chosen = nodes[i];
+                }
+            }
+            window.openVdNodeContext(chosen);
+        };
+
+        window.toggleVdPdfEmbed = function(btn) {
+            var url = btn && btn.getAttribute('data-pdf-url');
+            if (!url) return;
+            var container = btn.closest('.vd-paper-box') || btn.parentElement;
+            var wrap = container.querySelector('.vd-drawer-pdf-wrap');
+            if (!wrap) {
+                wrap = document.createElement('div');
+                wrap.className = 'vd-drawer-pdf-wrap';
+                container.appendChild(wrap);
+            }
+            if (wrap.innerHTML.trim()) {
+                wrap.innerHTML = '';
+                btn.textContent = 'Read PDF Inline';
+            } else {
+                wrap.innerHTML = '<iframe src="' + url + '" title="Primary Paper PDF" loading="lazy"></iframe>';
+                btn.textContent = 'Hide Inline PDF';
+            }
+        };
+
+        window.closeVdHelpPopup = function() {
             var modal = document.getElementById('vd-help-modal');
             if (modal) modal.hidden = true;
-        }
+        };
+
+        document.addEventListener('click', function(evt) {
+            var yearBtn = evt.target && evt.target.closest ? evt.target.closest('.vd-tl-year') : null;
+            if (yearBtn) {
+                var node = yearBtn.closest('.vd-tl-node');
+                if (node) {
+                    evt.preventDefault();
+                    window.openVdNodeContext(node);
+                }
+            }
+        });
+
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeVdHelpPopup();
+            if (e.key === 'Escape') window.closeVdHelpPopup();
         });
         </script>
 </ScienceLayout>

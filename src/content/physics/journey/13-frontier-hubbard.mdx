@@ -6,50 +6,89 @@ group: "V. Many-Body, Fields & Frontiers"
 order: 13
 ---
 
-## Frontier: Strongly Correlated Matter (1963–Present)
+<h2>Frontier: Strongly Correlated Matter (1963&ndash;Present)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  Why do materials with half-filled bands sometimes turn into Mott insulators or high-$T_c$ superconductors instead of metals?
+  Why does independent-electron Bloch band theory fail completely on half-filled transition-metal oxides, locking charges into Mott insulators or condensing $d$-wave pairs inside high-$T_c$ cuprates?
 </div>
-
-<div class="vd-tl-stream">
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1963</span>
+<button type="button" class="vd-tl-year">1963</button>
 
-### 1. The Hubbard Model
+<h3>The Hubbard Model: Hopping vs. On-Site Repulsion</h3>
 
-When on-site Coulomb repulsion $U$ competes with kinetic hopping $t$, independent-electron band theory fails:
+Bloch band theory treats electrons as non-interacting waves gliding past static ions, predicting any crystal with one valence electron per unit cell must exhibit a half-filled conducting band. Experimentally, nickel oxide ($\text{NiO}$) and undoped copper-oxygen layers violate band theory dramatically—behaving as rigid electrical insulators with ordered local magnetic moments. Nevill Mott and John Hubbard identified the missing physics: when $d$- or $f$-orbitals overlap weakly, strong electrostatic Coulomb energy $U$ penalizes two opposite-spin electrons occupying the same atomic orbital simultaneously. Compressing solid-state kinetics onto single-band Wannier orbitals with hopping integral $t$ between nearest neighbors $\langle i, j \rangle$ yields the Hubbard Hamiltonian:
 
-$$\hat{H} = -t\sum_{\langle i,j\rangle, \sigma}\left(c_{i\sigma}^\dagger c_{j\sigma} + \text{h.c.}\right) + U\sum_i n_{i\uparrow} n_{i\downarrow}$$
+<div class="ssp-formula">$$\hat{H} = -t\sum_{\langle i,j\rangle, \sigma}\left(c_{i\sigma}^\dagger c_{j\sigma} + \text{h.c.}\right) + U\sum_i n_{i\uparrow} n_{i\downarrow}$$</div>
 
-For $U \gg t$ at half-filling, electrons localize into a **Mott insulator** with effective antiferromagnetic superexchange $J = \frac{4t^2}{U}$.
+At half-filling (one electron per site) when $U \gg t$, charge motion freezes into a Mott insulator. Yet second-order quantum tunneling allows an electron on site $i$ to hop virtually onto neighbor $j$ (costing intermediate energy $\Delta E = U$) and hop back—only if the neighbor carries *opposite* spin, because Pauli exclusion blocks parallel spins from doubly occupying site $j$. Second-order perturbation theory therefore lowers the singlet antiparallel spin bond by $-2t^2/U$ per hop, mapping the Mott insulator cleanly onto an effective antiferromagnetic Heisenberg spin Hamiltonian with superexchange coupling $J = \frac{4t^2}{U}$.
 
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1098/rspa.1963.0204" target="_blank" rel="noopener">John Hubbard (1963) &mdash; Electron Correlations in Narrow Energy Bands (Proc. R. Soc. A)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1963 &middot; Hubbard Model &amp; Mott Insulators">
+  <p>Bridging itinerant Bloch band metals ($U \ll t$) and localized atomic Heisenberg magnets ($U \gg t$), the Hubbard Hamiltonian remains one of condensed matter's deepest unsolved quantum many-body equations away from 1D or half-filling.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> John Hubbard (1963), <em>Proceedings of the Royal Society A</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rspa.1963.0204" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Prompted by electrical resistivity, optical gap, and neutron magnetic-diffraction studies of transition-metal monoxides ($\text{NiO}, \text{CoO}, \text{MnO}$); developed by Hubbard at the UK Atomic Energy Research Establishment (Harwell).
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Second-quantized fermionic creation/annihilation algebras $\{c_{i\sigma}, c^\dagger_{j\sigma'}\} = \delta_{ij}\delta_{\sigma\sigma'}$, Schrieffer–Wolff canonical projection extracting $J = 4t^2/U$, and modern tensor-network DMRG / Dynamical Mean-Field Theory (DMFT).
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1986</button>
+
+<h3>High-$T_c$ Cuprates and Cold-Atom Optical Simulators</h3>
+
+BCS electron–phonon pairing struggled to explain transition temperatures much above ~$30\text{ K}$. In 1986, Georg Bednorz and K. Alex Müller tested ceramic layered copper oxides ($\text{La}_{2-x}\text{Ba}_x\text{CuO}_4$)—doped Mott insulators described locally by 2D square-lattice $t\text{–}U$ Hubbard physics—triggering a jump past $90\text{ K}$ ($\text{YBCO}$, above liquid nitrogen's $77\text{ K}$ boiling point). Because the quantum fermion sign problem exponentially blocks classical Monte Carlo simulations of doped 2D Hubbard lattices, experimentalists now realize clean synthetic Hubbard systems directly in laser-cooled ultracold fermionic gas optical lattices.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1007/BF01303701" target="_blank" rel="noopener">J. G. Bednorz &amp; K. A. M&uuml;ller (1986) &mdash; Possible High $T_c$ Superconductivity in the Ba&ndash;La&ndash;Cu&ndash;O System (Z. Phys. B)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1986&ndash;Present &middot; Cuprates &amp; Optical Lattice Simulators">
+  <p>Chemical hole-doping melts long-range antiferromagnetic Mott order in $\text{CuO}_2$ planes into competing $d_{x^2-y^2}$-wave superconducting, pseudogap, and strange-metal phases.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Bednorz &amp; Müller (1986), <em>Zeitschrift für Physik B</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1007/BF01303701" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Solid-state oxide ceramic sintering at IBM Zurich Research Laboratory (1986), followed today by nano-Kelvin $^{6}\text{Li}$ and $^{40}\text{K}$ laser-interference optical-lattice quantum microscopes imaged at single-site spin resolution under NSF, DARPA, ERC, and Max Planck Society grants.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Matrix Product States (MPS/DMRG), fermionic QMC sign-problem bounds, and $d$-wave gap symmetry $\Delta(\vec{k}) \propto \cos k_x - \cos k_y$.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1963–Present)">
-  <p><strong>Nevill Mott (1949) &amp; John Hubbard (1963):</strong> Explained interaction-driven metal–insulator transitions.</p>
-  <p><strong>Bednorz &amp; Müller (1986):</strong> Discovered high-$T_c$ cuprate superconductivity, reviving Hubbard-model research.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1963–Present)">
-  <p><strong>Second Quantization &amp; Tensor Networks:</strong> DMRG / MPS and Quantum Monte Carlo (often hindered by the fermion sign problem).</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1986–Present)">
-  <p><strong>High-$T_c$ Cuprates (1986) &amp; Cold-Atom Optical Lattices (2002+):</strong> Ultracold fermionic atoms trapped in interfering laser beams directly simulate the Hubbard Hamiltonian.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Cuprate discovery funded by <strong>IBM Zurich Research Laboratory</strong>; modern optical-lattice quantum simulators funded by <strong>NSF, DARPA, ERC, and Max Planck Society</strong>.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1963–Present)">
-  <ul>
-    <li><strong>John Hubbard (1963):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rspa.1963.0204" target="_blank" rel="noopener">Electron Correlations in Narrow Energy Bands (Proc. R. Soc. A)</a>.</li>
-    <li><strong>J. G. Bednorz &amp; K. A. Müller (1986):</strong> <em>Possible high-$T_c$ superconductivity in the Ba-La-Cu-O system (Z. Phys. B)</em>.</li>
-  </ul>
-</template>
+</div>

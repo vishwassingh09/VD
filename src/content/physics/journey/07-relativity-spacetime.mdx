@@ -6,82 +6,151 @@ group: "III. Heat, Entropy & Relativity"
 order: 7
 ---
 
-## Special &amp; General Relativity (1887–1915)
+<h2>Special &amp; General Relativity (1887&ndash;1915)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  If Maxwell's equations fix the speed of light $c$ in vacuum regardless of observer motion, what happens to Newton's absolute space and time—and how does gravity fit in?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1887</span>
-
-### 1. The Michelson–Morley Null Result
-
-**Albert Michelson** and **Edward Morley** split a light beam along perpendicular arms of an interferometer floating on mercury to detect Earth's motion through the luminiferous aether. Rotating the apparatus produced **zero** fringe shift, showing $c$ is invariant.
-
+  If Maxwell's laws fix vacuum light speed $c$ regardless of reference frame—and interferometer tests find zero "aether wind"—what must yield: light speed, Newtonian time, or flat spacetime geometry?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1905</span>
+<button type="button" class="vd-tl-year">1887</button>
 
-### 2. Special Relativity &amp; Lorentz Invariance
+<h3>The Michelson&ndash;Morley Null Result Destroys the Aether</h3>
 
-Postulating that physics is identical in all inertial frames and $c$ is constant yields the Lorentz transformation ($\gamma = (1 - v^2/c^2)^{-1/2}$):
+Galilean velocity addition predicted light traveling parallel to Earth's orbital velocity $v$ through a stationary luminiferous aether should complete a round trip along arm length $L$ in time $t_\parallel = \frac{L}{c-v} + \frac{L}{c+v} = \frac{2L}{c}\gamma^2$, whereas the transverse arm should take $t_\perp = \frac{2L}{\sqrt{c^2-v^2}} = \frac{2L}{c}\gamma$ (with $\gamma = (1-v^2/c^2)^{-1/2}$). Expanding for $v/c \approx 10^{-4}$ predicts a timing difference $\Delta t = \frac{2L}{c}(\gamma^2 - \gamma) \approx \frac{L v^2}{c^3}$, shifting white-light interference fringes by $\sim 0.4$ wavelengths upon rotating the table by $90^\circ$. Floating a heavy $1.5\text{ m}$ sandstone slab on liquid mercury in Cleveland and folding optical arms to $L = 11\text{ m}$, Albert Michelson and Edward Morley observed zero shift within experimental sensitivity ($< 0.01$ fringes). Light propagates identically in every direction regardless of Earth's orbital motion.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="/papers/Michelson_Morley_1887.pdf" target="_blank" rel="noopener">A. A. Michelson &amp; E. W. Morley (1887) &mdash; On the Relative Motion of the Earth and the Luminiferous Ether (Local PDF)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1887 &middot; Michelson&ndash;Morley Interferometry Null Result">
+  <p>Expecting an unambiguous $0.4$-fringe orbital shift, Michelson and Morley accidentally conducted the most consequential null experiment in nineteenth-century physics.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> A. A. Michelson &amp; E. W. Morley (1887), <em>American Journal of Science</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="/papers/Michelson_Morley_1887.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
+      <button type="button" class="vd-paper-action-btn" data-pdf-url="/papers/Michelson_Morley_1887.pdf" onclick="toggleVdPdfEmbed(this)">Read PDF Inline</button>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    A $1.5\text{ m} \times 1.5\text{ m}$ Berea sandstone block floating buoyantly in a circular cast-iron trough of liquid mercury to isolate floor vibrations and allow smooth rotation, with $16$ optical reflections boosting effective arm path to $11\text{ m}$. Funded by Case School of Applied Science, Western Reserve University, and the Bache Fund of the U.S. National Academy of Sciences.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Binomial expansion $(1 - v^2/c^2)^{-1} \approx 1 + v^2/c^2$ versus $(1 - v^2/c^2)^{-1/2} \approx 1 + \frac{1}{2}v^2/c^2$ predicting a second-order $v^2/c^2$ optical fringe offset.
+
+  </div>
+</div>
+</div>
+
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1905</button>
+
+<h3>Special Relativity: Spacetime Interval Invariance</h3>
+
+Albert Einstein promoted Michelson–Morley's null observation and Galilean relativity into two postulates: laws of physics take identical form in all inertial frames, and light travels at invariant speed $c$ regardless of source motion. Requiring a spherical light flash $x^2 - c^2 t^2 = 0$ in frame $S$ to remain spherical ($x'^2 - c^2 t'^2 = 0$) in frame $S'$ moving along $+x$ at speed $v$ constrains linear coordinate transformations $x' = \gamma(x - vt)$ and $c t' = A c t + B x$. Substituting into invariance of the quadratic form $c^2 t'^2 - x'^2 = c^2 t^2 - x^2$ uniquely locks $A = \gamma$ and $B = -\gamma v/c$ with $\gamma = (1 - v^2/c^2)^{-1/2}$:
 
 $$x' = \gamma(x - vt), \qquad t' = \gamma\left(t - \frac{vx}{c^2}\right)$$
 
-Energy and momentum form a $4$-vector $p^\mu = (E/c, \vec{p})$ with invariant norm:
+Space and time mix into Minkowski geometry preserving proper interval $ds^2 = c^2 dt^2 - d\vec{x}^2$, bounding causal influence inside the light cone:
 
-$$E^2 = (pc)^2 + (m c^2)^2$$
+<figure class="vd-inline-fig" style="margin:0.85rem auto;max-width:340px;text-align:center;">
+  <svg viewBox="0 0 260 175" role="img" aria-label="Minkowski spacetime light cone showing timelike past, future, and spacelike elsewhere" style="width:100%;height:auto;">
+    <line x1="25" y1="90" x2="235" y2="90" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+    <line x1="130" y1="12" x2="130" y2="165" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+    <line x1="55" y1="162" x2="205" y2="18" stroke="#c2410c" stroke-width="2"/>
+    <line x1="205" y1="162" x2="55" y2="18" stroke="#c2410c" stroke-width="2"/>
+    <ellipse cx="130" cy="30" rx="63" ry="12" fill="#2b5b84" fill-opacity="0.14" stroke="#2b5b84" stroke-width="1.4"/>
+    <text x="136" y="21" font-size="11" fill="currentColor">ct (Future)</text>
+    <text x="218" y="84" font-size="11" fill="currentColor">x</text>
+    <text x="195" y="42" font-size="10.5" fill="#c2410c">x = ±ct</text>
+  </svg>
+</figure>
 
+Differentiating coordinates with respect to invariant proper time $d\tau = dt/\gamma$ defines relativistic 4-momentum $p^\mu = m \frac{dx^\mu}{d\tau} = (\gamma m c, \gamma m\vec{v}) = (E/c, \vec{p})$. Evaluating its invariant Minkowski norm $p_\mu p^\mu = (E/c)^2 - |\vec{p}|^2 = m^2 c^2$ immediately yields Einstein's energy–momentum relation:
+
+<div class="ssp-formula">$$E^2 = (pc)^2 + (m c^2)^2$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://einsteinpapers.press.princeton.edu/vol2-trans/154" target="_blank" rel="noopener">Albert Einstein (1905) &mdash; On the Electrodynamics of Moving Bodies (Princeton Einstein Papers)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1905 &middot; Special Relativity &amp; Lorentz Invariance">
+  <p><img class="vd-hist-avatar" src="/images/researchers/einstein.png" alt="Albert Einstein" style="vertical-align:middle;margin-right:8px;" />Working as a third-class examiner at the Bern Patent Office—where synchronizing Swiss railway clocks by electrical telegraph signals was everyday engineering—Einstein stripped away the undetectable aether and redefined simultaneity operationally via light pulses.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Albert Einstein (1905), <em>Annalen der Physik</em> (English Edition)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://einsteinpapers.press.princeton.edu/vol2-trans/154" target="_blank" rel="noopener">Read Einstein Papers &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Complemented Michelson–Morley by Kaufmann's 1901–1906 $\beta$-ray magnetic deflection measurements showing relativistic electron inertia growth ($\gamma m_e$). Authored independently by Einstein on a modest Swiss Federal Patent Office clerk salary.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Pseudo-Euclidean Minkowski metric $\eta_{\mu\nu} = \text{diag}(1,-1,-1,-1)$, hyperbolic rapidity $\tanh\phi = v/c$, and invariance of the Lorentz group $\text{SO}(1,3)$.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1915</span>
+<button type="button" class="vd-tl-year">1915</button>
 
-### 3. General Relativity: Gravity as Spacetime Curvature
+<h3>General Relativity: Gravity as Spacetime Curvature</h3>
 
-By the **Equivalence Principle**, uniform acceleration is locally indistinguishable from gravity. **Albert Einstein** modeled gravity as the curvature of $4$-D spacetime metric $g_{\mu\nu}$:
+Instantaneous Newtonian gravity $F \propto 1/r^2$ violates Special Relativity's $c$ speed limit, while Eötvös torsion-balance tests proved inertial mass and gravitational mass match to $10^{-9}$: all bodies fall identically. Einstein recognized a freely falling observer inside an isolated elevator floats weightlessly just as in deep space, whereas upward acceleration mimics gravity. Gravity could therefore be absorbed locally into non-Euclidean geometry of a dynamical spacetime metric $ds^2 = g_{\mu\nu}(x)\,dx^\mu dx^\nu$, where free test particles follow geodesics $\frac{d^2 x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} = 0$.
 
-$$G_{\mu\nu} \equiv R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$$
+Demanding covariant conservation $\nabla^\mu T_{\mu\nu} = 0$ of the energy–momentum source tensor $T_{\mu\nu}$ leaves a unique geometric curvature combination via the Bianchi identity, $\nabla^\mu G_{\mu\nu} \equiv 0$, equating Einstein curvature to energy-momentum density (with proportionality fixed by the Newtonian weak-field limit $g_{00} \approx 1 + 2\Phi/c^2$):
 
-This explained Mercury's $43''/\text{century}$ perihelion precession and predicted light bending, confirmed by Eddington's 1919 solar eclipse expedition.
+<div class="ssp-formula">$$G_{\mu\nu} \equiv R_{\mu\nu} - \frac{1}{2}R\,g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$$</div>
 
+Without free parameters, this immediately resolved Mercury's unexplained $43\text{ arcseconds/century}$ anomalous perihelion advance and predicted solar grazing light deflection of $1.75''$—twice Newtonian value—confirmed by Arthur Eddington's 1919 total solar eclipse photographs.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://einsteinpapers.press.princeton.edu/vol6-trans/129" target="_blank" rel="noopener">Albert Einstein (1915) &mdash; The Field Equations of Gravitation (Princeton Einstein Papers)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1915 &middot; General Relativity &amp; Eddington's Eclipse Test">
+  <p><img class="vd-hist-avatar" src="/images/researchers/einstein.png" alt="Albert Einstein" style="vertical-align:middle;margin-right:8px;" />Aided mathematically by Marcel Grossmann's differential geometry tutorials in Zurich, Einstein generalized flat Minkowski space to curved Riemannian manifolds driven by matter and energy.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Albert Einstein (1915), <em>Sitzungsberichte der Preussischen Akademie</em> (English Edition)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://einsteinpapers.press.princeton.edu/vol6-trans/129" target="_blank" rel="noopener">Read Einstein Papers &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Arthur Eddington and Frank Dyson transported precision astrographic photographic telescopes to Sobral (Brazil) and Príncipe (West Africa) during the May 1919 total eclipse, backed by a £1,000+ British Government Grant Committee allocation through the Royal Society and Royal Astronomical Society.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Riemannian manifolds, Levi-Civita connection $\Gamma^\lambda_{\mu\nu}$, Riemann curvature tensor $R^\rho_{\ \sigma\mu\nu}$, contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$, and Schwarzschild's exact 1916 spherical vacuum solution.
+
+  </div>
 </div>
-
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1887–1915)">
-  <p><strong>Michelson &amp; Morley (1887):</strong> Failed to detect aether drift, creating a crisis for Newtonian kinematics.</p>
-  <p><strong>Albert Einstein (1905):</strong> Derived Special Relativity from two postulates (<a href="https://onlinelibrary.wiley.com/doi/10.1002/andp.19053221004" target="_blank" rel="noopener">Annalen der Physik, 1905</a>).</p>
-  <p><strong>Albert Einstein (1915):</strong> Completed General Relativity using Riemannian geometry.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1887–1915)">
-  <p><strong>Minkowski Spacetime:</strong> Invariant interval $ds^2 = -c^2 dt^2 + dx^2 + dy^2 + dz^2 = \eta_{\mu\nu} dx^\mu dx^\nu$.</p>
-  <p><strong>Riemannian Tensor Calculus:</strong> Christoffel symbols $\Gamma^\lambda_{\mu\nu}$, Riemann curvature $R^\rho_{\ \sigma\mu\nu}$, and covariant derivatives $\nabla_\mu$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1887–1919)">
-  <p><strong>Michelson–Morley Interferometer (1887):</strong> A $1.5\text{ m}$ sandstone slab floating on a trough of liquid mercury, using multiple mirrors to fold the optical path to $11\text{ m}$.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>Case School of Applied Science</strong> and <strong>Western Reserve University</strong> (Cleveland), plus a grant from the <strong>Bache Fund of the National Academy of Sciences</strong>.</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Eddington Eclipse Expedition (1919):</strong> Photographed stars near the solar limb during total eclipse, measuring $1.75''$ deflection.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>Royal Society</strong> and <strong>Royal Astronomical Society</strong> (£1,000+ government grant).</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1887–1915)">
-  <ul>
-    <li><strong>A. A. Michelson &amp; E. W. Morley (1887):</strong> <a href="https://history.aip.org/exhibits/gap/PDF/michelson.pdf" target="_blank" rel="noopener">On the Relative Motion of the Earth and the Luminiferous Ether (Am. J. Sci.)</a>.</li>
-    <li><strong>Albert Einstein (1905):</strong> <em>Zur Elektrodynamik bewegter Körper (Annalen der Physik)</em> — Special Relativity.</li>
-    <li><strong>Albert Einstein (1915):</strong> <em>Die Feldgleichungen der Gravitation (Preussische Akademie)</em> — General Relativity.</li>
-  </ul>
-</template>

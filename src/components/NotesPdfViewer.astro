@@ -56,15 +56,13 @@ const initialFullSrc = `${initialSrc}#view=FitH`;
         </div>
     </div>
     <p class="notes-pdf-hint">{hint}</p>
-    <div class="notes-iframe-wrapper" style="display: none;">
-        <iframe
-            class="notes-pdf-frame"
-            data-pdf-src={initialFrameSrc}
-            title={viewerTitle ?? title}
-        >
-            <p>Your browser does not support inline PDF viewing. <a href={initialSrc} target="_blank" rel="noopener noreferrer">Click here to view or download the PDF.</a></p>
-        </iframe>
-    </div>
+    <div
+        class="notes-iframe-wrapper"
+        style="display: none;"
+        data-pdf-src={initialFrameSrc}
+        data-pdf-title={viewerTitle ?? title}
+        data-fallback-url={initialSrc}
+    ></div>
 </div>
 
 <style is:global>
@@ -163,17 +161,31 @@ body.dark-mode .notes-lecture-select {
 
 <script is:inline>
 if (!window.toggleNotesPdf) {
+    window.ensureNotesPdfFrame = function(wrapper) {
+        if (!wrapper) return null;
+        var frame = wrapper.querySelector('.notes-pdf-frame');
+        if (!frame) {
+            frame = document.createElement('iframe');
+            frame.className = 'notes-pdf-frame';
+            frame.setAttribute('title', wrapper.getAttribute('data-pdf-title') || 'PDF Viewer');
+            var fallbackUrl = wrapper.getAttribute('data-fallback-url') || '';
+            frame.innerHTML = '<p>Your browser does not support inline PDF viewing. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer">Open PDF</a></p>';
+            wrapper.appendChild(frame);
+        }
+        return frame;
+    };
+
     window.toggleNotesPdf = function(btn) {
         var box = btn.closest('.notes-pdf-box');
         if (!box) return;
         var wrapper = box.querySelector('.notes-iframe-wrapper');
-        var frame = box.querySelector('.notes-pdf-frame');
-        if (!wrapper || !frame) return;
+        if (!wrapper) return;
 
         var isHidden = wrapper.style.display === 'none' || wrapper.style.display === '';
         if (isHidden) {
-            var desiredSrc = frame.getAttribute('data-pdf-src');
-            if (desiredSrc && frame.getAttribute('src') !== desiredSrc) {
+            var frame = window.ensureNotesPdfFrame(wrapper);
+            var desiredSrc = wrapper.getAttribute('data-pdf-src');
+            if (frame && desiredSrc && frame.getAttribute('src') !== desiredSrc) {
                 frame.setAttribute('src', desiredSrc);
             }
             wrapper.style.display = 'block';
@@ -182,6 +194,7 @@ if (!window.toggleNotesPdf) {
             btn.textContent = btn.getAttribute('data-hide-label') || 'Hide PDF';
         } else {
             wrapper.style.display = 'none';
+            wrapper.innerHTML = '';
             box.classList.remove('is-pdf-open');
             btn.setAttribute('aria-expanded', 'false');
             btn.textContent = btn.getAttribute('data-show-label') || 'View PDF';
@@ -192,7 +205,7 @@ if (!window.toggleNotesPdf) {
 if (!window.changeMmpLecture) {
     window.changeMmpLecture = function(pdfUrl, selectEl) {
         var box = selectEl ? selectEl.closest('.notes-pdf-box') : document.getElementById('mmp-iframe')?.closest('.notes-pdf-box');
-        var frame = box ? box.querySelector('.notes-pdf-frame') : document.getElementById('mmp-iframe');
+        var wrapper = box ? box.querySelector('.notes-iframe-wrapper') : null;
         var downloadBtn = box ? box.querySelector('[download]') : document.getElementById('mmp-download-btn');
         var fullBtn = box ? box.querySelector('a[target="_blank"]') : document.getElementById('mmp-fullscreen-btn');
         var fullUrl = pdfUrl.indexOf('#') !== -1 ? pdfUrl : pdfUrl + '#view=FitH&toolbar=1';
@@ -200,11 +213,11 @@ if (!window.changeMmpLecture) {
 
         if (downloadBtn) downloadBtn.href = pdfUrl;
         if (fullBtn) fullBtn.href = rawUrl;
-        if (frame) {
-            frame.setAttribute('data-pdf-src', fullUrl);
-            var wrapper = box ? box.querySelector('.notes-iframe-wrapper') : null;
+        if (wrapper) {
+            wrapper.setAttribute('data-pdf-src', fullUrl);
+            var frame = window.ensureNotesPdfFrame(wrapper);
             var toggleBtn = box ? box.querySelector('.notes-pdf-toggle-btn') : null;
-            if (wrapper && wrapper.style.display === 'none') {
+            if (wrapper.style.display === 'none' || wrapper.style.display === '') {
                 wrapper.style.display = 'block';
                 box.classList.add('is-pdf-open');
                 if (toggleBtn) {
@@ -212,7 +225,10 @@ if (!window.changeMmpLecture) {
                     toggleBtn.textContent = toggleBtn.getAttribute('data-hide-label') || 'Hide PDF';
                 }
             }
-            frame.setAttribute('src', fullUrl);
+            if (frame) frame.setAttribute('src', fullUrl);
+        } else {
+            var legacyFrame = document.getElementById('mmp-iframe');
+            if (legacyFrame) legacyFrame.setAttribute('src', fullUrl);
         }
     };
 }

@@ -6,121 +6,267 @@ group: "I. Motion, Force & Gravity"
 order: 1
 ---
 
-## Origins of Motion (1572–1687)
+<h2>Origins of Motion (1572&ndash;1687)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  Why does a rolling ball stop on a table while planets sweep around the Sun indefinitely? Does steady motion require a continuous push, or does a force only <em>change</em> existing motion?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year">1572</span>
-
-### 1. Precision Planetary Positions Force Non-Circular Orbits
-
-Before any dynamical law of force existed, naked-eye angular measurements of Mars reached $1$–$2\text{ arcminutes}$ precision—tight enough to expose an $8\text{-arcminute}$ discrepancy against all circular epicycle models.
-
+  Why does a rolling sphere stop on a table while planets sweep around the Sun year after year? Does steady motion require a continuous push, or does a force act solely to alter existing motion?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1609</span>
+<button type="button" class="vd-tl-year">1572</button>
 
-### 2. Kepler's Kinematic Laws of Planetary Motion
+<h3>Precision Positional Data Breaks Circular Models</h3>
 
-Fitting Brahe's Mars residual without assuming circles yielded three kinematic rules:
+Before any dynamical law of force existed, astronomers assumed celestial orbits must be composed of circles and uniform epicycles. Starting in 1572 and spanning two decades at the Uraniborg observatory, Tycho Brahe pushed naked-eye angular sightings of stars and planets down to $1\text{–}2\text{ arcminutes}$. When Johannes Kepler tried fitting every circular orbit hypothesis to Brahe's Mars tables, the closest circle still left an unmistakable $8\text{-arcminute}$ residual in longitude—nearly four times larger than Brahe's measurement uncertainty. Observational precision directly forced theory to abandon circular dogma.
 
-1. **Law of Ellipses (1609):** Every planet moves on an ellipse with the Sun at one focus: $r(\theta) = \frac{\ell}{1 + e\cos\theta}$.
-2. **Law of Equal Areas (1609):** The radius vector sweeps equal areas in equal times, $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \text{const}$.
-3. **Harmonic Law (1619):** Orbital period squared scales as semi-major axis cubed, $T^2 \propto a^3$.
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/astronomianovaai00kepl" target="_blank" rel="noopener">Johannes Kepler (1609) &mdash; Astronomia Nova (Ch. 19: The 8-Arcminute Mars Anomaly)</a>
+</p>
 
+<div class="vd-node-extra" hidden data-title="1572 &middot; Precision Astronomy at Uraniborg">
+  <p>Tycho Brahe compiled twenty years of continuous Mars observations before optical telescopes existed, proving that empirical tolerances determine which geometric models survive.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Johannes Kepler (1609), <em>Astronomia Nova</em> (analyzing Brahe's Mars observations)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/astronomianovaai00kepl" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Giant $2\text{ m}$ brass mural quadrants, sextants, and armillary spheres fitted with diagonal transversal scales achieved $1'$ angular resolution without lenses. Funded by King Frederick II of Denmark, who granted Brahe the island of Hven plus royal fiefdoms consuming roughly 1% of Denmark's annual crown revenue.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Spherical trigonometry translated nightly horizon altitudes and azimuths into heliocentric ecliptic coordinates for direct residual testing against epicyclic models.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1638</span>
+<button type="button" class="vd-tl-year">1609</button>
 
-### 3. Uniform Acceleration &amp; Inertia
+<h3>Kepler's Kinematic Geometry of Orbits</h3>
 
-Fixing independent dimensions $[\text{L}]$, $[\text{M}]$, $[\text{T}]$, instantaneous velocity and acceleration for $\vec{r}(t) = (x(t), y(t), z(t))$ are:
+Discarding circles while holding strictly to Brahe's observations revealed three quantitative regularities governing planetary kinematics. Planets trace ellipses with the Sun seated at one focus, obeying in polar coordinates centered at that focus:
 
-$$\vec{v}(t) = \frac{d\vec{r}}{dt}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2}$$
+$$r(\theta) = \frac{\ell}{1 + e\cos\theta}$$
 
-When $\vec{a}$ is constant from $(\vec{r}_0, \vec{v}_0)$, integrating once and twice gives:
+where $\ell = a(1 - e^2)$ is the semi-latus rectum and $e$ the eccentricity. Tracing two nearby radii separated by angle $d\theta$ produces a thin wedge whose perpendicular height is $r\,d\theta$ and radial extent ranges from $r$ to $r+dr$:
 
-$$\vec{v}(t) = \vec{v}_0 + \vec{a}t, \qquad \vec{r}(t) = \vec{r}_0 + \vec{v}_0 t + \frac{1}{2}\vec{a}t^2$$
+<figure class="vd-inline-fig" style="margin:0.85rem auto;max-width:440px;text-align:center;">
+  <svg viewBox="0 0 360 190" role="img" aria-label="Elliptical orbit around Sun focus F sweeping infinitesimal area wedge" style="width:100%;height:auto;">
+    <ellipse cx="180" cy="95" rx="145" ry="72" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.8"/>
+    <circle cx="105" cy="95" r="7" fill="#c2410c"/>
+    <text x="96" y="116" font-size="12" fill="currentColor">Sun (F)</text>
+    <path d="M 105 95 L 288 44 A 145 72 0 0 1 306 58 Z" fill="#2b5b84" fill-opacity="0.22" stroke="#2b5b84" stroke-width="1.5"/>
+    <text x="208" y="65" font-size="11.5" fill="currentColor">r(θ)</text>
+    <text x="292" y="47" font-size="11.5" fill="currentColor">dA = ½ r² dθ</text>
+  </svg>
+</figure>
 
-In $2$-D projectile motion ($a_x = 0, a_y = -g$), horizontal inertia ($x = v_{0x}t$) and vertical free fall ($y = v_{0y}t - \frac{1}{2}gt^2$) combine into a parabola:
+Neglecting the second-order corner triangle $\frac{1}{2}dr\cdot (r\,d\theta)$, the swept area element is $dA = \frac{1}{2}r^2 d\theta$. Brahe's timing data showed equal areas sweep out in equal intervals:
 
-$$y(x) = x\tan\theta_0 - \frac{g x^2}{2 v_0^2 \cos^2\theta_0}$$
+$$\frac{dA}{dt} = \frac{1}{2}r^2 \frac{d\theta}{dt} = \text{const}$$
 
+Ten years later, comparing orbital periods $T$ and semi-major axes $a$ across planets yielded the harmonic law:
+
+<div class="ssp-formula">$$\frac{T^2}{a^3} = \text{const}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/astronomianovaai00kepl" target="_blank" rel="noopener">Johannes Kepler (1609) &mdash; Astronomia Nova</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1609 &middot; Kepler's Three Kinematic Laws">
+  <p>Kepler replaced geometric dogma with empirical curve fitting: seventy iterations of Mars triangulation led to the ellipse and area law (1609), followed by the harmonic scaling law in 1619.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Johannes Kepler (1609), <em>Astronomia Nova</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/astronomianovaai00kepl" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Kepler worked as Imperial Mathematician in Prague to Emperor Rudolf II during recurring religious conflict and intermittent imperial stipends, relying entirely on logarithmic arithmetic and Brahe's archived ledgers.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Apollonian conic sections ($r(\theta) = \ell/(1+e\cos\theta)$) and pre-calculus polygonal area exhaustion turned raw orbital timing tables into continuous geometric rules.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1673</span>
+<button type="button" class="vd-tl-year">1638</button>
 
-### 4. Centripetal Acceleration in Circular Motion
+<h3>Inclined Planes, Inertia, and Uniform Acceleration</h3>
 
-Over an infinitesimal time $\Delta t$, a particle moving at constant speed $v$ on a circle of radius $r$ sweeps angle $\Delta\theta = \frac{v\,\Delta t}{r}$. Its velocity vector rotates by $\Delta\theta$ without changing magnitude, so $|\Delta\vec{v}| = 2v\sin(\Delta\theta/2) \approx v\,\Delta\theta$. Dividing by $\Delta t$:
+Direct vertical free fall happens too rapidly for seventeenth-century clocks to resolve. Galileo Galilei slowed gravity down to measurable speeds by rolling smooth bronze spheres along a $5.5\text{ m}$ inclined wooden channel lined with polished parchment, weighing water drained from a uniform orifice through intervals marked by strings tied along the beam. Across every inclination angle $\alpha$, cumulative distance grew strictly as the square of elapsed time ($x \propto t^2$), and a sphere rolling off a horizontal bench continued forward unimpeded horizontally even while dropping vertically.
 
-$$a_c = \lim_{\Delta t \to 0} \frac{|\Delta\vec{v}|}{\Delta t} = v\frac{d\theta}{dt} = \frac{v^2}{r} = \omega^2 r$$
+Fixing fundamental dimensions $[\text{L}]$, $[\text{M}]$, $[\text{T}]$ and tracking instantaneous position $\vec{r}(t) = (x(t), y(t))$, velocity is $\vec{v}(t) = d\vec{r}/dt$ and acceleration is $\vec{a}(t) = d\vec{v}/dt$. When acceleration $\vec{a}$ stays constant starting from initial conditions $(\vec{r}_0, \vec{v}_0)$, integrating acceleration once with respect to time gives:
 
+$$\int_{\vec{v}_0}^{\vec{v}(t)} d\vec{v}' = \int_0^t \vec{a}\,dt' \implies \vec{v}(t) = \vec{v}_0 + \vec{a}t$$
+
+Integrating velocity a second time over $[0, t]$ yields position:
+
+$$\int_{\vec{r}_0}^{\vec{r}(t)} d\vec{r}' = \int_0^t (\vec{v}_0 + \vec{a}t')\,dt' \implies \vec{r}(t) = \vec{r}_0 + \vec{v}_0 t + \frac{1}{2}\vec{a}t^2$$
+
+For a projectile launched from the origin with speed $v_0$ at elevation $\theta_0$, horizontal inertia ($a_x = 0$) leaves $x(t) = (v_0\cos\theta_0)t$, while vertical gravity ($a_y = -g$) gives $y(t) = (v_0\sin\theta_0)t - \frac{1}{2}gt^2$. Solving the horizontal relation for time, $t = x/(v_0\cos\theta_0)$, and substituting into $y(t)$ eliminates $t$ cleanly:
+
+<div class="ssp-formula">$$y(x) = x\tan\theta_0 - \frac{g x^2}{2 v_0^2 \cos^2\theta_0}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/bwb_Y0-DID-724" target="_blank" rel="noopener">Galileo Galilei (1638) &mdash; Dialogues Concerning Two New Sciences</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1638 &middot; Inclined Planes &amp; Parabolic Motion">
+  <p>By demonstrating experimentally that horizontal inertia and vertical free fall superpose without interfering, Galileo split kinematics cleanly from Aristotelian force-causes-velocity intuitions.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Galileo Galilei (1638), <em>Discorsi e dimostrazioni matematiche intorno a due nuove scienze</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/bwb_Y0-DID-724" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    A $5.5\text{ m}$ timber beam grooved to finger-width and smoothed with parchment, paired with calibrated bronze balls and a water-clock scale accurate to fractions of a heartbeat. Financed through Galileo's salaried professorship in the Venetian Republic and patronage from Cosimo II de' Medici.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Odd-number displacement ratios ($1 : 3 : 5 : 7$) corresponding to the definite integral $\int_0^t a t'\,dt' = \frac{1}{2}at^2$, plus parametric elimination of time $t$ from coupled linear and quadratic equations.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1687</span>
+<button type="button" class="vd-tl-year">1673</button>
 
-### 5. Newton's Laws of Motion
+<h3>Centripetal Acceleration Along Curved Paths</h3>
 
-1. **First Law (Inertia):** In an inertial frame, $\vec{F}_{\text{net}} = 0 \implies \vec{v} = \text{const}$.
-2. **Second Law (Dynamics):** Defining momentum $\vec{p} = m\vec{v}$, net force equals the rate of change of momentum:
-   $$\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt} = m\vec{a} \quad (\text{for constant } m)$$
-3. **Third Law (Action–Reaction):** For any two interacting bodies, $\vec{F}_{12} = -\vec{F}_{21}$, ensuring total momentum $\vec{P} = \vec{p}_1 + \vec{p}_2$ is conserved when no external forces act.
+Even when a particle travels at constant speed $v$ on a circle of radius $r$, its velocity vector continuously rotates inward. To calculate how strongly the path curves the velocity, follow an infinitesimal interval $\Delta t$ during which the particle sweeps arc length $s = v\,\Delta t$ and central angle $\Delta\theta = \frac{v\,\Delta t}{r}$:
 
+<figure class="vd-inline-fig" style="margin:0.85rem auto;max-width:440px;text-align:center;">
+  <svg viewBox="0 0 360 155" role="img" aria-label="Circular arc angle delta theta and corresponding velocity change triangle" style="width:100%;height:auto;">
+    <path d="M 55 125 L 115 35" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 55 125 L 152 68" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 115 35 A 110 110 0 0 1 152 68" fill="none" stroke="#2b5b84" stroke-width="2.2"/>
+    <text x="88" y="88" font-size="11.5" fill="currentColor">r</text>
+    <text x="108" y="99" font-size="11.5" fill="currentColor">Δθ</text>
+    <text x="142" y="45" font-size="11.5" fill="#2b5b84">v Δt</text>
+    <line x1="215" y1="120" x2="295" y2="55" stroke="currentColor" stroke-width="1.7"/>
+    <line x1="215" y1="120" x2="318" y2="95" stroke="currentColor" stroke-width="1.7"/>
+    <line x1="295" y1="55" x2="318" y2="95" stroke="#8b2635" stroke-width="2.2"/>
+    <text x="242" y="80" font-size="11.5" fill="currentColor">v(t)</text>
+    <text x="255" y="122" font-size="11.5" fill="currentColor">v(t+Δt)</text>
+    <text x="313" y="75" font-size="11.5" fill="#8b2635">Δv</text>
+  </svg>
+</figure>
+
+Because the tangent rotates by the same angle $\Delta\theta$ between $\vec{v}(t)$ and $\vec{v}(t+\Delta t)$, those two equal-length vectors form an isosceles triangle whose closing base chord has magnitude $|\Delta\vec{v}| = 2v\sin(\Delta\theta/2)$. Substituting $\Delta\theta = v\,\Delta t / r$ and taking $\Delta t \to 0$ with $\lim_{u \to 0} \frac{\sin u}{u} = 1$ gives:
+
+$$a_c = \lim_{\Delta t \to 0} \frac{|\Delta\vec{v}|}{\Delta t} = \lim_{\Delta t \to 0} \frac{2v\sin\!\left(\frac{v\,\Delta t}{2r}\right)}{\Delta t} = \lim_{\Delta t \to 0} \frac{v^2}{r} \frac{\sin\!\left(\frac{v\,\Delta t}{2r}\right)}{\frac{v\,\Delta t}{2r}}$$
+
+<div class="ssp-formula">$$a_c = \frac{v^2}{r} = \omega^2 r$$</div>
+
+where $\omega = d\theta/dt = v/r$ is angular speed and the direction of $\Delta\vec{v}$ in the limit $\Delta\theta \to 0$ is strictly perpendicular to $\vec{v}$, pointing toward the center of curvature.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/horologium-oscillatorium" target="_blank" rel="noopener">Christiaan Huygens (1673) &mdash; Horologium Oscillatorium</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1673 &middot; Huygens' Centripetal Kinematics &amp; Pendulum Clock">
+  <p>By quantifying radial acceleration $v^2/r$ and proving cycloidal pendulum isochronism, Christiaan Huygens gave precision mechanics the clocks and curvature formula needed to analyze planetary orbits.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Christiaan Huygens (1673), <em>Horologium Oscillatorium</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/horologium-oscillatorium" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Verge-escapement pendulum regulators with brass cycloidal cheeks slashed maritime timekeeping drift from ~15 minutes/day to ~10 seconds/day, enabling precision measurements of $g$. Backed by Dutch States-General longitude awards and a salaried post in Louis XIV's Académie Royale des Sciences in Paris.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Differential arc geometry on circular and cycloidal curves alongside the trigonometric small-angle limit $\lim_{u\to 0}(\sin u)/u = 1$.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1687</button>
+
+<h3>Newton's Laws of Motion and Momentum</h3>
+
+Why do resting stones stay put until kicked, projectiles bend into parabolas, and orbiting planets require constant inward curvature $a_c$? Isaac Newton answered by connecting Galileo's inertia and Huygens' radial acceleration to a single dynamical cause: net external force changes momentum $\vec{p} = m\vec{v}$. In any inertial reference frame, an isolated body with $\vec{F}_{\text{net}} = 0$ preserves $d\vec{p}/dt = 0$, keeping velocity $\vec{v}$ constant. When forces act, the instantaneous rate of change of momentum equals the net force:
+
+<div class="ssp-formula">$$\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt}$$</div>
+
+Expanding the product derivative $\frac{d(m\vec{v})}{dt} = m\frac{d\vec{v}}{dt} + \vec{v}\frac{dm}{dt}$ reduces to $\vec{F}_{\text{net}} = m\vec{a}$ whenever particle mass $m$ is fixed. Furthermore, mutual forces between any two bodies act equally and oppositely, $\vec{F}_{12} = -\vec{F}_{21}$. Summing Newton's second law across an isolated pair gives:
+
+$$\frac{d}{dt}(\vec{p}_1 + \vec{p}_2) = \frac{d\vec{p}_1}{dt} + \frac{d\vec{p}_2}{dt} = \vec{F}_{21} + \vec{F}_{12} = 0$$
+
+so total momentum $\vec{P} = \vec{p}_1 + \vec{p}_2$ remains strictly invariant through every collision—setting the dynamical engine ready to explain universal gravity next.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/TheMathematicalPrinciplesOfNaturalPhilosophyVolume1" target="_blank" rel="noopener">Isaac Newton (1687) &mdash; Philosophiae Naturalis Principia Mathematica</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1687 &middot; Newton's Principia &amp; Momentum Dynamics">
+  <p><img class="vd-hist-avatar" src="/images/researchers/newton.jpg" alt="Isaac Newton" style="vertical-align:middle;margin-right:8px;" />Isaac Newton unified terrestrial mechanics and celestial kinematics by formulating dynamics in terms of continuous instantaneous change of momentum rather than finite impetus pushes.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Isaac Newton (1687), <em>Philosophiae Naturalis Principia Mathematica</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/TheMathematicalPrinciplesOfNaturalPhilosophyVolume1" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Wall pendulum collision experiments by Wren, Wallis, and Huygens quantified momentum conservation prior to 1687, while Greenwich telescopic micrometers calibrated Earth–Moon distances. Because the Royal Society exhausted its printing treasury on Willughby's <em>History of Fishes</em>, astronomer Edmond Halley personally funded the first edition of the <em>Principia</em>.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Infinitesimal calculus ("fluxions"), differential limits $\frac{d\vec{p}}{dt} = \lim_{\Delta t \to 0}\frac{\Delta\vec{p}}{\Delta t}$, and Euclidean vector decomposition.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1572–1687)">
-  <p><strong>Tycho Brahe (1572–1601):</strong> Compiled 20 years of naked-eye planetary positions at Uraniborg, exposing an $8'$ Mars residual against circular models.</p>
-  <p><strong>Johannes Kepler (1609, 1619):</strong> Abandoned circles to fit Brahe's data with ellipses (<a href="https://archive.org/details/astronomanova00kepl" target="_blank" rel="noopener">Astronomia Nova</a>).</p>
-  <p><strong>Galileo Galilei (1638):</strong> Slowed free fall on inclined planes to establish $x \propto t^2$ and horizontal inertia (<a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener">Two New Sciences</a>).</p>
-  <p><strong>Christiaan Huygens (1673):</strong> Derived centripetal acceleration $a_c = v^2/r$ (<a href="https://archive.org/details/horologiumoscill00huyg" target="_blank" rel="noopener">Horologium Oscillatorium</a>).</p>
-  <p><img class="vd-hist-avatar" src="/images/researchers/newton.jpg" alt="Isaac Newton" style="vertical-align:middle;margin-right:8px;" /><strong>Isaac Newton (1687):</strong> Unified kinematics and centripetal force into $\vec{F} = d\vec{p}/dt$ (<a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener">Principia</a>).</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1572–1687)">
-  <p><strong>Conic Sections &amp; Geometry:</strong> Kepler used classical Apollonian geometry of ellipses ($r(\theta) = \ell/(1+e\cos\theta)$) and area-sweeping.</p>
-  <p><strong>Derivatives &amp; Definite Integration (Calculus):</strong> Newton and Leibniz formalized $\frac{df}{dt} = \lim_{\Delta t \to 0}\frac{f(t+\Delta t)-f(t)}{\Delta t}$ and integration $\int_0^t a\,dt' = at$, turning constant acceleration into $x(t) = x_0 + v_0 t + \frac{1}{2}at^2$.</p>
-  <p><strong>Small-Angle Approximation:</strong> $\sin\theta \approx \theta$ for $\theta \ll 1\text{ rad}$ converts chord length $2v\sin(\Delta\theta/2)$ into $v\,\Delta\theta$ for $a_c = v^2/r$.</p>
-  <p><strong>Parametric Elimination:</strong> Solving $t = x/v_{0x}$ and substituting into $y(t)$ eliminates time to yield the parabolic trajectory $y(x)$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1572–1687)">
-  <p><strong>1. Brahe's Uraniborg Observatory (1576–1597):</strong> Giant brass mural quadrants ($2\text{ m}$ radius), sextants, and armillary spheres with vernier-like transversals ($1'$ precision, pre-telescope) exposed an $8'$ Mars residual that forced Kepler's ellipses.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by <strong>King Frederick II of Denmark</strong>, who granted Brahe the island of Hven plus royal fiefdoms—consuming roughly <strong>1% of Denmark's annual crown revenue</strong> (over 100,000 rigsdaler).</p>
-  </details>
-
-  <p style="margin-top:0.85rem;"><strong>2. Galileo's Inclined Plane &amp; Water Clock (1638):</strong> $5.5\text{ m}$ grooved wooden beam lined with smooth parchment, bronze spheres, and a precision water-drip balance slowed free fall enough to prove $x \propto t^2$.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Low-cost tabletop apparatus funded through Galileo's salaried chairs at the <strong>University of Padua (Venetian Republic)</strong> and later patronage of <strong>Cosimo II de' Medici</strong> (Grand Duke of Tuscany).</p>
-  </details>
-
-  <p style="margin-top:0.85rem;"><strong>3. Huygens' Pendulum Clock (1656–1673):</strong> Verge-escapement pendulum clock with cycloidal cheeks cut timekeeping error from $\sim 15\text{ min/day}$ to $\sim 10\text{ s/day}$, enabling precision measurement of $g$.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Backed by the <strong>Dutch States-General</strong> (for maritime longitude prizes) and a salaried pension from <strong>King Louis XIV's Académie Royale des Sciences</strong> in Paris.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1572–1687)">
-  <ul>
-    <li><strong>Johannes Kepler (1609):</strong> <a href="https://archive.org/details/astronomanova00kepl" target="_blank" rel="noopener">Astronomia Nova</a> — elliptical orbits &amp; equal-areas law.</li>
-    <li><strong>Galileo Galilei (1638):</strong> <a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener">Discorsi e dimostrazioni matematiche intorno a due nuove scienze</a> — inclined-plane $x \propto t^2$ &amp; inertia.</li>
-    <li><strong>Christiaan Huygens (1673):</strong> <a href="https://archive.org/details/horologiumoscill00huyg" target="_blank" rel="noopener">Horologium Oscillatorium</a> — centripetal acceleration $a_c = v^2/r$ &amp; pendulum isochronism.</li>
-    <li><strong>Isaac Newton (1687):</strong> <a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener">Philosophiae Naturalis Principia Mathematica</a> — laws of motion &amp; $\vec{F} = d\vec{p}/dt$.</li>
-  </ul>
-</template>
+</div>

@@ -6,80 +6,151 @@ group: "II. Light, Electricity & Magnetism"
 order: 3
 ---
 
-## Optics &amp; the Wave Puzzle (1678–1818)
+<h2>Optics &amp; the Wave Puzzle (1678&ndash;1818)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  Does light travel as a stream of Newtonian corpuscles, or as a wave obeying superposition and interference?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1678</span>
-
-### 1. Huygens' Wavefront Principle
-
-Every point on a primary wavefront acts as a source of secondary spherical wavelets propagating at speed $v$. The new wavefront is the envelope tangent to all secondary wavelets, yielding Snell's law of refraction:
-
-$$\frac{\sin\theta_1}{\sin\theta_2} = \frac{v_1}{v_2} = \frac{n_2}{n_1}$$
-
-Unlike Newton's corpuscular model (which required light to speed up in denser media), Huygens' wave model predicted light slows down in glass ($v_2 < v_1$).
-
+  Does light propagate as discrete corpuscles speeding up in glass, or as a continuous wave whose amplitudes interfere, diffract around obstacles, and vibrate transversely?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1801</span>
+<button type="button" class="vd-tl-year">1678</button>
 
-### 2. Double-Slit Interference &amp; Superposition
+<h3>Huygens' Wavefront Envelopes and the Refraction Speed Test</h3>
 
-For two coherent monochromatic beams of wavelength $\lambda$ emerging from slits separated by $d$ onto a screen at distance $D \gg d$, the path difference at position $y$ is $\Delta = d\sin\theta \approx \frac{yd}{D}$. Constructive interference occurs when:
+Why do rays bend toward the normal on entering water or glass? Newton's corpuscular mechanics attributed bending to an attractive force normal to the boundary, leaving the tangential speed unchanged ($v_1\sin\theta_1 = v_2\sin\theta_2$) and forcing corpuscles to travel faster in glass ($v_2 > v_1$). Christiaan Huygens offered the opposite mechanism: every point along an incident wavefront becomes a source of secondary spherical wavelets expanding at the medium's local wave speed. While point $A$ on the boundary radiates into medium $2$ at speed $v_2$ over interval $\Delta t$, edge $B$ travels forward in medium $1$ at speed $v_1$ over distance $v_1\Delta t = AB\sin\theta_1$ before touching the interface. Meanwhile the wavelet from $A$ reaches radius $v_2\Delta t = AB\sin\theta_2$. Taking their ratio fixes Snell's law:
 
-$$\Delta = m\lambda \implies y_m = \frac{m\lambda D}{d} \qquad (m = 0, \pm 1, \pm 2, \dots)$$
+<div class="ssp-formula">$$\frac{\sin\theta_1}{\sin\theta_2} = \frac{v_1}{v_2} = \frac{n_2}{n_1}$$</div>
 
-Superposition of amplitudes $E = E_1 + E_2$ produces alternating bright and dark fringes—impossible for classical particles.
+Because glass refracts toward the normal ($\theta_2 < \theta_1$), wave theory rigidly requires light to slow down in denser media ($v_2 < v_1$)—a clean experimental discriminator later verified by Léon Foucault's rotating-mirror timing in 1850.
 
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/treatiseonlight0000chri" target="_blank" rel="noopener">Christiaan Huygens (1690) &mdash; Treatise on Light (Trait&eacute; de la Lumi&egrave;re)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1678 &middot; Huygens' Wavelet Construction of Light">
+  <p>Presented to the French Academy in 1678 and published in 1690, Huygens showed how wavefront envelopes naturally reproduce reflection, Snell refraction, and even double refraction in Icelandic calcite.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Christiaan Huygens (1690), <em>Treatise on Light</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/treatiseonlight0000chri" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Precision optical goniometry on cleaved Icelandic spar (calcite) prisms revealing ordinary and extraordinary rays. Supported by Huygens' Académie Royale pension in Paris funded through Jean-Baptiste Colbert's state science patronage.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Envelope geometry tangent to secondary spheroidal wavelets (extending circular optics to anisotropic uniaxial crystals).
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1818</span>
+<button type="button" class="vd-tl-year">1801</button>
 
-### 3. Fresnel Diffraction &amp; Transverse Polarization
+<h3>Double-Slit Interference and Superposition</h3>
 
-Fresnel combined Huygens' wavelets with Young's interference principle to compute diffraction integrals. When Arago tested Fresnel's prediction for a circular obstacle, a bright spot (the Arago–Poisson spot) appeared at the exact center of the shadow, confirming wave diffraction.
+Particles can only add brightness when two beams overlap; only waves can cancel each other into darkness. Thomas Young directed a narrow beam of sunlight onto two closely spaced slits separated by $d$ and observed equidistant alternating bright and dark bands on a distant screen at distance $D \gg d$. At height $y$ (angle $\theta \approx y/D$) on the screen, rays from the lower slit travel extra path length $\Delta \approx d\sin\theta \approx \frac{y d}{D}$:
 
+<figure class="vd-inline-fig" style="margin:0.85rem auto;max-width:450px;text-align:center;">
+  <svg viewBox="0 0 380 155" role="img" aria-label="Double-slit geometry showing slit separation d, screen distance D, and optical path difference d sin theta" style="width:100%;height:auto;">
+    <line x1="75" y1="15" x2="75" y2="54" stroke="currentColor" stroke-width="3"/>
+    <line x1="75" y1="64" x2="75" y2="96" stroke="currentColor" stroke-width="3"/>
+    <line x1="75" y1="106" x2="75" y2="145" stroke="currentColor" stroke-width="3"/>
+    <line x1="315" y1="15" x2="315" y2="145" stroke="currentColor" stroke-width="2.5"/>
+    <line x1="75" y1="59" x2="315" y2="36" stroke="#2b5b84" stroke-width="1.6"/>
+    <line x1="75" y1="101" x2="315" y2="36" stroke="#8b2635" stroke-width="1.6"/>
+    <line x1="75" y1="59" x2="90" y2="97" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="53" y="84" font-size="11.5" fill="currentColor">d</text>
+    <text x="86" y="109" font-size="11.5" fill="#8b2635">Δ = d sinθ</text>
+    <text x="182" y="142" font-size="11.5" fill="currentColor">D</text>
+    <text x="323" y="40" font-size="11.5" fill="currentColor">y_m</text>
+  </svg>
+</figure>
+
+Summing two equal-amplitude harmonic waves with phase shift $\delta = \frac{2\pi}{\lambda}\Delta$:
+
+$$E = E_0\cos(\omega t) + E_0\cos(\omega t + \delta) = 2E_0\cos\!\left(\frac{\delta}{2}\right)\cos\!\left(\omega t + \frac{\delta}{2}\right)$$
+
+Time-averaging intensity ($I \propto \langle E^2 \rangle$) yields $I(\theta) = 4 I_0 \cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)$. Bright constructive fringes appear wherever phase differences equal integer multiples of $2\pi$, fixing light wavelengths $\lambda$ directly from geometry:
+
+<div class="ssp-formula">$$y_m = \frac{m\lambda D}{d} \qquad (m = 0, \pm 1, \pm 2, \dots)$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Thomas Young (1804) &mdash; Experiments and Calculations Relative to Physical Optics (Phil. Trans. R. Soc.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1801 &middot; Young's Interference &amp; Wavelength Measurement">
+  <p><img class="vd-hist-avatar" src="/images/researchers/young.jpg" alt="Thomas Young" style="vertical-align:middle;margin-right:8px;" />Overturning a century of Newtonian corpuscular orthodoxy, Young measured optical wavelengths (~400–700 nm) for the first time from fringe spacing.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Thomas Young (1804), <em>Philosophical Transactions of the Royal Society</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    A darkened shutter pinhole illuminating a narrow $0.2\text{ mm}$ card splitter held across a sunlight beam—tabletop optics built for pennies using Young's private London medical income and Royal Institution lecturing salary.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Linear wave superposition via trigonometric sum-to-product identities ($\cos A + \cos B = 2\cos\frac{A+B}{2}\cos\frac{A-B}{2}$) and small-angle screen approximation $\sin\theta \approx y/D$.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1818</button>
+
+<h3>Fresnel Diffraction, the Arago Spot, and Transverse Polarization</h3>
+
+Newtonians objected that true waves should bend noticeably around solid shadows rather than casting crisp edges. Combining Huygens' wavelets with Young's interference phase factor $e^{ikr}/r$, Augustin-Jean Fresnel integrated contributions over every aperture ring in 1818, showing how rapid phase oscillation cancels light inside shadows except right near edges. When Siméon-Denis Poisson noticed Fresnel's integral predicted a bright spot directly behind the center of an opaque circular disc—seemingly an absurdity—commissioner François Arago ran the experiment on a $2\text{ mm}$ metallic disc and observed the predicted central bright peak immediately. Combined with Fresnel and Arago's proof that orthogonally polarized beams never interfere, wave optics established two bedrock properties: light interferes by Huygens–Fresnel wave integrals and oscillates purely transversely to its propagation vector.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Young (1804) &amp; Fresnel (1818) &mdash; Physical Optics Interference Foundations (Phil. Trans. R. Soc.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1818 &middot; Fresnel Diffraction &amp; Transverse Light Waves">
+  <p>Originally entered as a prize memoir before a skeptical corpuscular jury at the Académie des Sciences, Fresnel's integral theory gained decisive experimental vindication through the Arago–Poisson spot.</p>
+
+  <div class="vd-paper-box">
+    <strong>Related Primary Paper:</strong> Thomas Young (1804), <em>Phil. Trans. R. Soc.</em> (interference foundation cited directly by Fresnel)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    A $2\text{ mm}$ metal disc cemented to glass plate illuminated by a pinpoint beam from a focused lens; tested during the 1818–1819 Académie des Sciences annual prize competition while Fresnel worked part-time as a French civil bridges engineer.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Near-field Fresnel diffraction integrals $\int_0^u \cos\!\left(\frac{\pi}{2}t^2\right)dt$ and $\int_0^u \sin\!\left(\frac{\pi}{2}t^2\right)dt$, plus transverse two-component vector wave polarization.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1678–1818)">
-  <p><strong>Christiaan Huygens (1678/1690):</strong> Proposed longitudinal light waves in an all-pervading aether (<a href="https://archive.org/details/traitdelalumie00huyg" target="_blank" rel="noopener">Traité de la Lumière</a>).</p>
-  <p><strong>Thomas Young (1801–1804):</strong> Demonstrated two-slit interference, overturning a century of Newtonian corpuscular orthodoxy.</p>
-  <p><strong>Augustin-Jean Fresnel (1818):</strong> Unified diffraction mathematically and showed light waves are transverse to explain polarization.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1678–1818)">
-  <p><strong>Wave Superposition &amp; Phasors:</strong> Adding harmonic waves $E_1\cos(\omega t) + E_2\cos(\omega t + \phi)$ gives intensity $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi$.</p>
-  <p><strong>Fresnel Integrals:</strong> $\int_0^u \cos(\frac{\pi}{2}t^2)\,dt$ and $\int_0^u \sin(\frac{\pi}{2}t^2)\,dt$ govern near-field diffraction patterns.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1678–1818)">
-  <p><strong>Young's Double-Slit (1801):</strong> Sunlight passed through a pinhole and split by a $0.2\text{ mm}$ paper card onto a screen, revealing colored interference fringes.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Tabletop apparatus costing pennies, funded by Young's private medical practice and his professorship at the <strong>Royal Institution</strong> (London).</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Arago–Poisson Spot (1818):</strong> François Arago illuminated a $2\text{ mm}$ metallic disc with a point source and observed the predicted central bright spot.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Conducted for the <strong>French Académie des Sciences</strong> 1818 prize competition on diffraction.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1678–1818)">
-  <ul>
-    <li><strong>Christiaan Huygens (1690):</strong> <a href="https://archive.org/details/traitdelalumie00huyg" target="_blank" rel="noopener">Traité de la Lumière</a> — Huygens' principle &amp; refraction.</li>
-    <li><strong>Thomas Young (1804):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Experiments and Calculations relative to Physical Optics (Phil. Trans. R. Soc.)</a> — interference fringes.</li>
-    <li><strong>Augustin-Jean Fresnel (1818):</strong> <em>Mémoire sur la diffraction de la lumière</em> (Académie des Sciences Prize Memoir) — wave diffraction &amp; Arago spot.</li>
-  </ul>
-</template>
+</div>

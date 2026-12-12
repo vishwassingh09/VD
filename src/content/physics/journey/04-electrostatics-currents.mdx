@@ -6,80 +6,137 @@ group: "II. Light, Electricity & Magnetism"
 order: 4
 ---
 
-## Electrostatics &amp; Steady Currents (1785–1827)
+<h2>Electrostatics &amp; Steady Currents (1785&ndash;1827)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  How do static electric charges exert forces across empty space, and what drives continuous electric currents through conductors?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1785</span>
-
-### 1. Coulomb's Inverse-Square Law &amp; Gauss's Law
-
-The electrostatic force between two point charges $q_1, q_2$ separated by $\vec{r}$ obeys:
-
-$$\vec{F}_{12} = \frac{1}{4\pi\epsilon_0}\frac{q_1 q_2}{r^2}\,\hat{r}, \qquad \vec{E}(\vec{r}) = \frac{\vec{F}}{q_{\text{test}}}$$
-
-Integrating flux over any closed surface $S$ enclosing total charge $Q_{\text{enc}}$ yields Gauss's law:
-
-$$\oint_S \vec{E}\cdot d\vec{A} = \frac{Q_{\text{enc}}}{\epsilon_0} \iff \vec{\nabla}\cdot\vec{E} = \frac{\rho}{\epsilon_0}$$
-
+  What force law governs charges separated by empty space, and how can static sparks give way to continuous electric currents obeying simple quantitative circuit rules?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1800</span>
+<button type="button" class="vd-tl-year">1785</button>
 
-### 2. The Voltaic Pile &amp; Steady Currents
+<h3>Coulomb's Torsion Force and Gauss's Divergence Law</h3>
 
-Before 1800, only brief electrostatic sparks were possible. **Alessandro Volta** stacked alternating zinc and copper discs separated by brine-soaked cardboard, producing the first continuous potential difference $V$ and steady current $I = \frac{dQ}{dt}$.
+Using a delicate torsion wire supporting a charged elder-pith sphere inside a glass cylinder, Charles-Augustin de Coulomb directly balanced wire twist torque against electrostatic repulsion at halved and doubled separations, proving an inverse-square force identical in geometry to Newtonian gravity. Defining the electric field $\vec{E} = \vec{F}/q_{\text{test}}$ produced by charge $q$ at the origin gives $\vec{E}(\vec{r}) = \frac{q}{4\pi\epsilon_0 r^2}\hat{r}$.
 
+Because electric field lines spread across spherical surface area $4\pi r^2$, integrating $\vec{E}\cdot d\vec{A}$ over a sphere of radius $r$ cancels $r^2$ exactly: $\oint \vec{E}\cdot d\vec{A} = \frac{q}{4\pi\epsilon_0 r^2}(4\pi r^2) = \frac{q}{\epsilon_0}$. By linear superposition and solid-angle invariance, any arbitrary closed surface $S$ enclosing total charge $Q_{\text{enc}} = \int_V \rho\,dV$ satisfies:
+
+$$\oint_S \vec{E}\cdot d\vec{A} = \frac{Q_{\text{enc}}}{\epsilon_0}$$
+
+Applying Gauss's divergence theorem $\oint_S \vec{E}\cdot d\vec{A} = \int_V (\vec{\nabla}\cdot\vec{E})\,dV$ over arbitrary volume $V$ turns this global flux balance into the first differential Maxwell law:
+
+<div class="ssp-formula">$$\vec{\nabla}\cdot\vec{E} = \frac{\rho}{\epsilon_0}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/mmoiressurllectr00coul" target="_blank" rel="noopener">Charles-Augustin de Coulomb (1785) &mdash; M&eacute;moires sur l'&Eacute;lectricit&eacute; et le Magn&eacute;tisme</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1785 &middot; Coulomb's Balance &amp; Electrostatic Field Theory">
+  <p>By adapting the same silver torsion suspension he engineered for structural mechanics, Coulomb replaced qualitative electrical attraction trials with precision force-vs-distance scaling.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> C.-A. de Coulomb (1785–1789), <em>Mémoires sur l'électricité et le magnétisme</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/mmoiressurllectr00coul" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Fine silver suspension filament, shellac insulating rods, and gilt pith balls enclosed in an anti-draft glass drum calibrated to micro-newtons. Supported by the French Académie Royale des Sciences and Coulomb's salaried service in the Corps du Génie (military engineering corps).
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Spherical solid angle $d\Omega = \hat{r}\cdot d\vec{A}/r^2$, Gauss's divergence theorem converting closed-surface integrals into PDEs, and curl-free scalar potential $\vec{E} = -\vec{\nabla}V$.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1827</span>
+<button type="button" class="vd-tl-year">1800</button>
 
-### 3. Ohm's Law &amp; Local Conduction
+<h3>The Voltaic Pile Unlocks Continuous Current</h3>
 
-In a linear conductor, current density $\vec{J}$ is proportional to the electric field $\vec{E}$ ($\vec{J} = \sigma\vec{E}$), which integrates over a wire of length $L$ and cross-section $A$ to:
+Eighteenth-century electrostatic generators and Leyden jars discharged all their stored charge in a single millisecond spark, making steady current phenomena unobservable. Alessandro Volta discovered that stacking repeating pairs of zinc and copper discs separated by cloth soaked in saltwater electrolyte sustains an electrochemical potential difference $V$ indefinitely across open terminals, driving continuous charge flow $I = dQ/dt$ when joined by a conductor. Within weeks of Volta's 1800 letter to the Royal Society, chemists decomposed water electrolytically and physicists had steady sources strong enough to melt wires and probe magnetism.
 
-$$V = I R, \qquad R = \frac{L}{\sigma A}$$
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1800.0018" target="_blank" rel="noopener">Alessandro Volta (1800) &mdash; On the Electricity Excited by the Mere Contact of Conducting Substances (Phil. Trans. R. Soc.)</a>
+</p>
 
+<div class="vd-node-extra" hidden data-title="1800 &middot; Invention of the Electric Battery">
+  <p>Responding to Luigi Galvani's "animal electricity" experiments in frog legs, Volta proved the steady voltage arose from dissimilar metal contacts bridged by a wet ionic conductor.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Alessandro Volta (1800), <em>Philosophical Transactions of the Royal Society</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1800.0018" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Vertical column of 30–60 coin-sized zinc and silver/copper discs separated by brine-moistened pasteboard stacked inside an insulating glass-rod frame. Built at the University of Pavia under Lombard-Italian academic patronage.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Additive series EMF summation $V_{\text{total}} = N\,\Delta V_{\text{cell}}$ and continuity rate definition $I = dQ/dt$ replacing purely static electroscope deflection scales.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1827</button>
+
+<h3>Ohm's Law and Local Field Conduction</h3>
+
+Early wet voltaic cells polarized within seconds, dropping their voltage randomly while drawing current and causing investigators to despair of any simple law connecting voltage to current. Replacing erratic batteries with a bismuth–copper thermocouple junction clamped cleanly between melting ice ($0^\circ\text{C}$) and boiling steam ($100^\circ\text{C}$) gave Georg Simon Ohm an unwavering electromotive source. Measuring magnetic torsion deflections produced by test wires of varying length $L$ and cross-sectional area $A$, Ohm isolated the local linear transport relation between current density $\vec{J}$ and electric field $\vec{E}$ inside uniform conductors:
+
+$$\vec{J} = \sigma \vec{E}$$
+
+For a uniform cylindrical wire of length $L$ and area $A$ carrying steady current $I = J A$ under potential difference $V = E L$, eliminating $J$ and $E$ yields $I/A = \sigma (V/L)$, or in integrated circuit form:
+
+<div class="ssp-formula">$$V = I R, \qquad R = \frac{L}{\sigma A}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/ohm-1827-galvanic-circuit-investigated-mathematically" target="_blank" rel="noopener">Georg Simon Ohm (1827) &mdash; The Galvanic Circuit Investigated Mathematically</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1827 &middot; Thermocouple Stability &amp; Ohm's Law">
+  <p>By applying Fourier's heat conduction mathematics to voltage gradients, Ohm united electrostatics ($V$) with continuous electric flow ($I$).</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> G. S. Ohm (1827), <em>Die galvanische Kette, mathematisch bearbeitet</em> (English Ed.)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/ohm-1827-galvanic-circuit-investigated-mathematically" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Ice–steam Seebeck thermocouple powering copper test wires beneath a torsion-suspended magnetic needle; constructed on a modest Prussian gymnasium teacher's laboratory stipend in Cologne.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Linear transport conductivity $\sigma = 1/\rho$, analogy with Fourier's heat equation $\vec{q} = -\kappa\vec{\nabla}T$, and cylindrical circuit integration of $\vec{J} = \sigma\vec{E}$.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1785–1827)">
-  <p><strong>Charles-Augustin de Coulomb (1785):</strong> Measured electrostatic repulsion and attraction directly, establishing the $1/r^2$ law.</p>
-  <p><strong>Alessandro Volta (1800):</strong> Invented the electric battery (voltaic pile), unlocking steady-current electrochemistry and electromagnetism.</p>
-  <p><strong>Georg Simon Ohm (1827):</strong> Quantified the linear relation $V = IR$ using thermocouple voltage sources.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1785–1827)">
-  <p><strong>Divergence Theorem:</strong> $\oint_S \vec{E}\cdot d\vec{A} = \int_V (\vec{\nabla}\cdot\vec{E})\,dV$ converts integral Gauss's law into the local PDE $\vec{\nabla}\cdot\vec{E} = \rho/\epsilon_0$.</p>
-  <p><strong>Scalar Potential:</strong> Since $\vec{\nabla}\times\vec{E} = 0$ in electrostatics, $\vec{E} = -\vec{\nabla}V$, reducing vector fields to a single scalar $V$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1785–1827)">
-  <p><strong>Coulomb's Torsion Balance (1785):</strong> A silver wire suspending a pith-ball needle inside a glass cylinder measured micro-newton electrostatic forces via twist angle.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>French Académie Royale des Sciences</strong> and Coulomb's salary as a royal military engineer.</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Ohm's Thermocouple Circuit (1827):</strong> Replaced unstable voltaic piles with a bismuth–copper thermocouple held between ice ($0^\circ\text{C}$) and steam ($100^\circ\text{C}$) for rock-steady EMF.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Built on a modest schoolteacher's budget at the <strong>Jesuit Gymnasium in Cologne</strong>.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1785–1827)">
-  <ul>
-    <li><strong>C.-A. de Coulomb (1785):</strong> <em>Premier mémoire sur l'électricité et le magnétisme</em> (Mémoires de l'Académie Royale) — $1/r^2$ electrostatic law.</li>
-    <li><strong>Alessandro Volta (1800):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1800.0018" target="_blank" rel="noopener">On the Electricity excited by the mere Contact of conducting Substances (Phil. Trans. R. Soc.)</a> — the voltaic pile.</li>
-    <li><strong>Georg Simon Ohm (1827):</strong> <em>Die galvanische Kette, mathematisch bearbeitet</em> — Ohm's law $V = IR$.</li>
-  </ul>
-</template>
+</div>

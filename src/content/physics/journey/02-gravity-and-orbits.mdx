@@ -6,85 +6,196 @@ group: "I. Motion, Force & Gravity"
 order: 2
 ---
 
-## Universal Gravitation &amp; Branching (1687–1798)
+<h2>Universal Gravitation &amp; Analytical Branching (1687&ndash;1918)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  Can the exact same force that pulls an apple to the ground keep the Moon in orbit—and how do Kepler's empirical laws mathematically force an inverse-square law?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year">1687</span>
-
-### 1. From Kepler's Laws to $F = -GMm/r^2$
-
-Combining **Kepler's Third Law** ($T^2 = k r^3$) with **Huygens' centripetal acceleration** ($a_c = v^2/r$) for a circular orbit of radius $r$ and speed $v = \frac{2\pi r}{T}$:
-
-$$a_c = \frac{v^2}{r} = \frac{4\pi^2 r}{T^2} = \frac{4\pi^2 r}{k r^3} = \frac{4\pi^2}{k} \cdot \frac{1}{r^2}$$
-
-By Newton's Second Law ($F = m a_c$), the Sun's pull on a planet of mass $m$ scales as $m / r^2$. By Newton's Third Law, the planet pulls equally on the Sun, so the force must be symmetric in both masses $M$ and $m$:
-
-$$\vec{F}_{12} = -\frac{G M m}{r^2}\,\hat{r}$$
-
-**Kepler's Second Law** ($\frac{dA}{dt} = \frac{L}{2m} = \text{const}$) follows immediately for *any* central force because $\vec{\tau} = \vec{r} \times \vec{F} = 0 \implies \vec{L} = \vec{r} \times \vec{p} = \text{const}$.
-
+  Can the exact same pull that accelerates a falling apple hold the Moon in orbit—and how do Kepler's empirical laws lock in the inverse-square force and later spawn variational mechanics?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1798</span>
+<button type="button" class="vd-tl-year">1687</button>
 
-### 2. Measuring $G$ Independently of $M_{\text{Earth}}$
+<h3>From Kepler's Laws to Universal Inverse-Square Gravity</h3>
 
-Orbital periods only fix the product $GM$. Separating $G$ from $M$ required measuring the tiny gravitational attraction between known laboratory masses, fixing $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$.
+A central pull directed toward the Sun produces zero torque: $\vec{\tau} = \vec{r} \times \vec{F} = 0$. Therefore orbital angular momentum $\vec{L} = \vec{r} \times \vec{p}$ stays constant. In polar coordinates where velocity is $\vec{v} = \dot{r}\hat{r} + r\dot{\theta}\hat{\theta}$, its magnitude is $L = m r^2 \dot{\theta}$, giving $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m} = \text{const}$—Kepler's equal-area law holds automatically for any central force.
 
+To find the radial dependence, treat a near-circular orbit of radius $r$ and speed $v = \frac{2\pi r}{T}$, substituting Kepler's third law $T^2 = k r^3$ directly into Huygens' centripetal acceleration:
+
+$$a_c = \frac{v^2}{r} = \frac{4\pi^2 r}{T^2} = \frac{4\pi^2 r}{k r^3} = \frac{4\pi^2}{k} \frac{1}{r^2}$$
+
+Newton tested whether this same $1/r^2$ scaling links terrestrial gravity $g = 9.81\text{ m/s}^2$ at $1\,R_{\oplus}$ to the Moon at $r_{\text{Moon}} \approx 60\,R_{\oplus}$: scaling down by $60^2 = 3600$ predicts $a_{\text{Moon}} \approx 9.81 / 3600 = 2.725 \times 10^{-3}\text{ m/s}^2$, matching astronomical measurement of the Moon's $27.3$-day orbital curvature. Since Newton's second law gives $F \propto m/r^2$ and action–reaction demands symmetry in both gravitating masses $M$ and $m$, the universal force is:
+
+<div class="ssp-formula">$$\vec{F}_{12} = -\frac{G M m}{r^2}\,\hat{r}$$</div>
+
+Conversely, plugging $F(r) = -GMm/r^2$ into the radial polar equation $m(\ddot{r} - r\dot{\theta}^2) = F(r)$ with the Binet variable $u(\theta) = 1/r$ and $\frac{d}{dt} = \frac{L u^2}{m}\frac{d}{d\theta}$ transforms time evolution into the linear oscillator equation $\frac{d^2 u}{d\theta^2} + u = \frac{G M m^2}{L^2}$, whose general solution is the exact conic section $r(\theta) = \frac{\ell}{1 + e\cos\theta}$.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/TheMathematicalPrinciplesOfNaturalPhilosophyVolume1" target="_blank" rel="noopener">Isaac Newton (1687) &mdash; Principia Mathematica (Book III: System of the World)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1687 &middot; Universal Gravitation &amp; the Moon Test">
+  <p><img class="vd-hist-avatar" src="/images/researchers/newton.jpg" alt="Isaac Newton" style="vertical-align:middle;margin-right:8px;" />Newton resolved why the Moon does not fall into Earth while obeying the exact same inverse-square acceleration that bends terrestrial projectiles.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Isaac Newton (1687), <em>Principia Mathematica</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/TheMathematicalPrinciplesOfNaturalPhilosophyVolume1" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Accurate terrestrial radius measurements by Jean Picard's French meridian survey fixed $R_{\oplus} \approx 6371\text{ km}$, allowing Newton's earlier 1666 Moon calculation (which had suffered from an imprecise English mile estimate) to click into numerical agreement by 1687.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Newton's Shell Theorem (integrating spherical mass shells via polar rings to show an external point-mass equivalence) and Binet's differential transformation $u = 1/r$.
+
+  </div>
+</div>
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year">1757+</span>
+<button type="button" class="vd-tl-year">1788</button>
 
-### 3. Where Newtonian Mechanics Branched Next
+<h3>Variational Mechanics: Euler&ndash;Lagrange Dynamics Without Constraint Forces</h3>
 
-Solving constrained systems (pendulums, rigid bodies, fluids, many-body orbits) by vector forces alone became unwieldy, branching physics into four directions:
+Vector forces become nearly unmanageable once beads slide on rotating wires, double pendulums swing, or coupled planets perturb each other—because unknown reaction forces must be solved separately at every instant. Joseph-Louis Lagrange replaced vector geometry with a single scalar function, the Lagrangian $L(q_i, \dot{q}_i, t) = T - V$ built from kinetic energy $T$ minus potential energy $V$ in generalized coordinates $q_i$.
 
-- **Analytical Mechanics (Lagrange 1788, Hamilton 1834):** Scalar energy ($L = T - V$) and Least Action eliminate constraint forces and reveal symmetries (Noether 1918).
-- **Continuum &amp; Fluid Mechanics (Euler 1757, Navier–Stokes 1822):** Vector laws applied to continuous media yield wave equations and hydrodynamics.
-- **Thermodynamics &amp; Statistical Mechanics (1824–1902):** Replaced tracking $10^{23}$ trajectories with macroscopic averages and entropy.
-- **Relativity &amp; Quantum Mechanics (1905–1926):** Experimental anomalies at high speeds and atomic scales broke Newtonian space-time and determinism.
+Between fixed endpoint configurations $q_i(t_1)$ and $q_i(t_2)$, physical motion makes the action functional $S[q] = \int_{t_1}^{t_2} L(q_i, \dot{q}_i, t)\,dt$ stationary against arbitrary smooth variations $\delta q_i(t)$ vanishing at $t_1$ and $t_2$. Expanding $\delta S$ to first order:
 
+$$\delta S = \int_{t_1}^{t_2} \sum_i \left(\frac{\partial L}{\partial q_i}\delta q_i + \frac{\partial L}{\partial \dot{q}_i}\frac{d(\delta q_i)}{dt}\right) dt = 0$$
+
+Integrating the second term by parts shifts the time derivative off $\delta q_i$:
+
+$$\int_{t_1}^{t_2} \frac{\partial L}{\partial \dot{q}_i}\frac{d(\delta q_i)}{dt}\,dt = \left[\frac{\partial L}{\partial \dot{q}_i}\delta q_i\right]_{t_1}^{t_2} - \int_{t_1}^{t_2} \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right)\delta q_i\,dt$$
+
+Because boundary variations vanish ($\delta q_i(t_1) = \delta q_i(t_2) = 0$) and interior variations $\delta q_i(t)$ are independent, the integrand factor must vanish identically:
+
+<div class="ssp-formula">$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0$$</div>
+
+This single variational framework cleanly branched classical physics into Hamilton's canonical phase space ($p_i = \partial L/\partial\dot{q}_i$), Eulerian fluid continua, and later Feynman's quantum path integral.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://archive.org/details/mcaniqueanalyti04lagrgoog" target="_blank" rel="noopener">Joseph-Louis Lagrange (1788) &mdash; M&eacute;canique Analytique</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1788 &middot; Lagrange &amp; the Principle of Least Action">
+  <p>Lagrange eliminated diagrams and constraint vectors altogether, expressing all of mechanics—rigid bodies, fluids, and coupled oscillators—as pure algebraic calculus of variations.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Treatise:</strong> Joseph-Louis Lagrange (1788), <em>Mécanique Analytique</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://archive.org/details/mcaniqueanalyti04lagrgoog" target="_blank" rel="noopener">Open Treatise &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Stimulated by celestial perturbation catalogs needed to predict Halley's Comet (1758) and oceanic tidal tables crucial to European maritime navigation. Supported by stipends at the Berlin Academy under Frederick the Great and the Académie des Sciences in Paris.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Calculus of variations ($\delta S = 0$), generalized configuration coordinates $q_i$, and integration by parts with fixed boundary variations.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1798</button>
+
+<h3>Separating $G$ from $M_{\oplus}$ in the Laboratory</h3>
+
+Astronomical orbits only reveal the product $G M_{\text{central}}$, leaving the absolute strength of gravity $G$ entangled with the unknown mass of Earth or the Sun. To break that degeneracy, Henry Cavendish placed two $0.73\text{ kg}$ lead spheres at opposite ends of a $1.8\text{ m}$ lightweight wooden beam suspended on a delicate silvered copper torsion wire inside a sealed mahogany room, then brought two $158\text{ kg}$ lead spheres beside them. Watching the wire twist by fractions of a degree through external telescopes balanced gravitational attraction against the calibrated torsional stiffness $\kappa$ of the wire, independently determining Earth's mean density ($\rho_{\oplus} \approx 5.45\text{ g/cm}^3$) and fixing Newton's gravitational constant:
+
+<div class="ssp-formula">$$G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="https://doi.org/10.1098/rstl.1798.0022" target="_blank" rel="noopener">Henry Cavendish (1798) &mdash; Experiments to Determine the Density of the Earth (Phil. Trans. R. Soc.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1798 &middot; Cavendish Torsion Balance &amp; Measuring G">
+  <p>Completing a balance devised by John Michell, Cavendish isolated micro-newton gravitational attraction between laboratory masses from air currents and thermal drift.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Henry Cavendish (1798), <em>Philosophical Transactions of the Royal Society</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rstl.1798.0022" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Suspended torsion filament read from outside a sealed room through wall slits using vernier telescopes and oil lanterns so human body heat would not stir air drafts. Financed entirely out of Henry Cavendish's personal family fortune inherited from the Dukes of Devonshire.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Damped simple harmonic torsion oscillator period ($T = 2\pi\sqrt{I/\kappa}$) converting minute equilibrium deflections directly into gravitational torque.
+
+  </div>
+</div>
 </div>
 
-<template data-vd-popup="history" data-title="Historical Development (1687–1798)">
-  <p><img class="vd-hist-avatar" src="/images/researchers/newton.jpg" alt="Isaac Newton" style="vertical-align:middle;margin-right:8px;" /><strong>Newton's Moon Test (1687):</strong> Comparing $a_{\text{Moon}} \approx 2.72 \times 10^{-3}\text{ m/s}^2$ at $60\,R_{\text{Earth}}$ to $g/60^2$ proved terrestrial gravity and celestial orbits share the same $1/r^2$ law.</p>
-  <p><strong>Henry Cavendish (1798):</strong> Used John Michell's torsion balance to measure $G$ in the laboratory (<a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1798.0022" target="_blank" rel="noopener">Philosophical Transactions, 1798</a>).</p>
-</template>
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1918</button>
 
-<template data-vd-popup="math" data-title="Mathematical Development (1687–1798)">
-  <p><strong>Vector Cross Product &amp; Torque:</strong> $\vec{\tau} = \vec{r} \times \vec{F}$. If $\vec{F} \parallel \vec{r}$ (central force), $\vec{r} \times \vec{F} = 0$, so $\frac{d\vec{L}}{dt} = 0$.</p>
-  <p><strong>Polar Area Rate:</strong> An infinitesimal triangle swept by $\vec{r}$ over $d\theta$ has area $dA = \frac{1}{2}r(r\,d\theta)$, giving $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m}$.</p>
-  <p><strong>Inverse-Square Scaling:</strong> Substituting $T^2 = k r^3$ into $a_c = \frac{4\pi^2 r}{T^2}$ cancels $r/r^3 = 1/r^2$.</p>
-</template>
+<h3>Noether's Theorem: Why Symmetries Enforce Conservation Laws</h3>
 
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1687–1798)">
-  <p><strong>1. Greenwich Astronomical Data (1687):</strong> Telescopic micrometers and pendulum clocks used by Flamsteed at Greenwich refined $r_{\text{Moon}}$ and planetary periods, enabling Newton's Moon test.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>The Royal Society lacked funds after printing Willughby's <em>History of Fishes</em>, so <strong>Edmond Halley</strong> personally paid the printing cost of Newton's <em>Principia</em>.</p>
-  </details>
+Energy, linear momentum, and angular momentum had accumulated piecemeal across two centuries of experiments. Examining continuous transformations of Lagrangian mechanics—and stimulated directly by energy questions in Einstein's general relativity—Emmy Noether proved they all spring from one algebraic theorem. Suppose a smooth infinitesimal variation $\delta q_i = \epsilon\,\xi_i(q)$ shifts the Lagrangian at most by a total time derivative, $\delta L = \epsilon\frac{dF}{dt}$, leaving the action equations invariant. Along any physical trajectory obeying the Euler–Lagrange equations $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}_i} = \frac{\partial L}{\partial q_i}$:
 
-  <p style="margin-top:0.85rem;"><strong>2. Cavendish Torsion Balance (1798):</strong> A $1.8\text{ m}$ wooden rod with two $0.73\text{ kg}$ lead spheres suspended on a thin silvered copper wire inside a sealed wooden room, observed externally via vernier telescopes to avoid body-heat drafts, attracted by two $158\text{ kg}$ lead spheres.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded entirely by <strong>Henry Cavendish's personal aristocratic fortune</strong> (inherited from the Dukes of Devonshire), requiring custom-cast lead weights and precision-turned mahogany housing.</p>
-  </details>
-</template>
+$$\delta L = \epsilon\sum_i \left(\frac{\partial L}{\partial q_i}\xi_i + \frac{\partial L}{\partial \dot{q}_i}\dot{\xi}_i\right) = \epsilon\sum_i \left[\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right)\xi_i + \frac{\partial L}{\partial \dot{q}_i}\dot{\xi}_i\right] = \epsilon\frac{d}{dt}\sum_i \frac{\partial L}{\partial \dot{q}_i}\xi_i$$
 
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1687–1798)">
-  <ul>
-    <li><strong>Isaac Newton (1687):</strong> <a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener">Principia Mathematica (Book III)</a> — universal gravitation &amp; Moon test.</li>
-    <li><strong>Henry Cavendish (1798):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1798.0022" target="_blank" rel="noopener">Experiments to determine the Density of the Earth (Phil. Trans. R. Soc.)</a> — torsion balance measurement of $G$.</li>
-  </ul>
-</template>
+Setting this equal to $\epsilon\frac{dF}{dt}$ yields an identically conserved Noether charge:
+
+<div class="ssp-formula">$$\frac{dQ}{dt} = 0, \qquad Q = \sum_i \frac{\partial L}{\partial \dot{q}_i}\xi_i - F$$</div>
+
+Spatial translation invariance gives linear momentum conservation; rotational invariance gives angular momentum; time-translation invariance gives conserved Hamiltonian energy $H = \sum_i p_i\dot{q}_i - L$.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Source</span>
+  <a href="/papers/Noether_1918_Symmetries.pdf" target="_blank" rel="noopener">Emmy Noether (1918) &mdash; Invariant Variation Problems (English Translation PDF)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1918 &middot; Noether's Theorem: Symmetries &amp; Conservation">
+  <p><img class="vd-hist-avatar" src="/images/researchers/noether.jpg" alt="Emmy Noether" style="vertical-align:middle;margin-right:8px;" />Asked by David Hilbert and Felix Klein to clarify why local energy conservation behaves subtly in General Relativity, Emmy Noether established the universal dictionary linking continuous Lie symmetries to exact conservation laws across all of modern physics.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Emmy Noether (1918), <em>Invariante Variationsprobleme</em> (English translation PDF)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1080/00411457108231446" target="_blank" rel="noopener">Open Journal (DOI) &#8599;</a>
+      <button type="button" class="vd-paper-action-btn" data-pdf-url="/papers/Noether_1918_Symmetries.pdf" onclick="toggleVdPdfEmbed(this)">Read PDF Inline</button>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Written at the University of Göttingen during World War I while formal habilitation statutes barred women from salaried university chairs—Noether taught without pay under David Hilbert's advertised lectures until Weimar reforms in 1919.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Lie transformation groups on variational functionals, infinitesimal generators $\xi_i$, and Euler–Lagrange divergence identities (Noether's First and Second Theorems).
+
+  </div>
+</div>
+</div>

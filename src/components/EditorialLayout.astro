@@ -213,6 +213,8 @@ const secondaryNav = [
       >&#8593;</button>
     </div>
 
+    <slot name="body-end" />
+
     {import.meta.env.DEV && <DevStudio />}
 
     <script is:inline>

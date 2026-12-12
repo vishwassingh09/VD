@@ -6,65 +6,97 @@ group: "V. Many-Body, Fields & Frontiers"
 order: 11
 ---
 
-## Relativistic Fields &amp; Dirac Equation (1928–1949)
+<h2>Relativistic Fields &amp; Dirac Equation (1928&ndash;1949)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  What happens when quantum mechanics is forced to obey Special Relativity—why must particles have spin, antimatter, and quantized fields?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1928</span>
-
-### 1. The Dirac Equation, Spin &amp; Antimatter
-
-To make the relativistic wave equation first-order in both $\partial_t$ and $\vec{\nabla}$, **Paul Dirac** introduced $4\times 4$ matrices $\gamma^\mu$ satisfying $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}$:
-
-$$(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$$
-
-Spin-$\frac{1}{2}$, magnetic moment $g = 2$, and the positron ($e^+$) emerged automatically.
-
+  Why did fusing Quantum Mechanics with Special Relativity forbid single-particle probabilities from staying fixed—and instead demand half-integer spin, antimatter positrons, and fluctuating quantum fields?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1948</span>
+<button type="button" class="vd-tl-year">1928</button>
 
-### 2. Quantum Electrodynamics (QED) &amp; Renormalization
+<h3>Dirac's Linear Relativistic Equation Reveals Spin and Antimatter</h3>
 
-**Tomonaga, Schwinger, Feynman &amp; Dyson** tamed loop infinities in relativistic perturbation theory, predicting the electron's anomalous magnetic moment $(g-2)/2 \approx \frac{\alpha}{2\pi}$ to $12$ decimal places.
+Schrödinger's equation treats time ($\partial_t$) first-order and space ($\nabla^2$) second-order, breaking Lorentz symmetry. Squaring Einstein's relation $E^2 = (pc)^2 + (mc^2)^2$ into the Klein–Gordon equation $(\Box + m^2 c^2/\hbar^2)\phi = 0$ restored relativity yet produced negative probability densities because of second-order time derivatives. Seeking an equation first-order in both $\partial_t$ and $\vec{\nabla}$ whose square equals Klein–Gordon, Paul Dirac wrote $(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$ with $x^0 = ct$. Multiplying by the conjugate linear operator $(i\hbar\gamma^\nu\partial_\nu + mc)$ gives:
 
+$$\left(-\hbar^2\gamma^\mu\gamma^\nu\partial_\mu\partial_\nu - m^2 c^2\right)\psi = -\frac{\hbar^2}{2}\{\gamma^\mu, \gamma^\nu\}\partial_\mu\partial_\nu\psi - m^2 c^2\psi = 0$$
+
+For this to collapse onto $(\eta^{\mu\nu}\partial_\mu\partial_\nu + m^2 c^2/\hbar^2)\psi = 0$, the coefficients $\gamma^\mu$ cannot be numbers; they must satisfy the non-commuting $4\times 4$ Clifford anticommutation algebra $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}I_4$:
+
+<div class="ssp-formula">$$(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0, \qquad \{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}$$</div>
+
+Four-component Dirac spinors automatically forced intrinsic spin-$1/2$, magnetic gyromagnetic ratio $g = 2$, and symmetric negative-energy partner solutions interpreted as the antimatter positron ($e^+$)—captured four years later by Carl Anderson's $1.5\text{ T}$ cosmic-ray cloud chamber photograph showing a track identical to an electron curving the opposite way.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1098/rspa.1928.0023" target="_blank" rel="noopener">P. A. M. Dirac (1928) &mdash; The Quantum Theory of the Electron (Proc. R. Soc. A)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1928 &middot; Dirac Spinors &amp; Prediction of Antimatter">
+  <p><img class="vd-hist-avatar" src="/images/researchers/dirac.jpg" alt="Paul Dirac" style="vertical-align:middle;margin-right:8px;" />Insisting on first-order relativistic probability conservation, Paul Dirac deduced spin and antimatter straight from algebra before experimentalists photographed the positron in 1932.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> P. A. M. Dirac (1928), <em>Proceedings of the Royal Society A</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rspa.1928.0023" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Carl Anderson (1932) inserted a $6\text{ mm}$ lead plate inside a cloud chamber placed inside a $1.5\text{ T}$ water-cooled electromagnet powered at Caltech (funded by Carnegie Institution grants), distinguishing upward-curving positrons from downward electrons by energy-loss curvature change across the plate.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    $4\times 4$ Dirac gamma matrices, Clifford algebras $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$, and double-cover spinor representations $\text{SL}(2, \mathbb{C})$ of Lorentz symmetry.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1948</button>
+
+<h3>Lamb Shift Spectroscopy Drives Renormalized QED</h3>
+
+Dirac's single-electron equation predicted hydrogen's $2S_{1/2}$ and $2P_{1/2}$ states sit at identical energy. In 1947, repurposing wartime $10\text{ GHz}$ microwave radar klystrons to probe an atomic hydrogen beam, Willis Lamb and Robert Retherford measured a tiny $1057\text{ MHz}$ frequency splitting—alongside Polykarp Kusch detecting a slight $0.1\%$ excess over $g = 2$ in the electron magnetic moment. Virtual electron–positron pairs and vacuum photons continuously dress every bare electron, causing early loop perturbation calculations to diverge to infinity.
+
+Sin-Itiro Tomonaga, Julian Schwinger, Richard Feynman, and Freeman Dyson showed that systematically absorbing divergent virtual self-energy loops into the physical measured electron mass $m$ and charge $e$ (renormalization) cancels every infinity order-by-order in powers of the fine-structure constant $\alpha = \frac{e^2}{4\pi\epsilon_0\hbar c} \approx \frac{1}{137}$. Computing the one-loop vertex correction yielded Schwinger's exact anomaly matching measurement across twelve decimal places:
+
+<div class="ssp-formula">$$\frac{g - 2}{2} = \frac{\alpha}{2\pi} + \mathcal{O}(\alpha^2)$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1103/PhysRev.76.769" target="_blank" rel="noopener">Richard P. Feynman (1949) &mdash; Space-Time Approach to Quantum Electrodynamics (Physical Review)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1948 &middot; Lamb Shift &amp; Renormalized QED">
+  <p>Replacing opaque canonical operator commutators with Lorentz-invariant path integrals $\int\mathcal{D}A\,\mathcal{D}\psi\,e^{iS/\hbar}$ and diagrammatic rules turned relativistic field calculations into systematic perturbative expansions.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> R. P. Feynman (1949), <em>Physical Review</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1103/PhysRev.76.769" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Lamb–Retherford microwave resonance ($1057\text{ MHz}$) built at Columbia Radiation Laboratory using surplus WWII MIT/Sperry klystron microwave hardware funded jointly by the U.S. Signal Corps and Office of Naval Research.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Covariant Feynman propagators, dimensional/Pauli–Villars loop regularization, running renormalization counterterms, and Grassmann fermionic path integration.
+
+  </div>
 </div>
-
-<template data-vd-popup="history" data-title="Historical Development (1928–1949)">
-  <p><strong>Paul Dirac (1928):</strong> Unified quantum mechanics and Special Relativity, predicting antimatter.</p>
-  <p><strong>Feynman, Schwinger, Tomonaga &amp; Dyson (1947–1949):</strong> Built renormalized QED to explain the Lamb shift.</p>
-</template>
-
-<template data-vd-popup="math" data-title="Mathematical Development (1928–1949)">
-  <p><strong>Clifford Algebra &amp; Spinors:</strong> $4$-component Dirac spinors transform under $\text{SL}(2, \mathbb{C})$.</p>
-  <p><strong>Feynman Path Integrals &amp; Diagrams:</strong> Perturbative expansion of $\int \mathcal{D}\phi\, e^{iS/\hbar}$ in powers of $\alpha \approx 1/137$.</p>
-</template>
-
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1932–1947)">
-  <p><strong>Positron Discovery (Anderson, 1932):</strong> A cloud chamber in a $1.5\text{ T}$ magnetic field photographed a cosmic-ray track curving opposite to an electron.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by <strong>Caltech</strong> and the <strong>Carnegie Institution of Washington</strong>.</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>Lamb Shift (Lamb &amp; Retherford, 1947):</strong> Microwave spectroscopy of a hydrogen beam revealed a $1057\text{ MHz}$ splitting between $2S_{1/2}$ and $2P_{1/2}$.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Conducted at <strong>Columbia Radiation Laboratory</strong> using wartime radar microwave equipment funded by the <strong>U.S. Signal Corps / Office of Naval Research</strong>.</p>
-  </details>
-</template>
-
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1928–1949)">
-  <ul>
-    <li><strong>P. A. M. Dirac (1928):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rspa.1928.0023" target="_blank" rel="noopener">The Quantum Theory of the Electron (Proc. R. Soc. A)</a>.</li>
-    <li><strong>R. P. Feynman (1949):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.769" target="_blank" rel="noopener">Space-Time Approach to Quantum Electrodynamics (Phys. Rev.)</a>.</li>
-  </ul>
-</template>
+</div>

@@ -6,66 +6,140 @@ group: "V. Many-Body, Fields & Frontiers"
 order: 10
 ---
 
-## Many-Body Quantum Solids (1911–1957)
+<h2>Many-Body Quantum Solids (1911&ndash;1957)</h2>
 
 <div class="ssp-question">
   <span class="ssp-question-kicker">Core Question</span>
-  How do $10^{23}$ interacting electrons and ions organize into metals, insulators, semiconductors, and zero-resistance superconductors?
-</div>
-
-<div class="vd-tl-stream">
-
-<div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1928</span>
-
-### 1. Bloch's Theorem &amp; Electronic Band Structure
-
-In a periodic crystal potential $V(\vec{r} + \vec{R}) = V(\vec{r})$, eigenstates take the Bloch form:
-
-$$\psi_{n\vec{k}}(\vec{r}) = e^{i\vec{k}\cdot\vec{r}} u_{n\vec{k}}(\vec{r}), \qquad u_{n\vec{k}}(\vec{r}+\vec{R}) = u_{n\vec{k}}(\vec{r})$$
-
-This splits allowed energies into bands separated by gaps—explaining metals, insulators, and semiconductors.
-
+  Why do $10^{23}$ interacting electrons inside periodic crystals sometimes flow effortlessly through metals, freeze completely inside diamond insulators, or condense into zero-resistance superconductors below a critical temperature?
 </div>
 
 <div class="vd-tl-node">
-<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1957</span>
+<button type="button" class="vd-tl-year">1911</button>
 
-### 2. BCS Theory of Superconductivity
+<h3>Cryogenic Zero Resistance, Meissner Flux Expulsion, and London Screening</h3>
 
-Phonon-mediated attraction binds electrons near the Fermi surface into spin-singlet **Cooper pairs** $(\vec{k}\uparrow, -\vec{k}\downarrow)$, opening an energy gap $\Delta(T)$ and condensing into a macroscopic phase-coherent state with zero DC resistance and Meissner flux expulsion.
+Cooling ultra-pure mercury down to $4.2\text{ K}$ with freshly liquefied helium in Leiden, Heike Kamerlingh Onnes watched electrical resistance plunge suddenly to zero below $4.19\text{ K}$. Two decades later in 1933, Walther Meissner and Robert Ochsenfeld proved a superconductor is not merely an ideal conductor ($\vec{E} = 0$, which would trap existing magnetic fields): cooling a cylinder inside a steady applied magnetic field actively expels $\vec{B}$ out of the bulk interior.
 
+Modeling the superfluid of charge density $n_s e$ obeying acceleration $\frac{d\vec{J}_s}{dt} = \frac{n_s e^2}{m}\vec{E}$, Fritz and Heinz London applied Faraday's law $\vec{\nabla}\times\vec{E} = -\partial_t\vec{B}$ to require the stronger canonical zero-momentum gauge condition $\vec{\nabla}\times\vec{J}_s = -\frac{n_s e^2}{m}\vec{B}$. Taking the curl of Ampère's magnetostatic law $\vec{\nabla}\times\vec{B} = \mu_0\vec{J}_s$ and using $\vec{\nabla}\times(\vec{\nabla}\times\vec{B}) = -\nabla^2\vec{B}$ (with $\vec{\nabla}\cdot\vec{B} = 0$) derives magnetic screening across penetration depth $\lambda_L = \sqrt{m / (\mu_0 n_s e^2)}$:
+
+<div class="ssp-formula">$$\nabla^2\vec{B} = \frac{1}{\lambda_L^2}\vec{B} \implies B(x) = B_0 e^{-x/\lambda_L}$$</div>
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Papers</span>
+  <a href="https://doi.org/10.1098/rspa.1935.0048" target="_blank" rel="noopener">F. &amp; H. London (1935) &mdash; Electromagnetic Equations of the Supraconductor</a> &middot; <a href="https://doi.org/10.1007/BF01504252" target="_blank" rel="noopener">Meissner &amp; Ochsenfeld (1933)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1911&ndash;1935 &middot; Superconductivity, Meissner Effect &amp; London Equations">
+  <p><img class="vd-hist-avatar" src="/images/researchers/onnes.jpg" alt="Kamerlingh Onnes" style="vertical-align:middle;margin-right:6px;" /><img class="vd-hist-avatar" src="/images/researchers/meissner.jpg" alt="Walther Meissner" style="vertical-align:middle;margin-right:6px;" /><img class="vd-hist-avatar" src="/images/researchers/london.jpg" alt="Fritz London" style="vertical-align:middle;margin-right:8px;" />Kamerlingh Onnes won the cryogenic race to liquefy helium in 1908 and discovered superconductivity in 1911; Meissner &amp; Ochsenfeld (1933) proved thermodynamic diamagnetism, and the London brothers wrote its phenomenological field equations in Oxford in 1935.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Papers:</strong> F. &amp; H. London (1935, <em>Proc. R. Soc. A</em>) &amp; Meissner–Ochsenfeld (1933)
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1098/rspa.1935.0048" target="_blank" rel="noopener">London (1935) &#8599;</a>
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1007/BF01504252" target="_blank" rel="noopener">Meissner (1933) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Cascade glass Dewar vessels liquefying hydrogen and helium via Joule–Thomson throttling at Leiden ($4.2\text{ K}$) and later Berlin's PTR cryogenics division—funded by Dutch national science ministries and Imperial German industrial refrigeration grants.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Vector curl identities ($\vec{\nabla}\times(\vec{\nabla}\times\vec{B}) = -\nabla^2\vec{B}$), exponentially decaying Helmholtz PDE solutions, and gauge-rigid macroscopic wavefunctions.
+
+  </div>
+</div>
 </div>
 
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1928</button>
+
+<h3>Bloch's Theorem Explains Metals, Insulators, and Semiconductors</h3>
+
+Paul Drude's classical free-electron gas (1900) explained Ohm's law empirically yet failed catastrophically on electron heat capacity (missing 99% of classical $\frac{3}{2}k_B$ kinetic heat) and could not explain why silver conducts, diamond insulates, or pure bismuth shows positive Hall carriers. Treating valence electrons quantum-mechanically inside a periodic crystal lattice potential $V(\vec{r} + \vec{R}) = V(\vec{r})$ invariance forces lattice translation operators $T_{\vec{R}}\psi(\vec{r}) = \psi(\vec{r} + \vec{R})$ to commute with the Hamiltonian ($[T_{\vec{R}}, \hat{H}] = 0$) and among themselves.
+
+Simultaneous normalized eigenstates therefore satisfy $T_{\vec{R}}\psi(\vec{r}) = c(\vec{R})\psi(\vec{r})$ with $|c(\vec{R})|^2 = 1$. Sequential translations require $c(\vec{R}_1 + \vec{R}_2) = c(\vec{R}_1)c(\vec{R}_2)$, uniquely restricting the multiplier to a pure Bloch phase $c(\vec{R}) = e^{i\vec{k}\cdot\vec{R}}$. Defining $u_{n\vec{k}}(\vec{r}) = e^{-i\vec{k}\cdot\vec{r}}\psi_{n\vec{k}}(\vec{r})$ shows $u_{n\vec{k}}(\vec{r}+\vec{R}) = u_{n\vec{k}}(\vec{r})$, proving Bloch's theorem:
+
+<div class="ssp-formula">$$\psi_{n\vec{k}}(\vec{r}) = e^{i\vec{k}\cdot\vec{r}}\,u_{n\vec{k}}(\vec{r}), \qquad u_{n\vec{k}}(\vec{r}+\vec{R}) = u_{n\vec{k}}(\vec{r})$$</div>
+
+Bragg scattering from crystal lattice planes splits electron energies into continuous bands separated by forbidden energy gaps $E_g$: filled bands under Pauli exclusion carry zero net current (insulators), partially filled bands form metals, and narrow-gap bands yielded the silicon transistor (Bell Labs, 1947).
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1007/BF01339455" target="_blank" rel="noopener">Felix Bloch (1928) &mdash; &Uuml;ber die Quantenmechanik der Elektronen in Kristallgittern (Z. Phys.)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1928 &middot; Electronic Band Theory &amp; Crystal Diffraction">
+  <p><img class="vd-hist-avatar" src="/images/researchers/drude.jpg" alt="Paul Drude" style="vertical-align:middle;margin-right:6px;" /><img class="vd-hist-avatar" src="/images/researchers/bragg.jpg" alt="Lawrence Bragg" style="vertical-align:middle;margin-right:8px;" />Combining Max von Laue and W. H. &amp; W. L. Bragg's X-ray crystal geometry with Fermi–Dirac statistics, Felix Bloch showed electrons glide freely past perfectly periodic crystal ions without scattering until disturbed by phonons or defects.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Felix Bloch (1928), <em>Zeitschrift für Physik</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1007/BF01339455" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Single-crystal X-ray Bragg goniometry mapped lattice spacing ($a \sim 0.3\text{ nm}$), while AT&amp;T Bell Laboratories invested millions post-WWII into zone-refined germanium and silicon crystals to produce the 1947 point-contact transistor.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Abelian lattice translation group characters $c(\vec{R}) = e^{i\vec{k}\cdot\vec{R}}$, reciprocal Brillouin zone Fourier series, and degenerate perturbation splitting at zone edges.
+
+  </div>
+</div>
 </div>
 
-<template data-vd-popup="history" data-title="Historical Development (1911–1957)">
-  <p><strong>Heike Kamerlingh Onnes (1911):</strong> Discovered zero resistance in mercury at $4.2\text{ K}$.</p>
-  <p><strong>Felix Bloch (1928):</strong> Solved the Schrödinger equation in periodic lattices.</p>
-  <p><strong>Bardeen, Cooper &amp; Schrieffer (1957):</strong> Explained conventional superconductivity microscopically.</p>
-</template>
+<div class="vd-tl-node">
+<button type="button" class="vd-tl-year">1957</button>
 
-<template data-vd-popup="math" data-title="Mathematical Development (1911–1957)">
-  <p><strong>Reciprocal Lattice &amp; Fourier Series:</strong> Periodic potentials expand in reciprocal lattice vectors $\vec{G}$.</p>
-  <p><strong>Bogoliubov–Valatin Transformation:</strong> Canonical transformation mixing electron creation $c^\dagger_{\vec{k}\uparrow}$ and hole annihilation $c_{-\vec{k}\downarrow}$ operators.</p>
-</template>
+<h3>BCS Theory: Lattice Phonons Bind Cooper Pairs</h3>
 
-<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1911–1947)">
-  <p><strong>Liquefaction of Helium (Leiden, 1908–1911):</strong> Onnes' cryogenic cascade liquefied helium at $4.2\text{ K}$, revealing mercury's sudden resistance drop to zero.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by the <strong>Dutch Government</strong> and <strong>Leiden University</strong> cryogenic laboratory endowments.</p>
-  </details>
-  <p style="margin-top:0.85rem;"><strong>First Transistor (Bell Labs, 1947):</strong> Bardeen &amp; Brattain pressed gold contacts onto a germanium crystal, amplifying electrical signals.</p>
-  <details class="vd-funding-toggle">
-    <summary>Cost &amp; Funding Source</summary>
-    <p>Funded by <strong>AT&amp;T Bell Telephone Laboratories</strong> R&amp;D budget.</p>
-  </details>
-</template>
+For forty-six years superconductivity resisted microscopic theory. The decisive experimental clue arrived in 1950: separating pure isotopes of mercury showed critical temperature scales inversely with square-root ionic mass, $T_c \propto M^{-1/2}$—proving lattice vibrations (phonons) drive superconducting condensation. John Bardeen, Leon Cooper, and J. Robert Schrieffer proved that an electron passing through the positive crystal lattice attracts slow ions inward, creating a fleeting polarization wake that attracts a second electron of opposite momentum and spin $(\vec{k}\uparrow, -\vec{k}\downarrow)$.
 
-<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1911–1957)">
-  <ul>
-    <li><strong>Felix Bloch (1928):</strong> <em>Über die Quantenmechanik der Elektronen in Kristallgittern (Z. Phys.)</em>.</li>
-    <li><strong>J. Bardeen, L. N. Cooper &amp; J. R. Schrieffer (1957):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175" target="_blank" rel="noopener">Theory of Superconductivity (Phys. Rev.)</a>.</li>
-  </ul>
-</template>
+Cooper showed even an arbitrarily tiny attraction $-V$ above an inert Fermi sea binds pairs with binding energy $\Delta$. Solving the self-consistent BCS variational gap equation over phonon frequency cutoff $\hbar\omega_D$ with Fermi-level density of states $N(0)$ produces non-perturbative exponential scaling impossible to reach from any finite-order Feynman diagram:
+
+<div class="ssp-formula">$$\Delta \approx 2\hbar\omega_D \exp\!\left(-\frac{1}{N(0)V}\right)$$</div>
+
+A macroscopic number of overlapping spin-singlet pairs condense coherently into one single quantum ground state protected by energy gap $2\Delta$, preventing single-electron scattering and locking flux lines out of the bulk interior.
+
+<p class="vd-paper-focus">
+  <span class="vd-paper-focus-label">Primary Paper</span>
+  <a href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener">J. Bardeen, L. N. Cooper &amp; J. R. Schrieffer (1957) &mdash; Theory of Superconductivity (Physical Review)</a>
+</p>
+
+<div class="vd-node-extra" hidden data-title="1957 &middot; BCS Microscopic Superconductivity">
+  <p><img class="vd-hist-avatar" src="/images/researchers/bardeen.jpg" alt="John Bardeen" style="vertical-align:middle;margin-right:8px;" />Moving to Illinois after co-inventing the transistor, John Bardeen teamed with field-theorist Leon Cooper and PhD student J. R. Schrieffer to construct the coherent paired many-body wavefunction that finally explained Onnes' 1911 discovery.</p>
+
+  <div class="vd-paper-box">
+    <strong>Primary Paper:</strong> Bardeen, Cooper &amp; Schrieffer (1957), <em>Physical Review</em>
+    <div class="vd-paper-box-actions">
+      <a class="vd-paper-action-btn" href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener">Open Paper (DOI) &#8599;</a>
+    </div>
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Experimental Tech, Economy &amp; Funding</h5>
+
+    Enriched mercury isotopes ($^{198}\text{Hg}$–$^{204}\text{Hg}$) purified via electromagnetic Calutron separators built originally during Oak Ridge wartime isotope programs, combined with infrared transmission confirming the $3.5\,k_B T_c$ superconducting gap. Supported by the University of Illinois and U.S. Office of Ordnance Research.
+
+  </div>
+
+  <div class="vd-ctx-subblock">
+    <h5>Mathematical Development &amp; Tools</h5>
+
+    Second-quantized coherent pair product states $\prod_{\vec{k}}(u_{\vec{k}} + v_{\vec{k}}c^\dagger_{\vec{k}\uparrow}c^\dagger_{-\vec{k}\downarrow})|0\rangle$ and Bogoliubov–Valatin canonical quasiparticle diagonalization.
+
+  </div>
+</div>
+</div>
