@@ -64,6 +64,17 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
                 });
             };
 
+            window.realignCurrentHash = function() {
+                var raw = window.location.hash ? window.location.hash.replace('#', '') : '';
+                if (!raw) return;
+                var map = window.LEGACY_SECTION_MAP || {};
+                var id = map[raw] || raw;
+                var el = document.getElementById(id);
+                if (el && (el.classList.contains('vd-unified-era') || el.classList.contains('vd-tl-node'))) {
+                    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+                }
+            };
+
             window.typesetActivePhysicsView = function() {
                 var tabs = document.getElementsByClassName('tab-content');
                 var activeTab = null;
@@ -94,7 +105,9 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
                     }
                     window.typesetPhysicsMath(activeSub);
                 } else {
-                    window.typesetPhysicsMath(activeTab);
+                    window.typesetPhysicsMath(activeTab).then(function() {
+                        window.realignCurrentHash();
+                    });
                 }
             };
 
@@ -194,7 +207,7 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
 
             <section id="physics-path" class="tab-content" style="display: block;">
             <div class="vd-unified-layout">
-                <nav class="school-sidebar vd-timeline-drawer" aria-label="Timeline Jump">
+                <nav class="vd-timeline-drawer" aria-label="Timeline Jump">
                     <div class="vd-drawer-head">
                         <span>Timeline Jump</span>
                         <button type="button" class="vd-drawer-close" onclick="closePhysicsTopicsDrawer()" aria-label="Close timeline">&times;</button>
@@ -405,7 +418,7 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
                 activateTabByName(mapped);
             } else if (targetEl.classList.contains('vd-unified-era') || targetEl.classList.contains('vd-tl-node')) {
                 activateTabByName('physics-path');
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
             } else if (targetEl.classList.contains('school-note-section')) {
                 var parentTab = targetEl.closest('.tab-content');
                 if (parentTab) {
@@ -420,6 +433,9 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
             var el = document.getElementById(sectionId);
             if (el) {
                 el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (window.syncPhysicsSidebarHighlight) {
+                    window.syncPhysicsSidebarHighlight(sectionId);
+                }
                 if (history.replaceState) {
                     history.replaceState(null, '', '#' + sectionId);
                 }
@@ -427,7 +443,7 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
         }
 
         window.syncPhysicsSidebarHighlight = function(sectionId) {
-            var links = document.querySelectorAll('.school-sidebar li a');
+            var links = document.querySelectorAll('.school-sidebar li a, .vd-timeline-drawer li a');
             for (var i = 0; i < links.length; i++) {
                 var attr = links[i].getAttribute('onclick') || '';
                 var isMatch = attr.indexOf("'" + sectionId + "'") !== -1;
@@ -468,7 +484,7 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
         window.addEventListener('hashchange', handleHashRouting);
 
         window.closePhysicsTopicsDrawer = function() {
-            var sidebars = document.querySelectorAll('.school-sidebar.is-drawer-open');
+            var sidebars = document.querySelectorAll('.school-sidebar.is-drawer-open, .vd-timeline-drawer.is-drawer-open');
             for (var i = 0; i < sidebars.length; i++) {
                 sidebars[i].classList.remove('is-drawer-open');
             }
@@ -487,7 +503,7 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
                 }
             }
             if (!activeTab) return;
-            var sidebar = activeTab.querySelector('.school-sidebar');
+            var sidebar = activeTab.querySelector('.vd-timeline-drawer, .school-sidebar');
             if (!sidebar) return;
 
             var willOpen = !sidebar.classList.contains('is-drawer-open');
@@ -622,4 +638,25 @@ const journeyEntries = (renderedByTab.get('journey') ?? []).filter((item) => !it
             if (e.key === 'Escape') window.closeVdHelpPopup();
         });
         </script>
+
+        <style is:global>
+            .vd-timeline-drawer {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                width: 290px !important;
+                max-width: 85vw !important;
+                height: 100vh !important;
+                max-height: 100vh !important;
+                z-index: 120 !important;
+                transform: translateX(-106%) !important;
+            }
+            .vd-timeline-drawer.is-drawer-open {
+                transform: translateX(0) !important;
+            }
+            .vd-unified-era, .vd-tl-node {
+                scroll-margin-top: 96px;
+            }
+        </style>
 </ScienceLayout>
