@@ -1,115 +1,83 @@
 ---
-title: "Photons, Nuclei & Matter Waves"
+title: "Birth of Quantum Physics"
 tab: "journey"
 sectionId: "journey-quantum-birth"
-group: "IV. Relativity & Quantum Mechanics"
+group: "IV. The Quantum Revolution"
 order: 8
 ---
-import SspConcept from '../../../components/SspConcept.astro';
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Photons, Atomic Nuclei &amp; Matter Waves
+## Birth of Quantum Physics (1900–1924)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Why does a glowing oven shift from red to white without pouring out infinite ultraviolet radiation—and why do excited atoms emit razor-sharp colored lines instead of a smooth rainbow?
+  <span class="ssp-question-kicker">Core Question</span>
+  Why did classical equipartition predict infinite ultraviolet radiation from a hot oven, and why do electrons also diffract like waves?
 </div>
 
-<ResearchMilestone
-  year="1901"
-  researcher="Max Planck"
-  photo="/images/researchers/planck.jpg"
-  paperTitle="Ueber das Gesetz der Energieverteilung im Normalspectrum"
-  paperUrl="https://doi.org/10.1002/andp.19013090310"
-  knownBefore="Classical equipartition assigned k_B T to infinitely many short-wavelength cavity modes, predicting diverging ultraviolet glow."
-  breakthrough="Restricting cavity wall oscillators to exchange radiant energy only in integer packets E = nhν suppressed high-frequency modes exponentially and matched blackbody measurements cleanly."
-/>
+<div class="vd-tl-stream">
 
-<ResearchMilestone
-  year="1905"
-  researcher="Albert Einstein"
-  photo="/images/researchers/einstein.png"
-  paperTitle="Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt"
-  paperUrl="https://doi.org/10.1002/andp.19053220607"
-  knownBefore="Maxwell's wave theory predicted intense red light should eject electrons from metal surfaces just as readily as dim ultraviolet light."
-  breakthrough="Einstein proposed electromagnetic radiation itself consists of localized energy quanta (photons) of energy hν, explaining the frequency threshold for photoemission."
-/>
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1900</span>
 
-<ResearchMilestone
-  year="1911"
-  researcher="Ernest Rutherford"
-  photo="/images/researchers/rutherford.jpg"
-  paperTitle="The Scattering of α and β Particles by Matter and the Structure of the Atom"
-  paperUrl="https://doi.org/10.1080/14786440508637080"
-  knownBefore="Atoms were pictured as diffuse positively charged spheres with embedded electrons (the plum-pudding model)."
-  breakthrough="Wide-angle deflection of alpha particles off gold foil proved nearly all atomic mass and positive charge sit inside a tiny nucleus (~10⁻¹⁵ m)."
-/>
+### 1. Planck's Energy Quanta &amp; Blackbody Radiation
 
-<ResearchMilestone
-  year="1913"
-  researcher="Niels Bohr"
-  photo="/images/researchers/bohr.jpg"
-  paperTitle="On the Constitution of Atoms and Molecules"
-  paperUrl="https://doi.org/10.1080/14786441308634955"
-  knownBefore="Classical electrodynamics predicted an orbiting nuclear electron would spiral into the nucleus and radiate away its energy in ~10⁻¹¹ s."
-  breakthrough="Quantizing electron orbital angular momentum to L = nℏ reproduced hydrogen's discrete spectral lines and atomic radius from fundamental constants."
-/>
+Classical Rayleigh–Jeans theory predicted $u(\nu, T) \propto \nu^2 k_B T \to \infty$ at high frequency. **Max Planck** discretized oscillator energies as $E_n = n h\nu$, yielding the exact spectral density:
 
-<ResearchMilestone
-  year="1924"
-  researcher="Louis de Broglie"
-  photo="/images/researchers/broglie.jpg"
-  paperTitle="Recherches sur la théorie des quanta"
-  paperUrl="https://doi.org/10.1051/anphys/192510030022"
-  knownBefore="Photons showed particle momentum p = h/λ, while electrons were treated exclusively as point particles with no explanation for Bohr's integer orbits."
-  breakthrough="De Broglie proposed every massive particle carries matter wavelength λ = h/p so stationary Bohr orbits correspond to integer standing waves 2πr = nλ—confirmed by Davisson–Germer nickel diffraction (1927)."
-/>
-
----
-
-### Quantized Light &amp; the Photoelectric Threshold
-
-Bright light increases photon count without increasing single-photon energy. Only radiation exceeding cutoff work function $\phi$ ejects bound electrons cleanly, giving maximum kinetic energy:
-
-$$
-\boxed{K_{\max} = h\nu - \phi}, \qquad h \approx 6.626 \times 10^{-34}\text{ J}\cdot\text{s}
-$$
-
-Each photon delivers quantum energy $h\nu$ and linear momentum $p = h/\lambda = \hbar k$ in an instantaneous single interaction.
-
----
-
-### Nuclear Atoms &amp; Stationary Spectra
-
-Scattering experiments confined atomic positive charge inside a femtometer core, where classical radiation damping failed immediately. Quantizing circular angular momentum via $m v r = n\hbar$ ($n = 1, 2, 3, \dots$) restricted hydrogen electrons to discrete energy rungs:
-
-$$
-E_n = -\frac{13.6\text{ eV}}{n^2}, \qquad h\nu = E_i - E_f
-$$
-
----
-
-### Matter Waves &amp; Crystal Diffraction
-
-<SspConcept
-  diagram="/diagrams/ssp/bragg-law.svg"
-  caption="Glancing-angle wave reflection off atomic crystal planes—used by Davisson and Germer in 1927 to prove electrons diffract exactly like waves."
->
-
-Assigning every moving mass $m$ with momentum $p$ an associated matter wavelength:
-
-$$
-\boxed{\lambda = \frac{h}{p}}
-$$
-
-explained quantization naturally as wave closure around circular paths ($2\pi r = n\lambda$). When Clinton Davisson and Lester Germer directed $54\text{ eV}$ electrons onto single-crystal nickel in 1927, the electron de Broglie wavelength $\lambda \approx 1.67\text{ Å}$ matched crystal lattice plane spacings and produced crisp Bragg interference maxima.
-
-</SspConcept>
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Bohr quantization and standing wave counting captured hydrogen's energy levels, yet broke down for multi-electron atoms, covalent bonds, and tunneling barriers because physics still lacked a true dynamical wave equation for matter waves.
+$$u(\nu, T) = \frac{8\pi h\nu^3}{c^3} \frac{1}{e^{h\nu / k_B T} - 1}$$
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1905</span>
+
+### 2. Photoelectric Effect &amp; Light Quanta
+
+Light of frequency $\nu$ ejects electrons only above a threshold $\nu_0$, with maximum kinetic energy independent of intensity:
+
+$$K_{\max} = h\nu - \phi$$
+
+**Albert Einstein** proved light itself carries discrete quanta (photons) of energy $E = h\nu$.
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1913</span>
+
+### 3. Bohr's Quantized Atom &amp; de Broglie Matter Waves
+
+Quantizing angular momentum $L = n\hbar$ explained hydrogen's discrete Balmer lines ($E_n = -13.6\text{ eV}/n^2$). In 1924, **Louis de Broglie** unified wave–particle duality by assigning wavelength $\lambda = h/p$ to matter, confirmed in 1927 by **Davisson–Germer** electron diffraction off nickel crystals.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1900–1927)">
+  <p><strong>Max Planck (1900):</strong> Introduced $h = 6.626 \times 10^{-34}\ \text{J}\cdot\text{s}$ to fit precision PTR blackbody curves.</p>
+  <p><strong>Albert Einstein (1905):</strong> Proposed light quanta to explain the photoelectric effect.</p>
+  <p><strong>Niels Bohr (1913) &amp; Louis de Broglie (1924):</strong> Quantized atomic orbits and proposed matter waves $\lambda = h/p$.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1900–1927)">
+  <p><strong>Geometric Series in Statistical Sum:</strong> Replacing $\int E e^{-\beta E} dE$ with $\sum_{n=0}^\infty n h\nu\,e^{-\beta n h\nu}$ cures the UV divergence.</p>
+  <p><strong>Bragg Diffraction Condition:</strong> $2d\sin\theta = n\lambda$ applied to electrons with $\lambda = h/\sqrt{2m_e eV}$.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1900–1927)">
+  <p><strong>PTR Blackbody Cavities (Lummer–Pringsheim, 1899):</strong> Electrically heated porcelain/platinum hohlraums measured from $1\text{ to }50\ \mu\text{m}$ with bolometers.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by the <strong>Physikalisch-Technische Reichsanstalt (PTR)</strong> in Berlin—backed by the German imperial government and industrialist Werner von Siemens to standardize electric lighting.</p>
+  </details>
+  <p style="margin-top:0.85rem;"><strong>Davisson–Germer Experiment (1927):</strong> A $54\text{ V}$ electron gun scattered off a single-crystal nickel target in vacuum, peaking at $50^\circ$.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by <strong>Bell Telephone Laboratories (AT&amp;T)</strong> as part of vacuum-tube cathode research.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1900–1927)">
+  <ul>
+    <li><strong>Max Planck (1901):</strong> <em>Über das Gesetz der Energieverteilung im Normalspectrum (Annalen der Physik)</em> — Planck's law.</li>
+    <li><strong>Albert Einstein (1905):</strong> <em>Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt</em> — photoelectric effect.</li>
+    <li><strong>C. Davisson &amp; L. H. Germer (1927):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.30.705" target="_blank" rel="noopener">Diffraction of Electrons by a Crystal of Nickel (Phys. Rev.)</a>.</li>
+  </ul>
+</template>

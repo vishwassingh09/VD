@@ -2,59 +2,84 @@
 title: "Optics & the Wave Puzzle"
 tab: "journey"
 sectionId: "journey-optics"
-group: "II. Light & Electromagnetism"
+group: "II. Light, Electricity & Magnetism"
 order: 3
 ---
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Rays, Interference &amp; the Riddle of Light
+## Optics &amp; the Wave Puzzle (1678–1818)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Light throws crisp straight shadows like speeding particles, yet can two separate beams of light overlap on a screen and cancel each other into darkness?
+  <span class="ssp-question-kicker">Core Question</span>
+  Does light travel as a stream of Newtonian corpuscles, or as a wave obeying superposition and interference?
 </div>
 
-<ResearchMilestone
-  year="1804"
-  researcher="Thomas Young"
-  photo="/images/researchers/young.jpg"
-  paperTitle="The Bakerian Lecture: Experiments and Calculations Relative to Physical Optics"
-  paperUrl="https://doi.org/10.1098/rstl.1804.0001"
-  knownBefore="Following Newton's Opticks, most physicists modeled light beams as tiny corpuscular bullets because shadows looked sharp."
-  breakthrough="Sending coherent sunlight through two narrow slits produced alternating bright and dark interference fringes—proving light propagates as waves capable of destructive cancellation."
-/>
+<div class="vd-tl-stream">
 
----
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1678</span>
 
-### Geometrical Rays
+### 1. Huygens' Wavefront Principle
 
-When wavelength ($\lambda \approx 400\text{–}700\text{ nm}$) is far smaller than lenses or apertures, wave fronts collapse onto optical rays obeying Fermat's Principle of Least Time. Extremizing optical path length yields reflection ($\theta_i = \theta_r$), Snell's refraction law ($n_1\sin\theta_1 = n_2\sin\theta_2$ with refractive index $n = c/v$), and focal relations for thin lenses of index $n$ and radii $R_1, R_2$:
+Every point on a primary wavefront acts as a source of secondary spherical wavelets propagating at speed $v$. The new wavefront is the envelope tangent to all secondary wavelets, yielding Snell's law of refraction:
 
-$$
-\frac{1}{f} = \frac{1}{v} - \frac{1}{u}, \qquad \frac{1}{f} = (n - 1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)
-$$
+$$\frac{\sin\theta_1}{\sin\theta_2} = \frac{v_1}{v_2} = \frac{n_2}{n_1}$$
 
----
-
-### Double-Slit Interference &amp; Transverse Waves
-
-Two coherent sources separated by slit spacing $d$ reaching a distant screen ($D \gg d$) at angle $\theta$ differ in travel distance by path difference $\Delta x = d\sin\theta \approx dy/D$, corresponding to phase shift $\Delta\phi = \frac{2\pi}{\lambda}d\sin\theta$. Adding equal-amplitude waves shifts screen intensity as:
-
-$$
-\boxed{I(\theta) = 4I_0\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)}
-$$
-
-Constructive maxima appear when $\Delta x = m\lambda$ ($y_{\text{bright}} = m\lambda D/d$), while destructive dark bands appear when $\Delta x = (m + \frac{1}{2})\lambda$. Passing light through polarizing crystals obeys Malus's law ($I = I_0\cos^2\theta$), demonstrating that light oscillates transversely perpendicular to its direction of travel.
-
-<div class="ssp-example">
-  <span class="ssp-example-title">Example — Fringe Spacing Measurement</span>
-  Monochromatic red light ($\lambda = 650\text{ nm}$) illuminating slits $d = 0.25\text{ mm}$ apart casts bright fringes onto a screen $D = 1.5\text{ m}$ away separated by $\Delta y = \frac{\lambda D}{d} = \frac{(6.5\times 10^{-7})(1.5)}{2.5\times 10^{-4}} = 3.9\text{ mm}$.
-</div>
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Interference proves light behaves as a transverse wave, yet mechanical sound requires air and ocean waves require water—leaving unanswered what medium supports starlight across empty space and what physical entity oscillates inside a light beam.
+Unlike Newton's corpuscular model (which required light to speed up in denser media), Huygens' wave model predicted light slows down in glass ($v_2 < v_1$).
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1801</span>
+
+### 2. Double-Slit Interference &amp; Superposition
+
+For two coherent monochromatic beams of wavelength $\lambda$ emerging from slits separated by $d$ onto a screen at distance $D \gg d$, the path difference at position $y$ is $\Delta = d\sin\theta \approx \frac{yd}{D}$. Constructive interference occurs when:
+
+$$\Delta = m\lambda \implies y_m = \frac{m\lambda D}{d} \qquad (m = 0, \pm 1, \pm 2, \dots)$$
+
+Superposition of amplitudes $E = E_1 + E_2$ produces alternating bright and dark fringes—impossible for classical particles.
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1818</span>
+
+### 3. Fresnel Diffraction &amp; Transverse Polarization
+
+Fresnel combined Huygens' wavelets with Young's interference principle to compute diffraction integrals. When Arago tested Fresnel's prediction for a circular obstacle, a bright spot (the Arago–Poisson spot) appeared at the exact center of the shadow, confirming wave diffraction.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1678–1818)">
+  <p><strong>Christiaan Huygens (1678/1690):</strong> Proposed longitudinal light waves in an all-pervading aether (<a href="https://archive.org/details/traitdelalumie00huyg" target="_blank" rel="noopener">Traité de la Lumière</a>).</p>
+  <p><strong>Thomas Young (1801–1804):</strong> Demonstrated two-slit interference, overturning a century of Newtonian corpuscular orthodoxy.</p>
+  <p><strong>Augustin-Jean Fresnel (1818):</strong> Unified diffraction mathematically and showed light waves are transverse to explain polarization.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1678–1818)">
+  <p><strong>Wave Superposition &amp; Phasors:</strong> Adding harmonic waves $E_1\cos(\omega t) + E_2\cos(\omega t + \phi)$ gives intensity $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi$.</p>
+  <p><strong>Fresnel Integrals:</strong> $\int_0^u \cos(\frac{\pi}{2}t^2)\,dt$ and $\int_0^u \sin(\frac{\pi}{2}t^2)\,dt$ govern near-field diffraction patterns.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1678–1818)">
+  <p><strong>Young's Double-Slit (1801):</strong> Sunlight passed through a pinhole and split by a $0.2\text{ mm}$ paper card onto a screen, revealing colored interference fringes.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Tabletop apparatus costing pennies, funded by Young's private medical practice and his professorship at the <strong>Royal Institution</strong> (London).</p>
+  </details>
+  <p style="margin-top:0.85rem;"><strong>Arago–Poisson Spot (1818):</strong> François Arago illuminated a $2\text{ mm}$ metallic disc with a point source and observed the predicted central bright spot.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Conducted for the <strong>French Académie des Sciences</strong> 1818 prize competition on diffraction.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1678–1818)">
+  <ul>
+    <li><strong>Christiaan Huygens (1690):</strong> <a href="https://archive.org/details/traitdelalumie00huyg" target="_blank" rel="noopener">Traité de la Lumière</a> — Huygens' principle &amp; refraction.</li>
+    <li><strong>Thomas Young (1804):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1804.0001" target="_blank" rel="noopener">Experiments and Calculations relative to Physical Optics (Phil. Trans. R. Soc.)</a> — interference fringes.</li>
+    <li><strong>Augustin-Jean Fresnel (1818):</strong> <em>Mémoire sur la diffraction de la lumière</em> (Académie des Sciences Prize Memoir) — wave diffraction &amp; Arago spot.</li>
+  </ul>
+</template>

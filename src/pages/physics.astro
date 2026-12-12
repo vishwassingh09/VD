@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ScienceLayout from '../components/ScienceLayout.astro';
 
-const ACTIVE_TABS = new Set(['introduction', 'journey', 'notes', 'exercises']);
+const ACTIVE_TABS = new Set(['journey', 'notes', 'exercises']);
 
 const allEntries = (await getCollection('physics'))
   .filter((entry) => ACTIVE_TABS.has(entry.data.tab))
@@ -49,8 +49,6 @@ const tabbedSections = [
   { tabKey: 'notes', domId: 'msc-notes' },
   { tabKey: 'exercises', domId: 'exercises' },
 ] as const;
-
-const introEntries = renderedByTab.get('introduction') ?? [];
 ---
 <ScienceLayout title="Physics" activeScience="physics" includeMathJax={false} description="From Galileo and Newton's Laws to String Theory: an unbroken experiment-to-theory Physics Path with primary paper links, MSc Notes, and Exercises.">
     <Fragment slot="head">
@@ -149,15 +147,14 @@ const introEntries = renderedByTab.get('introduction') ?? [];
 
     <div class="vd-physics-shell">
         <div class="tab-box">
-            <button class="tab-btn active" data-i18n="physIntro" onclick="openTab(event, 'introduction')">Introduction</button>
-            <button class="tab-btn" data-i18n="physPath" onclick="openTab(event, 'physics-path')">Physics Path</button>
+            <button class="tab-btn active" data-i18n="physPath" onclick="openTab(event, 'physics-path')">Physics</button>
             <button class="tab-btn" data-i18n="physMscNotes" onclick="openTab(event, 'msc-notes')">MSc Notes</button>
             <button class="tab-btn" data-i18n="physExercises" onclick="openTab(event, 'exercises')">Exercises</button>
             <div class="vd-physics-tab-actions">
                 <button
                     type="button"
                     id="vd-physics-topics-btn"
-                    class="vd-topics-drawer-btn is-hidden"
+                    class="vd-topics-drawer-btn"
                     onclick="togglePhysicsTopicsDrawer()"
                     aria-label="Open topics menu"
                 >&#9776; Topics</button>
@@ -172,15 +169,11 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             </div>
         </div>
 
-        <section id="introduction" class="tab-content" style="display: block;">
-                {introEntries.map(({ Content }) => <Content />)}
-            </section>
-
             {tabbedSections.map(({ tabKey, domId }) => {
                 const { intro, groups } = buildSidebar(tabKey);
                 const entries = renderedByTab.get(tabKey) ?? [];
                 return (
-                    <section id={domId} class="tab-content">
+                    <section id={domId} class="tab-content" style={domId === 'physics-path' ? 'display: block;' : undefined}>
                         <div class="school-layout-container">
                             <nav class="school-sidebar" aria-label="Section Topics">
                                 <div class="vd-drawer-head">
@@ -463,5 +456,47 @@ const introEntries = renderedByTab.get('introduction') ?? [];
             }
         }
 
+        </script>
+
+        <div id="vd-float-help-dock" class="vd-float-help-dock" aria-label="Section reference tools">
+            <button type="button" class="vd-float-help-btn" title="Historical Development" onclick="openVdSectionPopup('history', 'Historical Development')">H</button>
+            <button type="button" class="vd-float-help-btn is-math" title="Mathematical Development" onclick="openVdSectionPopup('math', 'Mathematical Development')">&sum;</button>
+            <button type="button" class="vd-float-help-btn is-exp" title="Experimental Tech, Cost &amp; Funding" onclick="openVdSectionPopup('experiment', 'Experimental Discovery & Apparatus')">E</button>
+            <button type="button" class="vd-float-help-btn is-papers" title="Primary Research Papers" onclick="openVdSectionPopup('papers', 'Primary Papers & Treatises')">P</button>
+        </div>
+
+        <div id="vd-help-modal" class="vd-help-modal" hidden onclick="if (event.target === this) closeVdHelpPopup();">
+            <div class="vd-help-card" role="dialog" aria-modal="true" aria-labelledby="vd-help-title">
+                <div class="vd-help-head">
+                    <h4 id="vd-help-title">Reference</h4>
+                    <button type="button" class="vd-help-close" onclick="closeVdHelpPopup()" aria-label="Close">&times;</button>
+                </div>
+                <div id="vd-help-body" class="vd-help-body"></div>
+            </div>
+        </div>
+
+        <script is:inline>
+        function openVdSectionPopup(kind, defaultTitle) {
+            var activeSec = document.querySelector('#physics-path .school-note-section.active-school-section');
+            if (!activeSec) return;
+            var tpl = activeSec.querySelector('template[data-vd-popup="' + kind + '"]');
+            var modal = document.getElementById('vd-help-modal');
+            var titleEl = document.getElementById('vd-help-title');
+            var bodyEl = document.getElementById('vd-help-body');
+            if (!modal || !titleEl || !bodyEl || !tpl) return;
+            titleEl.textContent = tpl.getAttribute('data-title') || defaultTitle;
+            bodyEl.innerHTML = tpl.innerHTML;
+            modal.hidden = false;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([bodyEl]).catch(function() {});
+            }
+        }
+        function closeVdHelpPopup() {
+            var modal = document.getElementById('vd-help-modal');
+            if (modal) modal.hidden = true;
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeVdHelpPopup();
+        });
         </script>
 </ScienceLayout>

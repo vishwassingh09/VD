@@ -1,101 +1,55 @@
 ---
-title: "Frontier: Hubbard Model"
+title: "Frontier: Strongly Correlated Matter"
 tab: "journey"
 sectionId: "journey-hubbard"
-group: "VI. Research Frontiers"
+group: "V. Many-Body, Fields & Frontiers"
 order: 13
 ---
-import SspConcept from '../../../components/SspConcept.astro';
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Strongly Correlated Matter: The Hubbard Model
+## Frontier: Strongly Correlated Matter (1963–Present)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Independent Bloch band theory predicts that crystals with half-filled outer electron bands must conduct electricity cleanly like metals—yet oxides like $\text{NiO}$ and $\text{TiO}$ remain stubborn electrical insulators. Why do electrons freeze when local electrostatic repulsion rivals lattice tunneling?
+  <span class="ssp-question-kicker">Core Question</span>
+  Why do materials with half-filled bands sometimes turn into Mott insulators or high-$T_c$ superconductors instead of metals?
 </div>
 
-<ResearchMilestone
-  year="1963"
-  researcher="John Hubbard"
-  paperTitle="Electron Correlations in Narrow Energy Bands"
-  paperUrl="https://doi.org/10.1098/rspa.1963.0204"
-  knownBefore="Independent-electron band theory missed insulating behavior in half-filled transition-metal oxides whenever intra-atomic repulsion stayed large."
-  breakthrough="Hubbard introduced a minimal lattice Hamiltonian balancing kinetic hopping t against on-site Coulomb penalty U, explaining Mott localization and magnetism."
-/>
+<div class="vd-tl-stream">
 
-<ResearchMilestone
-  year="1993"
-  researcher="Subir Sachdev &amp; Jinwu Ye"
-  paperTitle="Gapless Spin-Fluid Ground State in a Random Quantum Heisenberg Magnet"
-  paperUrl="https://arxiv.org/abs/cond-mat/9212030"
-  knownBefore="Competing strongly correlated spins on higher-dimensional lattices rarely admitted exact analytical ground-state solutions."
-  breakthrough="Random all-to-all strongly correlated quantum spin models uncovered non-Fermi liquid strange-metal phases and deep links to black hole holography."
-/>
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1963</span>
 
----
+### 1. The Hubbard Model
 
-### Second Quantization &amp; System Hamiltonian
+When on-site Coulomb repulsion $U$ competes with kinetic hopping $t$, independent-electron band theory fails:
 
-When non-interacting particles share one wave equation, dynamical coordinates $(q, p)$ become operators (first quantization). Elevating the wavefunction $\psi(r)$ itself into field operators $\vu{\psi}(r) = \sum_n c_n \phi_n(r)$ acting on occupation numbers $\ket{n_1, n_2, \dots, n_N}$ in Fock space defines second quantization, obeying fermionic anticommutation $\{\vu{\psi}(r_1),\vu{\psi}^{\dagger}(r_2)\}=\delta(r_1 - r_2)$.
+$$\hat{H} = -t\sum_{\langle i,j\rangle, \sigma}\left(c_{i\sigma}^\dagger c_{j\sigma} + \text{h.c.}\right) + U\sum_i n_{i\uparrow} n_{i\downarrow}$$
 
-Transforming extended Bloch states into spatially localized Wannier orbitals $W_\gamma(\vec{r}-\vec{R}_i) = \frac{1}{\sqrt{N}} \sum_{k} e^{-i \vec{k}\cdot\vec{R}_i} \phi_{k,\gamma}(\vec{r})$ ($\bra{W_n(\vec{r}-\vec{R}_i)}\ket{W_n(\vec{r}-\vec{R}_j)} = \delta_{R_i,R_j}$) assigns every lattice site four possible states: $\ket{0}, \ket{\uparrow}, \ket{\downarrow}, \ket{\uparrow\downarrow}$. Balancing nearest-neighbor tunneling amplitude $t$ against double-occupancy Coulomb penalty $U$ produces the Hubbard Hamiltonian:
-
-$$
-\boxed{H = -t \sum_{\langle i, j\rangle, \sigma} \left(c_{i,\sigma}^\dagger c_{j,\sigma} + \text{h.c.}\right) + U \sum_{i} n_{i\uparrow} n_{i\downarrow}}
-$$
-
-where $n_{i\sigma} = c_{i,\sigma}^\dagger c_{i,\sigma}$ counts spin-$\sigma$ occupancy at site $i$. Whenever $U \gg t$ at half filling (one electron per site), hopping creates prohibitive $+U$ energy penalties and locks charge carriers into a Mott insulator.
-
-<div class="ssp-example">
-  <span class="ssp-example-title">Example — Exact Diagonalization of Two Sites and Two Electrons</span>
-  Across two sites there are $\binom{4}{2} = 6$ two-electron Fock states: $\ket{\uparrow,\uparrow}$, $\ket{0,\uparrow\downarrow}$, $\ket{\uparrow,\downarrow}$, $\ket{\downarrow,\uparrow}$, $\ket{\uparrow\downarrow,0}$, and $\ket{\downarrow,\downarrow}$. Acting with $H = -t(c_{1\uparrow}^\dagger c_{2\uparrow} + c_{2\uparrow}^\dagger c_{1\uparrow} + c_{1\downarrow}^\dagger c_{2\downarrow} + c_{2\downarrow}^\dagger c_{1\downarrow}) + U(n_{1\uparrow}n_{1\downarrow} + n_{2\uparrow}n_{2\downarrow})$ kills same-spin triplets ($H\ket{\uparrow,\uparrow} = 0$) and couples the singlet sector ($H\ket{0,\uparrow\downarrow} = -t(\ket{\uparrow,\downarrow} - \ket{\downarrow,\uparrow}) + U\ket{0,\uparrow\downarrow}$). Setting $t = 1, U = 1$ yields the $6 \times 6$ matrix:
-  $$
-  \begin{bmatrix} 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & -1 & -1 & 0 & 0 \\ 0 & -1 & 0 & 0 & -1 & 0 \\ 0 & -1 & 0 & 0 & -1 & 0 \\ 0 & 0 & -1 & -1 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix}
-  $$
-  Exact diagonalization gives eigenvalues $\{2.56,\ -1.56,\ 1,\ 0,\ 0,\ 0\}$ and ground-state energy $E_0 = -1.56\,t$.
-</div>
-
----
-
-### Nagaoka Magnetism &amp; Quantum Simulation
-
-<SspConcept
-  diagram="/images/Nagaoka.png"
-  caption="Ground-state energies versus on-site repulsion U across a four-site lattice with three electrons, illustrating spin alignment competition."
->
-
-With exactly one hole away from half filling in the $U \to \infty$ limit, kinetic hole delocalization minimizes energy by aligning all remaining electron spins into a saturated ferromagnet (Nagaoka's theorem). At exact half filling and large $U$, second-order virtual hopping ($t^2/U$) maps charge-frozen sites onto an effective antiferromagnetic Heisenberg spin lattice. Because Hilbert space dimension scales exponentially as $4^N$, exact classical diagonalization hits a memory wall around $\sim 20$ sites.
-
-</SspConcept>
-
-<SspConcept
-  diagram="/images/Bloch.png"
-  layout="side"
-  caption="Bloch sphere encoding complex single-qubit state superpositions |ψ⟩ = cos(θ/2)|0⟩ + e^{iφ}sin(θ/2)|1⟩."
->
-
-Encoding each spin-orbital onto a quantum computer maps fermionic operators cleanly onto Pauli qubit gates ($X_j, Y_j, Z_j$) via the Jordan–Wigner string transformation preserving fermionic anticommutation signs:
-
-$$
-\boxed{c_j^\dagger = \frac{1}{2}\left(\prod_{k=1}^{j-1} Z_k\right)(X_j - iY_j)}
-$$
-
-</SspConcept>
-
-<SspConcept
-  diagram="/images/VQE.png"
-  caption="Variational Quantum Eigensolver hybrid feedback loop preparing trial circuits on quantum hardware while updating angles classically."
->
-
-Preparing parameterized ansatz states $|\psi(\theta)\rangle$ on noisy intermediate-scale quantum circuits and minimizing energy $E_0 = \min_\theta \langle\psi(\theta)|H|\psi(\theta)\rangle$ classically lets hybrid variational quantum eigensolvers probe correlated regimes beyond exact classical reach.
-
-</SspConcept>
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Lattice correlation models illuminate quantum magnetism and high-$T_c$ materials using a fixed classical background spacetime—leaving untouched physics' deepest conceptual clash between quantum uncertainty and dynamically curved spacetime gravity.
+For $U \gg t$ at half-filling, electrons localize into a **Mott insulator** with effective antiferromagnetic superexchange $J = \frac{4t^2}{U}$.
 
 </div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1963–Present)">
+  <p><strong>Nevill Mott (1949) &amp; John Hubbard (1963):</strong> Explained interaction-driven metal–insulator transitions.</p>
+  <p><strong>Bednorz &amp; Müller (1986):</strong> Discovered high-$T_c$ cuprate superconductivity, reviving Hubbard-model research.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1963–Present)">
+  <p><strong>Second Quantization &amp; Tensor Networks:</strong> DMRG / MPS and Quantum Monte Carlo (often hindered by the fermion sign problem).</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1986–Present)">
+  <p><strong>High-$T_c$ Cuprates (1986) &amp; Cold-Atom Optical Lattices (2002+):</strong> Ultracold fermionic atoms trapped in interfering laser beams directly simulate the Hubbard Hamiltonian.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Cuprate discovery funded by <strong>IBM Zurich Research Laboratory</strong>; modern optical-lattice quantum simulators funded by <strong>NSF, DARPA, ERC, and Max Planck Society</strong>.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1963–Present)">
+  <ul>
+    <li><strong>John Hubbard (1963):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rspa.1963.0204" target="_blank" rel="noopener">Electron Correlations in Narrow Energy Bands (Proc. R. Soc. A)</a>.</li>
+    <li><strong>J. G. Bednorz &amp; K. A. Müller (1986):</strong> <em>Possible high-$T_c$ superconductivity in the Ba-La-Cu-O system (Z. Phys. B)</em>.</li>
+  </ul>
+</template>

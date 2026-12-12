@@ -1,110 +1,126 @@
 ---
-title: "Motion, Forces & Action"
+title: "Origins of Motion (Up to Newton)"
 tab: "journey"
 sectionId: "journey-origins"
 group: "I. Motion, Force & Gravity"
 order: 1
 ---
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Motion, Forces &amp; Least Action
+## Origins of Motion (1572–1687)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Slide a wooden block across a table and it halts; toss a stone upward and it falls back. Does steady motion require a continuous push, or does a push only alter an object's existing motion?
+  <span class="ssp-question-kicker">Core Question</span>
+  Why does a rolling ball stop on a table while planets sweep around the Sun indefinitely? Does steady motion require a continuous push, or does a force only <em>change</em> existing motion?
 </div>
 
-<ResearchMilestone
-  year="1638"
-  researcher="Galileo Galilei"
-  paperTitle="Discorsi e dimostrazioni matematiche intorno a due nuove scienze"
-  paperUrl="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences"
-  knownBefore="Aristotelian mechanics held that heavy objects fall faster than light ones and every moving body stops unless pushed continuously."
-  breakthrough="Using smooth bronze balls on tilted ramps timed with a water clock, Galileo slowed free fall enough to establish uniform acceleration (x ∝ t²) independent of weight and identified horizontal inertia."
-/>
+<div class="vd-tl-stream">
 
-<ResearchMilestone
-  year="1687"
-  researcher="Isaac Newton"
-  photo="/images/researchers/newton.jpg"
-  paperTitle="Philosophiae Naturalis Principia Mathematica"
-  paperUrl="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica"
-  knownBefore="Galileo's kinematics lacked a general dynamical rule linking vector pushes in three dimensions to changing trajectories."
-  breakthrough="Newton defined momentum p = mv and expressed dynamics cleanly through F = dp/dt alongside action-reaction momentum conservation."
-/>
+<div class="vd-tl-node">
+<span class="vd-tl-year">1572</span>
 
-<ResearchMilestone
-  year="1918"
-  researcher="Emmy Noether"
-  photo="/images/researchers/noether.jpg"
-  paperTitle="Invariante Variationsprobleme"
-  paperUrl="https://arxiv.org/abs/physics/0503066"
-  knownBefore="Energy, momentum, and angular momentum conservations were checked case-by-case from equations of motion."
-  breakthrough="Noether proved that every continuous symmetry of the action integral generates an exact conservation law—linking time invariance to energy and spatial translation invariance to momentum."
-/>
+### 1. Precision Planetary Positions Force Non-Circular Orbits
 
----
-
-### Kinematics in Precise Language
-
-Fixing independent physical dimensions length $[\text{L}]$, mass $[\text{M}]$, and time $[\text{T}]$ prevents adding mismatched quantities. For position vector $\vec{r}(t) = (x(t), y(t), z(t))$, instantaneous velocity and acceleration are time derivatives:
-
-$$
-\vec{v}(t) = \frac{d\vec{r}}{dt}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2}
-$$
-
-When acceleration $\vec{a}$ stays constant starting from initial conditions $(\vec{r}_0, \vec{v}_0)$, integrating twice directly fixes velocity and position:
-
-$$
-\vec{v}(t) = \vec{v}_0 + \vec{a}t, \qquad \vec{r}(t) = \vec{r}_0 + \vec{v}_0 t + \frac{1}{2}\vec{a}t^2
-$$
-
-Dropping dense objects from rest across height $h$ therefore satisfies $h = \frac{1}{2}gt^2$ identically regardless of object mass.
-
----
-
-### Laws of Motion &amp; Momentum
-
-Defining linear momentum as $\vec{p} = m\vec{v}$ yields three foundational dynamical principles:
-
-- Inertia: An isolated body subject to zero net external force retains constant velocity ($\vec{p} = \text{const}$), defining inertial reference frames.
-- Momentum Rate Law: Net force equals the instantaneous time derivative of linear momentum:
-
-$$
-\boxed{\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt} = m\vec{a}} \qquad (\text{constant } m)
-$$
-
-Because Earth's downward pull $F_g = mg$ scales with mass $m$ in exact proportion to inertial resistance $ma$, $ma = mg$ cancels mass cleanly and makes every falling object accelerate at $g$.
-
-- Mutual Pair Forces: Whenever object $A$ acts on object $B$, $B$ acts back simultaneously on $A$ with equal magnitude and opposite direction ($\vec{F}_{AB} = -\vec{F}_{BA}$). Internal pair forces cancel across any isolated system, conserving total vector momentum $\vec{P}_{\text{total}} = \sum_i \vec{p}_i$.
-
-<div class="ssp-example">
-  <span class="ssp-example-title">Example — Two-Cart Recoil Conservation</span>
-  A compressed massless spring pushes apart two frictionless carts of masses $m_1 = 2.0\text{ kg}$ and $m_2 = 6.0\text{ kg}$ initially at rest. Because zero external horizontal force acts, total momentum stays zero ($m_1 v_1 + m_2 v_2 = 0$), forcing $v_1 = -\frac{m_2}{m_1}v_2 = -3 v_2$: the lighter cart always recoils at three times the speed of the heavier one.
-</div>
-
----
-
-### Work, Energy &amp; Least Action
-
-Integrating $\vec{F} = m\frac{d\vec{v}}{dt}$ along a path element $d\vec{r} = \vec{v}\,dt$ converts spatial work into change in kinetic energy $K = \frac{1}{2}mv^2$:
-
-$$
-W = \int_A^B \vec{F}\cdot d\vec{r} = \int_{t_A}^{t_B} m\frac{d\vec{v}}{dt}\cdot\vec{v}\,dt = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = \Delta K
-$$
-
-Whenever forces derive from a scalar potential ($\vec{F} = -\nabla V$), total mechanical energy $E = K + V$ stays constant. Expressing dynamics through the Lagrangian $L = K - V$ and Action integral $S = \int_{t_1}^{t_2} L(q, \dot{q}, t)\,dt$, requiring stationarity $\delta S = 0$ reproduces Newtonian motion in arbitrary coordinates via the Euler–Lagrange equation:
-
-$$
-\boxed{\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0}
-$$
-
-Symmetries of $S$ guarantee exact conservation laws via Noether's theorem: shifting time without changing $L$ conserves energy, shifting origin conserves momentum, and rotating coordinates conserves angular momentum.
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Newtonian laws describe how any system responds once a force law is supplied, yet say nothing about what physical forces exist in nature—what bends planets around the Sun, binds matter together, or propagates light across empty space.
+Before any dynamical law of force existed, naked-eye angular measurements of Mars reached $1$–$2\text{ arcminutes}$ precision—tight enough to expose an $8\text{-arcminute}$ discrepancy against all circular epicycle models.
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year">1609</span>
+
+### 2. Kepler's Kinematic Laws of Planetary Motion
+
+Fitting Brahe's Mars residual without assuming circles yielded three kinematic rules:
+
+1. **Law of Ellipses (1609):** Every planet moves on an ellipse with the Sun at one focus: $r(\theta) = \frac{\ell}{1 + e\cos\theta}$.
+2. **Law of Equal Areas (1609):** The radius vector sweeps equal areas in equal times, $\frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \text{const}$.
+3. **Harmonic Law (1619):** Orbital period squared scales as semi-major axis cubed, $T^2 \propto a^3$.
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year">1638</span>
+
+### 3. Uniform Acceleration &amp; Inertia
+
+Fixing independent dimensions $[\text{L}]$, $[\text{M}]$, $[\text{T}]$, instantaneous velocity and acceleration for $\vec{r}(t) = (x(t), y(t), z(t))$ are:
+
+$$\vec{v}(t) = \frac{d\vec{r}}{dt}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2}$$
+
+When $\vec{a}$ is constant from $(\vec{r}_0, \vec{v}_0)$, integrating once and twice gives:
+
+$$\vec{v}(t) = \vec{v}_0 + \vec{a}t, \qquad \vec{r}(t) = \vec{r}_0 + \vec{v}_0 t + \frac{1}{2}\vec{a}t^2$$
+
+In $2$-D projectile motion ($a_x = 0, a_y = -g$), horizontal inertia ($x = v_{0x}t$) and vertical free fall ($y = v_{0y}t - \frac{1}{2}gt^2$) combine into a parabola:
+
+$$y(x) = x\tan\theta_0 - \frac{g x^2}{2 v_0^2 \cos^2\theta_0}$$
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year">1673</span>
+
+### 4. Centripetal Acceleration in Circular Motion
+
+Over an infinitesimal time $\Delta t$, a particle moving at constant speed $v$ on a circle of radius $r$ sweeps angle $\Delta\theta = \frac{v\,\Delta t}{r}$. Its velocity vector rotates by $\Delta\theta$ without changing magnitude, so $|\Delta\vec{v}| = 2v\sin(\Delta\theta/2) \approx v\,\Delta\theta$. Dividing by $\Delta t$:
+
+$$a_c = \lim_{\Delta t \to 0} \frac{|\Delta\vec{v}|}{\Delta t} = v\frac{d\theta}{dt} = \frac{v^2}{r} = \omega^2 r$$
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year">1687</span>
+
+### 5. Newton's Laws of Motion
+
+1. **First Law (Inertia):** In an inertial frame, $\vec{F}_{\text{net}} = 0 \implies \vec{v} = \text{const}$.
+2. **Second Law (Dynamics):** Defining momentum $\vec{p} = m\vec{v}$, net force equals the rate of change of momentum:
+   $$\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt} = m\vec{a} \quad (\text{for constant } m)$$
+3. **Third Law (Action–Reaction):** For any two interacting bodies, $\vec{F}_{12} = -\vec{F}_{21}$, ensuring total momentum $\vec{P} = \vec{p}_1 + \vec{p}_2$ is conserved when no external forces act.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1572–1687)">
+  <p><strong>Tycho Brahe (1572–1601):</strong> Compiled 20 years of naked-eye planetary positions at Uraniborg, exposing an $8'$ Mars residual against circular models.</p>
+  <p><strong>Johannes Kepler (1609, 1619):</strong> Abandoned circles to fit Brahe's data with ellipses (<a href="https://archive.org/details/astronomanova00kepl" target="_blank" rel="noopener">Astronomia Nova</a>).</p>
+  <p><strong>Galileo Galilei (1638):</strong> Slowed free fall on inclined planes to establish $x \propto t^2$ and horizontal inertia (<a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener">Two New Sciences</a>).</p>
+  <p><strong>Christiaan Huygens (1673):</strong> Derived centripetal acceleration $a_c = v^2/r$ (<a href="https://archive.org/details/horologiumoscill00huyg" target="_blank" rel="noopener">Horologium Oscillatorium</a>).</p>
+  <p><img class="vd-hist-avatar" src="/images/researchers/newton.jpg" alt="Isaac Newton" style="vertical-align:middle;margin-right:8px;" /><strong>Isaac Newton (1687):</strong> Unified kinematics and centripetal force into $\vec{F} = d\vec{p}/dt$ (<a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener">Principia</a>).</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1572–1687)">
+  <p><strong>Conic Sections &amp; Geometry:</strong> Kepler used classical Apollonian geometry of ellipses ($r(\theta) = \ell/(1+e\cos\theta)$) and area-sweeping.</p>
+  <p><strong>Derivatives &amp; Definite Integration (Calculus):</strong> Newton and Leibniz formalized $\frac{df}{dt} = \lim_{\Delta t \to 0}\frac{f(t+\Delta t)-f(t)}{\Delta t}$ and integration $\int_0^t a\,dt' = at$, turning constant acceleration into $x(t) = x_0 + v_0 t + \frac{1}{2}at^2$.</p>
+  <p><strong>Small-Angle Approximation:</strong> $\sin\theta \approx \theta$ for $\theta \ll 1\text{ rad}$ converts chord length $2v\sin(\Delta\theta/2)$ into $v\,\Delta\theta$ for $a_c = v^2/r$.</p>
+  <p><strong>Parametric Elimination:</strong> Solving $t = x/v_{0x}$ and substituting into $y(t)$ eliminates time to yield the parabolic trajectory $y(x)$.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1572–1687)">
+  <p><strong>1. Brahe's Uraniborg Observatory (1576–1597):</strong> Giant brass mural quadrants ($2\text{ m}$ radius), sextants, and armillary spheres with vernier-like transversals ($1'$ precision, pre-telescope) exposed an $8'$ Mars residual that forced Kepler's ellipses.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by <strong>King Frederick II of Denmark</strong>, who granted Brahe the island of Hven plus royal fiefdoms—consuming roughly <strong>1% of Denmark's annual crown revenue</strong> (over 100,000 rigsdaler).</p>
+  </details>
+
+  <p style="margin-top:0.85rem;"><strong>2. Galileo's Inclined Plane &amp; Water Clock (1638):</strong> $5.5\text{ m}$ grooved wooden beam lined with smooth parchment, bronze spheres, and a precision water-drip balance slowed free fall enough to prove $x \propto t^2$.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Low-cost tabletop apparatus funded through Galileo's salaried chairs at the <strong>University of Padua (Venetian Republic)</strong> and later patronage of <strong>Cosimo II de' Medici</strong> (Grand Duke of Tuscany).</p>
+  </details>
+
+  <p style="margin-top:0.85rem;"><strong>3. Huygens' Pendulum Clock (1656–1673):</strong> Verge-escapement pendulum clock with cycloidal cheeks cut timekeeping error from $\sim 15\text{ min/day}$ to $\sim 10\text{ s/day}$, enabling precision measurement of $g$.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Backed by the <strong>Dutch States-General</strong> (for maritime longitude prizes) and a salaried pension from <strong>King Louis XIV's Académie Royale des Sciences</strong> in Paris.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1572–1687)">
+  <ul>
+    <li><strong>Johannes Kepler (1609):</strong> <a href="https://archive.org/details/astronomanova00kepl" target="_blank" rel="noopener">Astronomia Nova</a> — elliptical orbits &amp; equal-areas law.</li>
+    <li><strong>Galileo Galilei (1638):</strong> <a href="https://oll.libertyfund.org/titles/galilei-dialogues-concerning-two-new-sciences" target="_blank" rel="noopener">Discorsi e dimostrazioni matematiche intorno a due nuove scienze</a> — inclined-plane $x \propto t^2$ &amp; inertia.</li>
+    <li><strong>Christiaan Huygens (1673):</strong> <a href="https://archive.org/details/horologiumoscill00huyg" target="_blank" rel="noopener">Horologium Oscillatorium</a> — centripetal acceleration $a_c = v^2/r$ &amp; pendulum isochronism.</li>
+    <li><strong>Isaac Newton (1687):</strong> <a href="https://archive.org/details/1686IsaacNewtonPhilosophiaeNaturalisPrincipiaMathematica" target="_blank" rel="noopener">Philosophiae Naturalis Principia Mathematica</a> — laws of motion &amp; $\vec{F} = d\vec{p}/dt$.</li>
+  </ul>
+</template>

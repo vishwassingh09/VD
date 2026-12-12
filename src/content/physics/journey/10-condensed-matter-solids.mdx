@@ -1,115 +1,71 @@
 ---
-title: "Quantum Solids & Superconductors"
+title: "Many-Body Quantum Solids"
 tab: "journey"
 sectionId: "journey-cmp"
-group: "V. Fields, Solids & Fundamental Particles"
+group: "V. Many-Body, Fields & Frontiers"
 order: 10
 ---
-import SspConcept from '../../../components/SspConcept.astro';
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Many-Body Quantum Matter
+## Many-Body Quantum Solids (1911–1957)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Understanding one isolated hydrogen atom does not immediately tell you why copper carries currents cleanly, silicon forms semiconductor switches, or cooled mercury expels magnetic fields with zero electrical resistance. What collective rules govern $10^{23}$ interacting atoms locked inside a crystal?
+  <span class="ssp-question-kicker">Core Question</span>
+  How do $10^{23}$ interacting electrons and ions organize into metals, insulators, semiconductors, and zero-resistance superconductors?
 </div>
 
-<ResearchMilestone
-  year="1912"
-  researcher="Peter Debye"
-  photo="/images/researchers/debye.jpg"
-  paperTitle="Zur Theorie der spezifischen Wärmen"
-  paperUrl="https://doi.org/10.1002/andp.19123441404"
-  knownBefore="Classical equipartition kept crystal specific heat fixed at 3nk_B even near absolute zero, while Einstein's single-frequency quantum model died too abruptly."
-  breakthrough="Quantizing collective crystal sound vibrations (phonons) up to a Debye cutoff recovered the measured low-temperature T³ specific heat law."
-/>
+<div class="vd-tl-stream">
 
-<ResearchMilestone
-  year="1913"
-  researcher="William Lawrence Bragg"
-  photo="/images/researchers/bragg.jpg"
-  paperTitle="The Structure of Some Crystals as Indicated by Their Diffraction of X-rays"
-  paperUrl="https://doi.org/10.1098/rspa.1913.0083"
-  knownBefore="X-ray spot plates revealed complex crystal interference patterns whose atomic geometries remained difficult to decode."
-  breakthrough="Reframing scattering as glancing specular reflection off crystal planes obeying 2d sin θ = nλ solved the first atomic crystal lattices including NaCl and diamond."
-/>
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1928</span>
 
-<ResearchMilestone
-  year="1933"
-  researcher="Walther Meissner &amp; Robert Ochsenfeld"
-  photo="/images/researchers/meissner.jpg"
-  paperTitle="Ein neuer Effekt bei Eintritt der Supraleitfähigkeit"
-  paperUrl="https://doi.org/10.1007/BF01504252"
-  knownBefore="Following Onnes's 1911 discovery of zero DC resistance, superconductors were assumed to behave merely as classical perfect conductors."
-  breakthrough="Demonstrating active expulsion of pre-existing magnetic flux upon cooling below T_c proved superconductivity is a distinct thermodynamic quantum state."
-/>
+### 1. Bloch's Theorem &amp; Electronic Band Structure
 
-<ResearchMilestone
-  year="1935"
-  researcher="Fritz London &amp; Heinz London"
-  photo="/images/researchers/london.jpg"
-  paperTitle="The Electromagnetic Equations of the Supraconductor"
-  paperUrl="https://doi.org/10.1098/rspa.1935.0048"
-  knownBefore="Maxwell's equations with ρ = 0 preserved trapped internal flux rather than expelling it."
-  breakthrough="Introducing curl(J_s) = -(n_s e_s²/m_s c) B predicted exponential magnetic field screening inside penetration depth λ_L."
-/>
+In a periodic crystal potential $V(\vec{r} + \vec{R}) = V(\vec{r})$, eigenstates take the Bloch form:
 
-<ResearchMilestone
-  year="1957"
-  researcher="John Bardeen, Leon Cooper &amp; Robert Schrieffer"
-  photo="/images/researchers/bardeen.jpg"
-  paperTitle="Theory of Superconductivity"
-  paperUrl="https://doi.org/10.1103/PhysRev.108.1175"
-  knownBefore="No microscopic theory explained why mutually repelling conduction electrons pair into a dissipationless condensate."
-  breakthrough="BCS theory established phonon-mediated pairing of opposite-spin, opposite-momentum electrons separated by a protective gap 2Δ."
-/>
+$$\psi_{n\vec{k}}(\vec{r}) = e^{i\vec{k}\cdot\vec{r}} u_{n\vec{k}}(\vec{r}), \qquad u_{n\vec{k}}(\vec{r}+\vec{R}) = u_{n\vec{k}}(\vec{r})$$
 
-<ResearchMilestone
-  year="1986"
-  researcher="Georg Bednorz &amp; Karl Alexander Müller"
-  paperTitle="Possible High T_c Superconductivity in the Ba-La-Cu-O System"
-  paperUrl="https://doi.org/10.1007/BF01303701"
-  knownBefore="Conventional phonon-paired metallic alloys seemed capped near ~23 K."
-  breakthrough="Discovering ceramic copper-oxide superconductors launched research into strongly correlated quantum matter operating well above liquid-nitrogen temperatures."
-/>
-
----
-
-### Periodic Lattices &amp; Energy Bands
-
-<SspConcept
-  diagram="/diagrams/ssp/bravais-lattices.svg"
-  caption="Fourteen distinct periodic Bravais grids organizing crystalline metals, semiconductors, and insulators."
->
-
-In a periodic lattice of spacing $a$, Bloch's theorem shows electron wavefunctions organize into continuous allowed energy bands interrupted by forbidden band gaps whenever electron waves Bragg-reflect off crystal planes at Brillouin zone edges ($k = \pm\pi/a$). Metals leave their highest occupied band partially filled so tiny fields accelerate carriers smoothly; insulators and semiconductors separate a full valence band from an empty conduction band by gap $E_g$ ($E_g \approx 1.1\text{ eV}$ in silicon).
-
-</SspConcept>
-
----
-
-### Superconductivity &amp; Flux Screening
-
-<SspConcept
-  diagram="/diagrams/ssp/london-screening-meissner.svg"
-  caption="Surface supercurrents within depth λ_L decay external magnetic induction exponentially into a zero-field bulk interior."
->
-
-Below $T_c$, lattice phonons weakly attract opposite-spin, opposite-momentum electrons $(\vec{k}\uparrow, -\vec{k}\downarrow)$ near the Fermi surface into phase-coherent Cooper pairs protected by gap $2\Delta$. London electrodynamics produces dissipationless screening currents decaying internal magnetic fields exponentially over penetration depth $\lambda_L$:
-
-$$
-\boxed{B_z(x) = B_0\,e^{-x/\lambda_L}}
-$$
-
-</SspConcept>
-
-Full derivations of the 14 Bravais lattices, reciprocal diffraction, lattice phonon quantization, Drude metals, Lorentz dielectrics, and superconductivity appear inside the Solid State Physics section under MSc Notes.
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Non-interacting Bloch waves predict transition-metal oxides like $\text{NiO}$ with half-filled outer bands should conduct cleanly like metals—yet in reality they lock as insulators due to fierce local electron–electron repulsion. Simultaneously, joining non-relativistic quantum mechanics with Special Relativity awaits field quantization.
+This splits allowed energies into bands separated by gaps—explaining metals, insulators, and semiconductors.
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1957</span>
+
+### 2. BCS Theory of Superconductivity
+
+Phonon-mediated attraction binds electrons near the Fermi surface into spin-singlet **Cooper pairs** $(\vec{k}\uparrow, -\vec{k}\downarrow)$, opening an energy gap $\Delta(T)$ and condensing into a macroscopic phase-coherent state with zero DC resistance and Meissner flux expulsion.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1911–1957)">
+  <p><strong>Heike Kamerlingh Onnes (1911):</strong> Discovered zero resistance in mercury at $4.2\text{ K}$.</p>
+  <p><strong>Felix Bloch (1928):</strong> Solved the Schrödinger equation in periodic lattices.</p>
+  <p><strong>Bardeen, Cooper &amp; Schrieffer (1957):</strong> Explained conventional superconductivity microscopically.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1911–1957)">
+  <p><strong>Reciprocal Lattice &amp; Fourier Series:</strong> Periodic potentials expand in reciprocal lattice vectors $\vec{G}$.</p>
+  <p><strong>Bogoliubov–Valatin Transformation:</strong> Canonical transformation mixing electron creation $c^\dagger_{\vec{k}\uparrow}$ and hole annihilation $c_{-\vec{k}\downarrow}$ operators.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1911–1947)">
+  <p><strong>Liquefaction of Helium (Leiden, 1908–1911):</strong> Onnes' cryogenic cascade liquefied helium at $4.2\text{ K}$, revealing mercury's sudden resistance drop to zero.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by the <strong>Dutch Government</strong> and <strong>Leiden University</strong> cryogenic laboratory endowments.</p>
+  </details>
+  <p style="margin-top:0.85rem;"><strong>First Transistor (Bell Labs, 1947):</strong> Bardeen &amp; Brattain pressed gold contacts onto a germanium crystal, amplifying electrical signals.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by <strong>AT&amp;T Bell Telephone Laboratories</strong> R&amp;D budget.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1911–1957)">
+  <ul>
+    <li><strong>Felix Bloch (1928):</strong> <em>Über die Quantenmechanik der Elektronen in Kristallgittern (Z. Phys.)</em>.</li>
+    <li><strong>J. Bardeen, L. N. Cooper &amp; J. R. Schrieffer (1957):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175" target="_blank" rel="noopener">Theory of Superconductivity (Phys. Rev.)</a>.</li>
+  </ul>
+</template>

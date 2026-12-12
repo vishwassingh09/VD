@@ -1,80 +1,70 @@
 ---
-title: "Quantum Field Theory & Dirac Spinors"
+title: "Relativistic Fields & Dirac"
 tab: "journey"
 sectionId: "journey-qft"
-group: "V. Fields, Solids & Fundamental Particles"
+group: "V. Many-Body, Fields & Frontiers"
 order: 11
 ---
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Relativistic Quantum Fields
+## Relativistic Fields &amp; Dirac Equation (1928–1949)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Schrödinger's equation mixes first-order time derivative $\partial/\partial t$ with second-order space derivatives $\nabla^2$, violating Lorentz symmetry. What happens when we force quantum matter waves to obey Einstein's relativistic relation $E^2 = p^2 c^2 + m^2 c^4$?
+  <span class="ssp-question-kicker">Core Question</span>
+  What happens when quantum mechanics is forced to obey Special Relativity—why must particles have spin, antimatter, and quantized fields?
 </div>
 
-<ResearchMilestone
-  year="1928"
-  researcher="Paul A. M. Dirac"
-  photo="/images/researchers/dirac.jpg"
-  paperTitle="The Quantum Theory of the Electron"
-  paperUrl="https://doi.org/10.1098/rspa.1928.0023"
-  knownBefore="Substituting quantum operators into Einstein's quadratic dispersion yielded the Klein–Gordon equation, whose density could turn negative."
-  breakthrough="Factoring the relativistic dispersion linearly with 4×4 Clifford matrices guaranteed strictly non-negative probability density while automatically predicting electron spin-1/2 and antimatter—confirmed by Carl Anderson's positron discovery (1932)."
-/>
+<div class="vd-tl-stream">
 
----
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1928</span>
 
-### Non-Relativistic Probability Conservation
+### 1. The Dirac Equation, Spin &amp; Antimatter
 
-Because Schrödinger's equation $i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\nabla^2\psi$ is first-order in time, Born density $\rho = \psi^*\psi \ge 0$ satisfies local conservation $\partial_t\rho + \nabla\cdot\mathbf{j} = 0$ with strictly positive values at every point.
+To make the relativistic wave equation first-order in both $\partial_t$ and $\vec{\nabla}$, **Paul Dirac** introduced $4\times 4$ matrices $\gamma^\mu$ satisfying $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}$:
 
----
+$$(i\hbar\gamma^\mu\partial_\mu - mc)\psi = 0$$
 
-### Negative Klein–Gordon Density
-
-Applying operator replacements $E \to i\hbar\partial_t$ and $\mathbf{p} \to -i\hbar\nabla$ straight to $E^2 = p^2 c^2 + m^2 c^4$ produces the relativistic Klein–Gordon wave equation:
-
-$$
--\hbar^2\frac{\partial^2\phi}{\partial t^2} = -\hbar^2 c^2\nabla^2\phi + m^2 c^4\phi
-$$
-
-Forming $\phi^*(\text{eq}) - \phi(\text{eq})^*$ still packs cleanly into $\partial_t\rho + \nabla\cdot\mathbf{j} = 0$, but the conserved density depends explicitly on $\partial_t\phi$:
-
-$$
-\rho = \frac{i\hbar}{2mc^2}\left(\phi^*\frac{\partial\phi}{\partial t} - \phi\frac{\partial\phi^*}{\partial t}\right)
-$$
-
-Since Klein–Gordon is second-order in time, initial conditions $\phi$ and $\partial_t\phi$ can be prescribed independently at $t = 0$, driving $\rho &lt; 0$ for negative-frequency modes. Resolving negative probability forced elevating $\phi(x)$ into a relativistic Quantum Field Operator creating particles and antiparticles, where $\rho$ counts conserved electric charge density rather than single-particle probability.
-
----
-
-### Dirac Matrices &amp; Antimatter
-
-To keep probability strictly non-negative via a first-order equation in both space and time, Dirac sought linear coefficients satisfying $E = c(\alpha_1 p_1 + \alpha_2 p_2 + \alpha_3 p_3) + \beta m c^2$. Squaring both sides and requiring every cross term to cancel cleanly against $E^2 = p^2 c^2 + m^2 c^4$ forces Clifford anticommutation algebra:
-
-$$
-\alpha_1^2 = \alpha_2^2 = \alpha_3^2 = \beta^2 = I, \qquad \alpha_i\alpha_j + \alpha_j\alpha_i = 0 \ (i \neq j), \qquad \alpha_i\beta + \beta\alpha_i = 0
-$$
-
-Because $2 \times 2$ Pauli matrices furnish at most three mutually anticommuting matrices while relativistic Dirac dynamics needs four ($\alpha_1, \alpha_2, \alpha_3, \beta$), spinors expand necessarily to $4 \times 4$ matrices, yielding the covariant Dirac equation ($\hbar = c = 1$, $\gamma^0 = \beta$, $\gamma^i = \beta\alpha_i$):
-
-$$
-\boxed{(i\gamma^\mu\partial_\mu - m)\psi = 0}
-$$
-
-Those four spinor components simultaneously capture spin-up and spin-down electrons alongside spin-up and spin-down positrons. Choosing $\gamma^0 = \operatorname{diag}(I, -I)$ separates particle from antiparticle limits cleanly at low velocity, whereas the Weyl chiral basis isolates massless left- and right-handed parity eigenstates and the Majorana basis describes neutral particles identical to their own antiparticles.
-
-<div class="ssp-example">
-  <span class="ssp-example-title">Example — Strict Positive Norm in the Dirac Equation</span>
-  Multiplying $(i\gamma^\mu\partial_\mu - m)\psi = 0$ on the left by adjoint spinor $\bar{\psi} = \psi^\dagger\gamma^0$ and combining with its Hermitian conjugate yields conserved four-current $\partial_\mu(\bar{\psi}\gamma^\mu\psi) = 0$. Its zeroth component evaluates identically to $\rho = \psi^\dagger\psi = \sum_{a=1}^4 |\psi_a|^2 \ge 0$, guaranteeing strictly non-negative probability density for every spinor solution.
-</div>
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Quantum Electrodynamics unites electrons, positrons, and photons with extraordinary precision, yet leaves unexplained why protons pack tightly inside femtometer nuclei against fierce Coulomb repulsion and how radioactive beta transmutation alters particle identity.
+Spin-$\frac{1}{2}$, magnetic moment $g = 2$, and the positron ($e^+$) emerged automatically.
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1948</span>
+
+### 2. Quantum Electrodynamics (QED) &amp; Renormalization
+
+**Tomonaga, Schwinger, Feynman &amp; Dyson** tamed loop infinities in relativistic perturbation theory, predicting the electron's anomalous magnetic moment $(g-2)/2 \approx \frac{\alpha}{2\pi}$ to $12$ decimal places.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1928–1949)">
+  <p><strong>Paul Dirac (1928):</strong> Unified quantum mechanics and Special Relativity, predicting antimatter.</p>
+  <p><strong>Feynman, Schwinger, Tomonaga &amp; Dyson (1947–1949):</strong> Built renormalized QED to explain the Lamb shift.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1928–1949)">
+  <p><strong>Clifford Algebra &amp; Spinors:</strong> $4$-component Dirac spinors transform under $\text{SL}(2, \mathbb{C})$.</p>
+  <p><strong>Feynman Path Integrals &amp; Diagrams:</strong> Perturbative expansion of $\int \mathcal{D}\phi\, e^{iS/\hbar}$ in powers of $\alpha \approx 1/137$.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1932–1947)">
+  <p><strong>Positron Discovery (Anderson, 1932):</strong> A cloud chamber in a $1.5\text{ T}$ magnetic field photographed a cosmic-ray track curving opposite to an electron.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded by <strong>Caltech</strong> and the <strong>Carnegie Institution of Washington</strong>.</p>
+  </details>
+  <p style="margin-top:0.85rem;"><strong>Lamb Shift (Lamb &amp; Retherford, 1947):</strong> Microwave spectroscopy of a hydrogen beam revealed a $1057\text{ MHz}$ splitting between $2S_{1/2}$ and $2P_{1/2}$.</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Conducted at <strong>Columbia Radiation Laboratory</strong> using wartime radar microwave equipment funded by the <strong>U.S. Signal Corps / Office of Naval Research</strong>.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1928–1949)">
+  <ul>
+    <li><strong>P. A. M. Dirac (1928):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rspa.1928.0023" target="_blank" rel="noopener">The Quantum Theory of the Electron (Proc. R. Soc. A)</a>.</li>
+    <li><strong>R. P. Feynman (1949):</strong> <a href="https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.769" target="_blank" rel="noopener">Space-Time Approach to Quantum Electrodynamics (Phys. Rev.)</a>.</li>
+  </ul>
+</template>

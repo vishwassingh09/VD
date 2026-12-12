@@ -2,73 +2,81 @@
 title: "Heat, Entropy & Statistical Mechanics"
 tab: "journey"
 sectionId: "journey-thermo"
-group: "III. Heat, Atoms & Classical Crisis"
+group: "III. Heat, Entropy & Relativity"
 order: 6
 ---
-import ResearchMilestone from '../../../components/ResearchMilestone.astro';
 
-## Heat, Entropy &amp; Statistical Mechanics
+## Heat, Entropy &amp; Statistical Mechanics (1824–1902)
 
 <div class="ssp-question">
-  <span class="ssp-question-kicker">Question</span>
-  Newtonian equations and Maxwell's laws work symmetrically forward and backward in time. Yet drop an ice cube into warm tea and it always melts—why does macroscopic nature move strictly one way?
+  <span class="ssp-question-kicker">Core Question</span>
+  Why can heat never be converted 100% into work in a cycle, and how does irreversible macroscopic entropy emerge from time-reversible microscopic collisions?
 </div>
 
-<ResearchMilestone
-  year="1824"
-  researcher="Sadi Carnot"
-  photo="/images/researchers/carnot.jpg"
-  paperTitle="Réflexions sur la puissance motrice du feu"
-  paperUrl="https://en.wikisource.org/wiki/Reflections_on_the_Motive_Power_of_Heat"
-  knownBefore="Steam engines were tuned empirically without knowing any theoretical ceiling on converting heat into mechanical work."
-  breakthrough="Carnot proved no heat engine cycling between temperatures T_H and T_C can surpass the reversible limit η = 1 − T_C/T_H."
-/>
+<div class="vd-tl-stream">
 
-<ResearchMilestone
-  year="1850"
-  researcher="Rudolf Clausius"
-  photo="/images/researchers/clausius.jpg"
-  paperTitle="Ueber die bewegende Kraft der Wärme"
-  knownBefore="Caloric heat was still sometimes treated as an indestructible fluid despite Joule's mechanical work measurements."
-  breakthrough="Formulating the First and Second Laws of Thermodynamics together, Clausius defined state entropy dS ≥ δQ/T governing irreversible directionality."
-/>
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1824</span>
 
-<ResearchMilestone
-  year="1877"
-  researcher="Ludwig Boltzmann"
-  photo="/images/researchers/boltzmann.jpg"
-  paperTitle="Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung"
-  knownBefore="Many chemists rejected invisible atoms altogether and treated entropy as a purely macroscopic axiom."
-  breakthrough="Boltzmann proved thermodynamic entropy counts the logarithm of microscopic particle arrangements: S = k_B ln Ω."
-/>
+### 1. Carnot Efficiency &amp; the Second Law
 
----
+For any reversible heat engine operating between reservoirs at temperatures $T_H$ and $T_C$, the maximum efficiency depends only on temperature:
 
-### Thermodynamic Laws
+$$\eta_{\max} = 1 - \frac{T_C}{T_H}$$
 
-Heat supplied $\delta Q$ converts strictly between internal energy increase $dU$ and mechanical expansion work $P\,dV$ ($dU = \delta Q - P\,dV$). Because spontaneous heat flows only from hotter to cooler reservoirs, defining state function entropy $dS \ge \delta Q/T$ rules out perpetual conversion of ambient heat solely into work and caps engine efficiency at $\eta_{\max} = 1 - T_C/T_H$.
-
----
-
-### Kinetic Equipartition &amp; Microstate Counting
-
-Colliding molecules inside volume $V$ generate gas pressure $PV = N k_B T$ with mean translational kinetic energy $\frac{3}{2}k_B T$. Classical statistical physics models equilibrium at inverse temperature $\beta = 1/(k_B T)$ over phase space obeying Liouville volume conservation ($\partial_t\rho = \{H,\rho\}$), assigning each quadratic degree of freedom $\frac{1}{2}k_B T$ (equipartition) and weighting microstates of energy $E_i$ via the Boltzmann distribution:
-
-$$
-P_i = \frac{e^{-\beta E_i}}{Z}, \qquad Z = \sum_i e^{-\beta E_i}, \qquad \boxed{S = k_B \ln \Omega}
-$$
-
-An ice cube melts irreversibly because disordered liquid configurations overwhelmingly outnumber crystalline microstates $\Omega$.
-
-<div class="ssp-example">
-  <span class="ssp-example-title">Example — Carnot Ceiling Across Coal and Sea Reservoirs</span>
-  Operating between boiler steam at $T_H = 600\text{ K}$ and cooling water at $T_C = 300\text{ K}$, even an idealized frictionless engine cannot convert more than $\eta_{\max} = 1 - \frac{300}{600} = 50\%$ of input thermal energy into work.
-</div>
-
-<div class="ssp-limitations">
-
-#### Limitations
-
-Classical equipartition assigning $\frac{1}{2}k_B T$ to every mode collapses against two measurements: cold solids drop specific heat toward zero instead of matching $3nk_B$, and hot oven cavities avoid radiating infinite ultraviolet energy despite infinitely many short electromagnetic modes.
+Clausius formalized this via the state function **entropy** $S$: for any isolated system, $\Delta S \ge 0$, with $dS = \frac{\delta Q_{\text{rev}}}{T}$.
 
 </div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1843</span>
+
+### 2. Mechanical Equivalent of Heat (First Law)
+
+**James Prescott Joule** measured the temperature rise of water churned by falling weights, proving heat is a form of energy transfer and establishing the First Law:
+
+$$dU = \delta Q - \delta W = T\,dS - P\,dV$$
+
+</div>
+
+<div class="vd-tl-node">
+<span class="vd-tl-year" onclick="openVdSectionPopup('papers', 'Primary Papers &amp; Treatises')">1877</span>
+
+### 3. Boltzmann's Microscopic Entropy &amp; Partition Function
+
+**Ludwig Boltzmann** connected macroscopic entropy $S$ to the number of accessible microscopic states $\Omega$:
+
+$$S = k_B \ln \Omega$$
+
+In thermal equilibrium with a bath at temperature $T = (k_B\beta)^{-1}$, **Gibbs** showed the probability of microstate $i$ with energy $E_i$ is $p_i = \frac{e^{-\beta E_i}}{Z}$, where $Z = \sum_i e^{-\beta E_i}$ is the canonical partition function.
+
+</div>
+
+</div>
+
+<template data-vd-popup="history" data-title="Historical Development (1824–1902)">
+  <p><strong>Sadi Carnot (1824):</strong> Analyzed steam-engine efficiency, discovering the universal upper bound $\eta_{\max} = 1 - T_C/T_H$.</p>
+  <p><strong>James Prescott Joule (1843):</strong> Proved conservation of energy across mechanical work and heat.</p>
+  <p><strong>Ludwig Boltzmann (1877) &amp; J. W. Gibbs (1902):</strong> Derived thermodynamics from probability and ensembles.</p>
+</template>
+
+<template data-vd-popup="math" data-title="Mathematical Development (1824–1902)">
+  <p><strong>Exact Differentials &amp; Maxwell Relations:</strong> Since $dU = T\,dS - P\,dV$ is exact, $\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V$.</p>
+  <p><strong>Stirling's Approximation &amp; Lagrange Multipliers:</strong> $\ln N! \approx N\ln N - N$ maximizes $\ln \Omega$ subject to fixed $E$ and $N$, yielding the Boltzmann factor $e^{-\beta E_i}$.</p>
+</template>
+
+<template data-vd-popup="experiment" data-title="Experimental Discovery &amp; Apparatus (1824–1902)">
+  <p><strong>Joule's Paddle-Wheel Calorimeter (1843–1845):</strong> Falling brass weights turned a brass paddle wheel inside an insulated copper vessel of water, raising its temperature by $\sim 0.3^\circ\text{C}$ ($4.18\text{ J/cal}$).</p>
+  <details class="vd-funding-toggle">
+    <summary>Cost &amp; Funding Source</summary>
+    <p>Funded privately by Joule's family <strong>Manchester brewery fortune</strong>, using custom-built thermometers accurate to $0.005^\circ\text{F}$.</p>
+  </details>
+</template>
+
+<template data-vd-popup="papers" data-title="Primary Papers &amp; Treatises (1824–1902)">
+  <ul>
+    <li><strong>Sadi Carnot (1824):</strong> <em>Réflexions sur la puissance motrice du feu</em> — Carnot cycle &amp; efficiency limit.</li>
+    <li><strong>J. P. Joule (1850):</strong> <a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1850.0004" target="_blank" rel="noopener">On the Mechanical Equivalent of Heat (Phil. Trans. R. Soc.)</a>.</li>
+    <li><strong>Ludwig Boltzmann (1877):</strong> <em>Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung</em> — $S = k_B \ln \Omega$.</li>
+  </ul>
+</template>
