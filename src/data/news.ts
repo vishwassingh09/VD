@@ -111,6 +111,35 @@ export const NEWS_ARTICLES: NewsArticle[] = [
 
   // ============================= NATIONAL ==================================
   {
+    id: 'nat-india-global-trade-accords-2026',
+    desk: 'national',
+    featured: true,
+    categoryEn: 'National Economy & Policy',
+    categoryMr: 'राष्ट्रीय अर्थव्यवस्था व धोरण',
+    locationEn: 'New Delhi',
+    locationMr: 'नवी दिल्ली',
+    dateEn: 'December 23, 2026',
+    dateMr: '२३ डिसेंबर २०२६',
+    headingEn: 'Landmark Trade Accords With US, Canada and EU Open Nearly Half of Global GDP to Indian Commerce',
+    headingMr: 'अमेरिका, कॅनडा व युरोपीय महासंघासोबतच्या ऐतिहासिक व्यापार करारांमुळे जागतिक जीडीपीचा निम्मा हिस्सा भारतीय उद्योगांसाठी खुला',
+    subheadingEn: 'Parliament Winter Session also sees key financial reforms including the Banking Corporate Governance Reforms Bill, 2026.',
+    subheadingMr: 'संसदेच्या हिवाळी अधिवेशनात ‘बँकिंग कॉर्पोरेट गव्हर्नन्स रिफॉर्म्स बिल, २०२६’ सह महत्त्वाची आर्थिक विधेयके सादर.',
+    photo: '/images/news/nat_parliament_trade.jpg',
+    photoAltEn: 'Parliament House in New Delhi',
+    photoAltMr: 'नवी दिल्ली येथील संसद भवन',
+    photoCaptionEn: 'Parliament House, New Delhi, where key economic and governance bills were tabled during the Winter Session.',
+    photoCaptionMr: 'नवी दिल्ली येथील संसद भवन; हिवाळी अधिवेशनात महत्त्वाची आर्थिक विधेयके सादर करण्यात आली.',
+    bodyEn: [
+      'Prime Minister Narendra Modi and senior cabinet ministers highlighted that India’s recent landmark economic agreements—including a bilateral trade deal with the United States, a Comprehensive Economic Partnership with Canada, and the final legal framework of the India-EU Free Trade Agreement—effectively open up 45% to 50% of global GDP to Indian commerce and talent.',
+      'Meanwhile, the ongoing Winter Session of Parliament has witnessed brisk legislative activity alongside sharp debates, with the government introducing the Banking Corporate Governance Reforms Bill, 2026 to strengthen institutional oversight.',
+    ],
+    bodyMr: [
+      'भारताने अमेरिकेसोबतचा द्विपक्षीय व्यापार करार, कॅनडासोबतची व्यापक आर्थिक भागीदारी आणि भारत-युरोपीय महासंघ मुक्त व्यापार कराराचा अंतिम कायदेशीर मसुदा पूर्ण केल्यामुळे जागतिक जीडीपीचा सुमारे ४५ ते ५० टक्के हिस्सा भारतीय व्यापार व कौशल्यासाठी खुला झाला असल्याचे पंतप्रधान नरेंद्र मोदी व केंद्रीय मंत्र्यांनी नमूद केले.',
+      'दरम्यान, संसदेच्या सुरू असलेल्या हिवाळी अधिवेशनात कामकाजाला वेग आला असून, बँकिंग क्षेत्रातील प्रशासन अधिक बळकट करण्यासाठी सरकारने ‘बँकिंग कॉर्पोरेट गव्हर्नन्स रिफॉर्म्स बिल, २०२६’ सादर केले आहे.',
+    ],
+  },
+
+  {
     id: 'nat-sonam-wangchuk-ends-fast',
     desk: 'national',
     featured: true,
@@ -222,6 +251,35 @@ export const NEWS_ARTICLES: NewsArticle[] = [
 
   // ============================ MAHARASHTRA ================================
   {
+    id: 'mh-kopardi-hc-verdict-sc-appeal',
+    desk: 'maharashtra',
+    featured: true,
+    categoryEn: 'Maharashtra & Law',
+    categoryMr: 'महाराष्ट्र व कायदा',
+    locationEn: 'Mumbai, Maharashtra',
+    locationMr: 'मुंबई, महाराष्ट्र',
+    dateEn: 'December 23, 2026',
+    dateMr: '२३ डिसेंबर २०२६',
+    headingEn: 'Kopardi Case: Bombay HC Commutes Death Sentences to 30 Years; Maharashtra Govt to Appeal in Supreme Court',
+    headingMr: 'कोपर्डी प्रकरण : उच्च न्यायालयाकडून दोन दोषींची फाशी ३० वर्षांच्या कारावासात रूपांतरित; राज्य सरकार सर्वोच्च न्यायालयात दाद मागणार',
+    subheadingEn: 'Chief Minister Devendra Fadnavis and Deputy CM Eknath Shinde announce the state will challenge the ruling to seek capital punishment.',
+    subheadingMr: 'दोषींना फाशीचीच शिक्षा मिळावी यासाठी राज्य सरकार सर्वोच्च न्यायालयात अपील करणार असल्याचे मुख्यमंत्री व उपमुख्यमंत्र्यांनी स्पष्ट केले.',
+    photo: '/images/news/mh_bombay_hc.jpg',
+    photoAltEn: 'Bombay High Court building in Mumbai',
+    photoAltMr: 'मुंबई उच्च न्यायालयाची इमारत',
+    photoCaptionEn: 'The Bombay High Court in Mumbai, which commuted the sentences of two convicts in the 2016 Kopardi case.',
+    photoCaptionMr: 'मुंबई उच्च न्यायालय; कोपर्डी प्रकरणातील निर्णयाविरोधात राज्य सरकार सर्वोच्च न्यायालयात जाणार आहे.',
+    bodyEn: [
+      'In a major legal development in Maharashtra, the Bombay High Court commuted the death sentences of the two surviving convicts in the 2016 Kopardi rape and murder case—Nitin Bhailume and Santosh Bhaval—to 30 years of imprisonment.',
+      'The ruling sparked widespread anguish across the state. Chief Minister Devendra Fadnavis and Deputy Chief Minister Eknath Shinde announced that the Maharashtra government will challenge the High Court verdict in the Supreme Court to press for capital punishment.',
+    ],
+    bodyMr: [
+      'राज्यात खळबळ उडवून देणाऱ्या २०१६ च्या कोपर्डी अत्याचार व हत्या प्रकरणात मुंबई उच्च न्यायालयाने दोन दोषी—नितीन भैलुमे आणि संतोष भवाळ—यांची फाशीची शिक्षा ३० वर्षांच्या कारावासात रूपांतरित केली आहे.',
+      'या निर्णयामुळे राज्यभरात तीव्र प्रतिक्रिया उमटल्या असून, पीडित कुटुंबीयांना न्याय मिळवून देण्यासाठी आणि दोषींना फाशीचीच शिक्षा कायम ठेवण्यासाठी राज्य सरकार सर्वोच्च न्यायालयात अपील करणार असल्याची घोषणा मुख्यमंत्री देवेंद्र फडणवीस व उपमुख्यमंत्री एकनाथ शिंदे यांनी केली आहे.',
+    ],
+  },
+
+  {
     id: 'mh-ai-training-teachers',
     desk: 'maharashtra',
     featured: true,
@@ -273,6 +331,35 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
 
   // ============================== PUNE =====================================
+  {
+    id: 'pune-peshwa-water-channel-metro-redesign',
+    desk: 'pune',
+    featured: true,
+    categoryEn: 'Pune Civic & Heritage',
+    categoryMr: 'पुणे नागरी व वारसा',
+    locationEn: 'Satara Road, Pune',
+    locationMr: 'सातारा रोड, पुणे',
+    dateEn: 'December 23, 2026',
+    dateMr: '२३ डिसेंबर २०२६',
+    headingEn: 'Peshwa-Era Water Channel Found During Metro Piling on Satara Road; Bibwewadi Station Entry to Be Redesigned',
+    headingMr: 'सातारा रोडवर मेट्रोच्या कामादरम्यान पेशवेकालीन जलवाहिनी आढळली; बिबवेवाडी स्थानकाच्या आराखड्यात बदल करण्याचे निर्देश',
+    subheadingEn: 'Pune Mayor halts piling at the spot to protect the 18th-century stone aqueduct built during Nanasaheb Peshwa’s reign.',
+    subheadingMr: 'नानासाहेब पेशवे यांच्या काळातील ऐतिहासिक दगडी नळयोजनेचे जतन करण्यासाठी महापौरांकडून काम तात्पुरते थांबवण्याचे आदेश.',
+    photo: '/images/news/pune_metro_heritage.jpg',
+    photoAltEn: 'Pune Metro train and elevated station',
+    photoAltMr: 'पुणे मेट्रो रेल्वे व स्थानक',
+    photoCaptionEn: 'Pune Metro corridor; the Bibwewadi station entry/exit will be redesigned to preserve the Peshwa-era aqueduct.',
+    photoCaptionMr: 'पुणे मेट्रो प्रकल्प; पेशवेकालीन जलवाहिनीच्या जतनासाठी बिबवेवाडी स्थानकाच्या प्रवेशमार्गात बदल केला जाणार आहे.',
+    bodyEn: [
+      'A historic underground stone water channel dating back to the Peshwa era (around 1749–50, built during Nanasaheb Peshwa’s reign) was encountered during Metro piling work on Satara Road near Mudra Society in Pune.',
+      'Following an on-site inspection, Pune’s Mayor ordered a temporary halt to piling at that exact spot and directed Metro authorities to redesign the entry and exit of the planned Bibwewadi Metro station so the 18th-century heritage aqueduct remains undisturbed.',
+    ],
+    bodyMr: [
+      'पुण्यातील सातारा रोडवर मुद्रा सोसायटीजवळ मेट्रोच्या पायलिंगचे काम सुरू असताना सुमारे १७४९–५० मधील नानासाहेब पेशवे यांच्या काळातील ऐतिहासिक भूमिगत दगडी जलवाहिनी आढळून आली आहे.',
+      'पुण्याच्या महापौरांनी घटनास्थळाची पाहणी करून संबंधित ठिकाणचे काम तात्पुरते थांबवण्याचे आदेश दिले तसेच या ऐतिहासिक वारसा वास्तूला कोणताही धक्का न लावता प्रस्तावित बिबवेवाडी मेट्रो स्थानकाच्या प्रवेश व निर्गमन मार्गाचा आराखडा बदलण्याचे निर्देश दिले आहेत.',
+    ],
+  },
+
   {
     id: 'pune-cjp-rally',
     desk: 'pune',
