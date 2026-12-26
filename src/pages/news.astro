@@ -1,12 +1,7 @@
 ---
 import NewsLayout from '../components/NewsLayout.astro';
-import NewsArticleCard from '../components/NewsArticleCard.astro';
-import { NEWS_ARTICLES } from '../data/news';
+import UnderConstruction from '../components/UnderConstruction.astro';
 ---
-<NewsLayout title="News" activeDesk="all" description="Vishwa Darpan News — International, National, Maharashtra, and Pune reporting.">
-  <div class="vd-article-feed">
-    {NEWS_ARTICLES.map((article) => (
-      <NewsArticleCard article={article} />
-    ))}
-  </div>
+<NewsLayout title="News" activeDesk="all" description="Vishwa Darpan News — currently under construction.">
+  <UnderConstruction titleEn="News" titleMr="बातम्या" kickerEn="Vishwa Darpan • News Desk" kickerMr="विश्वदर्पण • बातम्या विभाग" />
 </NewsLayout>

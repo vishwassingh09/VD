@@ -1,0 +1,46 @@
+---
+interface Props {
+  titleEn: string;
+  titleMr: string;
+  kickerEn?: string;
+  kickerMr?: string;
+}
+
+const {
+  titleEn,
+  titleMr,
+  kickerEn = 'Vishwa Darpan',
+  kickerMr = 'विश्वदर्पण',
+} = Astro.props;
+---
+<section class="vd-uc-wrap" aria-label="Under Construction">
+  <div class="vd-uc-card">
+    <span class="vd-uc-kicker">
+      <span class="lang-en">{kickerEn}</span>
+      <span class="lang-mr">{kickerMr}</span>
+    </span>
+    <div class="vd-uc-icon" aria-hidden="true">🚧</div>
+    <h1 class="vd-uc-title">
+      <span class="lang-en">{titleEn}</span>
+      <span class="lang-mr">{titleMr}</span>
+    </h1>
+    <div class="vd-uc-badge">
+      <span class="lang-en">Under Construction</span>
+      <span class="lang-mr">लवकरच येत आहे (Under Construction)</span>
+    </div>
+    <p class="vd-uc-text">
+      <span class="lang-en">This section is currently under construction as we reorganize our news desk. Meanwhile, please read today’s Daily E-Paper or explore our Science section.</span>
+      <span class="lang-mr">हा विभाग सध्या नव्याने तयार केला जात आहे (Under Construction). तोपर्यंत कृपया आजचा दैनिक ई-पेपर वाचा किंवा विज्ञान विभाग पहा.</span>
+    </p>
+    <div class="vd-uc-actions">
+      <a href="/" class="vd-uc-btn vd-uc-btn-primary">
+        <span class="lang-en">Read Daily E-Paper</span>
+        <span class="lang-mr">दैनिक ई-पेपर वाचा</span>
+      </a>
+      <a href="/science" class="vd-uc-btn vd-uc-btn-secondary">
+        <span class="lang-en">Explore Science</span>
+        <span class="lang-mr">विज्ञान विभाग पहा</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -5073,3 +5073,588 @@ body.vd-editorial-body.vd-on-physics-tab .vd-topics-drawer-btn {
     letter-spacing: 0.04em;
     color: #2b5b84;
 }
+
+/* ============================================================================
+   Under Construction Placeholder Card (News & Topic Desks)
+   ============================================================================ */
+.vd-uc-wrap {
+    max-width: 720px;
+    margin: 36px auto 56px;
+    padding: 0 16px;
+}
+
+.vd-uc-card {
+    background: var(--vd-card);
+    border: 1px solid var(--vd-border);
+    border-top: 4px solid #1a237e;
+    border-radius: 18px;
+    padding: 44px 32px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.vd-uc-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vd-muted);
+    margin-bottom: 14px;
+}
+
+.vd-uc-icon {
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.vd-uc-title {
+    margin: 0 0 12px;
+    font-family: var(--vd-serif);
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    color: var(--vd-ink);
+}
+
+.vd-uc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(204, 0, 0, 0.09);
+    border: 1px solid rgba(204, 0, 0, 0.24);
+    color: #b91c1c;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+}
+
+html.dark-mode-root .vd-uc-badge,
+body.dark-mode .vd-uc-badge {
+    background: rgba(248, 113, 113, 0.14);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #fca5a5;
+}
+
+.vd-uc-text {
+    max-width: 520px;
+    margin: 0 auto 26px;
+    color: var(--vd-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.vd-uc-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vd-uc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.vd-uc-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+
+.vd-uc-btn-primary {
+    background: #1a237e;
+    color: #ffffff;
+}
+
+.vd-uc-btn-secondary {
+    background: var(--vd-surface);
+    color: var(--vd-ink);
+    border: 1px solid var(--vd-border);
+}
+
+/* ============================================================================
+   Interactive E-Paper Reader: Hotspots, Hover Highlight & Samna-Style Modal
+   ============================================================================ */
+.vd-epaper-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--vd-surface);
+    color: var(--vd-blue);
+    border: 1px solid rgba(26, 35, 126, 0.25);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.vd-epaper-tool-btn:hover {
+    background: rgba(26, 35, 126, 0.08);
+    border-color: #1a237e;
+}
+
+.vd-epaper-tool-btn.is-active {
+    background: #1a237e;
+    color: #ffffff;
+    border-color: #1a237e;
+    box-shadow: 0 2px 10px rgba(26, 35, 126, 0.28);
+}
+
+html.dark-mode-root .vd-epaper-tool-btn,
+body.dark-mode .vd-epaper-tool-btn {
+    color: #93c5fd;
+    border-color: rgba(147, 197, 253, 0.35);
+}
+
+html.dark-mode-root .vd-epaper-tool-btn.is-active,
+body.dark-mode .vd-epaper-tool-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+.vd-epaper-hint {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    color: var(--vd-muted);
+    text-align: center;
+}
+
+.vd-epaper-canvas-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.vd-epaper-stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--vd-border);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+    background: #ffffff;
+}
+
+.vd-epaper-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.vd-epaper-hotspots {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.vd-epaper-stage.is-crop-mode {
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.vd-epaper-stage.is-crop-mode .vd-epaper-hotspots {
+    pointer-events: none;
+}
+
+.vd-hotspot {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.2s ease,
+        transform 0.18s ease;
+}
+
+.vd-epaper-stage.show-outlines .vd-hotspot {
+    border-color: rgba(26, 35, 126, 0.34);
+    border-style: dashed;
+    background: rgba(26, 35, 126, 0.03);
+}
+
+.vd-hotspot:hover,
+.vd-hotspot:focus-visible {
+    z-index: 5;
+    border-style: solid;
+    border-color: rgba(204, 0, 0, 0.88);
+    background: rgba(204, 0, 0, 0.065);
+    box-shadow:
+        0 0 0 3px rgba(204, 0, 0, 0.16),
+        0 10px 26px rgba(15, 23, 42, 0.2);
+}
+
+.vd-hotspot-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(26, 35, 126, 0.94);
+    color: #ffffff;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.vd-hotspot:hover .vd-hotspot-badge,
+.vd-hotspot:focus-visible .vd-hotspot-badge {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.vd-crop-selection {
+    position: absolute;
+    z-index: 10;
+    border: 2px dashed #cc0000;
+    background: rgba(204, 0, 0, 0.12);
+    border-radius: 4px;
+    pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
+}
+
+/* Translucent Frosted Clip Reader Modal */
+.vd-clip-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.vd-clip-modal[hidden] {
+    display: none;
+}
+
+.vd-clip-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    animation: vdClipFadeIn 0.2s ease;
+}
+
+.vd-clip-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(96vw, 940px);
+    max-height: 92vh;
+    background: rgba(248, 250, 252, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.42);
+    animation: vdClipPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark-mode-root .vd-clip-dialog,
+body.dark-mode .vd-clip-dialog {
+    background: rgba(15, 23, 42, 0.88);
+    border-color: rgba(148, 163, 184, 0.25);
+}
+
+.vd-clip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+}
+
+html.dark-mode-root .vd-clip-header,
+body.dark-mode .vd-clip-header {
+    background: rgba(15, 23, 42, 0.72);
+    border-bottom-color: rgba(148, 163, 184, 0.18);
+}
+
+.vd-clip-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.vd-clip-counter {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #1a237e;
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.vd-clip-meta-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--vd-ink);
+}
+
+.vd-clip-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.vd-clip-nav-btn,
+.vd-clip-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border);
+    background: var(--vd-card);
+    color: var(--vd-ink);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.vd-clip-nav-btn:hover:not(:disabled),
+.vd-clip-close-btn:hover {
+    background: rgba(26, 35, 126, 0.1);
+    transform: translateY(-1px);
+}
+
+.vd-clip-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.vd-clip-close-btn:hover {
+    background: #cc0000;
+    color: #ffffff;
+    border-color: #cc0000;
+}
+
+.vd-clip-body {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.vd-clip-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(248, 250, 252, 0.72);
+    color: #1a237e;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.vd-clip-loading[hidden] {
+    display: none;
+}
+
+.vd-clip-spinner {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid rgba(26, 35, 126, 0.18);
+    border-top-color: #1a237e;
+    animation: vdClipSpin 0.75s linear infinite;
+}
+
+/* Framed Samna-Style White Card Preview */
+.vd-clip-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 22px 24px 20px;
+    max-width: 100%;
+    min-width: min(320px, 100%);
+    box-shadow: 0 10px 36px rgba(15, 23, 42, 0.18);
+    text-align: center;
+    transition: opacity 0.2s ease;
+}
+
+.vd-clip-card.is-loading {
+    opacity: 0.25;
+}
+
+.vd-clip-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.vd-clip-wordmark {
+    height: clamp(32px, 5vw, 48px);
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.vd-clip-image-box {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px;
+    background: #ffffff;
+    border: 1.5px solid #1e293b;
+}
+
+.vd-clip-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.vd-clip-footer {
+    margin-top: 12px;
+    line-height: 1.45;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+}
+
+.vd-clip-edition {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.vd-clip-date-page {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.vd-clip-credit {
+    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.vd-clip-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.78);
+}
+
+html.dark-mode-root .vd-clip-actions,
+body.dark-mode .vd-clip-actions {
+    background: rgba(15, 23, 42, 0.78);
+    border-top-color: rgba(148, 163, 184, 0.18);
+}
+
+.vd-clip-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--vd-border);
+    background: var(--vd-card);
+    color: var(--vd-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.vd-clip-action-btn[hidden] {
+    display: none;
+}
+
+.vd-clip-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.vd-clip-action-btn.is-primary {
+    background: #cc0000;
+    color: #ffffff;
+    border-color: #cc0000;
+}
+
+.vd-clip-action-btn.is-primary:hover {
+    background: #990000;
+    border-color: #990000;
+}
+
+@keyframes vdClipFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes vdClipPop {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes vdClipSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+    .vd-clip-modal {
+        padding: 8px;
+    }
+    .vd-clip-body {
+        padding: 12px;
+    }
+    .vd-clip-card {
+        padding: 16px 12px 14px;
+    }
+    .vd-epaper-toolbar {
+        gap: 8px;
+    }
+}
